@@ -1,0 +1,57 @@
+% Dec 5 fade: the step frames cut from the student sheet are listed under "Moved from the student sheet".
+% Algebra 2 Lesson 10-4, Problem 15 Three Reads: TEACHER KEY (Nov 18 2026, with the two-page student sheet
+% a2_10-4_threereads_p15.tex; debate format, models a2_4-5_threereads_p13_key.tex and a2_2-2_threereads_p11_key.tex).
+% Math checked with RUN/scratch/10-4/author_dok3/verify_dok3.py (sympy); output in verify_dok3_output.txt.
+\input{fast-packet-template}
+\geometry{left=0.4in,right=0.4in,top=0.3in,bottom=0.3in}% Dec 5: top/bottom 0.3 in so the moved lines fit on one page
+\begin{document}
+\setlength{\parskip}{1pt}
+\newcommand{\keyhead}[1]{\par\vspace{2pt}{\normalsize\bfseries #1}\par}
+\newcommand{\sm}[1]{\left[\begin{smallmatrix}#1\end{smallmatrix}\right]}
+\fontsize{9.4}{11.2}\selectfont
+{\Large\bfseries Lesson 10-4, Problem 15: Three Reads}\hfill{\Large\bfseries Teacher Key}\par
+{\small Savvas enVision Algebra 2 (2024), Lesson 10-4 Practice \& Problem Solving item 15: Higher Order Thinking, DOK 3 in the TE item analysis (filed under Example 1, which the 10-4 packet cuts; its tools, the Concept box formula and Example 2, are in the packet). The stem and hint are the TE's, verbatim (the TE's ``Higher Order Thinking'' label prints in italics above the stem). \textbf{Added, not in the TE:} Nia and Diego and the debate question (``Who do you agree with \dots? Make a claim and support it with math.''), the picture, the word gloss, Steps 1 and 2 and their frames, the Decide box (a)--(e), the test and Draft 2. Routines: Three Reads (MLR 6) on page 1, Stronger and Clearer Each Time (MLR 1) on the claim.}
+
+\keyhead{TE answer (verbatim) and a printed gap}
+$a=\pm1,\ b=0,\ c=0,\ d=\pm1$ (hint: ``There are four distinct possible values.''). \textbf{Suspected TE gap, kept as printed:} $A=A^{-1}$ exactly when $A\cdot A=I$, and that has more solutions than the four diagonal matrices. All of them (sympy): $A=\pm I$, or $a=-d$ with $a^2+bc=1$ (so $A=\sm{a&b\\c&-a}$, $\det A=-1$). The TE's four are $\pm I$ and the members with $b=c=0$; others include $\sm{0&1\\1&0}$, $\sm{3&-4\\2&-3}$ and $\sm{1&5\\0&-1}$. The TE answer is right only if $b=c=0$ is an unstated restriction.
+
+\keyhead{Steps, worked}
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt, topsep=1pt]
+\item[1.] The dets are $1,\ 1,\ -1,\ -1$ (in the order printed) and $A^{-1}=A$ every time, e.g.\ $\sm{1&0\\0&-1}$: $A^{-1}=\frac1{-1}\sm{-1&0\\0&1}=A$; for $\pm I$, $A^{-1}=\frac11A=A$. Evidence for Nia: all four work (this does not show they are the only ones).
+\item[2.] $a=\frac{d}{\det A},\ b=\frac{-b}{\det A},\ c=\frac{-c}{\det A},\ d=\frac{a}{\det A}$. For $b$: $b=\frac{-b}{\det A}$, so $b\bigl(1+\frac1{\det A}\bigr)=0$: $b=0$ \emph{or} $\det A=-1$. Evidence for Diego: $b=0$ is not forced by this equation. It gives no matrix and does not say the other three equations can hold when $b\neq0$ (they can: they need $a=-d$ and $a^2+bc=1$), so Nia can still ask ``show me one.''
+\end{itemize}
+No step settles the claim: Step 1 only adds cases that work; Step 2 shows an opening without a matrix; the test is where a non-diagonal matrix appears.
+
+\keyhead{Sample Draft 1 (a)--(e)}
+(a) For Nia: all four diagonal matrices work (Step 1), they match the TE answer and the hint, and if $b=c=0$ is required they are the only ones. (b) For Diego: four that work do not show there are no others; the $b$ equation allows $b\neq0$ when $\det A=-1$; the problem never says $b=c=0$. (c) A matrix is its own inverse when \emph{it has 1 or $-1$ on the diagonal and 0 elsewhere} (Nia's rule), or \emph{its determinant is 1 or $-1$}, or \emph{$A$ times $A$ is the identity matrix} (the definition: $AA^{-1}=I$ and $A^{-1}=A$), or \emph{$A=\pm I$, or $a=-d$ and $a^2+bc=1$} (complete, rare). (d) With ``$A\cdot A=I$'', Diego is right; my own matrix: $\sm{0&1\\1&0}$. (e) Nia would be right if the problem said $b=c=0$, or only counted diagonal matrices.
+
+\keyhead{Test your rule (the numbers)}
+{\renewcommand{\arraystretch}{1.2}\setlength{\extrarowheight}{2pt}\begin{tabular}{|c|c|c|c|}
+\hline
+$A$ & $\det A$ & $A^{-1}$ & $A^{-1}=A$? \\ \hline
+$\begin{bmatrix}3&-4\\2&-3\end{bmatrix}$ & $-1$ & $\frac1{-1}\begin{bmatrix}-3&4\\-2&3\end{bmatrix}=\begin{bmatrix}3&-4\\2&-3\end{bmatrix}$ & \textbf{yes} ($AA=I$) \\ \hline
+$\begin{bmatrix}3&4\\2&3\end{bmatrix}$ & $1$ & $\begin{bmatrix}3&-4\\-2&3\end{bmatrix}$ & \textbf{no} ($AA=\begin{bmatrix}17&24\\12&17\end{bmatrix}$) \\ \hline
+$\begin{bmatrix}0&1\\1&0\end{bmatrix}$ & $-1$ & $\frac1{-1}\begin{bmatrix}0&-1\\-1&0\end{bmatrix}=\begin{bmatrix}0&1\\1&0\end{bmatrix}$ & \textbf{yes} ($AA=I$) \\ \hline
+\end{tabular}}\par
+Mixed and surprising: the first two matrices use the same four numbers and differ only in two signs, yet one is its own inverse and the other is not; the first has no 1 and no 0. ``Diagonal $\pm1$'' flips twice (says no; answer yes, cases 1 and 3); ``$\det=\pm1$'' flips once (says yes to case 2; answer no); only ``$AA=I$'' or the full rule survives all three. Push: ``$\det=-1$'' alone passes the test but misses Step 1's $\pm I$ and fails $\sm{2&1\\3&1}$ (det $-1$, inverse $\sm{-1&1\\3&-2}$).
+
+\keyhead{Defensible rules and the verdict each gives}
+\begin{itemize}[leftmargin=1.6em, itemsep=0pt, topsep=1pt]
+\item \emph{``diagonal $\pm1$, zeros elsewhere''}: Nia wins. Test: flips on cases 1 and 3 (own inverses that break it). Revised rule: widen it, or switch to $AA=I$.
+\item \emph{``$\det A=1$ or $-1$''}: sounds right. Test: flips on case 2 (det 1, not its own inverse); necessary, not enough.
+\item \emph{``$A\cdot A=I$'' (the definition)}: Diego wins; survives all three. Push: how would you find all such $A$?
+\item \emph{``$A=\pm I$, or $a=-d$ and $a^2+bc=1$''}: complete. Nia is right only when $b=c=0$ is added.
+\end{itemize}
+Grade (c)--(e), the test and Draft 2 on whether the rule is stated, applied in (d), and flipped honestly in (e) and the test, not on which side the student takes (siding with Nia, ``right if only diagonal matrices count'', earns full credit).
+
+\enlargethispage{3\baselineskip}
+\keyhead{Moved from the student sheet (Dec 5 fade; walk aloud if students stall)}
+{\footnotesize Step 1 reprinted the Concept box tools: $\det A=ad-bc$ and $A^{-1}=\frac{1}{\det A}\left[\begin{smallmatrix}d&-b\\-c&a\end{smallmatrix}\right]$ (packet Concept box, Example 2A). Point students back to the packet.\par}
+
+\keyhead{What the three reads should surface}
+\textbf{Read 1:} a matrix that equals its own inverse; two students disagree about whether the four answers are complete. \textbf{Read 2:} find $a,b,c,d$ with $A=A^{-1}$; who is right, and when would the other be right. \textbf{Read 3:} ``distinct'', ``possible values''; the hint says four; $A=A^{-1}$ means $A$ times $A$ is the identity matrix; the formula needs $\det A\neq0$.
+
+\keyhead{DOK note}
+Steps 1 and 2 alone are DOK 1--2 (apply the formula, rewrite an equation). The DOK 3 is (c), where students write their own criterion, (e), and the test, where three matrices break two common rules. {\footnotesize\textit{Why this problem:} one question with a claim in it; the wrong method (trust the hint, check four, stop) gives a different answer from the right one. The other DOK 3 item, 35 (credit-card encoding), is multi-part, tied to the cut Example 3 and has no claim. The plan's Kai step (inverse of $\sm{1&1\\0&1}$) was dropped for page room.}
+
+\end{document}

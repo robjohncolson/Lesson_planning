@@ -1,336 +1,411 @@
-% Algebra 2 Lesson 3-5 fast-track packet: Zeros of Polynomial Functions
-% (enVision A2 2024 TE, Example 1 and Example 2 only; Examples 3-6 cut, fast-lesson spec R1-R3).
-% Quiz items fed: 1 (Part A zeros, Part B sketch) by Example 1; 4 and 5 (multiplicity, behavior at each zero) by Example 2.
+% Algebra 2 Lesson 3-5 packet: Zeros of Polynomial Functions
+% (enVision A2 2024 TE, a2_3-5_TE.tex)
+% 2026-11-18 rebuild (teacher request) in the 2-2 to 2-7 / 3-1 / 3-3 format; the Oct 30 packet (Examples 1
+% and 2, worked) is in _backup_pre_topic34_rebuild\a2_3-5_fast.tex. The teacher quiz is Robert's Oct 31 short
+% form (a2_3-5_quiz_fast.tex): it grades Savvas items 1 (Part A zeros of x^3 + 2x^2 - 3x: -3, 0, 1; Part B
+% the sketch; 10 points together) and 5 (zeros of -x^3 - 2x^2 + 7x - 4 and the behavior of the graph: D;
+% 10 points); item 4 (zeros and multiplicities of y = x^3 + 3x^2 + x + 3: B, -3 multiplicity 1) is a 5-point
+% bonus; items 2 (solve x^3 + 5x^2 - x - 7 = x^2 + 6x + 3: -5, -1, 2; Example 5) and 3 (x^3 - 4x > 0:
+% -2 < x < 0 or x > 2; Example 6) are left off. Its key already corrects item 3's printed "and" to the union
+% "or". SmartScore 70 on PVM, 8CQ and NCY replaces the quiz.
+% The packet works back from the district Topic 3 form (C:\Users\rober\Downloads\topic3Assess.pdf;
+% a2_topics3-4_district_map.md):
+%   Q10 (Savvas Topic item 12): the zeros of f(x) = x(x - 3)(x + 1), in factor order; key 0, 3, -1.
+%      Example 1 (zeros by the Zero-Product Property). Q10 is the only district Q for 3-5 (Savvas item 11,
+%      behavior at each zero of (x - 5)(x - 1)(x + 4), is not on the district form).
+% The Savvas Lesson Quiz item that feeds Q10 is item 1 (Part A, zeros of x^3 + 2x^2 - 3x = x(x + 3)(x - 1):
+% -3, 0, 1; Part B, sketch), taught by Example 1 and Try It 1a. With Q10 the only district Q, the second
+% Example comes from the graded quiz items: item 5 (a cubic with a double zero; zeros, end behavior, sign
+% between the zeros, where it is tangent: D) and bonus item 4 (multiplicity, a factor x^2 + 1 with no real
+% zero: B) both need Example 2 (multiplicity: odd crosses, even turns at the axis).
+% Kept: Example 1 (zeros from the factors, sign on each interval, sketch: Q10, quiz items 1A and 1B, item 5's
+% sign between the zeros) and Example 2 (multiplicity: quiz items 4 and 5).
+% Cut: Example 3 (real and complex zeros by synthetic division and the Quadratic Formula: owns no district Q;
+% its Steps 1-2, test a zero and divide, are item 5's work and are rehearsed in Practice 2 with 3-4's
+% synthetic division), Example 4 (polynomial profit model: owns no district Q; its DOK 3 item, Practice 30,
+% is the Three Reads), Example 5 (solve a polynomial equation: quiz item 2, left off the short form) and
+% Example 6 (polynomial inequality by graphing: quiz item 3, left off the short form).
+% The item map's why (data/a2-topic-assessments.json, topics["3"].lessons["3-5"]) keeps Examples 1 and 2.
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals
+% box; room to write; 4 pages; IXL last; quiz and test boxes in a teacher appendix; no Practice item reuses
+% a quiz or district item's numbers (Q10 x(x-3)(x+1), Form B x(x-1)(x+2), quiz x^3+2x^2-3x, x^3+3x^2+x+3,
+% -x^3-2x^2+7x-4, Savvas item 11 (x-5)(x-1)(x+4)); an MC answer never sits in a quiz item's slot (item 4: B,
+% item 5: D; Q10 is fill-in), so Practice 2's answer is A and Practice 3's is C, and no Practice choice
+% repeats a quiz choice under the same letter.
+% The DOK 3 is Practice 30 (Venetta's deli franchises) on its own sheet (a2_3-5_threereads_p30.pdf): the
+% Savvas parts A-C become steps and one debate is added (Kai: no profit for 0 <= t <= 2; Rosa: no profit only
+% at the zeros t = 0 and t = 2). Practice 27 (the storage box) is not used: its f(x) = x^3 + 2x^2 - 3x is
+% quiz item 1's function.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchor: Example 1 (Steps 1-4: zeros, number line, sign table, sketch) and Example 2 (the four multiplicity panels and the box).
+% Try It 1 loses the 'Zeros: _' line and b's hint 'x^4 - 81 = (x^2)^2 - 9^2' (the Factor answer line and the
+% sketch grids stay). Try It 2 loses the zero / factor / multiplicity / behavior tables and b's 'Is x^2 + 9
+% ever 0?' cue (work boxes + answer lines); the old 'Say it:' fill-in under Try It 2 is cut (its content is in a
+% \tnote and in the page-3 sentence). Practice 1 loses the 'each factor -> its zero' frame and the interval
+% sign table (Example 1's Steps 1 and 3): now a. Factor completely, b. Zeros and sketch. Practice 2 loses the
+% 'Show f(3) = 0 / Divide by x - 3 / Test f(0)' chain (work box; choices kept). Practice 3 loses the
+% 'touches at x = _ / multiplicity (odd or even)' frames (choices and graph kept).
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): pages 1--3 end with that page's sentence(s) in quotes, no
+% label; page 4 ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. A zero is an input that makes the function equal 0.  (page 1, Explore)
+%   2. Each factor gives a zero, where the graph meets the x-axis.  (page 2, Example 1 / Try It 1)
+%   3. At a zero with odd multiplicity the graph crosses; with even multiplicity it has a turning point.  (page 3, Example 2 / Try It 2)
+% Pre-fade backup: school/backups/3-5_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% graphs: tick labels on a white fill, printed over the curves
+\pgfplotsset{zgrid/.style={sheetgrid, grid=both, major grid style={gray!40}, minor grid style={gray!22},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top, clip mode=individual}}
+% Example 2 panels: window x [-3.5, 3.5] at 0.65 cm (about 4.6 cm wide), y every 5 at 0.13 cm
+\pgfplotsset{mgrid/.style={zgrid, xmin=-3.5, xmax=3.5, x=0.65cm, y=0.155cm,
+  xtick={-3,...,3}, xticklabels={,,,,,,$3$}, xlabel={}, ylabel={},
+  clip mode=global, ticklabel style={text=black, fill=white, inner sep=0.5pt, font=\scriptsize}}}
+% the zero labels -2 and 1 are placed by hand on the side of the axis the curve leaves empty
+\tikzset{zl/.style={font=\scriptsize, fill=white, inner sep=0.5pt}}
+% one Example 2 panel: #1 function, #2 y-window keys, #3 plot and zero labels, #4 multiplicity of 1,
+% #5 graph at x = 1
+\newcommand{\mpanel}[5]{%
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\begin{minipage}[t]{0.55\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[mgrid, #2]#3
+\node[closed] at (axis cs:-2,0) {};
+\node[closed] at (axis cs:1,0) {};
+\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\linewidth}\vspace{4pt}\raggedright\small
+#1\par\vspace{10pt}
+Multiplicity of $1$: \ans{0.8cm}{#4}\par\vspace{12pt}
+At $x=1$ the graph\par\vspace{8pt}
+\ans{2.6cm}{#5}
+\end{minipage}
+\end{minipage}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A zero is an input that makes the function equal 0.''
+``Each factor gives a zero, where the graph meets the $x$-axis.''
+``At a zero with odd multiplicity the graph crosses; with even multiplicity it has a turning point.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 3-5}{Zeros of Polynomial Functions}
-\goals{I can find the zeros of a polynomial function by factoring and use them to sketch its graph.}{I can explain what a graph does at each zero using the words zero, factor, multiplicity, crosses, and turning point.}
 
-\quiztarget{(1) Factor a cubic, list all its zeros, and sketch its graph through them (Example 1). (2) Solve a polynomial equation (full Savvas quiz only). (3) Solve a polynomial inequality (full Savvas quiz only). (4) Read the zeros and their multiplicities off a graph (Example 2). (5) Find the zeros of a cubic with a double zero and pick the right description of its graph: end behavior, above or below the $x$-axis between zeros, where it touches the axis (Examples 1 and 2, then the Practice).}
-\topictarget{3}{Question 11: does $f(x)=(x-5)(x-1)(x+4)$ cross or touch the $x$-axis at each zero (Example 2)? Question 12: the zeros of $f(x)=x(x-3)(x+1)$ (Example 1).}
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). Goals as on the Desk
+% (content/a2/lesson-objectives.json).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How are the zeros of a polynomial function related to an equation and graph of the function?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find the zeros of a polynomial function by factoring and use them to sketch its graph.}{I can explain what a graph does at each zero using the words \emph{zero}, \emph{factor}, \emph{multiplicity}, \emph{crosses} and \emph{turning point}.}
+
+% R12 Opener: TE page 150B, Step 1 (Model & Discuss), verbatim: the stem and Parts A, B, C. The TE's rocket
+% illustration is redrawn as a setup (launch and landing times from the stem; no height, no equation).
+\wspart{Explore}{Model \& Discuss}
+\begin{minipage}[t]{0.6\textwidth}
+\vspace{0pt}
+Charlie's and Aisha's STEM club built a small rocket and launched it from a field. The rocket fell to the ground 5\,s after it launched.\par\vspace{4pt}
+The function below models the rocket's height $h$ (in feet above the ground) at time $t$ seconds.\par\vspace{4pt}
+\centerline{$h(t)=at^2+bt+c$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[font=\scriptsize]
+\fill[green!15] (-0.3,-0.35) rectangle (5.6,0);
+\draw[thick] (-0.3,0) -- (5.6,0);
+\draw[densely dotted, thick, gray] (0.2,0.05) .. controls (1.4,3.2) and (3.8,3.2) .. (5.0,0.05);
+\node at (2.6,2.55) {\large ?};
+% the rocket at launch
+\fill[gray!60] (0.08,0.05) rectangle (0.32,0.75);
+\fill[red!60!black] (0.08,0.75) -- (0.2,1.0) -- (0.32,0.75) -- cycle;
+\node[below] at (0.2,-0.35) {launch, $t=0$};
+\node[below] at (5.0,-0.35) {lands, $t=5$\,s};
+\draw[thick] (5.0,0.12) -- (5.0,-0.12);
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{6pt}
+\textbf{A.} How are the launch and landing times related to the modeling function?\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{B.} What extra information about the rocket launch could you use to write an accurate model for its height above the ground?\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{C.} \textit{Construct Arguments} Charlie thinks $h(t)=-16t^2+80t$ models the rocket's height over time. Do you agree? Explain your reasoning and give the domain of this function.\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{15pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{15pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the height is 0 at the launch and at the landing; the model is a quadratic; there is no height given at any other time. Wonder: how high did it go? When was it highest? Why does Charlie's model use $-16$?
+\textbf{TE answers.} A. The height of the rocket is 0 at both the launch and landing, so 0 seconds and 5 seconds are the values of $t$ that solve $0=at^2+bt+c$. B. Information about the height of the rocket at another time, or the rocket's initial speed and gravitational acceleration. C. Yes. Charlie's model is 0 at both 0 seconds and 5 seconds ($-16t^2+80t=-16t(t-5)$). The domain is $0\le t\le5$ (the TE's sample answer says ``all $x$-values from 0 to 5'', using $x$ for the time $t$).
+\textbf{TE questions.} Before: How would you describe the function that models the height of the rocket? (A quadratic in standard form; $t$ is the time in seconds after launch, the value is the height.) During: Why do you need additional information to construct an accurate model? (Three points fix a parabola; only two, launch and landing, are given.) Early finishers: a second rocket falls 10 seconds after launch; how does its maximum height compare? (Four times as high.) After: What information helps you determine $c$? (Launched from the ground, so $h(0)=0$.) How can you find the maximum height in Charlie's model? (At $t=2.5$, halfway between 0 and 5: $h(2.5)=100$ ft.) Habits of Mind: $c=0$, because the rocket starts at a height of 0 ft.
+\textbf{Bridge.} The zeros 0 and 5 come from the factors $t$ and $t-5$; Example 1 does the same with three factors. District Q10 asks for the zeros of $x(x-3)(x+1)$.}
+
+\pagequote{A zero is an input that makes the function equal 0.}
+\studentbreak
 
 \wspart{Example 1}{Use Zeros to Graph a Polynomial Function}
-What are the zeros of $f(x)=x(x-4)(x+3)$? Graph the function.
+What are the zeros of $f(x)=x(x-4)(x+3)$? Graph the function.\par\vspace{2pt}
+A \textbf{zero} of a polynomial function is a value for which the function is equal to 0. By the \textbf{Zero-Product Property}, a product is 0 when one of its factors is 0.\par\vspace{6pt}
+\textbf{Step 1} Set each factor equal to 0, in the order the factors are written.\par\vspace{6pt}
+$x=0$ \ gives \ $x=\ans{0.9cm}{$0$}$ \qquad $x-4=0$ \ gives \ $x=\ans{0.9cm}{$4$}$ \qquad $x+3=0$ \ gives \ $x=\ans{0.9cm}{$-3$}$\par\vspace{8pt}
+The zeros of the function are \ans{0.9cm}{$-3$}, \ans{0.9cm}{$0$}, and \ans{0.9cm}{$4$} \ {\footnotesize\itshape (least to greatest)}.\par\vspace{4pt}
 
-\begin{minipage}[t]{0.55\textwidth}
+\begin{minipage}[t]{0.57\textwidth}
 \vspace{0pt}
-\textbf{1. Zeros.} A \textbf{zero} is an $x$-value where $f(x)=0$. By the Zero-Product Property, a product is 0 only when a \textbf{factor} is 0:
-\[x=0 \qquad x-4=0\Rightarrow x=4 \qquad x+3=0\Rightarrow x=-3\]
-The zeros are $-3$, $0$ and $4$.
-
-\textbf{2. Intervals.} The zeros cut the number line into four intervals.
-
+\textbf{Step 2} The zeros divide a number line into four intervals. Label the zeros.\par\vspace{2pt}
 \begin{center}
-\begin{tikzpicture}[x=0.55cm]
+\begin{tikzpicture}[x=0.5cm]
 \draw[<->, thick] (-6,0) -- (6,0);
-\foreach \t in {-3,0,4} {\draw[thick] (\t,0.15) -- (\t,-0.15); \node[below, font=\small] at (\t,-0.15) {$\t$};}
+\foreach \t in {-3,0,4} {\draw[thick] (\t,0.18) -- (\t,-0.18); \draw (\t-0.55,-0.75) -- (\t+0.55,-0.75);}
+\teacheronly{\foreach \t in {-3,0,4} {\node[red!70!black, font=\small] at (\t,-0.45) {$\t$};}}
 \end{tikzpicture}
 \end{center}
-
-\textbf{3. Signs.} Pick the sign of each factor on each interval; the product's sign says where the graph is.
-
-\small
-\begin{tabular}{|l|c|c|c|c|l|}
+\textbf{Step 3} To see how the graph behaves on each interval, look at the sign of each factor on each interval, and the sign of the product.\par\vspace{2pt}
+{\small\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{|c|c|c|c|c|}
 \hline
-\textbf{Interval} & $x$ & $x-4$ & $x+3$ & \textbf{Product} & \textbf{Graph} \\ \hline
-$x<-3$ & $-$ & $-$ & $-$ & $-$ & below \\
-$-3<x<0$ & $-$ & $-$ & $+$ & $+$ & above \\
-$0<x<4$ & $+$ & $-$ & $+$ & $-$ & below \\
-$x>4$ & $+$ & $+$ & $+$ & $+$ & above \\ \hline
-\end{tabular}
-\normalsize
+\textbf{Interval} & $x$ & $x-4$ & $x+3$ & \textbf{Product} \\ \hline
+\ans{2.7cm}{$x<-3$} & \ans{0.6cm}{$-$} & \ans{0.6cm}{$-$} & \ans{0.6cm}{$-$} & \ans{0.6cm}{$-$} \\ \hline
+\ans{2.7cm}{$-3<x<0$} & \ans{0.6cm}{$-$} & \ans{0.6cm}{$-$} & \ans{0.6cm}{$+$} & \ans{0.6cm}{$+$} \\ \hline
+\ans{2.7cm}{$0<x<4$} & \ans{0.6cm}{$+$} & \ans{0.6cm}{$-$} & \ans{0.6cm}{$+$} & \ans{0.6cm}{$-$} \\ \hline
+\ans{2.7cm}{$x>4$} & \ans{0.6cm}{$+$} & \ans{0.6cm}{$+$} & \ans{0.6cm}{$+$} & \ans{0.6cm}{$+$} \\ \hline
+\end{tabular}}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.42\textwidth}
+\begin{minipage}[t]{0.41\textwidth}
 \vspace{0pt}
-\textbf{4. Sketch.} Draw one smooth curve through each zero: below the $x$-axis where the product is negative, above it where the product is positive.
-
-\begin{center}
+\textbf{Step 4} Sketch the graph. Draw a continuous (smooth, unbroken) curve through each zero on the $x$-axis. Stay below the $x$-axis where the function is negative, and above the $x$-axis where it is positive.\par\vspace{2pt}
+\centering
 \begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-6.5, xmax=6.5, ymin=-25, ymax=25,
-  xtick={-6,-4,-2,2,4,6}, xticklabels={$-6$,$-4$,$-2$,$2$,,$6$},
-  ytick={-20,-10,...,20}, minor xtick={-6,...,6},
-  x=0.5cm, y=0.13cm]
-\addplot[very thick, blue, domain=-3.85:4.7, samples=120] {x*(x-4)*(x+3)};
-\node[closed] at (axis cs:-3,0) {};
-\node[closed] at (axis cs:0,0) {};
-\node[closed] at (axis cs:4,0) {};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north west] at (axis cs:4.05,-0.9) {$4$};
-\node[font=\scriptsize, blue, fill=white, inner sep=1pt] at (axis cs:3.6,18) {$f$};
-\node[font=\scriptsize, fill=white, inner sep=0.5pt, anchor=north east] at (axis cs:-0.15,-0.8) {$O$};
+\begin{axis}[zgrid, xmin=-5.5, xmax=5.5, ymin=-25, ymax=25, x=0.6cm, y=0.105cm,
+  xtick={-5,...,5}, xticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}, ytick={-20,-10,...,20}, minor ytick={-25,-20,...,25}]
+\teacheronly{\addplot[very thick, red!70!black, domain=-3.75:4.65, samples=120, smooth] {x*(x-4)*(x+3)};
+\node[closed, red!70!black] at (axis cs:-3,0) {};
+\node[closed, red!70!black] at (axis cs:0,0) {};
+\node[closed, red!70!black] at (axis cs:4,0) {};}
 \end{axis}
 \end{tikzpicture}
-\end{center}
-\small Check: $f(-2)=(-2)(-6)(1)=12$ and $f(2)=(2)(-2)(5)=-20$, so the curve really is above, then below.
 \end{minipage}
 
-\vspace{4pt}
-\textbf{Say it:} The \textbf{zeros} of $f$ are \blank[2.6cm] because each \textbf{factor} \blank[3.6cm]. On \mbox{$-3<x<0$} the graph is \blank[2cm] the $x$-axis because \blank[5cm].
-\lines[1]
+\vspace{2pt}
+{\footnotesize\itshape Study tip: The zeros alone do not tell you whether a function is positive or negative on an interval. They only show where the function may change sign.}
 
-\newpage
+\tnote{TE answer: zeros $-3$, 0, 4; the sign table as printed; the graph crosses at $-3$, 0, 4, with a local maximum near $(-1.7,\,12.6)$ and a local minimum near $(2.4,\,-20.7)$. Check: $f(-2)=(-2)(-6)(1)=12>0$ and $f(2)=(2)(-2)(5)=-20<0$. \textbf{Added, not in the TE:} the Step 1 line that solves the factors in the order they are written (district Q10 asks for the zeros ``in factor order'': $x(x-3)(x+1)$ gives 0, 3, $-1$, not $-1$, 0, 3), and the labels ``Step 1--4''. TE questions: How is the Zero Product Property helpful when graphing a polynomial function? (It identifies points on the graph and the endpoints of the intervals.) TE Generalize: if $x=a$ is a zero, then $(x-a)$ is a factor; the Zero-Product Property applies to polynomials of any degree. Additional Example 1: $x^3-3x^2+16x-48=(x-3)(x^2+16)$ has one real zero, 3, so its graph crosses the $x$-axis once (the idea behind quiz item 4).}
+
 \wspart{Try It 1}{Factor each function. Then use the zeros to sketch its graph.}
-\begin{minipage}[t]{0.48\textwidth}
+\begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}
-\textbf{a.} $f(x)=4x^3+4x^2-24x$
-
-\vspace{2pt}
-Factor: $f(x)=\blank[4.5cm]$
-
-Zeros: \blank[4.5cm]
-\begin{center}
+\textbf{a.} $f(x)=4x^3+4x^2-24x$\par\vspace{8pt}
+Factor: $f(x)=\blank[4.6cm]$\par\vspace{4pt}
+\centering
 \begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-5.5, xmax=5.5, ymin=-45, ymax=45,
-  xtick={-5,...,5}, ytick={-40,-30,...,40}, x=0.55cm, y=0.058cm,
-  ticklabel style={font=\tiny, fill=white, inner sep=0.5pt}]
-\node[font=\tiny, fill=white, inner sep=0.5pt, anchor=south east] at (axis cs:-0.08,1.5) {$O$};
-\end{axis}
-\end{tikzpicture}
-\end{center}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\textbf{b.} $g(x)=x^4-81$
-
-Hint: $x^4-81=(x^2)^2-9^2$; the factor $x^2+9$ is never 0 for a real $x$.
-
-\vspace{2pt}
-Factor: $g(x)=\blank[4.5cm]$
-
-Zeros: \blank[4.5cm]
-\begin{center}
-\begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-5.5, xmax=5.5, ymin=-100, ymax=60,
-  xtick={-5,...,5}, ytick={-100,-80,...,60}, x=0.55cm, y=0.033cm,
-  ticklabel style={font=\tiny, fill=white, inner sep=0.5pt}]
-\node[font=\tiny, fill=white, inner sep=0.5pt, anchor=south east] at (axis cs:-0.08,2.5) {$O$};
-\end{axis}
-\end{tikzpicture}
-\end{center}
-\end{minipage}
-
-Sign table for part a (one row per interval):\par\vspace{-4pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{|p{3cm}|p{2.2cm}|p{2.2cm}|p{2.2cm}|p{2cm}|p{2.2cm}|}
-\hline
-\textbf{Interval} & \textbf{factor} & \textbf{factor} & \textbf{factor} & \textbf{Product} & \textbf{Graph} \\ \hline
- & & & & & \\ \hline
- & & & & & \\ \hline
- & & & & & \\ \hline
- & & & & & \\ \hline
-\end{tabular}
-
-\renewcommand{\arraystretch}{1.35}
-
-\wspart{Extension}{Practice 30 (DOK 3), when you finish}
-\textbf{Performance Task} Venetta opened several deli sandwich franchises in 2000. The profit $P$ (in hundreds of dollars) of the franchises in $t$ years (since the franchises opened) can be modeled by the function $P(t)=t^3+t^2-6t$.
-
-\begin{minipage}[t]{0.42\textwidth}
-\vspace{0pt}
-\textbf{Part A} Sketch a graph of the function.
-
-\begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-1, xmax=25.5, ymin=-2000, ymax=17000,
-  xtick={0,6,...,24}, ytick={4000,8000,...,16000}, minor x tick num=1, minor y tick num=1,
-  minor grid style={gray!25}, x=0.22cm, y=0.0002cm, xlabel={$t$}, ylabel={$P$},
-  scaled y ticks=false, yticklabel={\pgfmathprintnumber[set thousands separator={}]{\tick}},
-  ticklabel style={font=\tiny, fill=white, inner sep=0.5pt}]
-\node[font=\tiny, fill=white, inner sep=0.5pt, anchor=north east] at (axis cs:-0.1,-150) {$O$};
+\begin{axis}[zgrid, xmin=-4.5, xmax=4.5, ymin=-40, ymax=40, x=0.62cm, y=0.063cm,
+  xtick={-4,...,4}, xticklabels={$-4$,,$-2$,,,,$2$,,$4$}, ytick={-40,-20,...,40}, minor ytick={-40,-30,...,40}]
+\teacheronly{\addplot[very thick, red!70!black, domain=-3.5:2.65, samples=120, smooth] {4*x^3+4*x^2-24*x};}
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.55\textwidth}
+\begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}
-\textbf{Part B} Based on the model, during what years did Venetta not make a profit?
-\lines[2]
-\textbf{Part C} If the model is appropriate, predict the amount of profit Venetta will receive from her franchises in 2020.
-\lines[2]
+\textbf{b.} $g(x)=x^4-81$\par\vspace{8pt}
+Factor: $g(x)=\blank[4.6cm]$\par\vspace{4pt}
+\centering
+\begin{tikzpicture}
+\begin{axis}[zgrid, xmin=-4.5, xmax=4.5, ymin=-100, ymax=60, x=0.62cm, y=0.0315cm,
+  xtick={-4,...,4}, xticklabels={$-4$,,$-2$,,,,$2$,,$4$}, ytick={-80,-40,...,40}, minor ytick={-100,-80,...,60}]
+\teacheronly{\addplot[very thick, red!70!black, domain=-3.44:3.44, samples=120, smooth] {x^4-81};}
+\end{axis}
+\end{tikzpicture}
 \end{minipage}
 
-\newpage
+\tnote{TE answers: a. $4x(x^2+x-6)=4x(x+3)(x-2)$; zeros $-3$, 0, 2; left end down, right end up; local maximum near $(-1.79,\,32.8)$, local minimum near $(1.12,\,-16.2)$. b. $(x^2+9)(x^2-9)=(x^2+9)(x+3)(x-3)$; zeros $-3$ and 3 ($x^2+9$ is never 0 for a real $x$); both ends up, minimum $(0,-81)$. TE question: What step is important before sketching? (Factor to find the zeros.) Part a is quiz item 1's move (factor out $x$, then the trinomial: $x^3+2x^2-3x=x(x+3)(x-1)$). The part b hint is added (not in the TE). The Three Reads function, $t^3+t^2-6t$, is part a divided by 4 (same zeros), so part a is its rehearsal.}
+
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: the `Zeros: \underline{\ \ }' lines and b's hint `$x^4-81=(x^2)^2-9^2$').} 1. Factor out the GCF, then factor the rest (b: a difference of squares, twice). 2. Set each factor equal to 0 (Example 1, Step 1): a. $-3$, 0, 2; b. $-3$, 3 ($x^2+9$ is never 0). 3. Test each interval's sign, then sketch through the zeros (Steps 3--4).}
+
+\pagequote{Each factor gives a zero, where the graph meets the $x$-axis.}
+\studentbreak
+
 \wspart{Example 2}{Understand How a Multiple Zero Can Affect a Graph}
-How does a multiple zero affect the graph of a polynomial function? The \textbf{multiplicity} of a zero is the number of times its related factor appears in the factored form of the polynomial. Watch each graph as it reaches $x=1$.
+How does a multiple zero affect the graph of a polynomial function? The \textbf{multiplicity of a zero} of a polynomial function is the number of times its related factor appears in the factored form of the polynomial. Notice the behavior of each graph as it approaches the $x$-axis.\par\vspace{2pt}
 
-% Windows from the TE descriptions: pane 1 x labels -4,-2,O,2, y 20,10,-10; panes 2-3 x -2,O,2,4, y 20,10,-10;
-% pane 4 x -2,O,2,4, y 10,-10,-20. Tick labels sit centered under their ticks; the label at the zero -2
-% (and "2" in pane 4, where the curve runs just under the axis) is drawn by hand on the side the curve leaves empty.
-\pgfplotsset{multgrid/.style={sheetgrid, ymin=-10.5, ymax=20.5,
-  ytick={-10,10,20}, minor ytick={-10,-5,...,20}, x=0.5cm, y=0.075cm, clip mode=individual,
-  ticklabel style={font=\tiny, fill=white, inner sep=0.5pt}}}
-\tikzset{multO/.style={font=\tiny, fill=white, inner sep=0.5pt}}
-\tikzset{multL/.style={font=\tiny, fill=white, inner sep=0.5pt}}
-\noindent
-\begin{minipage}[t]{0.245\textwidth}\centering
-\begin{tikzpicture}
-\begin{axis}[multgrid, xmin=-4.5, xmax=2.5, xtick={-4,-2,2}, xticklabels={$-4$,,$2$}, minor xtick={-4,...,2},
-  xlabel style={at={(current axis.right of origin)}, anchor=west, xshift=1pt}] % x label past the arrow tip, off the parabola
-\addplot[very thick, red, domain=-4.5:2.5, samples=80] {(x-1)*(x+2)};
-\node[closed, red] at (axis cs:-2,0) {};
-\node[closed, red] at (axis cs:1,0) {};
-\node[multO, anchor=south east] at (axis cs:-0.1,0.6) {$O$};
-\node[multL, anchor=north east] at (axis cs:-2.08,-1) {$-2$};
-\end{axis}
-\end{tikzpicture}\\[-2pt]
-\small $f(x)=(x-1)(x+2)$
-\end{minipage}%
-\begin{minipage}[t]{0.245\textwidth}\centering
-\begin{tikzpicture}
-\begin{axis}[multgrid, xmin=-2.5, xmax=4.5, xtick={-2,2,4}, xticklabels={,$2$,$4$}, minor xtick={-2,...,4}]
-\addplot[very thick, red, domain=-2.5:3.05, samples=120] {(x-1)^2*(x+2)};
-\node[multL, anchor=north west] at (axis cs:-1.92,-1) {$-2$};
-\node[closed, red] at (axis cs:-2,0) {};
-\node[closed, blue] at (axis cs:1,0) {};
-\node[multO, anchor=north east] at (axis cs:-0.1,-0.6) {$O$};
-\end{axis}
-\end{tikzpicture}\\[-2pt]
-\small $f(x)=(x-1)^2(x+2)$
-\end{minipage}%
-\begin{minipage}[t]{0.245\textwidth}\centering
-\begin{tikzpicture}
-\begin{axis}[multgrid, xmin=-2.5, xmax=4.5, xtick={-2,2,4}, xticklabels={,$2$,$4$}, minor xtick={-2,...,4}]
-\addplot[very thick, red, domain=-2.45:2.64, samples=120] {(x-1)^3*(x+2)};
-\node[multL, anchor=north east] at (axis cs:-2.08,-1) {$-2$};
-\node[closed, red] at (axis cs:-2,0) {};
-\node[closed, red] at (axis cs:1,0) {};
-\node[multO, anchor=south east] at (axis cs:-0.1,0.6) {$O$};
-\end{axis}
-\end{tikzpicture}\\[-2pt]
-\small $f(x)=(x-1)^3(x+2)$
-\end{minipage}%
-\begin{minipage}[t]{0.245\textwidth}\centering
-\begin{tikzpicture}
-\begin{axis}[multgrid, xmin=-2.5, xmax=4.5, ymin=-20.5, ymax=10.5,
-  ytick={-20,-10,10}, minor ytick={-20,-15,...,10}, xtick={-2,2,4}, xticklabels={,,$4$}, minor xtick={-2,...,4}]
-\addplot[very thick, red, domain=-2.11:2.46, samples=120] {-(x-1)^4*(x+2)};
-\node[multL, anchor=north east] at (axis cs:-2.08,-1) {$-2$};
-\node[multL, anchor=south] at (axis cs:2,0.8) {$2$};
-\node[closed, red] at (axis cs:-2,0) {};
-\node[closed, blue] at (axis cs:1,0) {};
-\node[multO, anchor=south east] at (axis cs:-0.1,0.6) {$O$};
-\end{axis}
-\end{tikzpicture}\\[-2pt]
-\small $f(x)=-(x-1)^4(x+2)$
-\end{minipage}
+\noindent\mpanel{$f(x)=(x-1)(x+2)$}{ymin=-10.5, ymax=20.5, ytick={-10,10,20}, minor ytick={-10,-5,...,20}}
+ {\addplot[very thick, blue!70!black, domain=-3.5:3.5, samples=80, smooth] {(x-1)*(x+2)};
+  \node[zl, anchor=north east] at (axis cs:-2.1,-0.6) {$-2$};
+  \node[zl, anchor=north west] at (axis cs:1.1,-0.6) {$1$};}{1}{crosses}\hfill
+\mpanel{$f(x)=(x-1)^2(x+2)$}{ymin=-10.5, ymax=20.5, ytick={-10,10,20}, minor ytick={-10,-5,...,20}}
+ {\addplot[very thick, blue!70!black, domain=-2.74:3.02, samples=120, smooth] {(x-1)^2*(x+2)};
+  \node[zl, anchor=south east] at (axis cs:-2.1,0.6) {$-2$};
+  \node[zl, anchor=north west] at (axis cs:1.1,-0.8) {$1$};}{2}{has a turning point}
+
+\vspace{6pt}
+\noindent\mpanel{$f(x)=(x-1)^3(x+2)$}{ymin=-10.5, ymax=20.5, ytick={-10,10,20}, minor ytick={-10,-5,...,20}}
+ {\addplot[very thick, blue!70!black, domain=-2.48:2.64, samples=120, smooth] {(x-1)^3*(x+2)};
+  \node[zl, anchor=north east] at (axis cs:-2.1,-0.6) {$-2$};
+  \node[zl, anchor=north west] at (axis cs:1.1,-0.6) {$1$};}{3}{crosses}\hfill
+\mpanel{$f(x)=-(x-1)^4(x+2)$}{ymin=-20.5, ymax=10.5, ytick={-20,-10,10}, minor ytick={-20,-15,...,10}}
+ {\addplot[very thick, blue!70!black, domain=-2.11:2.46, samples=120, smooth] {-(x-1)^4*(x+2)};
+  \node[zl, anchor=north east] at (axis cs:-2.1,-0.6) {$-2$};
+  \node[zl, anchor=south west] at (axis cs:1.1,0.8) {$1$};}{4}{has a turning point}
 
 \vspace{4pt}
-\small
-\noindent\hfil\begin{tabular}{|l|c|c|c|c|}
-\hline
-\textbf{Function} & $(x-1)(x+2)$ & $(x-1)^2(x+2)$ & $(x-1)^3(x+2)$ & $-(x-1)^4(x+2)$ \\ \hline
-multiplicity of $1$ & 1 (odd) & 2 (even) & 3 (odd) & 4 (even) \\
-graph at $x=1$ & crosses & turning point & crosses (flattens) & turning point \\ \hline
-multiplicity of $-2$ & 1 (odd) & 1 (odd) & 1 (odd) & 1 (odd) \\
-graph at $x=-2$ & crosses & crosses & crosses & crosses \\ \hline
-\end{tabular}\hfil\par
-\normalsize
+In every graph the zero $-2$ has multiplicity \ans{0.8cm}{1}, and the graph \ans{2cm}{crosses} the $x$-axis there.\par\vspace{4pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+When the multiplicity of a zero is \textbf{odd}, the function \ans{2cm}{crosses} the $x$-axis. When the multiplicity of a zero is \textbf{even}, the graph has a \ans{2.6cm}{turning point} at the $x$-axis.\\[3pt]
+{\footnotesize Study tip: close to a zero, the graph looks like a polynomial function with degree equal to the multiplicity of the zero.}}}
 
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-When the \textbf{multiplicity} of a zero is \textbf{odd}, the graph \textbf{crosses} the $x$-axis. When the multiplicity is \textbf{even}, the graph has a \textbf{turning point} at the $x$-axis (it touches and turns back). Close to a zero, the graph looks like a polynomial whose degree is the multiplicity: multiplicity 3 crosses with a flat ``$x^3$'' bend.}}
-
-\textbf{Say it:} In $f(x)=(x-1)^2(x+2)$ the \textbf{factor} $(x-1)$ appears \blank[1.5cm] times, so the \textbf{zero} $1$ has \textbf{multiplicity} \blank[1.2cm], which is \blank[1.5cm]. The graph has a \blank[3cm] at $x=1$, and it \blank[2cm] the $x$-axis at $x=-2$.
-\lines[1]
+\tnote{TE answer: odd multiplicity, the graph crosses the $x$-axis; even multiplicity, it has a turning point at the $x$-axis (multiplicity 3 crosses with a flat bend, like $x^3$). TE questions: What do you notice about each graph in relation to the polynomial it represents? (The number of unique factors equals the number of times the graph crosses or is tangent to the $x$-axis.) How does the term multiplicity relate to multiplication? (It is the number of times the factor is multiplied.) Do the values always change sign at a zero? (No; at a turning point the function is positive or negative on both sides.) ELL: ``odd'' and ``over'' both start with o; ``even'' ends in n, for ``not cross''. The panel blanks and the ``$-2$'' line are added prompts; the panels are the TE's four functions (the TE colors the turning-point zeros blue). Quiz item 5's graph is tangent at its double zero 1; bonus item 4's $x+3$ appears once, so $-3$ has multiplicity 1.}
 
 \wspart{Try It 2}{Behavior at each zero}
-Describe the behavior of the graph of the function at each of its zeros.
-
-\renewcommand{\arraystretch}{1.6}
-\begin{minipage}[t]{0.48\textwidth}
+Describe the behavior of the graph of the function at each of its zeros.\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.8}\small
+\begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}
-\textbf{a.} $f(x)=x(x+4)(x-1)^4$
-
-\vspace{4pt}
-\begin{tabular}{|p{1.1cm}|p{1.5cm}|p{1.1cm}|p{3cm}|}
-\hline
-\textbf{zero} & \textbf{factor} & \textbf{mult.} & \textbf{behavior} \\ \hline
- & & & \\ \hline
- & & & \\ \hline
- & & & \\ \hline
-\end{tabular}
+\textbf{a.} $f(x)=(x+6)(x-4)(x-7)^4$\par\vspace{4pt}
+\workbox{\linewidth}{1.1in}\par\vspace{4pt}
+Answer: \hrulefill\par\vspace{14pt}\rule{\linewidth}{0.4pt}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
+\begin{minipage}[t]{0.49\textwidth}
 \vspace{0pt}
-\textbf{b.} $f(x)=(x^2+9)(x-1)^5(x+2)^2$
+\textbf{b.} $f(x)=(x^2+9)(x-1)^5(x+2)^2$\par\vspace{4pt}
+\workbox{\linewidth}{1.1in}\par\vspace{4pt}
+Answer: \hrulefill\par\vspace{14pt}\rule{\linewidth}{0.4pt}
+\end{minipage}}
 
-Hint: $x^2+9$ is never 0 for a real $x$, so it adds no zero to the graph.
+\vfill
+\tnote{a. \textbf{Adapted from the TE} (TE Try It 2a is $x(x+4)(x-1)^4$, whose zeros $-4$ and 1, turning at 1, are quiz item 5's; swapped Nov 18 under the no-quiz-numbers rule): the graph crosses the $x$-axis at the zeros $-6$ and 4 and has a turning point at the zero 7 (multiplicity 4). Its zeros match no quiz, district (Forms A and B, Savvas item 11), Practice or Three Reads zero. TE answers: b. The graph crosses the $x$-axis at the zero 1 and has a turning point at the zero $-2$; $x^2+9$ is never 0 for a real $x$ (its zeros $\pm3i$ are not $x$-intercepts), so part b's third row stays empty. TE question: What do you know about the signs of the $y$-values on each side of a zero whose multiplicity is even? (They are the same.) The tables, the ``Is $x^2+9$ ever 0?'' prompt and the ``Say it'' frame are added (not in the TE); the frame is quiz bonus item 4's idea ($x^2+1$ adds no $x$-intercept).}
 
-\vspace{4pt}
-\begin{tabular}{|p{1.1cm}|p{1.5cm}|p{1.1cm}|p{3cm}|}
-\hline
-\textbf{zero} & \textbf{factor} & \textbf{mult.} & \textbf{behavior} \\ \hline
- & & & \\ \hline
- & & & \\ \hline
- & & & \\ \hline
-\end{tabular}
-\end{minipage}
-\renewcommand{\arraystretch}{1.35}
+\tnote{\textbf{Try It 2, steps to walk aloud (removed from the student copy: the zero / factor / mult. / behavior tables, b's cue `Is $x^2+9$ ever 0?' and the old `Say it' fill-in: the factor $(x+2)$ appears 2 times, so $-2$ has even multiplicity and a turning point; $x^2+9$ adds 0 $x$-intercepts because $x^2+9>0$ for every real $x$).} 1. List each factor and its zero. 2. Count how many times the factor appears: the multiplicity. 3. Odd: crosses; even: turning point (the Example 2 box). 4. b: $x^2+9$ is never 0, so it gives no zero.}
 
-\newpage
-% Practice under R5: a structural parallel of Lesson Quiz item 5 (f(x) = -x^3 - 2x^2 + 7x - 4 = -(x-1)^2(x+4)).
-% No Try It starts from an unfactored cubic with a double zero, so this block rehearses that structure with new numbers.
-\wspart{Practice}{From standard form to the shape of the graph}
-$f(x)=-x^3+x^2+8x-12$
+\pagequote{At a zero with odd multiplicity the graph crosses; with even multiplicity it has a turning point.}
+\studentbreak
 
-\begin{minipage}[t]{0.58\textwidth}
+% Practice (R5): parallels of district Q10 with quiz item 1, of quiz item 5, and of quiz item 4 / Example 2,
+% with new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Zeros and a sketch.} $f(x)=2x^3-x^2-10x$\par\vspace{2pt}
+\begin{minipage}[t]{0.57\textwidth}
 \vspace{0pt}\raggedright
-\textbf{a.} Show that $2$ is a zero: $f(2)=\blank[4.5cm]$
-
-\textbf{b.} Divide by $x-2$ (synthetic division), then factor completely.\par\vspace{2pt}
-{\renewcommand{\arraystretch}{1.7}%
-\begin{tabular}{c|*{4}{>{\centering\arraybackslash}p{1.1cm}}}
-$2$ & $-1$ & $1$ & $8$ & $-12$ \\
- & & \blank[0.9cm] & \blank[0.9cm] & \blank[0.9cm] \\ \cline{2-5}
- & \blank[0.9cm] & \blank[0.9cm] & \blank[0.9cm] & \blank[0.9cm] \\
-\end{tabular}}
-
-\vspace{2pt}
-$f(x)=(x-2)\big(\blank[2.6cm]\big)=\blank[3.4cm]$
-
-\textbf{c.} Zeros and multiplicities: \blank[4.5cm]
-
-\textbf{d.} Finish each statement.
-\begin{itemize}
-\item As $x\to-\infty$, $f\to\blank[1.2cm]$; \ as $x\to\infty$, $f\to\blank[1.2cm]$.
-\item When $-3<x<2$, $f$ \blank[0.8cm] $0$ \ (test: $f(0)=\blank[1cm]$).
-\item At $x=2$: multiplicity \blank[0.7cm], graph \blank[2.2cm].
-\item At $x=-3$: multiplicity \blank[0.7cm], graph \blank[2.2cm].
-\end{itemize}
+\textbf{a.} Factor completely: \ $f(x)=\ans{4cm}{$x(2x-5)(x+2)$}$\par\vspace{9pt}
+\textbf{b.} Find the zeros. Then sketch the graph.\par\vspace{4pt}
+\workbox{\linewidth}{1.0in}\par\vspace{6pt}
+Zeros: \blank[4.4cm]
 \end{minipage}\hfill
-\begin{minipage}[t]{0.40\textwidth}
-\vspace{0pt}
-\textbf{e.} Sketch $f$ through its zeros.
-\begin{center}
+\begin{minipage}[t]{0.41\textwidth}
+\vspace{0pt}\centering
 \begin{tikzpicture}
-\begin{axis}[unitgrid, xmin=-5.5, xmax=5.5, ymin=-30, ymax=30,
-  xtick={-5,...,5}, ytick={-30,-20,...,30}, minor y tick num=1,
-  minor grid style={gray!25}, x=0.5cm, y=0.085cm,
-  ticklabel style={font=\tiny, fill=white, inner sep=0.5pt}]
+\begin{axis}[zgrid, xmin=-3.5, xmax=3.5, ymin=-14, ymax=12, x=0.7cm, y=0.16cm,
+  xtick={-3,...,3}, xticklabels={$-3$,$-2$,$-1$,,$1$,$2$,$3$}, ytick={-12,-8,...,12}, minor ytick={-14,-12,...,12},
+  yticklabels={$-12$,$-8$,$-4$,,$4$,$8$,$12$}]
+\teacheronly{\addplot[very thick, red!70!black, domain=-2.54:2.91, samples=120, smooth] {2*x^3-x^2-10*x};}
 \end{axis}
 \end{tikzpicture}
-\end{center}
 \end{minipage}
 
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2, and type the code in the search box. Do the starred skills first.\par\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y l}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{PVM $\bigstar$}{Find the zeros of factored polynomials}{Quiz 1A, 4, 5 (Examples 1, 2)}
-\ixlrow{8CQ $\bigstar$}{Match polynomial functions and graphs using zeros}{Quiz 1B, 4 (Examples 1, 2)}
-\ixlrow{NCY $\bigstar$}{Factor a polynomial given a root}{Quiz 5 (the Practice)}
-\ixlrow{UB5}{Factor quadratics}{Warm-up for quiz 1A}
-\ixlrow{XMK}{Match polynomial functions and graphs using end behavior}{Warm-up for quiz 5}
-\bottomrule
-\end{tabularx}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: b's `each factor in order $\to$ its zero' frame, c's `Test one $x$ in each interval' sign table and d's separate sketch prompt).} 1. Factor: $x(2x-5)(x+2)$. 2. Each factor to its zero: 0, $\tfrac52$, $-2$. 3. Test one $x$ in each interval: $-,+,-,+$. 4. Sketch through the zeros (Example 1, Steps 1--4).}
+\tnote{Not a TE item (it parallels district Q10, $x(x-3)(x+1)$: 0, 3, $-1$, and quiz item 1, $x^3+2x^2-3x$: $-3$, 0, 1). a. $x(2x^2-x-10)=x(2x-5)(x+2)$. b. Zeros 0, $\tfrac52$, $-2$, one per factor; any factor order is right as long as each zero sits under its own factor (least to greatest: $-2$, 0, $\tfrac52$). The slot-per-factor frame is Q10's ``in factor order'' move. c. $f(-3)=-33$, $f(-1)=7$, $f(1)=-9$, $f(3)=15$: $-$, $+$, $-$, $+$. d. Crosses at $-2$, 0, $\tfrac52$; local maximum near $(-1.14,\,7.1)$, local minimum near $(1.47,\,-10.5)$; left end down, right end up. Wrong methods it catches: the zero of $2x-5$ is $\tfrac52$, not 5 (``read the number''); $x+2$ gives $-2$, not 2 (sign); pairing each zero with its own factor, not sorting (Q10's key is 0, 3, $-1$).}
 
 \vspace{2pt}
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
+\textbf{2. Zeros and behavior.} Find the zeros of $f(x)=-x^3-x^2+8x+12$. Then describe the behavior of the graph of $f$ (``tangent'' means tangent to the $x$-axis).\par\vspace{2pt}
+{\small\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{}}
+\textbf{A.} Zeros $-2$, $3$. As $x\to-\infty$, $f\to\infty$. When $-2<x<3$, $f>0$. Tangent at $x=-2$; crosses at $x=3$. \\
+\textbf{B.} Zeros $-2$, $3$. As $x\to-\infty$, $f\to\infty$. When $-2<x<3$, $f<0$. Tangent at $x=3$; crosses at $x=-2$. \\
+\textbf{C.} Zeros $2$, $-3$. As $x\to-\infty$, $f\to-\infty$. When $-3<x<2$, $f<0$. Tangent at $x=2$; crosses at $x=-3$. \\
+\textbf{D.} Zeros $-2$, $3$. As $x\to-\infty$, $f\to-\infty$. When $-2<x<3$, $f>0$. Tangent at $x=-2$; crosses at $x=3$. \\
+\end{tabular}}\par\vspace{3pt}
+\workbox{\linewidth}{0.95in}
 
-\wspart{Before the quiz}{Finish these sentences}
-If $x=a$ is a \textbf{zero} of $f$, then \blank[2.5cm] is a \textbf{factor}, and the graph meets the $x$-axis at \blank[2cm].
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the chain `Show $f(3)=0$', `Divide by $x-3$, then factor', `Test $f(0)$').} 1. Try $x=3$: $f(3)=-27-9+24+12=0$. 2. Divide by $x-3$ (Lesson 3-4) and factor: $-(x-3)(x+2)^2$. 3. $-2$ has multiplicity 2 (tangent), 3 crosses; $f(0)=12>0$: A.}
+\tnote{Not a TE item (it parallels quiz item 5, $-x^3-2x^2+7x-4=-(x-1)^2(x+4)$: D). Synthetic division by 3: $-1\ \ -1\ \ 8\ \ 12 \to -1\ \ -4\ \ -4\ \ |\ 0$, so $f(x)=(x-3)(-x^2-4x-4)=-(x-3)(x+2)^2$. Zeros $-2$ (multiplicity 2, tangent) and 3 (multiplicity 1, crosses). Leading term $-x^3$: as $x\to-\infty$, $f\to\infty$. $f(0)=12>0$, so $f>0$ on $-2<x<3$. \textbf{A.} Distractors: B copies quiz item 5's pattern ($f<0$ between the zeros, tangent at the other zero); C flips the signs of the zeros; D ignores the negative leading coefficient. A student who memorized quiz item 5's ``$f<0$ between'' is caught: here the double zero is the \emph{smaller} one, so the curve stays above the axis between them. The answer avoids the quiz slots (item 4: B, item 5: D), and no choice repeats a quiz choice's words. Dividing to factor is 3-4's synthetic division (Example 3 Steps 1--2, cut).}
 
-A zero with odd \textbf{multiplicity}: the graph \blank[3cm] the $x$-axis. Even \textbf{multiplicity}: the graph has a \blank[3cm] there.
+\vspace{2pt}
+\begin{minipage}[t]{0.58\textwidth}
+\vspace{0pt}
+\textbf{3. Which function?} Which function could have the graph shown?\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}l@{\qquad}l@{}}
+\textbf{A.} $f(x)=(x+2)^2(x-1)$ & \textbf{B.} $f(x)=(x-2)(x+1)^2$ \\
+\textbf{C.} $f(x)=(x-2)^2(x+1)$ & \textbf{D.} $f(x)=-(x-2)^2(x+1)$ \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.4\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[zgrid, xmin=-2.5, xmax=3.5, ymin=-4.5, ymax=6.5, x=0.78cm, y=0.36cm,
+  xtick={-2,...,3}, xticklabels={$-2$,,,$1$,$2$,$3$}, ytick={-4,-2,2,4}, minor ytick={-4,...,6}]
+\addplot[very thick, blue!70!black, <->, domain=-1.36:3.2, samples=120, smooth] {(x-2)^2*(x+1)};
+% the -1 label sits above-left of the crossing (the curve is below the axis left of -1)
+\node[font=\scriptsize, fill=white, inner sep=0.5pt, anchor=south east] at (axis cs:-1.06,0.15) {$-1$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
 
-Between two neighboring zeros the graph stays \blank[4.5cm], so I test one $x$-value.
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the `touches the $x$-axis and turns at $x=\underline{\ \ }$' and `crosses at $x=\underline{\ \ }$' lines with their multiplicity (odd or even) blanks).} 1. Turns at 2: even multiplicity. 2. Crosses at $-1$: odd multiplicity. 3. Right end up, $f(0)=4$: C.}
+\tnote{The graph is the TE's Do You Know How 4 graph (touches at $(2,0)$, crosses at $-1$, local maximum $(0,4)$); the choices are added. Answer \textbf{C}: even multiplicity at 2 (turning point), odd at $-1$ (crosses), right end up, and $f(0)=4$. Distractors: A flips the signs of both zeros; B swaps the multiplicities (it would cross at 2 and turn at $-1$); D has the right zeros but a negative leading coefficient (right end down, $f(0)=-4$). The answer avoids quiz slots B and D.}
+
+\vspace{4pt}\noindent\textbf{Problem 30: Three Reads.} This lesson's Three Reads problem, Venetta's deli franchises, is on its own sheet.
+
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{PVM} & $\bigstar$ & Find the zeros of factored polynomials & \texttt{UB5} & & Factor quadratics \\
+\texttt{8CQ} & $\bigstar$ & Match polynomial functions and graphs using zeros & \texttt{XMK} & & Match polynomial functions and graphs using end behavior \\
+\texttt{NCY} & $\bigstar$ & Factor a polynomial given a root & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{PVM $\bigstar$}{Find the zeros of factored polynomials}{district Q10 and quiz items 1A, 4 and 5 (Example 1 Step 1, Example 2, Try It 2, Practice 1--3)}
+\ixlrow{UB5}{Factor quadratics}{the trinomial left after factoring out $x$ (quiz item 1A, Try It 1a, Practice 1)}
+\ixlrow{8CQ $\bigstar$}{Match polynomial functions and graphs using zeros}{quiz items 1B, 4 and 5 (Example 1 sketch, Example 2 panels, Practice 3)}
+\ixlrow{XMK}{Match polynomial functions and graphs using end behavior}{end behavior in quiz item 5's choices (Practice 2)}
+\ixlrow{NCY $\bigstar$}{Factor a polynomial given a root}{quiz item 5 (Practice 2)}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: PVM district Q10 and quiz items 1A, 4 and 5 (Example 1 Step 1, Example 2, Try It 2, Practice 1--3); 8CQ quiz items 1B, 4 and 5 (Example 1 sketch, Example 2 panels, Practice 3); NCY quiz item 5 (Practice 2); UB5 (unstarred) the trinomial left after factoring out $x$ (quiz item 1A, Try It 1a, Practice 1); XMK (unstarred, from 3-1) end behavior in quiz item 5's choices (Practice 2). Stars as on the Desk (data/a2-lesson-skills.json) and as the short-form quiz's IXL replacement line.}
+
+% Teacher appendix: the quiz and Topic 3 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's short-form quiz (\texttt{a2\_3-5\_quiz\_fast}, Oct 31) grades Savvas items 1 and 5, 10 points each, and item 4 as a 5-point bonus; SmartScore 70 on PVM, 8CQ and NCY replaces it. Item 1, Part A: the zeros of $f(x)=x^3+2x^2-3x=x(x+3)(x-1)$: $-3$, 0, 1; Part B: sketch the cubic through them (rises to the right; local maximum near $(-1.9,\,6.1)$, local minimum near $(0.5,\,-0.9)$) (Example 1, Try It 1a, Practice 1; feeds district Q10). Item 5: the zeros of $f(x)=-x^3-2x^2+7x-4=-(x-1)^2(x+4)$ and the graph's behavior: \textbf{D} ($-4$, 1; as $x\to-\infty$, $f\to\infty$; $f<0$ on $-4<x<1$; tangent at 1) (Examples 1 and 2, Practice 2). Bonus item 4: zeros and multiplicities of $y=x^3+3x^2+x+3=(x+3)(x^2+1)$: \textbf{B}, $-3$ multiplicity 1 (Example 2, Try It 2b's non-real factor, Practice 3). Left off the form: item 2, solve $x^3+5x^2-x-7=x^2+6x+3$: $x=-5,-1,2$ (Example 5, cut); item 3, $x^3-4x>0$: $-2<x<0$ or $x>2$ (Example 6, cut; the quiz key already corrects the TE's printed ``and'' to the union).}
+\topictarget{3}{Question 10 on the district test (Savvas 12): identify the zeros of $f(x)=x(x-3)(x+1)$, in factor order: \textbf{0, 3, $-1$} (Example 1 Step 1, Practice 1b). Form B's version is $x(x-1)(x+2)$: 0, 1, $-2$. Savvas item 11 (behavior at each zero of $(x-5)(x-1)(x+4)$; Example 2) is not on the district form.}
 
 \end{document}

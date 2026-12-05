@@ -1,313 +1,623 @@
-% Algebra 2 Lesson 5-6 fast-track packet: Inverse Relations and Functions (enVision A2, Example 4 and Example 5 only)
-% Bridge lesson. Source: a2_5-6_TE.tex (2024 TE, printed pages 269A-277B); Topic 5 test: a2_T5_assessment_TE.tex.
-% Re-cut 2026-10-31 toward the Topic 5 test. Kept: Example 4 (Topic items 12 and 17; quiz 4) and
-% Example 5 (Topic items 14 and 17; quiz 5, and quiz 2 as the bonus through Example 5A's graph).
-% Cut: Examples 1, 2, 3, 6 (Topic items 9, 6 and 15 sit under them). DOK 3: Practice & Problem Solving 11 (Example 4), the exit block.
-% No Practice block (R5): the quiz has no context item; Try It 4 rehearses quiz 4 and Try It 5 quiz 5.
+% Algebra 2 Lesson 5-6 packet: Inverse Relations and Functions
+% (enVision A2 2024 TE, a2_5-6_TE.tex, printed pages 269A-277B)
+% 2026-11-18 rebuild for the Topics 5-12 overnight run (one packet, no day sections). The Oct 31 packet (Examples 4 and 5
+% only, worked, with Practice 11 as the exit block) is in _backup_pre_topic5-12_rebuild\a2_5-6_fast.tex; its
+% pgfplots graphs for Examples 4 and 5 were reused (checked against the TE figure descriptions).
+% THE CHAIN: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% Target questions (orchestrator's ruling, orch_02; Topic 5 Form A items):
+%   Target question 6 (Form A item 6): f(x) = 64x^3 - 1, "The inverse relation [is / is not] an inverse function":
+%      is an inverse function (first box). Form B twin: a(x) = -x^2 + 6x - 10, "is not" (a(2) = a(4) = -2).
+%      Taught by Example 4 (the horizontal-line argument in 4A and 4B), the box from the TE's Additional Example 4
+%      (the cubic 2x^3 + 5, TE question "any restriction on the domain of a cubic?": no), Example 1 (the "not a
+%      function" half) and Practice 1.
+%   Target question 12 (Form A item 12): a(x) = 2 + sqrt(2 - 8x), the equation for a^-1(x): B, (2 - (x-2)^2)/8. Form B:
+%      1 + sqrt(2x - 7), key B. Taught by Example 4A (switch, isolate the radical, square, solve; the domain of f^-1 is
+%      the range of f, in the COMMON ERROR callout), Try It 4 and Practice 2. Item 12's choices omit the restriction
+%      x >= 2 (orchestrator: teach it anyway).
+%   Target question 14 (Form A item 14): the table x -6, 6, 10 / f(x) -6, 3, 6; f^-1(f(10)) = 10. Form B: x 2, 3, 5 /
+%      f 3, 1, 5, key 2. Taught by Example 1 (the column switch; Try It 1's last line), Example 5 (composing with the
+%      inverse gives x) and Practice 4.
+%   Target question 15 (Form A item 15): a pipe 9 ft long with volume 100 ft^3, its diameter to the nearest hundredth:
+%      3.76 ft. Form B: 25 ft, 900 ft^3, key C 6.77 ft (A 3.39 ft is the radius). Taught by Example 6 (rewrite
+%      V = (4/3) pi r^3 for r; the MAKE SENSE callout: the diameter is twice the radius) and Practice 7.
+%   Target question 17 (Form A item 17): f(x) = 1 + sqrt x, select all true statements: B, C, D. Form B: same f; its
+%      printed key B, D is wrong (true: D, and A for x >= 1). Taught by Example 4A (inverse of a square-root
+%      function and its domain), Example 5 (f(f^-1(x)) = x), Example 1 (the point swap) and Practice 6.
+%   Other Form A item mapped to 5-6, not a target (protected numbers): item 9 (tables x 2, 4, 6, 8, 10; f 6, 3, 2, 8, 4;
+%      g 6, 3, 2, 8, 5) and its Form B twin (x 3, 6, 10, 12, 13; f 6, 3, 13, 14, 15; g 6, 3, 13, 11, 10).
+%      Ruling 18 (Nov 19): item 9 is now taught by the added box after Example 5 (its own tables x 1, 3, 5, 7, 9 /
+%      f 5, 7, 1, 9, 11 / g 5, -2, 1, 2, 7; rows g(f(x)) and f(g(x)); answer f(3) and g(7)). Still not a target.
+% Savvas Lesson Quiz (TE p. 277A) items that feed them: item 1 (inverse table with letters: a = -1, b = 1, c = 3, d = -2)
+%   feeds 14 (and 17's B, C); item 4 (f(x) = (1/2) cbrt(x - 3) + 5: 3, 8, 5) feeds 12 and 6; item 5 (g is the inverse
+%   of f) feeds 14 and 17's D; item 2 (sketch f and its inverse, f = (1/2)x + 3) is the bonus; item 3 (restrict
+%   the domain of x^2 - 2x + 1: B) is left off.
+% Quiz form (a2_5-6_quiz_fast.tex): graded item 1 (5 points), item 4 (10) and item 5 (5), bonus item 2 (5), item 3 left
+%   off. Taught by: item 1 Example 1, Try It 1, Practice 4; item 4 Example 4B, the cubic box, Try It 4, Practice 3;
+%   item 5 Example 5A, Try It 5, Practice 5; item 2 Example 5A's student-drawn graph and Practice 5c.
+% Examples kept: 1 (targets 14, 17; quiz 1), 4 (targets 6, 12, 17; quiz 4), 5 (targets 14, 17; quiz 5, quiz 2), 6 (target 15; no
+%   quiz item feeds it, taught anyway). Added, from the TE's Additional Example 4 (teacher material, not a
+%   Student Edition Example): a box on the inverse of the cubic 2x^3 + 5, because target 6's key turns on it.
+% Examples cut: 2 (the inverse of x^2: no target needs it; the reflection idea is on three graphs and quiz item 2's graph
+%   is taught by Example 5A's student-drawn grid) and 3 (restrict a domain: only quiz item 3, which is left off, uses it; Form A's
+%   target 6 is a cubic). The TE's "Increasing Coherence" line says Examples 3, 4 and 5 are not necessarily expected on high-stakes
+%   assessments; the Savvas Topic 5 test nevertheless draws targets 12, 14 and 17 from 4 and 5.
+% Added (not in the TE): the Lesson 5-4 "square both sides" reminder line in Example 4A (Ruling 14), the box from the TE's Additional Example 4 (labeled in its note), the table box after Example 5 (Ruling 18; teaches Form A item 9), Example 1's "which x appears twice"
+%   line, Try It 1's last line (f(1), then f^-1 of it), Try It 4a's three-point table, Example 6's "diameter" line, and
+%   all seven Practice items. Rule on printed errors: the TE's "function inversa" is printed as "funci\'on inversa".
+% Protected numbers (checked against every Try It and Practice item): the five Lesson Quiz items, the Form A and Form B
+%   items 6, 9, 12, 14, 15 and 17. The TE Try Its are kept as printed except Try It 1, adapted
+%   under Ruling 17 (the TE's y: 9, 7, 5, 3, 1, -1 shares the pairs (2,3) and (3,1) with Form B item 14's table; now y = 9 - 2x:
+%   11, 9, 7, 5, 3, 1, no protected pair; it shares y-values 5, 3, 1 with quiz item 1 but no ordered pair). MC slots: target 12 B, quiz 5 first choice, target 17 B/C/D;
+%   Practice 2 is keyed D, Practice 5a C, Practice 6 A and E, Practice 7 B.
+% The DOK 3 is Practice 11 (the inverse of x^4 - 1, DOK 3 under Example 4) on its own sheet (a2_5-6_threereads_p11.pdf).
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2; Robert's Dec 5 long-packet rule:
+% fade but keep the original 10 student pages, cut nothing else, checker run with --max-pages 10).
+% A scaffold used in an earlier Example is never repeated, and no Try It shows a scaffold. Anchor: Example 1 (switch the table), Example 4A (horizontal-line test, switch, solve, domain), Example 5A (both compositions give x) and Example 6 (solve the formula for r).
+% Example 4B's horizontal-line questions and Steps 1-4 (Part A's moves) become one cue line with red work;
+% its f^-1 answer stays. Example 5B's two composition columns (Part A's move) become one cue line; its 'Does
+% either composition simplify to x?' question stays. The cubic box and the table box are unchanged. Try It
+% 1 loses 'Use your two tables: f(1) = _'; Try It 4 loses its x / f(x) table and b's solving frames ('Why
+% is the inverse a function?' and f^-1 kept); Try It 5 loses its composition frames ('Inverses?' kept); Try
+% It 6 loses 'V = lwh with l = _, w = _' and 'V = _, h^3 = _' (h = _ and the V = 640 line kept). Practice
+% 2, 5a and 7b lose their frames and checks (MC choices kept); Practice 3 loses the g^-1 template and check
+% (one answer line); Practice 6 loses 'First write f^-1(x) = _'; Practice 7a loses r^2 = _. Practice 1 and
+% 4 are unchanged.
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): only the pages that introduce a sentence end with it in quotes
+% (no label); the last page (page 10) ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. I can follow a path backward to one input only when no two inputs share an output.  (page 1, Explore)
+%   2. To find an inverse relation, I switch the x- and y-values.  (page 2, Example 1)
+%   3. To find an inverse function, I switch x and y, then solve for y.  (page 5, end of the Example 4-5 section)
+%   4. If f(g(x))=x and g(f(x))=x, then f and g are inverse functions.  (page 5, Example 5)
+%   5. Solving a formula for another variable is like finding an inverse.  (page 7, Example 6)
+% Pre-fade backup: school/backups/5-6_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\newcommand{\need}[1]{}\else\newcommand{\studentbreak}{\newpage}\newcommand{\need}[1]{\needspace{#1}}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill, printed over the curves
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!40}, minor grid style={gray!22},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``I can follow a path backward to one input only when no two inputs share an output.''
+``To find an inverse relation, I switch the $x$- and $y$-values.''
+``To find an inverse function, I switch $x$ and $y$, then solve for $y$.''
+``If $f(g(x))=x$ and $g(f(x))=x$, then $f$ and $g$ are inverse functions.''
+``Solving a formula for another variable is like finding an inverse.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 5-6}{Inverse Relations and Functions}
-\goals{I can find an equation of the inverse of a function, state the domain of the inverse, and use composition to verify that two functions are inverses.}{I can explain how a function and its inverse are related using the words \emph{inverse}, \emph{reflection}, \emph{domain}, \emph{range}, and \emph{composition}.}
-{\small Spanish: inverse function = \emph{funci\'on inversa}; inverse relation = \emph{relaci\'on inversa}; relation = \emph{relaci\'on}.}
 
-\quiztarget{Example 4 gets you (4) the inverse of a cube-root function. Example 5 gets you (5) which function is the inverse of $f(x)=2x+4$ and (2, bonus) sketching a line and its inverse (the graph in Example 5A). Full Savvas quiz only: (1) the table of an inverse and (3) restricting the domain of a parabola.}
-\topictarget{5}{Question 12 asks for the inverse of a square-root function (Example 4). Question 14 asks for $f^{-1}(f(10))$ from a table (Example 5). Question 17 asks which facts about the inverse of $1+\sqrt{x}$ are true (Examples 4 and 5). Questions 6 (a cubic's inverse), 9 (two tables) and 15 (a pipe's diameter) come from Examples 2, 1 and 6, which this packet skips.}
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you find the inverse of a function and verify the two functions are inverses?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find the inverse of a relation from a table or an equation, state the domain of the inverse, and use composition to check that two functions are inverses.}{I can explain how a function and its inverse are related using the words \emph{inverse relation}, \emph{inverse function}, \emph{domain}, \emph{range}, \emph{reflection} and \emph{composition}. {\footnotesize (\emph{relaci\'on inversa}, \emph{funci\'on inversa}, \emph{relaci\'on})}}
 
-\textbf{The idea:} the inverse exchanges the roles of the domain and range.\par
-\begin{minipage}[t]{0.23\textwidth}
-\vspace{0pt}\small
-\textbf{Tables.} Switch the columns: $(2,6)$ on $f$ is $(6,2)$ on $f^{-1}$.
+\tnote{Essential question verbatim from the TE. The Spanish is from the TE's Vocabulary Builder; the TE prints ``function inversa'' for inverse function (a misprint), printed here as \emph{funci\'on inversa}. The goals use only the kept Examples' instances; no target or quiz item's numbers or answer sentences appear on a student page.}
+
+% Step 1 warm-up: TE page 269B, EXPLORE & REASON, verbatim: the stem, the two Number Paths and Parts A-C.
+\wspart{Explore}{Explore \& Reason}
+Each number path will lead you from a number in the domain, the set of all real numbers, to a number in the range.\par\vspace{4pt}
+\begin{center}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|l|}\hline
+\textbf{Number Path} ($f$: $x\to f(x)$) & \textbf{Number Path} ($g$: $x\to g(x)$) \\ \hline
+Start with $x$. & Start with $x$. \\
+Subtract 3. & Add 1. \\
+Multiply by $-2$. & Square the value. \\
+Add 5. & Subtract 2. \\ \hline
+\end{tabular}\end{center}\par\vspace{2pt}
+\textbf{A.} Follow the number paths to find $f(1)$ and $g(1)$.\par\vspace{6pt}
+\hspace{1cm}$f(1)=\ans{2.2cm}{$9$}$ \hspace{1.5cm} $g(1)=\ans{2.2cm}{$2$}$\par\vspace{8pt}
+\textbf{B.} Identify all possible values of $x$ that lead to $f(x)=7$ and all values that lead to $g(x)=7$.\par\vspace{6pt}
+\hspace{1cm}$f(x)=7$ when $x=\ans{3cm}{$2$}$ \hspace{1cm} $g(x)=7$ when $x=\ans{3cm}{$-4$ or $2$}$\par\vspace{8pt}
+\textbf{C.} \textit{Communicate Precisely} Based on the two Number Paths, when can you follow a path backward to get only one value in the domain?\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
 \end{minipage}\hfill
-\begin{minipage}[t]{0.23\textwidth}
-\vspace{0pt}\small
-\textbf{Algebra.} Switch $x$ and $y$, then solve for $y$: $y=x+9$, $x=y+9$, $y=x-9$.
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: both paths start the same way; $g$ squares a value and $f$ only adds, subtracts and multiplies; $x=2$ gives 7 in both paths; $g$ has two inputs for one output. Wonder: can any function with a square be undone? What is the path backward? Does a cube behave like a square?
+\textbf{TE answers.} A: $f(1)=9$, $g(1)=2$. B: if $f(x)=7$ then $x=2$; if $g(x)=7$ then $x=-4$ or $x=2$. C: each value in the domain must map to a unique value in the range; if two different domain values map to the same range value, you cannot follow a path back to a unique domain value.
+\textbf{TE questions.} Before: How are the domain and range related to the number path? (You apply the operations to the domain values and get the range values.) During: What differences do you notice between $f$ and $g$? (In $g$ a value is squared.) Why can two values of $x$ give $g(x)=7$? (A value and its opposite have the same square.) Early finishers: replace ``square'' with ``cube'' to make $h$; $h(1)=6$; can you follow the path back to a unique value? (Yes; a cube has a unique result.) After: Would adding, subtracting or multiplying a different number change what you found in C? (No; each gives a unique result.) If the first step gives $-2$, how is multiplying by $-2$ in $f$ different from squaring in $g$? (In $f$ only $-2$ gives 4; in $g$ both $-2$ and 2 do.) Habits of Mind: write a rule for $f$, $f(x)=-2(x-3)+5$, and for the path backward, $n(x)=\frac{x-5}{-2}+3$ (the paths use inverse operations).
+\textbf{Bridge.} A path that ends where two inputs meet cannot be reversed to one input; Example 1 shows the same thing in a table.}
+
+\pagequote{I can follow a path backward to one input only when no two inputs share an output.}
+\studentbreak
+
+\wspart{Example 1}{Represent the Inverse of a Relation}
+What is the inverse of the relation represented in the table?\par\vspace{6pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c||c|c|}\hline
+\multicolumn{2}{|c||}{\textbf{Relation}} & \multicolumn{2}{c|}{\textbf{Inverse relation}} \\ \hline
+$x$ (domain) & $y$ (range) & $x$ & $y$ \\ \hline
+$-2$ & $1$ & \ans{1.1cm}{$1$} & \ans{1.1cm}{$-2$} \\ \hline
+$-1$ & $4$ & \ans{1.1cm}{$4$} & \ans{1.1cm}{$-1$} \\ \hline
+$0$ & $3$ & \ans{1.1cm}{$3$} & \ans{1.1cm}{$0$} \\ \hline
+$1$ & $1$ & \ans{1.1cm}{$1$} & \ans{1.1cm}{$1$} \\ \hline
+\end{tabular}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.23\textwidth}
-\vspace{0pt}\small
-\textbf{Graphs.} Reflect the graph across the line $y=x$.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.25\textwidth}
-\vspace{0pt}\small
-\textbf{Composition} verifies inverses: $f(f^{-1}(x))=x$ and $f^{-1}(f(x))=x$.
-\end{minipage}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Remember that a relation is any set of ordered pairs $(x,y)$, where $x$ is in the domain and $y$ is in the range. You get an inverse relation by switching the domain and range.\par\vspace{10pt}
+Is the relation a function? \ans{1.4cm}{yes}\par\vspace{8pt}
+Is the inverse relation a function? \ans{1.4cm}{no}\par\vspace{8pt}
+Which $x$ is in the inverse twice? \ $x=\ans{1cm}{$1$}$
+\end{minipage}\par\vspace{10pt}
+\textbf{Look for relationships.} If two distinct values in the domain of $f$ have the same element of the range, then the inverse of $f$ is not a \ans{2.4cm}{function}.\par\vspace{6pt}
+If an inverse relation of a function, $f$, is itself a function, it is called the \textbf{inverse function} of $f$, which is written $f^{-1}(x)$.
+
+\tnote{TE answer: inverse relation $(1,-2),(4,-1),(3,0),(1,1)$; the relation is a function and the inverse relation is not. TE callouts: the $x$ column is the domain and the $y$ column the range; switch the values in the columns; LOOK FOR RELATIONSHIPS (the blank). TE questions: How does switching the values in the table help you find the inverse relation? (The domain becomes the range and the range becomes the domain.) How can the inverse of a relation that is not a function be a function? (If each value in the domain of the inverse appears only once; the TE prints ``domain'' for the original relation's range.) The ``Which $x$ is in the inverse twice?'' line is added (not in the TE): it is the repeated-input idea behind Target question 6 and the point swap behind Target question 17. The inverse's two pairs $(1,-2)$ and $(1,1)$ come from the original's repeated output 1. Overlap check: Example 1 shares no ordered pair with quiz item 1, with Form A item 9 or with their Form B twins.}
+
+\wspart{Try It 1}{Identify the inverse relation. Is it a function?}
+{\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{|l|c|c|c|c|c|c|}\hline
+$x$ & $-1$ & $0$ & $1$ & $2$ & $3$ & $4$ \\ \hline
+$y$ & $11$ & $9$ & $7$ & $5$ & $3$ & $1$ \\ \hline\hline
+inverse $x$ & \ans{1cm}{$11$} & \ans{1cm}{$9$} & \ans{1cm}{$7$} & \ans{1cm}{$5$} & \ans{1cm}{$3$} & \ans{1cm}{$1$} \\ \hline
+inverse $y$ & \ans{1cm}{$-1$} & \ans{1cm}{$0$} & \ans{1cm}{$1$} & \ans{1cm}{$2$} & \ans{1cm}{$3$} & \ans{1cm}{$4$} \\ \hline
+\end{tabular}}\par\vspace{8pt}
+Is the inverse relation a function? \ans{1.4cm}{yes}\par\vspace{8pt}
+\workbox{\textwidth}{2.75in}
+
+\tnote{Adapted Try It (Ruling 17). The TE prints $y$: 9, 7, 5, 3, 1, $-1$ (TE answer: the inverse relation is $x$: 9, 7, 5, 3, 1, $-1$ and $y$: $-1$, 0, 1, 2, 3, 4; it is a function; the TE labels the inverse's second row ``$y^{-1}$''). That table shares the ordered pairs $(2,3)$ and $(3,1)$ with Form B item 14's table ($x$: 2, 3, 5; $f(x)$: 3, 1, 5; key $f^{-1}(f(2))=2$), and students write the inverse pair $(3,2)$, Form B item 14's working value and answer; with the added last line it is Form B item 14's skill, so it is a same-role reuse. Here $y=9-2x$: $y$: 11, 9, 7, 5, 3, 1; the inverse relation is $x$: 11, 9, 7, 5, 3, 1 and $y$: $-1$, 0, 1, 2, 3, 4; it is a function. The last line is added (not in the TE): $f(1)=7$ and the inverse sends 7 back to 1, so $f^{-1}(f(1))=1$, the move of Target question 14. Overlap: the $y$-values 5, 3, 1 also appear in quiz item 1's top table, with different $x$-values, no shared ordered pair and a different answer; no pair is in Form A or Form B items 9 or 14.}
+
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: `Use your two tables: $f(1)=\underline{\ \ }$, and the inverse sends that value back to \underline{\ \ }').} 1. Switch each pair (Example 1): inverse $x$ row 11, 9, 7, 5, 3, 1; $y$ row $-1,0,1,2,3,4$. 2. No inverse $x$ repeats, so it is a function. 3. $f(1)=7$ and the inverse sends 7 back to 1.}
+
+\pagequote{To find an inverse relation, I switch the $x$- and $y$-values.}
+\studentbreak
 
 \wspart{Example 4}{Find an Equation of an Inverse Function}
-\textbf{A.} Find an equation of the inverse function of $f(x)=\sqrt{x-2}$.
-
-\begin{minipage}[t]{0.30\textwidth}
-\vspace{0pt}
+\textbf{A.} Find an equation of the inverse function of $f(x)=\sqrt{x-2}$.\par\vspace{4pt}
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-% TE: unit grid, x labels 0,2,4,6,8, right edge 10; y labels 2,4, lower edge -2; f starts (2,0), arrow near (10,2.8). Padded 0.5; top raised to 5.5 so the y label clears the 4.
-\begin{axis}[sheetgrid, xmin=-0.5, xmax=10.5, ymin=-2.5, ymax=5.5,
-  xtick={0,...,10}, ytick={-2,...,5},
-  xticklabels={0,,2,,4,,6,,8,,}, yticklabels={,,,,2,,4,},
-  x=0.42cm, y=0.42cm]
-\addplot[very thick, red, ->, domain=2:10, samples=120] {sqrt(x-2)};
-\node[closed, red] at (axis cs:2,0) {};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:7.2,3.6) {$f$};
+\begin{axis}[tgrid, xmin=-0.5, xmax=10.5, ymin=-2.5, ymax=5.5, x=0.42cm, y=0.42cm,
+  xtick={0,...,10}, xticklabels={0,,2,,4,,6,,8,,}, ytick={-2,...,5}, yticklabels={,,,,2,,4,}]
+\addplot[very thick, red!80!black, ->, domain=2:10, samples=100] {sqrt(x-2)};
+\node[closed, red!80!black] at (axis cs:2,0) {};
+\node[pl, text=red!80!black] at (axis cs:7.6,3.7) {$f$};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.66\textwidth}
-\vspace{0pt}
-No horizontal line crosses the graph more than once. Reflected over $y=x$, no vertical line will cross it more than once, so the inverse relation is a \textbf{function}.
-
-\vspace{2pt}
-\begin{tabular}{l|c|c}
- & domain & range \\ \hline
-$f$ & $x\geq2$ & $y\geq0$ \\
-$f^{-1}$ & $x\geq0$ & $y\geq2$ \\
-\end{tabular}\quad{\small The \textbf{domain} and \textbf{range} trade places.}
-\end{minipage}
-
-\begin{minipage}[t]{0.40\textwidth}
-\vspace{0pt}
-Switch the roles of $x$ and $y$ and solve for $y$.
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=1pt]
-\item $y=\sqrt{x-2}$
-\item $x=\sqrt{y-2}$
-\item $x^2=y-2$
-\item $x^2+2=y$
-\end{enumerate}
-So $f^{-1}(x)=x^2+2$, $x\geq0$.
-
-{\small Use $f^{-1}$ notation only when the inverse is a function; the domain $x\geq0$ is the range of $f$.}
+\begin{minipage}[t]{0.61\textwidth}\vspace{0pt}
+Does any horizontal line cross the graph of $f$ more than once? \ans{1.4cm}{no}\par\vspace{8pt}
+Is the inverse relation of $f$ a function? \ans{1.4cm}{yes}\par\vspace{10pt}
+Use the graph to fill in the domain and range of $f$ and of $f^{-1}$.\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{|c|c|c|}\hline
+ & \textbf{domain} & \textbf{range} \\ \hline
+$f$ & $x\geq\ans{0.8cm}{$2$}$ & $y\geq\ans{0.8cm}{$0$}$ \\ \hline
+$f^{-1}$ & $x\geq\ans{0.8cm}{$0$}$ & $y\geq\ans{0.8cm}{$2$}$ \\ \hline
+\end{tabular}
+\end{minipage}\par\vspace{8pt}
+Switch $x$ and $y$, then solve for $y$. \quad{\footnotesize\itshape (Reminder from Lesson 5-4: to undo $\sqrt{A}=B$, square both sides to get $A=B^2$.)}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{1.} $y=\sqrt{x-2}$\par\vspace{8pt}
+\textbf{2.} Switch: \ $x=\ans{2.4cm}{$\sqrt{y-2}$}$\par\vspace{8pt}
+\textbf{3.} Square both sides: \ \ans{1.2cm}{$x^2$} $=$ \ans{1.6cm}{$y-2$}\par\vspace{8pt}
+\textbf{4.} Solve for $y$: \ $y=\ans{2.4cm}{$x^2+2$}$\par\vspace{10pt}
+$f^{-1}(x)=\ans{2.2cm}{$x^2+2$}$, \ \ $x\geq\ans{0.8cm}{$0$}$\par\vspace{10pt}
+The point $(11,3)$ is on the graph of $f$. The matching point on the graph of $f^{-1}$ is $(\ans{0.8cm}{$3$},\ \ans{0.8cm}{$11$})$.\par\vspace{8pt}
+The graph of $f^{-1}$ is the \ans{2.4cm}{reflection} of the graph of $f$ over the line $y=x$.
 \end{minipage}\hfill
-\begin{minipage}[t]{0.27\textwidth}
-\vspace{0pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-% TE: unit grid x -2 to 6, y -1 to 6, labels 2,4, origin O; f endpoint (2,0), f^-1 right half of x^2+2, endpoint (0,2); y=x. Padded 0.5.
-\begin{axis}[sheetgrid, xmin=-2.5, xmax=6.5, ymin=-1.5, ymax=6.5,
-  xtick={-2,...,6}, ytick={-1,...,6},
-  xticklabels={,,,,2,,4,,}, yticklabels={,,,2,,4,,},
-  x=0.4cm, y=0.4cm]
+\begin{axis}[tgrid, xmin=-2.5, xmax=6.5, ymin=-1.5, ymax=6.5, x=0.5cm, y=0.5cm,
+  xtick={-2,...,6}, xticklabels={,,,,2,,4,,}, ytick={-1,...,6}, yticklabels={,,,2,,4,,}]
 \addplot[very thick, green!55!black, <->, domain=-1.4:6.4, samples=2] {x};
-\addplot[very thick, red, ->, domain=2:6.4, samples=120] {sqrt(x-2)};
-\addplot[very thick, blue, ->, domain=0:2.1, samples=60] {x^2+2};
-\node[closed, red] at (axis cs:2,0) {};
-\node[closed, blue] at (axis cs:0,2) {};
-\node[font=\scriptsize, anchor=north east, inner sep=0.5pt] at (axis cs:-0.05,-0.05) {$O$};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:5.3,2.6) {$f$};
-\node[font=\scriptsize, blue, fill=white, inner sep=1pt] at (axis cs:3.0,5.7) {$f^{-1}$};
+\addplot[very thick, red!80!black, ->, domain=2:6.4, samples=100] {sqrt(x-2)};
+\node[closed, red!80!black] at (axis cs:2,0) {};
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
+\node[pl, text=red!80!black] at (axis cs:5.4,2.6) {$f$};
+\node[pl, text=green!45!black] at (axis cs:5.4,4.2) {$y=x$};
+\teacheronly{\addplot[very thick, blue!80!black, ->, domain=0:2.1, samples=60] {x^2+2};
+\node[closed, blue!80!black] at (axis cs:0,2) {};
+\node[pl, text=blue!80!black] at (axis cs:0.5,5.2) {$f^{-1}$};}
 \end{axis}
-\end{tikzpicture}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.29\textwidth}
-\vspace{0pt}\small
-The graphs of $f$ and $f^{-1}$ are both functions and are \textbf{reflections} over the line $y=x$: $(3,1)$ on $f$, $(1,3)$ on $f^{-1}$.
-\end{minipage}
+\end{tikzpicture}\par
+{\footnotesize\itshape Graph $f^{-1}$ on this grid. $f$ is red and $y=x$ is green.}
+\end{minipage}\par\vspace{10pt}
+\fcolorbox{red!60!black}{red!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small\textbf{Common error.} Don't apply $f^{-1}$ notation too quickly. This notation is only used when the inverse of $f$ is a function. Check to see if the domain needs to be restricted for the relation to be a function.}}
 
-\newpage
-\textbf{B.} Find an equation of the inverse function of $f(x)=-\sqrt[3]{4x}$.
+\tnote{TE answer: $f^{-1}(x)=x^2+2$, $x\geq0$. TE callouts: no horizontal line meets the graph twice, so after the reflection no vertical line does either and the inverse relation is a function; the domain and range trade places (f: $x\geq2$, $y\geq0$; $f^{-1}$: $x\geq0$, $y\geq2$); switch the roles of $x$ and $y$ and solve for $y$; COMMON ERROR (the box; it is the teaching point behind Target question 12's missing restriction and Target question 17's false statement about $f^{-1}(-1)$: $-1$ is not in the range of $f$, so it is not in the domain of $f^{-1}$); the graphs of $f$ and $f^{-1}$ are both functions and are reflections over $y=x$. TE questions (Part A): If a horizontal line can meet the graph in more than one place, what do you know about the inverse? (It is not a function.) Does the domain of a square root function need to be restricted to have an inverse function? (No; but the domain of the inverse is restricted to the range of $f$.) The step labels, the horizontal-line and ``is the inverse a function'' lines, the one-line Lesson 5-4 reminder ($\sqrt{A}=B$ gives $A=B^2$; orchestrator Ruling 14, because 5-6 may be taught before 5-4; written with letters because $(x-2)^2$ is Target question 12's keyed expression) and the $(11,3)$ point line are added frames (not in the TE; $f(11)=\sqrt9=3$; chosen to avoid Form B item 14's pair $(3,1)$). Overlap: $\sqrt{x-2}$ appears in no quiz or target item.}
 
-\begin{minipage}[t]{0.24\textwidth}
-\vspace{0pt}
+\vspace{8pt}\textbf{B.} Find an equation of the inverse function of $f(x)=-\sqrt[3]{4x}$.\par\vspace{4pt}
+\begin{minipage}[t]{0.27\textwidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-% TE: unit grid x, y -3 to 3, labels -2,2, origin O; decreasing cube-root curve through the origin. Padded 0.5.
-\begin{axis}[sheetgrid, xmin=-3.5, xmax=3.5, ymin=-3.5, ymax=3.5,
-  xtick={-3,...,3}, ytick={-3,...,3},
-  xticklabels={,$-2$,,,,2,}, yticklabels={,$-2$,,,,2,},
-  x=0.42cm, y=0.42cm]
-\addplot[very thick, red, <->, domain=-2.2:2.2, samples=120] ({-x^3/4},{x});
-\node[font=\scriptsize, anchor=north east, inner sep=0.5pt] at (axis cs:-0.05,-0.05) {$O$};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:-1.9,2.9) {$f$};
+\begin{axis}[tgrid, xmin=-3.5, xmax=3.5, ymin=-3.5, ymax=3.5, x=0.65cm, y=0.65cm,
+  xtick={-3,...,3}, xticklabels={,$-2$,,,,2,}, ytick={-3,...,3}, yticklabels={,$-2$,,,,2,}]
+\addplot[very thick, red!80!black, <->, domain=-2.2:2.2, samples=100] ({-x^3/4},{x});
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
+\node[pl, text=red!80!black] at (axis cs:-2.4,1.5) {$f$};
 \end{axis}
-\end{tikzpicture}
+\end{tikzpicture}\par
+{\footnotesize\itshape The graph of $f$.}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.42\textwidth}
-\vspace{0pt}
-No horizontal line crosses the graph more than once, so the inverse relation will be a function.
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=1pt]
-\item $y=-\sqrt[3]{4x}$
-\item $x=-\sqrt[3]{4y}$
-\item $x^3=-4y$
-\item $\dfrac{-x^3}{4}=y$
-\end{enumerate}
-$f^{-1}(x)=\dfrac{-x^3}{4}$ for all real $x$.
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+Check the horizontal lines, switch $x$ and $y$, then solve for $y$ (\emph{as in Part A}).\par\vspace{40pt}
+\teacheronly{\vspace{-38pt}\textcolor{red!70!black}{no; yes; $x=-\sqrt[3]{4y}$, $x^3=-4y$, $y=\frac{-x^3}{4}$}\par\vspace{20pt}}
+$f^{-1}(x)=\dfrac{\nans{1.3cm}{$-x^3$}}{\ans{0.7cm}{$4$}}$ \ for \ans{2.4cm}{all real $x$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.30\textwidth}
-\vspace{0pt}
+\begin{minipage}[t]{0.27\textwidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-% TE: unit grid x, y -3 to 3, labels -2,2, origin O; f = -cbrt(4x), f^-1 = -x^3/4, y = x; arrows at all outer ends. Padded 0.5.
-\begin{axis}[sheetgrid, xmin=-3.5, xmax=3.5, ymin=-3.5, ymax=3.5,
-  xtick={-3,...,3}, ytick={-3,...,3},
-  xticklabels={,$-2$,,,,2,}, yticklabels={,$-2$,,,,2,},
-  x=0.42cm, y=0.42cm]
+\begin{axis}[tgrid, xmin=-3.5, xmax=3.5, ymin=-3.5, ymax=3.5, x=0.65cm, y=0.65cm,
+  xtick={-3,...,3}, xticklabels={,$-2$,,,,2,}, ytick={-3,...,3}, yticklabels={,$-2$,,,,2,}]
 \addplot[very thick, green!55!black, <->, domain=-3.4:3.4, samples=2] {x};
-\addplot[very thick, red, <->, domain=-2.2:2.2, samples=120] ({-x^3/4},{x});
-\addplot[very thick, blue, <->, domain=-2.2:2.2, samples=120] {-x^3/4};
-\node[font=\scriptsize, anchor=north east, inner sep=0.5pt] at (axis cs:-0.05,-0.05) {$O$};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:-2.7,1.2) {$f$};
-\node[font=\scriptsize, blue, fill=white, inner sep=1pt] at (axis cs:-1.2,2.9) {$f^{-1}$};
+\addplot[very thick, red!80!black, <->, domain=-2.2:2.2, samples=100] ({-x^3/4},{x});
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
+\node[pl, text=red!80!black] at (axis cs:-2.4,1.5) {$f$};
+\node[pl, text=green!45!black] at (axis cs:2.7,1.5) {$y=x$};
+\teacheronly{\addplot[very thick, blue!80!black, <->, domain=-2.2:2.2, samples=100] {-x^3/4};
+\node[pl, text=blue!80!black] at (axis cs:-1.2,2.9) {$f^{-1}$};}
 \end{axis}
-\end{tikzpicture}
+\end{tikzpicture}\par
+{\footnotesize\itshape Graph $f^{-1}$ (with $f$ and $y=x$).}
 \end{minipage}
 
-\textbf{Say it:} The inverse of $f(x)=\sqrt{x-2}$ is $f^{-1}(x)=x^2+2$ with $x\geq0$, because the \blank[2cm] of $f$ becomes the \blank[2cm] of the inverse. The graph of $f^{-1}$ is the \blank[2.4cm] of the graph of $f$ across the line \blank[1.6cm].
+\tnote{TE answer: $f^{-1}(x)=-\frac{x^3}{4}$ for all real $x$. TE callouts: no horizontal line meets the graph of $f$ twice, so the inverse relation will be a function; the four steps $y=-\sqrt[3]{4x}$, $x=-\sqrt[3]{4y}$, $x^3=-4y$, $y=\frac{-x^3}{4}$; both decreasing curves pass through the origin and are reflections across $y=x$. TE question (Part B): Why does the domain of the function not need to be restricted? (No horizontal line meets the graph more than once, so it has an inverse without restricting.) This is the move Quiz item 4 (a cube-root function) and Target question 6 (a cubic) use. The step labels and yes/no lines are added frames.}
+
+\vspace{4pt}
+% Added from the TE's Additional Example 4 (teacher material, not a Student Edition Example): the cubic.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Another example: the inverse of a cubic.} The profits for a company can be modeled by the inverse function of $f(x)=2x^3+5$. Find the equation of the inverse function.\par\vspace{6pt}
+$y=2x^3+5$ \hfill Switch: \ $x=\ans{2.2cm}{$2y^3+5$}$ \hfill $x-5=\ans{1.4cm}{$2y^3$}$ \hfill $\dfrac{x-5}{2}=\ans{1.2cm}{$y^3$}$\par\vspace{8pt}
+$y=\ans{2.6cm}{$\sqrt[3]{\dfrac{x-5}{2}}$}$ \qquad so \qquad $f^{-1}(x)=\ans{2.6cm}{$\sqrt[3]{\dfrac{x-5}{2}}$}$\par\vspace{8pt}
+Are there any restrictions on the domain of a cubic function when finding its inverse function? \ \ans{1.4cm}{no}\par\vspace{10pt}
+Explain: \hrulefill\par\vspace{14pt}
+\hrulefill\par\vspace{8pt}}}\par
+
+\tnote{Added from the TE, not a Student Edition Example: this is the TE's ADDITIONAL EXAMPLE 4 (teacher material), printed so that Target question 6 ($f(x)=64x^3-1$: ``is an inverse function'') has a cubic to rest on. TE answer: $f^{-1}(x)=\sqrt[3]{\frac{x-5}{2}}$. TE question: Are there any restrictions on the domain of a cubic function when finding its inverse function? (No; the inverse of a cubic function is a function over the entire domain.) Say it with the horizontal-line test: a cubic's graph never turns around, so no horizontal line meets it twice. The ``Explain'' line is added.}
 
 \wspart{Try It 4}{Write the inverse of a cube-root function}
-Let $f(x)=2-\sqrt[3]{x+1}$.
-
-\begin{minipage}[t]{0.50\textwidth}
-\vspace{0pt}
-\textbf{a.} Sketch the graph of $f$.
-
-Hint: the graph bends at $(-1,2)$; find $f(-2)$ and $f(0)$ too.
-
-\vspace{4pt}
-\begin{tabular}{|c|c|c|c|}\hline
-$x$ & $-2$ & $-1$ & $0$ \\ \hline
-$f(x)$ & \rule{0pt}{16pt}\hspace{0.9cm} & \hspace{0.9cm} & \hspace{0.9cm} \\ \hline
-\end{tabular}
-
-\vspace{8pt}
-\textbf{b.} Verify that the inverse will be a function and write an equation for $f^{-1}(x)$.
-\lines[1]
-$y=2-\sqrt[3]{x+1}$ \quad$\to$\quad $x=\blank[3.2cm]$
-\lines[3]
-$f^{-1}(x)=\blank[3.6cm]$
+Let $f(x)=2-\sqrt[3]{x+1}$.\par\vspace{4pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{a.} Sketch the graph of $f$.\par\vspace{6pt}
+\vspace{40pt}
+\textbf{b.} Verify that the inverse will be a function and write an equation for $f^{-1}(x)$.\par\vspace{6pt}
+Why is the inverse a function?\par\vspace{12pt}\hrulefill\par\vspace{10pt}
+\vspace{60pt}
+$f^{-1}(x)=\ans{3cm}{$(2-x)^3-1$}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
-\vspace{0pt}
+\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-% TE (printed answer): square unit grid x and y -5 to 5, labels -4,-2,2,4, origin O; blank here for the student.
-\begin{axis}[unitgrid, xtick={-5,...,5}, ytick={-5,...,5},
-  xticklabels={,$-4$,,$-2$,,,,2,,4,}, yticklabels={,$-4$,,$-2$,,,,2,,4,},
-  x=0.6cm, y=0.6cm]
-\node[font=\scriptsize, anchor=north east, inner sep=0.5pt] at (axis cs:-0.05,-0.05) {$O$};
+\begin{axis}[tgrid, xmin=-5.5, xmax=5.5, ymin=-5.5, ymax=5.5, x=0.42cm, y=0.42cm,
+  xtick={-5,...,5}, xticklabels={,$-4$,,$-2$,,,,2,,4,}, ytick={-5,...,5}, yticklabels={,$-4$,,$-2$,,,,2,,4,}]
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
+\teacheronly{\addplot[very thick, red!80!black, <->, domain=-1.6:1.8, samples=60] ({x^3-1},{2-x});}
 \end{axis}
-\end{tikzpicture}
+\end{tikzpicture}\par\vspace{4pt}
+\workbox{\linewidth}{3.0cm}
 \end{minipage}
 
-\vspace{6pt}
-\textbf{Say it:} No horizontal line crosses the graph of $f$ more than once, so the \blank[2cm] of $f$ is a function. Its \blank[2cm] is the range of $f$, and its graph is the \blank[2.4cm] of the graph of $f$ across $y=x$.
+\tnote{TE answers: a. the graph is a decreasing cube-root curve with its bend at $(-1,2)$ through $(0,1)$ (see the red curve in this teacher copy); b. no horizontal line meets the graph of $f$ more than once, so the inverse is a function; $f^{-1}(x)=(2-x)^3-1$. TE question: What can you tell about the inverse by looking at the equation of $f$? (It has a cube root of $x$, so the inverse has the cube of $x$.) Added (not in the TE): the three-point table in part a (real cube roots: the cube root of $-1$ is $-1$), the ``Why is the inverse a function?'' line and the step blanks in part b. Check: $f(7)=2-2=0$ and $f^{-1}$ at 0 gives $(2-0)^3-1=7$. Overlap: no quiz or target item uses $2-\sqrt[3]{x+1}$.}
 
-\newpage
 \wspart{Example 5}{Use Composition to Verify Inverse Functions}
-\textbf{A.} What is the inverse of $f(x)=2x+5$, and how can you verify this?
-
-\begin{minipage}[t]{0.60\textwidth}
-\vspace{0pt}
-Switch $x$ and $y$ and solve for $y$:\par
-$y=2x+5\ \to\ x=2y+5$, \ $2y=x-5$, \ $y=\tfrac12x-\tfrac52$.
-
-So the inverse of $f$ is $g(x)=\tfrac12x-\tfrac52$. To be inverse functions, $(f\circ g)(x)=x$ and $(g\circ f)(x)=x$.
-
-\vspace{2pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{l@{\qquad}l}
-$(f\circ g)(x)=f(g(x))$ & $(g\circ f)(x)=g(f(x))$ \\
-$\phantom{(f\circ g)(x)}=2\bigl(g(x)\bigr)+5$ & $\phantom{(g\circ f)(x)}=\tfrac12\bigl(f(x)\bigr)-\tfrac52$ \\
-$\phantom{(f\circ g)(x)}=2\bigl(\tfrac12x-\tfrac52\bigr)+5$ & $\phantom{(g\circ f)(x)}=\tfrac12(2x+5)-\tfrac52$ \\
-$\phantom{(f\circ g)(x)}=x-5+5$ & $\phantom{(g\circ f)(x)}=x+\tfrac52-\tfrac52$ \\
-$\phantom{(f\circ g)(x)}=x$ & $\phantom{(g\circ f)(x)}=x$ \\
-\end{tabular}
-
-Both compositions are $x$, so $f(x)=2x+5$ and $g(x)=\tfrac12x-\tfrac52$ are inverses. You can also verify it by graphing: the graph of $g$ is the \textbf{reflection} of the graph of $f$ across $y=x$.
+\textbf{A.} What is the inverse of $f(x)=2x+5$, and how can you verify this?\par\vspace{4pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Switch $x$ and $y$ and solve for $y$.\par\vspace{6pt}
+$y=2x+5$ \ $\to$ \ $x=\ans{2.2cm}{$2y+5$}$\par\vspace{8pt}
+$\ans{1.2cm}{$2y$}=\ans{1.6cm}{$x-5$}$\par\vspace{8pt}
+$y=\ans{3cm}{$\frac12x-\frac52$}$, \ so \ $g(x)=\ans{3cm}{$\frac12x-\frac52$}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.37\textwidth}
-\vspace{0pt}
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-% TE: unit grid x, y -6 to 6, labels -4,-2,2,4, origin O; red y=2x+5, blue y=x/2-5/2, green y=x; meet at (-5,-5). Padded 0.5.
-\begin{axis}[sheetgrid, xmin=-6.5, xmax=6.5, ymin=-6.5, ymax=6.5,
-  xtick={-6,...,6}, ytick={-6,...,6},
-  xticklabels={,,$-4$,,$-2$,,,,2,,4,,}, yticklabels={,,$-4$,,$-2$,,,,2,,4,,},
-  x=0.42cm, y=0.42cm]
-\addplot[very thick, green!55!black, <->, domain=-6.4:6.4, samples=2] {x};
-\addplot[very thick, red, <->, domain=-5.7:0.7, samples=2] {2*x+5};
-\addplot[very thick, blue, <->, domain=-6.4:6.4, samples=2] {0.5*x-2.5};
+\begin{axis}[tgrid, xmin=-6.5, xmax=6.5, ymin=-6.5, ymax=6.5, x=0.36cm, y=0.36cm,
+  xtick={-6,...,6}, xticklabels={,,$-4$,,$-2$,,,,2,,4,,}, ytick={-6,...,6}, yticklabels={,,$-4$,,$-2$,,,,2,,4,,}]
+\addplot[very thick, green!55!black, dashed, <->, domain=-6.4:6.4, samples=2] {x};
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
+\node[pl, text=green!45!black] at (axis cs:5.3,3.4) {$y=x$};
+\teacheronly{\addplot[very thick, red!80!black, <->, domain=-5.7:0.7, samples=2] {2*x+5};
+\addplot[very thick, blue!80!black, <->, domain=-6.4:6.4, samples=2] {0.5*x-2.5};
 \node[closed] at (axis cs:-5,-5) {};
-\node[font=\scriptsize, anchor=north east, inner sep=0.5pt] at (axis cs:-0.05,-0.05) {$O$};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:-2.1,4.6) {$y=2x+5$};
-\node[font=\scriptsize, blue, fill=white, inner sep=1pt] at (axis cs:3.8,-2.0) {$y=\tfrac12x-\tfrac52$};
-\node[font=\scriptsize, green!45!black, fill=white, inner sep=1pt] at (axis cs:4.6,5.6) {$y=x$};
+\node[pl, text=red!80!black] at (axis cs:-2.0,4.6) {$f$};
+\node[pl, text=blue!80!black] at (axis cs:4.2,-1.6) {$g$};}
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape Graph $f$ and $g$ on this grid.}
+\end{minipage}\par\vspace{8pt}
+To be inverse functions, $(f\circ g)(x)=x$ and $(g\circ f)(x)=x$.\par\vspace{6pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+$(f\circ g)(x)=f(g(x))=2(g(x))+5$\par\vspace{8pt}
+$=2(\ans{2.4cm}{$\frac12x-\frac52$})+5$\par\vspace{8pt}
+$=\ans{2.4cm}{$x-5+5$}$\par\vspace{8pt}
+$=\ans{1cm}{$x$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+$(g\circ f)(x)=g(f(x))=\frac12(f(x))-\frac52$\par\vspace{8pt}
+$=\frac12(\ans{2cm}{$2x+5$})-\frac52$\par\vspace{8pt}
+$=\ans{2.4cm}{$x+\frac52-\frac52$}$\par\vspace{8pt}
+$=\ans{1cm}{$x$}$
+\end{minipage}\par\vspace{8pt}
+So $f(f^{-1}(x))=\ans{0.8cm}{$x$}$ and $f^{-1}(f(x))=\ans{0.8cm}{$x$}$, in either order. The graph of $g$ is the \ans{2.4cm}{reflection} of the graph of $f$ across $y=x$.\par\vspace{4pt}
+{\footnotesize\itshape Look for relationships: because a function's inverse reverses the action of the original function, the composition of the two (in either order) simplifies to the identity function.}
+
+\tnote{TE answer: $g(x)=\frac12x-\frac52$; both compositions simplify to $x$; the graph of $g$ is a reflection of the graph of $f$ across $y=x$ (the lines meet at $(-5,-5)$, on the line $y=x$). The student-drawn grid is how this packet teaches quiz item 2 (the bonus, a line and its inverse; the TE teaches it in the cut Example 2). TE callouts: switch $x$ and $y$ and solve for $y$; Look for Relationships (printed in italics). TE questions: Does the order of composition matter when verifying inverses? (No; simplify both.) How is the composition of a function and its inverse related to the graph? (It equals $x$; the graph is a reflection across $y=x$.) How are inverse functions similar to inverse operations? (A number plus its opposite is 0, times its reciprocal is 1; a function composed with its inverse is $x$, the identity function.) The line $f(f^{-1}(x))=x$ and $f^{-1}(f(x))=x$ is the TE's Concept Summary statement; it is the identity Target question 14 ($f^{-1}(f(10))=10$) turns on. Overlap: $f(x)=2x+5$ has the shape of quiz item 5's $f(x)=2x+4$ but different numbers and a different answer; the TE Example stays as printed.}
+
+\textbf{B.} Are the two functions $f(x)=x^2+5$ and $g(x)=\sqrt{x}-5$ inverses of each other?\par\vspace{6pt}
+To be inverse functions, $(f\circ g)(x)=x$ and $(g\circ f)(x)=x$.\par\vspace{6pt}
+Find $(f\circ g)(x)$ and $(g\circ f)(x)$ (\emph{as in Part A}).\par\vspace{40pt}
+\teacheronly{\vspace{-38pt}\textcolor{red!70!black}{$(\sqrt x-5)^2+5=x-10\sqrt x+30$; \ $\sqrt{x^2+5}-5$}\par\vspace{20pt}}
+Does either composition simplify to $x$? \ans{1.4cm}{no} \quad Are $f$ and $g$ inverses? \ans{1.4cm}{no}
+
+\tnote{TE answer: not inverses, since neither composition simplifies to the identity function (the TE prints $(f\circ g)(x)=x-10\sqrt{x}+30$ and $(g\circ f)(x)=\sqrt{x^2+5}-5$). TE Habits of Mind (Examples 3--5): Dana says $f(x)=(x-2)^2+5$ and $g(x)=\sqrt{x-5}+2$ are inverses; Keegan says only if the domain is restricted. (Keegan is correct: restrict the domain of $f$ to $x\geq2$.) The two yes/no lines are added frames.}
+
+\vspace{4pt}
+% Added (Ruling 18, Nov 19; not in the TE): teaches Topic 5 Form A item 9 (not a target). Own numbers, value-checked
+% in RUN/scratch/5-6/audit_61/box_check2.py.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Is $g$ the inverse of $f$? Check a table.} Example 5's test works on a table too. Fill in both rows. When the inside value is not listed in the $x$ row, write a question mark (?) because the table does not give that value. One column where the result is not $x$ is enough to prove that $g$ is not the inverse of $f$.\par\vspace{4pt}
+\begin{center}{\renewcommand{\arraystretch}{1.45}\begin{tabular}{|l|c|c|c|c|c|}\hline
+$x$ & 1 & 3 & 5 & 7 & 9 \\ \hline
+$f(x)$ & 5 & 7 & 1 & 9 & 11 \\ \hline
+$g(x)$ & 5 & $-2$ & 1 & 2 & 7 \\ \hline\hline
+$g(f(x))$ & \ans{1cm}{1} & \ans{1cm}{2} & \ans{1cm}{5} & \ans{1cm}{7} & \ans{1cm}{?} \\ \hline
+$f(g(x))$ & \ans{1cm}{1} & \ans{1cm}{?} & \ans{1cm}{5} & \ans{1cm}{?} & \ans{1cm}{9} \\ \hline
+\end{tabular}}\end{center}\par\vspace{2pt}
+Is $g$ the inverse of $f$? \ \ans{1.4cm}{no}\par\vspace{8pt}
+If not, the pair of values that proves it: \ \ans{0.8cm}{$f$}(\ans{0.8cm}{3}) $=$ \ans{0.8cm}{7}, \ but \ \ans{0.8cm}{$g$}(\ans{0.8cm}{7}) $=$ \ans{0.8cm}{2}, \ not \ans{0.8cm}{3}.\par\vspace{6pt}}}\par
+
+\tnote{Added (Ruling 18, Nov 19; not in the TE, and no TE Example teaches it): this box teaches Topic 5 Form A item 9 (not a target): from a table of $f$ and a table of $g$ on the same $x$-values, name the pair of function values that proves $g$ is not the inverse of $f$. Form A: $f(10)=4$, but $g(4)=3$, not 10, so $f(10)$ and $g(4)$. Form B: $g(10)=13$, but $f(13)=15$, not 10, so $f(13)$ and $g(10)$. It is Example 5's test (both compositions must give $x$) worked in a table, and Example 1's column switch read backward. Answers: $g(f(x))$: 1, 2, 5, 7, ? ($f(9)=11$ is not an $x$ in the table); $f(g(x))$: 1, ?, 5, ?, 9 ($g(3)=-2$ and $g(7)=2$ are not $x$-values). Not inverses: $f(3)=7$, but $g(7)=2$, not 3; every other column checks or cannot be checked, so this pair is the only proof. Slips: comparing $f(x)$ with $g(x)$ in the same column (they differ at 3, 7 and 9; ``$f(3)$ and $g(3)$'' compares two outputs and proves nothing); using a ? column ($f(9)$ and $g(11)$: $g(11)$ is not in the table). Both rows are printed because Form A's proof is in the $g(f(x))$ row and Form B's is in the $f(g(x))$ row. Ask: Why is one failing column enough to show two functions are not inverses, while a table where every column checks does not prove they are? (A table shows only some inputs.) Value check: no ordered pair, answer, working value or $x$-row is shared with Form A or Form B items 9 and 14 or the five 5-6 Lesson Quiz items; 3 is also an $x$-value of Form B item 9's table (a bare number in a different column, not a reuse).}
+
+\tnote{\textbf{Example 4B, Try It 4 and Example 5B, steps to walk aloud (removed from the student copy: Example 4B's horizontal-line questions and Steps 1--4; Try It 4's $x$ / $f(x)$ table and b's $\sqrt[3]{y+1}=\underline{\ \ }$, $y+1=\underline{\ \ }$ frames; Example 5B's composition columns).} Example 4B: no horizontal line crosses twice; switch $x=-\sqrt[3]{4y}$, cube $x^3=-4y$, $y=-\frac{x^3}{4}$. Try It 4: a. points $(-2,3)$, $(-1,2)$, $(0,1)$. b. Switch: $x=2-\sqrt[3]{y+1}$, so $\sqrt[3]{y+1}=2-x$, $y+1=(2-x)^3$, $f^{-1}(x)=(2-x)^3-1$. Example 5B: $(\sqrt x-5)^2+5=x-10\sqrt x+30$ and $\sqrt{x^2+5}-5$; neither is $x$.}
+
+\pagequote{To find an inverse function, I switch $x$ and $y$, then solve for $y$.}
+\pagequote{If $f(g(x))=x$ and $g(f(x))=x$, then $f$ and $g$ are inverse functions.}
+\studentbreak
+
+\wspart{Try It 5}{Use composition to check inverse functions}
+Use composition to determine whether $f$ and $g$ are inverse functions.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $f(x)=\frac14x+7$, \ $g(x)=4x-7$\par\vspace{8pt}
+\workbox{\linewidth}{7.4in}\par\vspace{6pt}
+Inverses? \ans{1.4cm}{no}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $f(x)=\sqrt[3]{x-1}$, \ $g(x)=x^3+1$\par\vspace{8pt}
+\workbox{\linewidth}{7.4in}\par\vspace{6pt}
+Inverses? \ans{1.4cm}{yes}
+\end{minipage}
+
+\tnote{TE answers: a. $(f\circ g)(x)=\frac14(4x-7)+7=x-\frac74+7=x+\frac{21}{4}$, so not inverses. b. both compositions equal $x$, so inverses. TE Common Error (5a): students who do not distribute the $\frac14$ to the constant get $x$ and wrongly conclude the functions are inverses; have them graph both on one grid to check for a reflection across $y=x$. TE question: How is composition used to determine whether two functions are inverses? (Find both compositions; if both equal $x$, they are inverses.) Overlap: neither part uses quiz item 5's $2x+4$ and $\frac12x-2$.}
+
+\tnote{\textbf{Try It 5, steps to walk aloud (removed from the student copy: the $(f\circ g)(x)$ and $(g\circ f)(x)$ frames).} a. $f(g(x))=\frac14(4x-7)+7=x+\frac{21}{4}\neq x$: not inverses (one composition is enough). b. $\sqrt[3]{(x^3+1)-1}=x$ and $(\sqrt[3]{x-1})^3+1=x$: inverses (Example 5A).}
+
+\studentbreak
+
+\wspart{Example 6}{Rewrite a Formula}
+An artist is making an ice sculpture of Earth for a display. He made a mold that holds 4.5 L of ice. What is the radius of the ice sculpture if he fills the mold completely?\par\vspace{6pt}
+\begin{minipage}[t]{0.26\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\draw[thick, fill=gray!15] (0,0) circle (1.1);
+\draw[thick, gray!70] (-1.1,0) arc (180:360:1.1 and 0.35);
+\draw[thick, dashed, gray!70] (-1.1,0) arc (180:0:1.1 and 0.35);
+\node[font=\small\bfseries] at (0,0.1) {4.5 L};
+\node[font=\footnotesize] at (0,-0.5) {of ice};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.71\textwidth}\vspace{0pt}
+The volume of a sphere is calculated using the formula $V=\dfrac43\pi r^3$. Rewrite the formula to find the length of the radius.\par\vspace{8pt}
+$\dfrac43\pi r^3=V$ \qquad $\pi r^3=\ans{1.6cm}{$\frac34V$}$\par\vspace{8pt}
+$r^3=\ans{2cm}{$\dfrac{3}{4\pi}V$}$ \qquad $r=\ans{2.8cm}{$\sqrt[3]{\dfrac{3}{4\pi}V}$}$
+\end{minipage}\par\vspace{8pt}
+A liter is a measure of capacity, or volume, so it can be written in cubic units of length. One liter is equivalent to 1,000 cm$^3$, so 4.5 L is equivalent to \ans{1.6cm}{4,500} cm$^3$.\par\vspace{8pt}
+Substitute for $V$: \ $r=\sqrt[3]{\dfrac{3}{4\pi}\cdot\ans{1.6cm}{4,500}}\approx\ans{1.4cm}{$10.2$}$ cm\par\vspace{8pt}
+\textit{Make sense and persevere.} If this seems smaller than expected, remember that this is the radius. The diameter of the ice sculpture mold is about \ans{1.4cm}{$20.4$} cm.\par\vspace{6pt}
+Rewriting the equation to show $r$ in terms of $V$ is like finding the inverse. You are switching the dependent and independent variables.
+
+\tnote{TE answer: about 10 cm (the TE prints $r\approx10.2$ cm). TE callouts: $V=\frac43\pi r^3$, then $\frac43\pi r^3=V$, $\pi r^3=\frac34V$, $r^3=\frac{3}{4\pi}V$, $r=\sqrt[3]{\frac{3}{4\pi}V}$; the cube root of a volume in cubic units of length is a length; MAKE SENSE AND PERSEVERE: ``this is the radius---the diameter of the ice sculpture mold is about 20.4 cm.'' Computed: $r\approx10.2418$, so $2r\approx20.4835$; the TE's 20.4 is twice the rounded radius 10.2 (twice the unrounded radius rounds to 20.5; accept 20.4 or 20.5). This is Target question 15's last move (the diameter is twice the radius; Form B's choice A, 3.39 ft, is the radius). TE questions: How can you verify the rewritten formula for $r$? (Substitute it into the original and simplify to $V$.) How is the original-versus-rewritten relationship like a function and its inverse? (Substituting gives the identity $V=V$.) Habits of Mind: which variable is dependent in $V=\frac43\pi r^3$? ($V$) in $r=\sqrt[3]{\frac{3}{4\pi}V}$? ($r$). The sketch is a simple redraw of the TE's ice-sculpture mold; the last ``diameter'' blank is the TE's callout turned into a blank. Overlap: none (Target question 15 uses a cylinder).}
+
+\wspart{Try It 6}{A gift box}
+The manufacturer of a gift box designs a box with length and width each twice as long as its height. Find a formula that gives the height $h$ of the box in terms of its volume $V$. Then give the length of the box if the volume is 640 cm$^3$.\par\vspace{8pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+\vspace{50pt}
+$h=\ans{2.4cm}{$\sqrt[3]{\dfrac V4}$}$\par\vspace{10pt}
+When $V=640$: \ $h\approx\ans{1.4cm}{$5.43$}$ cm, \ so the length is about \ans{1.6cm}{$10.86$} cm.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{8cm}
+\end{minipage}
+
+\tnote{TE answer: $h=\sqrt[3]{\frac V4}$; when $V=640$ cm$^3$ the height is about 5.43 cm, so the length is about 10.86 cm ($2h$). TE question: What is the first step? (Write the volume of a rectangular prism, $V=lwh$.) Computed: $\sqrt[3]{160}\approx5.4288$, $2h\approx10.8577$. The step frame is added. Overlap: no quiz or target item uses a box.}
+
+% Practice (R5): each item parallels a target question and a graded quiz item, with new numbers. The usual slip gives a
+% printed wrong choice (or a different check value).
+\tnote{\textbf{Try It 6, steps to walk aloud (removed from the student copy: `$V=lwh$, with $l=\underline{\ \ }$ and $w=\underline{\ \ }$' and `$V=\underline{\ \ }$, $h^3=\underline{\ \ }$').} 1. $l=w=2h$, so $V=(2h)(2h)h=4h^3$. 2. Solve for $h$ (Example 6): $h^3=\frac V4$, $h=\sqrt[3]{\frac V4}$. 3. $V=640$: $h=\sqrt[3]{160}\approx5.43$ cm; length $2h\approx10.86$ cm.}
+
+\pagequote{Solving a formula for another variable is like finding an inverse.}
+\studentbreak
+
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Does the inverse have to be a function?} For each function, decide whether its inverse relation is an inverse function. If it is not, give two inputs of $f$ with the same output.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.9}\begin{tabular}{|l|c|c|}\hline
+\textbf{Function} & \textbf{Inverse a function? (yes / no)} & \textbf{If not: two inputs, same output} \\ \hline
+\textbf{a.} $f(x)=8x^3+3$ & \ans{1.5cm}{yes} & $f(\ans{0.8cm}{--})=f(\ans{0.8cm}{--})$ \\ \hline
+\textbf{b.} $f(x)=x^2+2x-3$ & \ans{1.5cm}{no} & $f(\ans{0.8cm}{$0$})=f(\ans{0.8cm}{$-2$})$ \\ \hline
+\textbf{c.} $f(x)=\sqrt{3x+6}$ & \ans{1.5cm}{yes} & $f(\ans{0.8cm}{--})=f(\ans{0.8cm}{--})$ \\ \hline
+\textbf{d.} $f(x)=-x^2+4$ & \ans{1.5cm}{no} & $f(\ans{0.8cm}{$1$})=f(\ans{0.8cm}{$-1$})$ \\ \hline
+\end{tabular}}\par\vspace{8pt}
+\workbox{\textwidth}{1.4in}
+
+\tnote{Not a TE item (it parallels Target question 6, $f(x)=64x^3-1$: ``is an inverse function''; Form B's $a(x)=-x^2+6x-10$ is ``is not'', $a(2)=a(4)=-2$; the models are Example 4 and the cubic box). Answers: a. yes (a cubic never repeats an output); b. no, $f(0)=f(-2)=-3$ (also $f(1)=f(-3)=0$); c. yes ($f^{-1}(x)=\frac{x^2}{3}-2$ for $x\geq0$, the half-parabola of a square root); d. no, $f(1)=f(-1)=3$. Slips: ``every function has an inverse function'' marks all four yes; ``a square root is half a parabola, so its inverse is not a function'' marks c no; ``the minus sign makes it different'' marks d yes. In rows a and c students write nothing (or ``none'') in the last column. The two-way yes/no is Target question 6's frame. The answers alternate yes, no, yes, no, so the cubic row is not the only ``yes''. Numbers checked: no overlap with $64x^3-1$, Form B's $a(x)$ or quiz item 3's $x^2-2x+1$ (b is a different parabola with a different answer).}
+
+\vfill
+\textbf{2. The inverse of a square-root function.} If $h(x)=3+\sqrt{5-4x}$, what is an equation for $h^{-1}(x)$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $\dfrac{(x-3)^2-5}{4}$ & \textbf{B.} $\dfrac{14-x^2}{4}$ & \textbf{C.} $\dfrac{5-(x+3)^2}{4}$ & \textbf{D.} $\dfrac{5-(x-3)^2}{4}$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{1.3in}
+
+\tnote{Not a TE item (it parallels Target question 12, $a(x)=2+\sqrt{2-8x}$: B, $\frac{2-(x-2)^2}{8}$; Form B's $1+\sqrt{2x-7}$: B; and quiz item 4's switch-and-solve). Answer \textbf{D}: $x-3=\sqrt{5-4y}$, $(x-3)^2=5-4y$, $y=\frac{5-(x-3)^2}{4}$, with $x\geq3$ (the range of $h$: $h(\frac54)=3$). Check: $h(1)=3+1=4$, and at $x=4$ the choices give A $-1$, B $-\frac12$, C $-11$, D $1$. Distractors: A divides by $-4$ but drops the sign ($(x-3)^2-5=4y$ is $-4y$'s value); B squares before isolating the radical ($x^2=9+(5-4y)$, the same kind of slip as the TE's Practice 10, applying the inverse operation before isolating); C moves the 3 the wrong way ($x+3=\sqrt{5-4y}$). The domain blank teaches the restriction that Target question 12's choices leave out. The answer avoids Target question 12's slot B; no choice repeats a Target question 12 or Form B choice under the same letter; numbers differ from $a$, Form B's $a$ and quiz item 4.}
+
+\vfill
+\textbf{3. Cube-root inverse.} Write an equation of the inverse function of $g(x)=3\sqrt[3]{x-1}+4$.\par\vspace{6pt}
+\workbox{\textwidth}{1.6in}\par\vspace{6pt}
+$g^{-1}(x)=\ans{4cm}{$1+\frac{1}{27}(x-4)^3$}$
+
+\tnote{Not a TE item (it parallels quiz item 4, $f(x)=\frac12\sqrt[3]{x-3}+5$: 3, 8, 5; Example 4B and Try It 4 are its models). Answer: $x=3\sqrt[3]{y-1}+4$, $\frac{x-4}{3}=\sqrt[3]{y-1}$, $y-1=\frac{(x-4)^3}{27}$, so $g^{-1}(x)=1+\frac1{27}(x-4)^3$; blanks 1, $\frac1{27}$, 4. Check: $g(9)=3\sqrt[3]{8}+4=10$ and $g^{-1}(10)=1+\frac{6^3}{27}=9$. Slips: multiplying by the 3 instead of dividing by it gives 27 in the middle blank (quiz item 4's pattern) and $g^{-1}(10)=5833$, not 9; dividing by 3 without cubing it gives $\frac13$ and $g^{-1}(10)=73$; swapping the 1 and the 4 gives $g^{-1}(10)=31$. The middle blank is a fraction here, quiz item 4's is 8, so the pattern does not copy over. Changed from $2\sqrt[3]{x-1}+4$ (Grok, Nov 19): its coefficient $\frac18$ is the slip quiz item 4's key names (cubing the $\frac12$). Numbers differ from quiz item 4; $\sqrt[3]{x-1}$ is also in 5-3's quiz item 4 (identify a graph), a different question.}
+
+\tnote{\textbf{Practice 2--3, steps to walk aloud (removed from the student copy: 2: `$\sqrt{5-4y}=\underline{\ \ }$', `Domain of $h^{-1}$' and `Check with a point'; 3: the $g^{-1}(x)=\underline{\ \ }+\frac{\ }{\ }(x-\underline{\ \ })^3$ template and `Check: $g(9)$').} 2. Switch: $x=3+\sqrt{5-4y}$, $\sqrt{5-4y}=x-3$, $5-4y=(x-3)^2$, $y=\frac{5-(x-3)^2}{4}$ for $x\geq3$: D ($h(1)=4$, $h^{-1}(4)=1$). 3. Switch, subtract 4, divide by 3, cube: $y-1=\frac{(x-4)^3}{27}$, so $g^{-1}(x)=1+\frac{1}{27}(x-4)^3$; $g(9)=10$, $g^{-1}(10)=9$.}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. Tables and inverses.} The first table gives some values of $f$. The second table gives the matching values of $f^{-1}$.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\centering
+$f$\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{|l|c|c|c|c|}\hline
+$x$ & $-3$ & $2$ & $5$ & $9$ \\ \hline
+$f(x)$ & $5$ & $9$ & $2$ & $-1$ \\ \hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\centering
+$f^{-1}$\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{|l|c|c|c|c|}\hline
+$x$ & $5$ & $9$ & $p$ & $-1$ \\ \hline
+$y$ & $q$ & $2$ & $5$ & $r$ \\ \hline
+\end{tabular}}
+\end{minipage}\par\vspace{8pt}
+\textbf{a.} Find $p$, $q$ and $r$. \quad $p=\ans{1cm}{$2$}$ \qquad $q=\ans{1cm}{$-3$}$ \qquad $r=\ans{1cm}{$9$}$\par\vspace{8pt}
+\textbf{b.} $f^{-1}(f(9))=\ans{1.2cm}{$9$}$ \qquad \textbf{c.} $f(f^{-1}(5))=\ans{1.2cm}{$5$}$\par\vspace{8pt}
+\workbox{\textwidth}{1.4in}
+
+\tnote{Not a TE item (it parallels Target question 14, the table $x$: $-6$, 6, 10 / $f$: $-6$, 3, 6, $f^{-1}(f(10))=10$; and quiz item 1, the inverse table with letters; Examples 1 and 5 are the models). Answers: the inverse pairs are $(5,-3)$, $(9,2)$, $(2,5)$, $(-1,9)$, so $p=2$, $q=-3$, $r=9$; b. $f(9)=-1$ and $f^{-1}(-1)=9$, so 9 (slips: reading $f^{-1}(9)=2$ without applying $f$ first; stopping at $f(9)=-1$; applying $f$ twice asks for $f(-1)$, which is not in the table of $f$); c. $f^{-1}(5)=-3$ and $f(-3)=5$, so 5 (the slip is reading $f(5)=2$ first). The table has 9 both as an input and as an output, so skipping the inner $f$ lands on a number that is in the table, as the wrong-column read lands on 3 in Target question 14 ($f(f(10))=f(6)=3$). Part b was $f^{-1}(f(2))=2$, Form B item 14 word for word (Grok, Nov 19); it now uses the pair $(9,-1)$, so b and c use different pairs. Numbers differ from Target question 14, Form B's table, Form A item 9 and quiz item 1.}
+
+\vfill
+\textbf{5. Inverse or not?}\par\vspace{4pt}
+\textbf{a.} Let $f(x)=3x-6$ and $g(x)=\frac13x+2$. Complete the sentence: \ the function $g(x)=\frac13x+2$ \blank[3.6cm] $f(x)=3x-6$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.45\textwidth}p{0.45\textwidth}@{}}
+\textbf{A.} is equivalent to & \textbf{B.} has the same intercepts as \\
+\textbf{C.} is the inverse of & \textbf{D.} is the opposite of \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{0.9in}\par\vspace{8pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+\textbf{b.} Is $h(x)=\frac13x+6$ the inverse of $f(x)=3x-6$? Find $f(h(x))$.\par\vspace{6pt}
+$f(h(x))=\ans{4cm}{$3(\frac13x+6)-6=x+12$}$\par\vspace{6pt}
+Inverse? \ans{1.4cm}{no}\par\vspace{10pt}
+\textbf{c.} Graph $f$ and $g$ from part a on the grid. Where do they cross?\par\vspace{6pt}
+They cross at $(\ans{0.8cm}{$3$},\ \ans{0.8cm}{$3$})$, on the line \ans{1.4cm}{$y=x$}.\par\vspace{8pt}
+\workbox{\linewidth}{1.4cm}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-7.5, xmax=5.5, ymin=-7.5, ymax=5.5, x=0.36cm, y=0.36cm,
+  xtick={-7,...,5}, xticklabels={,$-6$,,$-4$,,$-2$,,,,2,,4,}, ytick={-7,...,5}, yticklabels={,$-6$,,$-4$,,$-2$,,,,2,,4,}]
+\addplot[very thick, green!55!black, dashed, <->, domain=-7.4:5.4, samples=2] {x};
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
+\node[pl, text=green!45!black] at (axis cs:4.3,2.3) {$y=x$};
+\teacheronly{\addplot[very thick, red!80!black, <->, domain=-0.4:4.0, samples=2] {3*x-6};
+\addplot[very thick, blue!80!black, <->, domain=-7.4:5.4, samples=2] {x/3+2};
+\node[closed] at (axis cs:3,3) {};
+\node[pl, text=red!80!black] at (axis cs:-1.2,-3.5) {$f$};
+\node[pl, text=blue!80!black] at (axis cs:-5.5,0.5) {$g$};}
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
 
-\textbf{B.} Are the two functions $f(x)=x^2+5$ and $g(x)=\sqrt{x}-5$ inverses of each other?
+\tnote{Not a TE item (it parallels quiz item 5, $f(x)=2x+4$ and $g(x)=\frac12x-2$, ``is the inverse of'': first choice; part c parallels the bonus item 2, the graph of $f$ and its inverse; Example 5A and Try It 5 are the models). a. Answer \textbf{C}: $f(g(x))=3(\frac13x+2)-6=x$ and $g(f(x))=\frac13(3x-6)+2=x$. Distractor B: $f$'s intercepts are $(2,0)$ and $(0,-6)$ and $g$'s are $(-6,0)$ and $(0,2)$, the same numbers swapped, which is what inverse means; A and D are the vocabulary slips. Letters: quiz item 5's order is inverse, equivalent, opposite, intercepts, so no choice sits under the same letter, and the key C differs from its first-choice key. b. $f(h(x))=x+18-6=x+12$ (and $h(f(x))=x+4$), so no. Slip: not distributing the 3 gives $x$ and a false ``yes'' (the TE's Try It 5a Common Error). c. $f$ passes through $(2,0)$ and $(3,3)$, $g$ through $(0,2)$ and $(3,3)$; the lines are reflections across $y=x$ and cross on it at $(3,3)$. Numbers differ from quiz items 2 and 5.}
 
-\begin{minipage}[t]{0.50\textwidth}
-\vspace{0pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{l}
-$(f\circ g)(x)=f(g(x))$ \\
-$\phantom{(f\circ g)(x)}=\bigl(g(x)\bigr)^2+5=(\sqrt{x}-5)^2+5$ \\
-$\phantom{(f\circ g)(x)}=x-10\sqrt{x}+25+5=x-10\sqrt{x}+30$ \\
-\end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
-\vspace{0pt}
-\renewcommand{\arraystretch}{1.25}
-\begin{tabular}{l}
-$(g\circ f)(x)=g(f(x))$ \\
-$\phantom{(g\circ f)(x)}=\sqrt{f(x)}-5$ \\
-$\phantom{(g\circ f)(x)}=\sqrt{x^2+5}-5$ \\
-\end{tabular}
-\end{minipage}
+\tnote{\textbf{Practice 5a, steps to walk aloud (removed from the student copy: `$f(g(x))=\underline{\ \ }=\underline{\ \ }$' and `Choice').} $f(g(x))=3(\frac13x+2)-6=x$ (and $g(f(x))=x$): C.}
 
-Neither composition simplifies to the identity function $x$, so the functions are \textbf{not} inverses.
+\studentbreak
 
-\textbf{Say it:} In part A, $f$ and $g$ are inverses because the \blank[2.6cm] $f(g(x))$ and $g(f(x))$ both simplify to \blank[1.2cm]. In part B, neither one does, so $f$ and $g$ are not \blank[2.4cm].
+\wspart{Practice}{Statements and a formula}
+\textbf{6. Statements about an inverse.} Let $f(x)=2+\sqrt{x}$. Select all the true statements.\par\vspace{4pt}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\textbf{A.} $f^{-1}(6)=16$ & \textbf{B.} $f^{-1}(0)=4$ \\[4pt]
+\textbf{C.} $f^{-1}(9)=5$ & \textbf{D.} $f^{-1}(3)=25$ \\[4pt]
+\textbf{E.} $(f\circ f^{-1})(7)=7$ & \\
+\end{tabular}\par\vspace{8pt}
+I select: \ \ans{6cm}{A and E}\par\vspace{8pt}
+\workbox{\textwidth}{1.1in}
 
-\wspart{Try It 5}{Use composition to check two functions}
-Use composition to determine whether $f$ and $g$ are inverse functions.
+\tnote{Not a TE item (it parallels Target question 17, $f(x)=1+\sqrt{x}$: B, C, D; Examples 4A and 5 are the models). $f^{-1}(x)=(x-2)^2$ for $x\geq2$. Answer \textbf{A and E}. A: $f(16)=2+4=6$, true. B: 0 is not in the range of $f$ ($y\geq2$), so $f^{-1}(0)$ is undefined; the slip is plugging 0 into $(x-2)^2$ and getting 4. C: $f^{-1}(9)=49$; the slip is computing $f(9)=5$ instead. D: $f^{-1}(3)=1$; the slip is $(x+2)^2=25$, the sign error in the switch. E: 7 is in the domain of $f^{-1}$ ($7\geq2$), and $f(f^{-1}(x))=x$ there, so 7. The key set (A, E) differs from Target question 17's (B, C, D) and from Form B's, so no letter repeats; no statement repeats a Target question 17 or Form B item 17 statement word for word. Frame: the one long blank does not show how many statements are true. Numbers differ from $1+\sqrt{x}$. Flag: $2+\sqrt{x}$ is also Form B item 4's function (5-3's retest twin, a translation, key A): a different question, not a reuse.}
 
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\textbf{a.} $f(x)=\tfrac14x+7$, \ $g(x)=4x-7$
+\vfill
+\textbf{7. A cylinder.} A cylindrical water tank is 6 ft tall and has a volume of 150 ft$^3$. The volume of a cylinder is $V=\pi r^2h$.\par\vspace{2pt}
+{\footnotesize\itshape cylindrical = shaped like a can (\emph{cil\'indrico}); radius = distance from the center to the edge; diameter = distance across the circle.}\par\vspace{6pt}
+\textbf{a.} Rewrite the formula to give $r$ in terms of $V$ and $h$.\par\vspace{4pt}
+$r=\ans{2.2cm}{$\sqrt{\dfrac{V}{\pi h}}$}$\par\vspace{8pt}
+\textbf{b.} Find the tank's approximate diameter to the nearest hundredth of a foot.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 2.82 ft & \textbf{B.} 5.64 ft & \textbf{C.} 7.96 ft & \textbf{D.} 10 ft \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{1.2in}
 
-\vspace{4pt}
-$(f\circ g)(x)=f(4x-7)=\blank[2.6cm]$
-\lines[3]
-Inverses? \blank[2.2cm]
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\textbf{b.} $f(x)=\sqrt[3]{x-1}$, \ $g(x)=x^3+1$
+\tnote{Not a TE item (it parallels Target question 15, the pipe: 9 ft long, 100 ft$^3$, diameter 3.76 ft; Form B's 25 ft, 900 ft$^3$: C, 6.77 ft; Example 6 is the model; the item prints $V=\pi r^2h$, which Target question 15 does not, per the orchestrator's ruling). a. $r=\sqrt{\frac{V}{\pi h}}$. b. $r=\sqrt{\frac{150}{6\pi}}=\sqrt{\frac{25}{\pi}}\approx2.8209$, $d\approx5.6419$, so \textbf{B}, 5.64 ft. Distractors: A is the radius, not doubled (Form B's A is also the radius); C is $\frac{150}{6\pi}\approx7.958$, the square root forgotten and the radius not doubled; D forgets $\pi$ ($\sqrt{25}=5$, doubled). The key B differs from Form B's key C, and none of the choices (3.39, 6, 6.77, 12) repeats. Gloss line added for English learners.}
 
-\vspace{4pt}
-$(f\circ g)(x)=\blank[3.4cm]$
-\lines[1]
-$(g\circ f)(x)=\blank[3.4cm]$
-\lines[1]
-Inverses? \blank[2.2cm]
-\end{minipage}
+\tnote{\textbf{Practice 6--7, steps to walk aloud (removed from the student copy: 6's `First write $f^{-1}(x)=\underline{\ \ }$ for $x\geq\underline{\ \ }$'; 7a's $r^2=\underline{\ \ }$; 7b's $r$ / $d$ / choice line).} 6. $f^{-1}(x)=(x-2)^2$ for $x\geq2$: A ($4^2=16$) and E are true; B fails ($0<2$). 7a. $r^2=\frac{V}{\pi h}$, $r=\sqrt{\frac{V}{\pi h}}$. 7b. $r=\sqrt{\frac{150}{6\pi}}\approx2.82$, $d\approx5.64$: B.}
 
-\vspace{4pt}
-\textbf{Say it:} In part \blank[0.8cm], both \blank[2.6cm] simplify to $x$, so $f$ and $g$ are \blank[2.2cm].
+\vfill\noindent\textbf{Problem 11: Three Reads.} This lesson's Three Reads problem, undoing a 4th power, is on its own sheet.
 
-\newpage
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{ZRQ} & $\bigstar$ & Find inverse functions and relations & \texttt{K2W} & & Graphs of inverse functions \\
+\texttt{YLX} & $\bigstar$ & Find values of inverse functions from tables & \texttt{LZD} & & Rearrange multi-variable equations \\
+\texttt{9KT} & $\bigstar$ & Identify inverse functions & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{ZRQ $\bigstar$}{Find inverse functions and relations}{quiz item 4 and Target questions 12 and 6 (Examples 4A and 4B, the cubic box, Try It 4, Practice 2 and 3)}
+\ixlrow{K2W}{Graphs of inverse functions}{quiz item 2, the bonus (Example 5A's graph, Practice 5c)}
+\ixlrow{YLX $\bigstar$}{Find values of inverse functions from tables}{quiz item 1 and Target question 14 (Example 1, Try It 1, Practice 4; also the table box after Example 5, Form A item 9)}
+\ixlrow{LZD}{Rearrange multi-variable equations}{Target question 15 (Example 6, Try It 6, Practice 7)}
+\ixlrow{9KT $\bigstar$}{Identify inverse functions}{quiz item 5 and Target questions 14 and 17 (Example 5, Try It 5, Practice 5, Practice 6)}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
 
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{ZRQ $\bigstar$}{Find inverse functions and relations}{Quiz 4: switch and solve a cube-root function (Example 4); also Quiz 2 (bonus)}
-\ixlrow{9KT $\bigstar$}{Identify inverse functions}{Quiz 5: is $g$ the inverse of $f$? (Example 5, composition)}
-\ixlrow{K2W $\bigstar$}{Graphs of inverse functions}{Quiz 2 (bonus): reflect a line across $y=x$ (Example 5A's graph)}
-\ixlrow{YLX}{Find values of inverse functions from tables}{Optional: Topic test Question 14; Quiz 1 (full Savvas quiz only)}
-\ixlrow{UAJ}{Graph square root functions}{Warm-up for Example 4A: graph a square-root function}
-\bottomrule
-\end{tabularx}
+\tnote{Feeds: ZRQ quiz item 4 and Target questions 12 and 6 (Examples 4A and 4B, the cubic box, Try It 4, Practice 2 and 3); YLX quiz item 1 and Target question 14 (Example 1, Try It 1, Practice 4; also the table box after Example 5, Form A item 9); 9KT quiz item 5 and Target questions 14 and 17 (Example 5, Try It 5, Practice 5, Practice 6); K2W (unstarred) quiz item 2, the bonus (Example 5A's graph, Practice 5c); LZD (unstarred) Target question 15 (Example 6, Try It 6, Practice 7). The three stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (V.5, V.2, V.1, V.4, B.4).}
 
-\vspace{4pt}
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
-
-\wspart{Exit question}{Undo a 4th power (DOK 3)}
-Higher Order Thinking What is the inverse operation of raising a number to the 4th power? How can you use the inverse operation of a number raised to the 4th power to find the inverse of the function $f(x)=x^4-1$? Is the inverse of $f$ a function? Explain.
-\lines[5]
-
-\textbf{Before the quiz, finish these sentences.}
-
-To find an inverse, I switch $x$ and $y$ and solve for $y$. The \blank[2.2cm] of $f$ becomes the \blank[2.2cm] of $f^{-1}$.
-
-The graph of the inverse is the \blank[2.6cm] of the graph of $f$ across the line \blank[1.6cm].
-
-To check that $f$ and $g$ are inverses, I use \blank[2.6cm]: both $f(g(x))$ and $g(f(x))$ must equal \blank[1.2cm].
+% Teacher appendix: the quiz and Topic 5 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 5-6 short form (a2\_5-6\_quiz\_fast) grades Savvas items 1 (5 points), 4 (10) and 5 (5), with item 2 as the optional 5-point bonus; item 3 is left off. Item 1, the inverse table with letters: $a=-1$, $b=1$, $c=3$, $d=-2$ (Example 1, Try It 1, Practice 4; feeds Target question 14). Item 4, the inverse of $f(x)=\frac12\sqrt[3]{x-3}+5$: $f^{-1}(x)=3+8(x-5)^3$, blanks 3, 8, 5 (Example 4B, the cubic box, Try It 4, Practice 3; feeds Target questions 12 and 6). Item 5, $g(x)=\frac12x-2$ ``is the inverse of'' $f(x)=2x+4$ (first choice; Example 5A, Try It 5, Practice 5a and 5b; feeds Target question 14 and 17's choice D). Bonus item 2, sketch $f(x)=\frac12x+3$ and its inverse $2x-6$, meeting at $(6,6)$ (Example 5A's student-drawn grid, Practice 5c). Left off: item 3, $f(x)=x^2-2x+1$ restricted: B, $f^{-1}(x)=\sqrt{x}+1$ for $x\geq1$ (the TE's Example 3, cut; no target needs it). IXL replacement on the quiz: ZRQ, YLX and 9KT.}
+\topictarget{5}{Question 6 (Savvas 6): $f(x)=64x^3-1$, the inverse relation is an inverse function (first box) (Example 4A and 4B, the cubic box, Example 1, Practice 1, IXL ZRQ). Question 12 (Savvas 12): $a(x)=2+\sqrt{2-8x}$: B, $\frac{2-(x-2)^2}{8}$ (domain $x\geq2$ is not in the choices) (Example 4A and its common-error callout, Try It 4, Practice 2). Question 14 (Savvas 14): table $x$: $-6$, 6, 10; $f$: $-6$, 3, 6; $f^{-1}(f(10))=10$ (Example 1, Try It 1, Example 5, Practice 4, IXL YLX). Question 15 (Savvas 15): pipe 9 ft long, 100 ft$^3$: diameter 3.76 ft (Example 6, Practice 7, IXL LZD). Question 17 (Savvas 17): $f(x)=1+\sqrt{x}$: B, C, D (Example 4A, Example 5, Example 1, Practice 6, IXL 9KT). Item 9 (Savvas 9, not a target): from tables of $f$ and $g$, the pair that proves $g$ is not the inverse of $f$: $f(10)$ and $g(4)$ ($f(10)=4$, but $g(4)=3$, not 10). Taught by the added box ``Is $g$ the inverse of $f$? Check a table'' after Example 5 (Ruling 18, Nov 19), with Example 5 (both compositions must give $x$) and Example 1 (switch a table's columns). Form B's twin fails in the other order ($g(10)=13$, but $f(13)=15$: $f(13)$ and $g(10)$), which is why the box fills both rows. Not a target; its numbers are protected.}
 
 \end{document}

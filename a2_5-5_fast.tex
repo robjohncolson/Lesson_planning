@@ -1,198 +1,489 @@
-% Algebra 2 Lesson 5-5 fast-track packet: Function Operations (enVision A2 2024 TE, Example 5 and Example 6 only)
-% Kept: Example 5 (quiz items 1, 4, 5) and Example 6 (the order of a composition; it carries the lesson's only DOK 3 items, 16 and 32).
-% Cut: Examples 1-4 (quiz items 2 and 3 are left off the short form). DOK 3 = Practice 16, the Exit question; Practice 32 is the extension.
+% Algebra 2 Lesson 5-5 packet: Function Operations
+% (enVision A2 2024 TE, a2_5-5_TE.tex, printed pages 261A-268B)
+% 2026-11-18 overnight rebuild (Topics 5-12): one packet, Examples taught backward from the target questions.
+% The Oct 31 packet (Examples 5 and 6 only, Practice 16 as the Exit question) is in
+% _backup_pre_topic5-12_rebuild\a2_5-5_fast.tex; its Oct 31 quiz graded items 1 and 5 (10 points each) with item 4
+% as the bonus. Tonight's quiz (a2_5-5_quiz_fast.tex) grades items 1, 3, 4 and 5 at 5 points each, no bonus
+% (orchestrator Ruling 14, RUN/decisions/orch_14_essential_questions.md: the packet must answer its essential question).
+% THE CHAIN (target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet):
+%   Target question 11 (Topic 5 Form A item 11, Precalculus): f(x) = sqrt(x), g(x) = 3 - x; domain of f o g;
+%      fill-in "x <= [ ]", key 3. (Form B twin: sqrt(x) and 1/(x - 5), protected.)
+%      <- Lesson Quiz item 5 (f(x) = 3x^2 + 2, g(x) = sqrt(x - 4): rule and domain of f o g; D, 3x - 10, x >= 4)
+%      <- Example 5A (rule, then the domain from the radicand), the Example 4 Concept box (the domain of f o g),
+%         and an ADDED box (radicand >= 0 with a negative coefficient: flip the inequality; not in the TE;
+%         orchestrator ruling for 5-5, because 5-3 may not come first).
+%   Target question 19 (Topic 5 Form A item 19, both): 10% sale then a $30 bicycle discount, f(x) = x - 30,
+%      g(x) = 0.90x; which function gives the final price: A f + g, B g o f, C g - f, D f o g; key D.
+%      (Form B twin: 20% increase then $50 off, f(x) = 1.20x, g(x) = x - 50; key C g o f; protected.)
+%      <- Lesson Quiz item 1 (g(f(x)) + g(x), f(x) = 3x^2 - 2x + 6, g(x) = 7x - 4; A, 21x^2 - 7x + 34): which
+%         function acts first, in symbols (partly) <- Example 5B and Example 4
+%      <- Example 6 (Use a Composite Function Model: 10% off and $5 off; this is Target 19 with $5 for $30).
+%   Form A item 21 (sphere volume V(r(t)), key A) is mapped to 5-5 but is not a target: protected numbers only.
+%   Lesson Quiz item 4 (h(x) = sqrt(x + 3), k(x) = 2x + 7, inside-out values; D, -1) feeds no target directly; it is
+%   Example 4A's method with square roots (kept for graded item 4 and because the Concept box follows Example 4).
+%   Target LQ3 (Lesson Quiz item 3, supplementary, added by Ruling 14, Precalculus: the domain of a quotient):
+%      Part A f(x) = -3x - 6, g(x) = x^2 - x - 6, rule for f/g: D, -3/(x - 3); Part B values NOT in the domain:
+%      B and E (3 and -2; the -2 cancels but stays out). No Form B twin.
+%      <- the TE Concept Summary box (the quotient rule and its domain sentence), Example 3 (Divide Functions),
+%         Try It 3 (part b adapted), Practice 6.
+% QUIZ FORM (Ruling 14; supersedes ruling K1): graded items 1, 3 (Parts A and B), 4 and 5 at 5 points each (20),
+%   no bonus; item 2 left off (Example 2 is cut).
+% KEPT: the TE Concept Summary "Function Operations" (Add/Subtract and Multiply/Divide columns, moved before
+%   Example 3; Ruling 14), Example 3 (and Try It 3), Example 4 (Parts A, B, Try It 4, then the Concept box: o notation,
+%   "g first", the domain of f o g), Example 5 (Parts A and B, Try It 5 and an added part c), Example 6 (and Try It 6).
+% CUT: Example 1 (add and subtract functions: no target; quiz item 1's "+ g(x)" is adding like terms; the sum and
+%   difference rules print in the Concept Summary), Example 2 (multiply: only quiz item 2, left off; the product rule
+%   prints in the Concept Summary).
+% ADDED (not in the TE): the "Domain from a square root" box; the two-question domain method printed in the Concept
+%   box (the TE's domain sentence restated); the domain lines in Example 5A; the blanks and the check line in
+%   Example 3; Try It 5 part c; the frames on every Try It; the Example 6 gloss and "say it" line; Practice 1-6
+%   (all new).
+% PRINTED TE ERROR: Example 6's right column prints "(f o g)(x) = g(f(x))" and the $30 sentence prints
+%   "(f o g)(x)" twice; both are g o f. Printed here as g o f (the column's own heading says g o f); the teacher
+%   note shows the TE's form. (K2, ruled.)
+% COLLISIONS (G6): TE Try It 3b COLLIDES and is adapted: the TE's f(x) = x - 3, g(x) = x^2 - x - 6 (1/(x + 2),
+%   x != 3 and x != -2) is quiz item 3's denominator and keyed values; printed as f(x) = x - 1, g(x) = x^2 + 3x - 4
+%   (1/(x + 4), x != 1 and x != -4); the TE original is in its note. Try It 3a is kept as printed (-3 is quiz 3B's
+%   wrong choice C: flagged). The Concept Summary's (3x + 5)/(x - 3), x != 3 shares x - 3 with quiz item 3: TE
+%   content, flagged. TE Try It 4a is adapted (Nov 19, Grok audit, Ruling 17): the TE's f(g(2)) = 11 is quiz item 4's
+%   composed value k(h(1)) = 11; printed as f(g(5)) = f(15) = 29. Try It 4b and TE Try Its 5 and 6 are kept as
+%   printed (no collision); Try It 6 shares only the number 20\%
+%   with Form B 19 (a 20\% increase, then $50 off): flagged in its note. TE Example 6 (10\% and $5) is Target 19's
+%   twin and stays as printed: flagged. No Practice item reuses a function, input, price or working value of any
+%   protected item. Practice 1 was renumbered Nov 19 (Grok audit, Ruling 17): k(h(8)) - h(k(4)) wrote 11, 4 and 7,
+%   quiz item 4's own values; it is now k(h(63)) - h(k(49)) = 31 - 14 = 17. Grok's proposed k(h(48)) - h(k(25)) was
+%   not used: h(k(25)) = 10 is Form A item 14's composed value f^{-1}(f(10)) = 10.
+% MC SLOTS: Target 19 = D (Form B 19 = C); quiz 1 = A, quiz 3A = D, quiz 3B = B and E, quiz 4 = D, quiz 5 = D.
+%   Practice 2 (quiz 1) is keyed B; Practice 3b (Target 11, fill-in) is keyed C; Practice 4 (quiz 5) is keyed A;
+%   Practice 5b (Target 19) is keyed B; Practice 6 (quiz 3, Target LQ3) Part A is keyed C, Part B A and D.
+%   Practice 1 (quiz 4) is a fill-in. No Practice choice repeats a quiz or target choice word for word under the same
+%   letter (the compositions use the letters s and c; Practice 6's 6 is quiz 3B's D but sits under B).
+% THE DOK 3 is Practice 32 (the music-store promotions, DOK 3 under Example 6) on its own sheet
+%   (a2_5-5_threereads_p32.pdf), with an added debate; see that file's header.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2; Robert's Dec 5 long-packet rule:
+% fade but keep the original 10 student pages, cut nothing else, checker run with --max-pages 10).
+% A scaffold used in an earlier Example is never repeated, and no Try It shows a scaffold. Anchor: Example 3 (quotient rule and domain), Example 4 (values, then the rule), Example 5A (substitute, two domain questions, check) and Example 6 (two orders).
+% The 'Say it:' fill-ins in Example 5B and Example 6 are relabeled 'In words:' (the closing 'Say it:' line
+% is the only one). Example 5B's check line (Part A's move) becomes a cue line with red work. Try It 3 is
+% unchanged (its blanks are the item's answers). Try It 4 loses 'g(5) = _', the f(square) hint and the
+% 2( _ ) - 1 frame; Try It 5 loses its 'Write f(g(x)) and g(f(x)) first' hint, the f( _ ) substitution
+% frames and c's 'Under the root' frame (answer lines kept); Try It 6 loses 'Let x = _', 'The function
+% applied first is _' and the (t o d)(x) = t(d(x)) = 1.06( _ ) frames (d, t and the final price kept).
+% Practice 1 loses its inside-out frames (one answer line); Practice 2-6 lose their substitution, factor
+% and check frames (MC choices and Practice 3a and 5a's rules kept).
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): only the pages that introduce a sentence end with it in quotes
+% (no label); the last page (page 10) ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. Profit is revenue minus cost, so one rule, r(x)-c(x), gives the profit for any number of pets.  (page 1, Explore)
+%   2. The domain of f/g leaves out every x that makes g(x)=0, even when the factor cancels.  (page 2, Example 3)
+%   3. In f o  g, I apply g first, then put g(x) in place of every x in f.  (page 5, Examples 4-5)
+%   4. For the domain of f o  g, x must go into g, and g(x) must be allowed in f.  (page 5, Example 5)
+%   5. The order of a composition matters: the inside function is applied first.  (page 7, Example 6)
+% Pre-fade backup: school/backups/5-5_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``Profit is revenue minus cost, so one rule, $r(x)-c(x)$, gives the profit for any number of pets.''
+``The domain of $\frac fg$ leaves out every $x$ that makes $g(x)=0$, even when the factor cancels.''
+``In $f\circ g$, I apply $g$ first, then put $g(x)$ in place of every $x$ in $f$.''
+``For the domain of $f\circ g$, $x$ must go into $g$, and $g(x)$ must be allowed in $f$.''
+``The order of a composition matters: the inside function is applied first.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 5-5}{Function Operations}
-\goals{I can write the rule and state the domain of a composite function, and use the order of a composition to answer a real-world question.}{I can explain how I composed two functions using the words composition, inside function, substitute, order and domain.}
 
-\quiztarget{(1) $g(f(x))+g(x)$: \emph{substitute} the whole rule for $f$ into $g$ (Example 5B, Try It 5), then add $g(x)$; the wrong \emph{order}, $f(g(x))$, is a choice. (2) Revenue and (3) a quotient $\frac fg$ and its \emph{domain} (full Savvas quiz only). (4, bonus) Work inside out with square roots: $k(3)$ first, then $h$ of that number (Example 5A, the Exit question). (5) The rule and \emph{domain} of $f\circ g$ when the inside function $g$ has the square root (Example 5A, checks 1 and 2).}
-\topictarget{5}{Question 11 asks for the domain of $f\circ g$ with $f(x)=\sqrt{x}$ (Example 5). Questions 19 and 21 ask which composition models a sale price or a sphere's volume (Example 6).}
-
-\vspace{2pt}
+% Essential question: verbatim from the TE (lesson overview). The goals use Example 4, 5 and 6 instances only.
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
 \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-\textbf{Composite function.} Apply the rule for $g$, then apply the rule for $f$ to the result:
-\[(f\circ g)(x)=f(g(x))\qquad\text{$g$ is the \textbf{inside function} (first); $f$ is the outside function (second).}\]
-The operation $\circ$ is called \textbf{composition of functions}. The \textbf{domain} of $f\circ g$ is every $x$ in the domain of $g$ (check 1) for which $g(x)$ is in the domain of $f$ (check 2).
+\textbf{Essential question:} How do you combine, multiply, divide, and compose functions, and how do you find the domain of the resulting function?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find the rule and the domain of a quotient of two functions and of a composite function, and choose the composition that matches the order of events in a situation.}{I can explain a quotient and a composition using the words \emph{quotient}, \emph{composition}, \emph{inside function}, \emph{outside function}, \emph{first \dots\ then}, \emph{order} and \emph{domain}.}
 
-\textbf{Order matters:} for $f(x)=3x+5$, $g(x)=x-3$: \ \mbox{$f\circ g=3(x-3)+5=3x-4$},\newline but \mbox{$g\circ f=(3x+5)-3=3x+2$}.}}
+% Step 1 warm-up: TE page 261B, Model & Discuss (Grooming USA), parts A-D verbatim. The TE's photo is replaced by a
+% simple sign.
+\wspart{Explore}{Model \& Discuss}
+\begin{minipage}[t]{0.70\textwidth}\vspace{0pt}
+In business, \emph{profit} is the difference between the money a business earns (revenue) and the money it spends (cost).
+\end{minipage}\hfill
+\begin{minipage}[t]{0.26\textwidth}\vspace{2pt}\centering
+\begin{tikzpicture}\node[draw,thick,rounded corners=3pt,fill=yellow!20,inner sep=5pt,align=center]{\textbf{GROOMING}\\\$25 per pet};\end{tikzpicture}
+\end{minipage}\par\vspace{4pt}
+\textbf{A.} Let $x$ represent the number of pets groomed in a month at Grooming USA. Define a revenue function for the business.\par\vspace{4pt}
+\hspace*{1.5em}$r(x)=\ans{4cm}{$25x$}$\par\vspace{8pt}
+\textbf{B.} Materials and labor for each pet groomed cost \$15. The business also has fixed costs of \$1,000 each month. Define a cost function for this business.\par\vspace{4pt}
+\hspace*{1.5em}$c(x)=\ans{4cm}{$15x+1000$}$\par\vspace{8pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\textbf{C.} Last month, Grooming USA groomed 95 pets. Did they earn a profit? What would the profit be if the business groomed 110 pets in a month?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.1in}
+\end{minipage}\par\vspace{2pt}
+\hspace*{1.5em}95 pets: \ans{3.8cm}{no, a \$50 loss} \qquad 110 pets: \ans{3.2cm}{a \$100 profit}\par\vspace{8pt}
+\textbf{D.} \textit{Generalize} Explain how you found the profit for Grooming USA. If you needed to find the profit for several different numbers of pets, how could you make your method simpler?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: revenue has only a variable part, cost has a fixed part and a variable part; 95 pets loses money and 110 earns money; both numbers come from subtracting one function from the other. Wonder: how many pets to break even? Can the two functions become one? Do we always subtract?
+\textbf{TE answers.} A: $r(x)=25x$. B: $c(x)=15x+1000$. C: no; 95 pets is a loss of \$50; 110 pets is a profit of \$100. D: to find the profit from 95 pets I calculated $r(95)-c(95)$, and for 110 pets $r(110)-c(110)$; for several values it is simpler to find one profit rule and apply it than to apply two functions and subtract their values. Habits of Mind (TE): break even at 100 pets.
+\textbf{TE questions.} Before: What do revenue and cost mean? (Revenue is income, cost is an expense.) How is profit related to revenue and cost? (Revenue minus cost.) During: fixed versus variable cost? (A fixed cost does not change; a variable cost changes with the number of items.) Do both functions have a fixed and a variable term? (No: only the cost function has a fixed term.) Early finishers: last month's profit was \$300; what is the profit if they double the pets groomed, and how many pets double last month's profit? (\$1,600; 160 pets. Profit does not double when the pets double.) After: How many functions? (Two.) How can they be combined into a profit function? (Subtract cost from revenue.)
+\textbf{Bridge.} Part D is the lesson: one rule that does the work of two. Later in the lesson one function is fed into another (composition). The TE's digital variant of A is not printed.}
+
+\pagequote{Profit is revenue minus cost, so one rule, $r(x)-c(x)$, gives the profit for any number of pets.}
+\studentbreak
+
+% TE Concept Summary "Function Operations" (TE lines 491-500; in the Student Edition it follows Example 6), moved
+% forward and printed in full with no blanks (Ruling 14; pilot rule 18). Add/Subtract and Multiply/Divide columns
+% only: the Compose column's NUMBERS are the "Order matters" blanks after Example 4 (plan K6).
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Concept Summary: Function Operations}\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.4}\setlength{\tabcolsep}{5pt}%
+\begin{tabular}{@{}p{2.1cm}|p{7.6cm}|p{7.6cm}@{}}
+ & \textbf{Add or Subtract Functions} & \textbf{Multiply or Divide Functions} \\ \hline
+{\footnotesize\bfseries ALGEBRA} & $(f+g)(x)=f(x)+g(x)$\newline $(f-g)(x)=f(x)-g(x)$ & $(f\cdot g)(x)=f(x)\cdot g(x)$\newline $\left(\dfrac fg\right)(x)=\dfrac{f(x)}{g(x)}$ \\ \hline
+{\footnotesize\bfseries WORDS} & The domain of the sum or difference of $f$ and $g$ is the intersection of the domain of $f$ and the domain of $g$. & The domain is the set of all real numbers for which $f$ and $g$ and the new function are defined. \\ \hline
+{\footnotesize\bfseries NUMBERS} & Let $f(x)=3x+5$ and $g(x)=x-3$.\newline $f+g=(3x+5)+(x-3)=4x+2$\newline $f-g=(3x+5)-(x-3)=2x+8$ & Let $f(x)=3x+5$ and $g(x)=x-3$.\newline $f\cdot g=(3x+5)(x-3)=3x^2-4x-15$\newline $\dfrac fg=\dfrac{3x+5}{x-3}$ \ for $x\neq3$ \\
+\end{tabular}}}}\par
+
+\tnote{TE Concept Summary (Function Operations, TE lines 491-500; in the Student Edition it follows Example 6), moved forward and printed in full with no blanks (orchestrator Ruling 14; pilot rule 18: each blank would be answered by the box itself, so students produce the ideas in Example 3, Try It 3 and Practice 6). Only the Add/Subtract and Multiply/Divide columns print here: the Compose column's NUMBERS ($f\circ g=3x-4$, $g\circ f=3x+2$) are the blanks of the ``Order matters'' line after Example 4, and its WORDS sentence is in the Composite Function box there. Tie it to the warm-up: profit $=r(x)-c(x)$ is a difference of two functions (the TE's After question). The TE addendum's heading reads ``Function Operationss''; the Student Edition box reads ``Function Operations''. TE Common Error (Exercise 10): some students think a zero of any function is left out of the domain of a combination; only the zeros of a denominator are (and Example 3 shows that a zero whose factor cancels is still left out). \textbf{Suspected TE error:} the callout ends ``The domain is only restricted for values where an asymptote occurs'' and suggests graphing to look for asymptotes. That fails when a factor cancels: in quiz item 3, $\frac{-3}{x-3}$ has no asymptote at $x=-2$, yet $g(-2)=4+2-6=0$, so $-2$ is out of the domain (a hole; keyed choice E). Do not teach the asymptote test. \textbf{Overlap flag (G6):} the NUMBERS quotient $\frac{3x+5}{x-3}$, $x\neq3$, shares the factor $x-3$ and the value 3 with quiz item 3 ($\frac{-3}{x-3}$; 3 and $-2$ excluded); a different quotient with a different answer, TE content, printed as is (pilot rule 2).}
+
+\wspart{Example 3}{Divide Functions}
+How do you define the quotient $\dfrac fg$ of the functions $f(x)=x-7$ and $g(x)=2x^2-13x-7$?\par\vspace{4pt}
+To define the quotient of two functions, take the quotient of their rules: \ $\left(\dfrac fg\right)(x)=\dfrac{f(x)}{g(x)}$\par\vspace{10pt}
+$\left(\dfrac fg\right)(x)=\dfrac{\nans{1.6cm}{$x-7$}}{\ans{2.8cm}{$2x^2-13x-7$}}=\dfrac{\nans{1.6cm}{$x-7$}}{(\ans{1.6cm}{$2x+1$})(\ans{1.6cm}{$x-7$})}=\dfrac{\nans{1cm}{$1$}}{\ans{1.6cm}{$2x+1$}}$\par\vspace{10pt}
+The domain of $\dfrac fg$ is the set of all values for which $f$, $g$, and $\dfrac fg$ are defined, so $g$ cannot be 0.\par\vspace{6pt}
+The domain is all real numbers $x$ such that \ $x\neq\ans{1.2cm}{$7$}$ \ and \ $x\neq\dfrac{\nans{1cm}{$-1$}}{\ans{1cm}{$2$}}$.\par\vspace{10pt}
+{\raggedright\textbf{Check:} \ Which of your two values comes from the factor that canceled? \ $x=\ans{1cm}{$7$}$. \ Then $g$ at that value is \ans{1cm}{$0$}. \ Is that value in the domain of $\dfrac fg$? \ \ans{1.4cm}{no}\par}\vspace{8pt}
+\noindent\workbox{\textwidth}{2.6in}
+
+\tnote{TE answer: $\frac1{2x+1}$; all real numbers $x$ such that $x\neq7$ and $x\neq-\frac12$. The TE's sentences ``The quotient of $\frac fg$ is $\frac1{2x+1}$'' and ``This is the set of all real numbers $x$ such that $x\neq7$ and $x\neq-\frac12$'' state the blanks' answers, so they print here only (pilot rule 18). The blanks and the ``Check'' line are added (the check makes the canceled zero visible: at $x=7$ the simplified rule gives $\frac1{15}$ but $g(7)=0$; this is quiz item 3B's trap). TE COMMON ERROR: students may think the domain is all real numbers because $f$ and $g$ are defined for all real numbers; $g$ is now in the denominator. The callout prints ``$x\neq-\frac12$ or $x\neq7$''; read ``and'' (with ``or'' every real number qualifies), as the Example's own sentence says. TE questions: How are the domains of $g$ and $\frac fg$ different? ($g$ can take values that make it 0; those values cannot be in the domain of $\frac fg$.) Explain how you would find the domain of $\frac gf$. (Find the values that make $f(x)=0$ and remove them.) Habits of Mind: how are the domains of $f+g$, $f-g$, $f\cdot g$, $\frac fg$ related to the domains of $f$ and $g$? (The intersection of the two domains; for $\frac fg$, also remove the zeros of $g$.) No protected item uses $x-7$ and $2x^2-13x-7$. This Example teaches Target LQ3 (Lesson Quiz item 3).}
+
+\pagequote{The domain of $\frac fg$ leaves out every $x$ that makes $g(x)=0$, even when the factor cancels.}
+\studentbreak
+\wspart{Try It 3}{Rule and domain of a quotient}
+Identify the rule and domain for $\dfrac fg$ for each pair of functions.\par\vspace{8pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{a.} $f(x)=x^2-3x-18$, \ $g(x)=x+3$\par\vspace{12pt}
+\raggedright $\dfrac fg=\ans{3cm}{$x-6$}$\par\vspace{12pt}
+Values not in the domain: \ans{3.4cm}{$-3$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.9in}
+\end{minipage}\par\vfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{b.} $f(x)=x-1$, \ $g(x)=x^2+3x-4$\par\vspace{12pt}
+\raggedright $\dfrac fg=\dfrac{\nans{1.2cm}{$1$}}{\ans{2.4cm}{$x+4$}}$\par\vspace{12pt}
+Values not in the domain: \ans{3.4cm}{$1$ and $-4$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.9in}
+\end{minipage}\par\vfill
+
+\tnote{TE answers: a. $\frac fg=x-6$; the domain is all real numbers $x$ such that $x\neq-3$. b. (TE) $\frac fg=\frac1{x+2}$; $x\neq3$ and $x\neq-2$. \textbf{Part b is adapted (G6):} the TE's $f(x)=x-3$, $g(x)=x^2-x-6$ uses quiz item 3's denominator $x^2-x-6$ and gives exactly quiz item 3B's keyed values (3 and $-2$). Printed here: $f(x)=x-1$, $g(x)=x^2+3x-4=(x-1)(x+4)$, so $\frac fg=\frac1{x+4}$, domain all real numbers $x$ with $x\neq1$ and $x\neq-4$ (sympy: excluded $\{-4,1\}$); same skill (a factor cancels and its zero stays out). \textbf{Overlap flag (part a, kept as printed):} $-3$ is quiz item 3B's wrong choice C and $x-6$ is a factor in quiz item 3A's wrong choice B; a different quotient with a different answer (pilot rule 2). The frames are added; ``Values not in the domain'' is one long blank in each part, so the frame does not tell how many values are excluded (pilot rule 6).}
+
+\studentbreak
+
+\wspart{Example 4}{Compose Functions}
+Let $f(x)=x^2$ and let $g(x)=x+1$. Investigate what happens when you apply the rule for $g$ and then the rule for $f$ to a number or variable.\par\vspace{4pt}
+\textbf{A.} Find the values of $f(g(0))$, $f(g(3))$ and $f(g(-2))$. For each value of $x$, first apply the rule for $g$. Then apply the rule for $f$ to the result.\par\vspace{6pt}
+{\renewcommand{\arraystretch}{1.9}\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|c|l|l|}
+\hline
+$x$ & $g(x)$ & $f(g(x))$ \\ \hline
+$0$ & $g(0)=0+1=\ans{1cm}{$1$}$ & $f(g(0))=(\ans{1cm}{$1$})^2=\ans{1cm}{$1$}$ \\ \hline
+$3$ & $g(3)=3+1=\ans{1cm}{$4$}$ & $f(g(3))=(\ans{1cm}{$4$})^2=\ans{1cm}{$16$}$ \\ \hline
+$-2$ & $g(-2)=-2+1=\ans{1cm}{$-1$}$ & $f(g(-2))=(\ans{1cm}{$-1$})^2=\ans{1cm}{$1$}$ \\ \hline
+\end{tabular}}\par\vspace{10pt}
+\textbf{B.} Find the rule for $f(g(x))$.\par\vspace{6pt}
+$g(x)=x+1$ \qquad $f(g(x))=f(\ans{1.6cm}{$x+1$})=\ans{2cm}{$(x+1)^2$}=\ans{3.2cm}{$x^2+2x+1$}$\par\vspace{8pt}
+{\footnotesize\itshape When you apply the rule for one function to the rule of another function, you create a new function.}
+
+\tnote{TE answers: A. 1; 16; 1. B. $f(g(x))=x^2+2x+1$. TE callout (Look for Relationships): when finding the rule for $f(g(x))$, work from the inside parentheses to the outside ones; $g(x)$ takes the place of the variable $x$ in $f(x)$. TE questions: What is the difference between $f(x)\cdot g(x)$ and $f(g(x))$? (The first is a product of two expressions; the second uses $g(x)$ as the variable of $f$.) The table cells and the $f(\cdot)$ frame in B are added scaffolds. This Example is the method of quiz item 4 (a value found inside out) and the step before Example 5.}
+
+\wspart{Try It 4}{Find the value and the rule}
+Let $f(x)=2x-1$ and $g(x)=3x$. Find the value or identify the rule for each.\par\vspace{4pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $f(g(5))$\par\vspace{8pt}
+\workbox{\linewidth}{1.3in}\par\vspace{6pt}
+$f(g(5))=\ans{1.6cm}{$29$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $f(g(x))$\par\vspace{8pt}
+\workbox{\linewidth}{1.3in}\par\vspace{6pt}
+$f(g(x))=\ans{2cm}{$6x-1$}$
+\end{minipage}
+
+\tnote{TE answers: a. $f(g(2))=11$; adapted here to $f(g(5))$: $g(5)=15$, $f(15)=29$ (the TE's 11 is quiz item 4's composed value $k(h(1))=11$; Ruling 17). b. $f(g(x))=6x-1$. TE Common Error (4b): students may write $2(3x-1)$ rather than $2(3x)-1$; encourage $f(\square)=2(\square)-1$, so the expression after the $f$ goes in parentheses in place of the variable. The $f(\square)$ frame is the TE's; the blanks are added. Part b is kept as printed: no protected item uses $2x-1$ and $3x$.}
+
+\vspace{6pt}
+% TE Concept box, "Composite Function", printed. The TE's last sentence ("the domain of the composition is the
+% intersection of the domains of g and f o g, but not f") is replaced by the two-question method below.
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Composite function.} A \textbf{composite function} is the result of applying the rule for one function, $f$, to the rule of another function, $g$. The new rule is denoted $f\circ g$:
+\[(f\circ g)(x)=f(g(x))\qquad\text{$g$ is applied first (the \textbf{inside function}), then $f$ (the \textbf{outside function}).}\]
+The operation $\circ$ is called \textbf{composition of functions}. The \textbf{domain} of $f\circ g$ is the set of all real numbers $x$ in the domain of $g$ such that $g(x)$ is in the domain of $f$.\\[2pt]
+\textbf{To find the domain, ask two questions:} \ (1) Which $x$ can go into $g$? \ (2) For those $x$, is $g(x)$ allowed in $f$?\\[4pt]
+\textbf{Order matters.} \ Let $f(x)=3x+5$ and $g(x)=x-3$.\hfill
+\begin{tabular}[t]{@{}l@{}}$f\circ g=f(g(x))=\ans{2.6cm}{$3(x-3)+5$}=\ans{2cm}{$3x-4$}$\\[6pt]
+$g\circ f=g(f(x))=\ans{2.6cm}{$(3x+5)-3$}=\ans{2cm}{$3x+2$}$\end{tabular}}}\par
+
+\tnote{TE Concept box (Composite Function), with the TE's last sentence omitted because it reads oddly (``the domain of the composition is the intersection of the domains of $g$ and $f\circ g$, but not $f$''); the two-question method restates the TE's domain sentence, and ``$g$ is applied first (the inside function), then $f$ (the outside function)'' restates the TE's Purposeful Question answer (both added wording). The ``Order matters'' numbers are the TE Concept Summary's: $f\circ g=3(x-3)+5=3x-4$ and $g\circ f=(3x+5)-3=3x+2$ (blanks added). TE questions: What does $\circ$ mean? (Apply the rule for $g$, then the rule for $f$.) What procedure finds the rule for $f\circ g$? (Substitute the expression $g(x)$ for the variable in $f(x)$, then apply the operations.) How is $g(f(x))$ different from $f(g(x))$? (The order of using the functions: the inside expression first.) Target question 19 (Topic 5 Form A item 19) asks which composition matches ``sale first, then a discount''; this box and Example 6 are where students learn that $f\circ g$ means $g$ first.}
+
+\vspace{4pt}
+% Added (not in the TE): Target question 11 (Topic 5 Form A item 11) needs "radicand >= 0" and the flip when dividing
+% by a negative; Example 5A's radicand never flips.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Domain from a square root.} \ What is under a square root must be $\geq 0$. Solve that inequality. If you divide by a negative number, \textbf{flip} the inequality sign.\par\vspace{6pt}
+For $\sqrt{6-3x}$: \ $6-3x\geq0$ \quad so \quad $-3x\geq\ans{1.2cm}{$-6$}$ \quad so \quad $x\ \ans{0.9cm}{$\leq$}\ \ans{0.9cm}{$2$}$.\par\vspace{6pt}
+\raggedright Check $x=10$: \ $6-3(10)=\ans{1cm}{$-24$}$. Is $x=10$ allowed under the root? \ \ans{1.2cm}{no}.}}\par
+
+\tnote{Added, not in the TE. Orchestrator ruling for 5-5: Target question 11 ($f(x)=\sqrt{x}$, $g(x)=3-x$; domain of $f\circ g$, $x\leq3$) needs ``radicand $\geq0$'' and the flip when dividing by a negative number, and Lesson 5-3 may not be taught first. Example 5A's radicand ($2x+2$) never flips, so the move is shown here once, with $6-3x$ (deliberately not Target 11's $3-x$ nor quiz item 5's $x-4$). The statement is true for every item of the lesson; it says nothing about which function holds the root (quiz item 5's root is in $g$, Example 5A's in $f$): the two-question method in the Concept box decides that. Check: $6-3x\geq0\Rightarrow x\leq2$.}
 
 \wspart{Example 5}{Write a Rule for a Composite Function}
-What is the rule for the composition $(f\circ g)(x)$? \emph{Substitute} the rule for $g$ wherever $x$ appears in $f$.
+What is the rule for the composition $(f\circ g)(x)$?\par\vspace{4pt}
+\textbf{A.} $f(x)=\sqrt{x+7}$ \ and \ $g(x)=2x-5$\par\vspace{6pt}
+$(f\circ g)(x)=f(g(x))=f(\ans{1.8cm}{$2x-5$})=\sqrt{(\ans{1.8cm}{$2x-5$})+7}=\sqrt{\ans{1.8cm}{$2x+2$}}$\par\vspace{10pt}
+Domain, question (1): which $x$ can go into $g$? \ \ans{3.2cm}{all real numbers}\par\vspace{8pt}
+Domain, question (2): under the root, \ans{1.8cm}{$2x+2$} $\geq0$, \ so $x\geq\ans{1.2cm}{$-1$}$\par\vspace{8pt}
+The domain of $f\circ g$ is $x\geq\ans{1.2cm}{$-1$}$.\par\vspace{12pt}
+\textbf{Check with $x=1$:} \ $g(1)=\ans{1cm}{$-3$}$, \ so $f(g(1))=f(\ans{1cm}{$-3$})=\sqrt{\ans{1cm}{$4$}}=\ans{1cm}{$2$}$\par\vspace{4pt}
+Your rule at $x=1$: \ $\sqrt{\ans{1.8cm}{$2(1)+2$}}=\ans{1cm}{$2$}$.
 
-\begin{minipage}[t]{0.47\textwidth}
-\textbf{A.} $f(x)=\sqrt{x+7}$ \ and \ $g(x)=2x-5$
-\begin{align*}
-(f\circ g)(x)&=f(g(x))\\
-&=f(2x-5)\\
-&=\sqrt{(2x-5)+7}\\
-&=\sqrt{2x+2}
-\end{align*}
-\textbf{Domain.} $g$ takes all real numbers; under the root, $2x+2\geq0$, so the domain of $f\circ g$ is $x\geq-1$.
+\tnote{TE answer: A. $\sqrt{2x+2}$; the domain is $x\geq-1$, ``the intersection of the domains of $g$ and $f\circ g$, which are all real numbers and $x\geq-1$.'' TE callout (Make Sense and Persevere): the rule for $g$ is substituted into the rule for $f$; how would you find $g\circ f$? The two domain lines and the inequality $2x+2\geq0$ are added (the TE states the domain only); they model the Concept box's two questions and are the move behind Target question 11 and quiz item 5. The ``Check with $x=1$'' line is added: $g(1)=-3$, $f(-3)=\sqrt4=2$, and $\sqrt{2(1)+2}=2$.}
 
-\textbf{Check} $x=1$: $g(1)=-3$, $f(-3)=\sqrt{4}=2$; and $\sqrt{2(1)+2}=2$. \checkmark
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}
-\textbf{B.} $f(x)=x^2+x+2$ \ and \ $g(x)=4-x$
-\begin{align*}
-(f\circ g)(x)&=f(g(x))\\
-&=f(4-x)\\
-&=(4-x)^2+(4-x)+2\\
-&=16-8x+x^2+4-x+2\\
-&=x^2-9x+22
-\end{align*}
-\textbf{Domain.} All real numbers.
+\vspace{6pt}
+\textbf{B.} $f(x)=x^2+x+2$ \ and \ $g(x)=4-x$\par\vspace{6pt}
+$(f\circ g)(x)=f(g(x))=f(\ans{1.6cm}{$4-x$})$\par\vspace{8pt}
+$=(\ans{1.6cm}{$4-x$})^2+(\ans{1.6cm}{$4-x$})+2$\par\vspace{8pt}
+$=\ans{3.4cm}{$16-8x+x^2$}+\ans{1.8cm}{$4-x$}+2$\par\vspace{8pt}
+$=\ans{3.4cm}{$x^2-9x+22$}$\par\vspace{8pt}
+Domain: \ans{3.2cm}{all real numbers}\par\vspace{12pt}
+\textbf{Check with $x=0$} (\emph{as in Part A}).\par\vspace{18pt}
+\teacheronly{\vspace{-16pt}\textcolor{red!70!black}{$g(0)=4$, $f(4)=22$; the rule gives $0-0+22=22$}\par\vspace{6pt}}
+\textbf{In words:} \ To write the rule for $f\circ g$, I put the \ans{1.8cm}{inside} function in place of every \ans{0.6cm}{$x$} in the \ans{1.8cm}{outside} function.\par\vspace{10pt}\noindent\workbox{\textwidth}{0.75in}
 
-\textbf{Watch:} \emph{every} $x$ in $f$ is replaced, including the lone $x$: it becomes $(4-x)$.
+\tnote{TE answer: B. $x^2-9x+22$; the domain is all real numbers (an outside polynomial puts no limit on $g(x)$, and $g$ takes all reals). The ``Say it'' sentence states the method (put the inside function in place of every $x$ in the outside function) and is added; it is true for every item (quiz item 1 replaces the $x$ in $g$, Practice 2 the same way). The blanks repeat the inside rule with \textbackslash ans on purpose (no carried-forward value is printed). The ``Check with $x=0$'' line ($g(0)=4$, $f(4)=16+4+2=22$, and the rule gives 22) and the ``Say it'' line are added. Overlap flag: $g(x)=4-x$ has a negative $x$ like Target question 11's $3-x$, but the outside function here is a polynomial, so there is no domain question; quiz item 1's $3x^2$ and Target 11's numbers are not used.}
 
-\textbf{Domain checks:} in A, check 2 sets the limit; when $g$ has the square root, check 1 does.
-\end{minipage}
+\tnote{\textbf{Try It 4 and Example 5B, steps to walk aloud (removed from the student copy: Try It 4's `$g(5)=\underline{\ \ }$', `Write $f$ as $f(\square)=2(\square)-1$' and the $2(\underline{\ \ })-1$ frame; Example 5B's check row).} Try It 4: a. $g(5)=15$, $f(15)=29$ (Example 4A). b. Put $3x$ in for $x$ in $f$: $2(3x)-1=6x-1$ (Example 4B). Example 5B: $g(0)=4$, $f(4)=16+4+2=22$; the rule $x^2-9x+22$ gives 22 at 0.}
 
-\vspace{4pt}
-\textbf{Say it:} To find $(f\circ g)(x)$ in Part A, I \blank[2.4cm] the inside function \blank[2cm] for $x$ in $f$. The domain is $x\geq-1$ because \dots\lines[1]
-
-\newpage
-
+\pagequote{In $f\circ g$, I apply $g$ first, then put $g(x)$ in place of every $x$ in $f$.}
+\pagequote{For the domain of $f\circ g$, $x$ must go into $g$, and $g(x)$ must be allowed in $f$.}
+\studentbreak
 \wspart{Try It 5}{Write the rules for two compositions}
-Identify the rules for $f\circ g$ and $g\circ f$.
-
-Hint: Write $f(g(x))$ and $g(f(x))$ first, then substitute and simplify.
-
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{a.} $f(x)=x^3$, \ $g(x)=x+1$
-
-\vspace{4pt}
-$(f\circ g)(x)=f(g(x))=$\lines[6]
-
-\vspace{6pt}
-$(g\circ f)(x)=g(f(x))=$\lines[5]
+Identify the rules for $f\circ g$ and $g\circ f$.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $f(x)=x^3$, \ $g(x)=x+1$\par\vspace{8pt}
+\workbox{\linewidth}{4.2in}\par\vspace{6pt}
+$f\circ g=\ans{4cm}{$x^3+3x^2+3x+1$}$\par\vspace{6pt}
+$g\circ f=\ans{4cm}{$x^3+1$}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{b.} $f(x)=3\sqrt{2x}$, \ $g(x)=4x+11$
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $f(x)=3\sqrt{2x}$, \ $g(x)=4x+11$\par\vspace{8pt}
+\workbox{\linewidth}{4.2in}\par\vspace{6pt}
+$f\circ g=\ans{4cm}{$3\sqrt{8x+22}$}$\par\vspace{6pt}
+$g\circ f=\ans{4cm}{$12\sqrt{2x}+11$}$
+\end{minipage}\par\vspace{8pt}
+\textbf{c.} State the domain of $f\circ g$ from part b.\par\vspace{6pt}
+Domain: \ans{3cm}{$x\geq-\frac{11}{4}$} \qquad\workbox{0.4\textwidth}{2.8in}
 
-\vspace{4pt}
-$(f\circ g)(x)=f(g(x))=$\lines[6]
+\tnote{TE answers: a. $(f\circ g)(x)=x^3+3x^2+3x+1$ and $(g\circ f)(x)=x^3+1$. b. $(f\circ g)(x)=3\sqrt{8x+22}$ and $(g\circ f)(x)=12\sqrt{2x}+11$. TE Elicit Evidence (part a): how can you tell when $f\circ g$ will be negative? ($f(x)=x^3$, so it is negative when $g(x)=x+1$ is negative, that is when $x<-1$.) Part c is \textbf{added} (not in the TE): one more domain rehearsal for Target question 11 and quiz item 5; answer $8x+22\geq0$, $x\geq-\frac{11}{4}$ (sympy: Interval($-11/4$, oo)); $g(f(x))$'s domain is $x\geq0$. The hint line and the frames are added scaffolds. Kept as printed: no protected item uses $x^3$ and $x+1$, or $3\sqrt{2x}$ and $4x+11$.}
 
-\vspace{6pt}
-$(g\circ f)(x)=g(f(x))=$\lines[5]
-\end{minipage}
+\tnote{\textbf{Try It 5, steps to walk aloud (removed from the student copy: the hint `Write $f(g(x))$ and $g(f(x))$ first, then substitute and simplify', the $f(\underline{\ \ })$ / $g(\underline{\ \ })$ frames and c's `Under the root: \underline{\ \ } $\geq0$').} 1. Write $f(g(x))$ and $g(f(x))$ first. 2. Substitute the whole inside rule (Example 5): a. $(x+1)^3=x^3+3x^2+3x+1$; $x^3+1$. b. $3\sqrt{2(4x+11)}=3\sqrt{8x+22}$; $4(3\sqrt{2x})+11=12\sqrt{2x}+11$. c. All $x$ go into $g$; under the root $8x+22\geq0$, so $x\geq-\frac{11}{4}$ (the two domain questions).}
 
-\vspace{8pt}
-\textbf{Say it:} In part a, $f\circ g$ and $g\circ f$ are \blank[2.2cm] (the same / different), so the \blank[2cm] of a composition \blank[2.2cm] (matters / does not matter), because \dots\lines[3]
-
-\newpage
+\studentbreak
 
 \wspart{Example 6}{Use a Composite Function Model}
-A clothing store posts two discounts on social media. Followers may use both; they tell the cashier in which order to apply them. In which order should they ask for the discounts to save the most money?
-
-\noindent\fbox{\parbox{7.6cm}{\centering\scriptsize EXCLUSIVELY FOR OUR SOCIAL MEDIA FOLLOWERS!\\ \normalsize\textbf{\$5 OFF} NEXT PURCHASE}}\hfill
-\fbox{\parbox{7.6cm}{\centering\scriptsize EXCLUSIVELY FOR OUR SOCIAL MEDIA FOLLOWERS!\\ \normalsize\textbf{10\% OFF} NEXT PURCHASE}}\par
-
-Let $x$ be the price of the purchase. Model each discount with a function:\\
-\hspace*{1.5em}$f(x)=x-5$ \ (\$5 off) \qquad $g(x)=x-0.1x=0.9x$ \ (price minus 10\% of the price)
-
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{10\% off, then \$5 off:} the rule for $f\circ g$ ($g$ first).
-\begin{align*}
-(f\circ g)(x)&=f(g(x))\\
-&=f(0.9x)\\
-&=0.9x-5
-\end{align*}
+A clothing store posts discounts on social media. Followers are allowed to use multiple discounts. They simply need to tell the cashier in which order they want the discounts. On their next trip to the store, in which order should they ask for the discounts to save the most money?\par\vspace{2pt}
+{\footnotesize\itshape discount (\emph{descuento}) = money taken off a price; cashier (\emph{cajero, cajera}) = the person who rings up your purchase; order = which one comes first.}\par\vspace{6pt}
+\noindent\fbox{\parbox{7.8cm}{\centering\scriptsize EXCLUSIVELY FOR OUR SOCIAL MEDIA FOLLOWERS!\\ \normalsize\textbf{\$5 OFF} NEXT PURCHASE}}\hfill
+\fbox{\parbox{7.8cm}{\centering\scriptsize EXCLUSIVELY FOR OUR SOCIAL MEDIA FOLLOWERS!\\ \normalsize\textbf{10\% OFF} NEXT PURCHASE}}\par\vspace{6pt}
+Write functions to model the discounts, letting $x$ represent the price of the purchase.\par\vspace{4pt}
+$f(x)=x-5$ \quad (\$5 off) \qquad\qquad $g(x)=x-0.1x=\ans{1.6cm}{$0.9x$}$ \quad (price minus 10\% of the price)\par\vspace{8pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{10\% off, then \$5 off:} identify the rule for $f\circ g$.\par\vspace{4pt}
+$(f\circ g)(x)=f(g(x))$\par\vspace{6pt}
+$=f(\ans{1.4cm}{$0.9x$})$\par\vspace{6pt}
+$=\ans{2cm}{$0.9x-5$}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{\$5 off, then 10\% off:} the rule for $g\circ f$ ($f$ first).
-\begin{align*}
-(g\circ f)(x)&=g(f(x))\\
-&=g(x-5)\\
-&=0.9(x-5)=0.9x-4.5
-\end{align*}
-\end{minipage}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{\$5 off, then 10\% off:} identify the rule for $g\circ f$.\par\vspace{4pt}
+$(g\circ f)(x)=g(f(x))$\par\vspace{6pt}
+$=g(\ans{1.4cm}{$x-5$})=\ans{1cm}{$0.9$}(\ans{1.4cm}{$x-5$})$\par\vspace{6pt}
+$=\ans{2.2cm}{$0.9x-4.5$}$
+\end{minipage}\par\vspace{10pt}
+Suppose a shirt costs \$30.00 before the discounts.\par\vspace{4pt}
+Applying the discounts as $(f\circ g)(x)$ means the new cost is \ \ans{2.4cm}{$(0.9)(30)-5$}$=\ans{1.2cm}{$22$}$, or \ans{1.8cm}{\$22.00}.\par\vspace{6pt}
+Applying the discounts as $(g\circ f)(x)$ means the new cost is \ \ans{2.8cm}{$(0.9)(30)-4.5$}$=\ans{1.2cm}{$22.5$}$, or \ans{1.8cm}{\$22.50}.\par\vspace{8pt}
+Which order gives the better deal? \ans{6.2cm}{10\% off first, then \$5 off}\par\vspace{8pt}
+\textbf{In words:} \ ``10\% off first, then \$5 off'' is the composition $f\circ g$, because \ans{0.8cm}{$g$} is the \ans{3cm}{inside function} and is applied \ans{1.6cm}{first}.
 
-\textbf{Test a price.} A shirt costs \$30.00 before the discounts.\\
-$(f\circ g)(30)=0.9(30)-5=22$, or \$22.00. \qquad $(g\circ f)(30)=0.9(30)-4.5=22.5$, or \$22.50.
-
-\textbf{Answer:} ask for \textbf{10\% off first, then \$5 off}. The 10\% is taken off the larger price, so it saves more.
-
-\textbf{Say it:} The order ``10\% first, then \$5'' is the composition \blank[1.6cm], because $g$ is the \blank[2.4cm]. It is the better deal because \dots\lines[1]
+\tnote{TE answer: 10\% off, then \$5 off (the first method is the better deal): $(f\circ g)(x)=0.9x-5$, $(g\circ f)(x)=0.9(x-5)=0.9x-4.5$; \$22.00 versus \$22.50 for a \$30 shirt. \textbf{Printed TE error (PDF page 70, checked on the page image):} the right column prints ``$(f\circ g)(x)=g(f(x))$'' and the \$30 sentence prints ``Applying the discounts as $(f\circ g)(x)$'' twice. Both should be $g\circ f$: the column's own heading says ``Identify the rule for $g\circ f$'' and $0.9(30)-4.5=22.5$ is $g(f(30))$ (while $f(g(30))=27-5=22$). Printed here as $g\circ f$; if you project the TE page, point it out (it is Target question 19's exact trap). TE callouts: left result ``This is the better deal''; Study Tip: a model can help you decide which sequence of functions gives the better deal. TE question: Why does order matter for discounts? (A percent coupon depends on the base price; take it off the larger price, that is, before a dollars-off coupon.) ELL: order and sequence mean the same thing. \textbf{Overlap flag (G6):} this TE Example is Target question 19's twin (Topic 5 Form A item 19: 10\% off, then \$30 off, $f(x)=x-30$, $g(x)=0.90x$); it stays as printed. The gloss line and the ``Say it'' line are added ($f\circ g$ prints in it because the column heading above names it; students supply the reason). Habits of Mind (TE): $f(x)=\frac13(x-2)$, $g(x)=3x+2$ give $f\circ g=g\circ f=x$; one example does not prove composition is commutative.}
 
 \wspart{Try It 6}{Model a discount and a sales tax}
-As a member of the Games Shop rewards program, you get a 20\% discount on purchases. All sales are subject to a 6\% sales tax. Write functions to model the discount and the sales tax, then identify the rule for the composition function that calculates the final price you would pay at Games Shop.
-
-\begin{minipage}[t]{0.48\textwidth}
-Let $x=$ \blank[4.2cm]
-
-\vspace{6pt}
-Discount: \ $d(x)=\blank[3.2cm]$
-
-\vspace{6pt}
-Sales tax: \ $t(x)=\blank[3.2cm]$
+As a member of the Games Shop rewards program, you get 20\% off your purchase. There is also a 6\% sales tax. Write functions for the discount and the sales tax, then write the composite function for the final price you pay.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+Discount: \ $d(x)=\ans{3cm}{$0.8x$}$\par\vspace{8pt}
+Sales tax: \ $t(x)=\ans{3cm}{$1.06x$}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\raggedright Final price (which function is the inside function?):
-
-\vspace{6pt}
-$(\blank[0.8cm]\circ\blank[0.8cm])(x)=\blank[4cm]$
-\lines[2]
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.3in}\par\vspace{6pt}
+\raggedright Final price: \ans{3.6cm}{$(t\circ d)(x)=0.848x$}
 \end{minipage}
 
-\textbf{Say it:} In my composition the inside function is \blank[1.2cm], so the \blank[2.2cm] is applied first. Switching the order here \blank[3cm] (changes / does not change) the final price, because \dots\lines[1]
+\tnote{TE answer: let $x$ = purchase price; discount $d(x)=0.8x$; tax $t(x)=1.06x$; actual price with discount $(t\circ d)(x)=0.848x$. The frames are added. \textbf{Overlap flag:} the number 20\% also appears in Form B item 19 (a 20\% \emph{increase} then a \$50 discount, $f(x)=1.20x$, $g(x)=x-50$); different functions, different answer, so the TE Try It is kept as printed.}
 
-\newpage
+\tnote{\textbf{Try It 6, steps to walk aloud (removed from the student copy: `Let $x=\underline{\ \ }$', `The function applied first is \underline{\ \ }' and the $(\underline{\ \ }\circ\underline{\ \ })(x)=t(d(x))=1.06(\underline{\ \ })$ frames).} 1. Let $x$ be the purchase price. 2. $d(x)=0.8x$, $t(x)=1.06x$. 3. The discount is applied first, so it is the inside function (Example 6): $(t\circ d)(x)=t(d(x))=1.06(0.8x)=0.848x$.}
 
-\wspart{IXL}{Practice for the quiz}
-Do the starred skills first. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
+\pagequote{The order of a composition matters: the inside function is applied first.}
+\studentbreak
 
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{|l|Y|Y|}
-\hline
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\ \hline
-\ixlrow{EKJ $\bigstar$}{Composition of linear and quadratic functions: find an equation}{Quiz 1: $g(f(x))$ with a quadratic inside; Example 5B, Try It 5a}
-\ixlrow{RSP $\bigstar$}{Composition of linear functions: find an equation}{Quiz 1 and 5: the rule for $f\circ g$ in the right order; Example 6, Try It 6}
-\ixlrow{P9T $\bigstar$}{Composition of linear and quadratic functions: find a value}{Quiz 4 (bonus): inside out, one number at a time}
-\ixlrow{QQD $\bigstar$}{Add and subtract functions}{Quiz 1: the $+\,g(x)$, by combining like terms}
-\ixlrow{PS2}{Evaluate functions}{Warm-up, optional: substitute a number or an expression}
-\hline
-\end{tabularx}
+% Practice: parallels quiz item 4 (Practice 1), quiz item 1 (Practice 2), Target 11 (Practice 3), quiz item 5
+% (Practice 4), Target 19 (Practice 5) and quiz item 3 = Target LQ3 (Practice 6, Ruling 14), all with new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Inside out.} Let $h(x)=\sqrt{x+1}$ and $k(x)=4x-1$. Find $k(h(63))-h(k(49))$.\par\vspace{6pt}
+\workbox{\textwidth}{1.9in}\par\vspace{6pt}
+$k(h(63))-h(k(49))=\ans{1cm}{$17$}$
 
-\wspart{Exit question}{Compose two functions given as ordered pairs}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-Suppose two functions, $f(x)$ and $g(x)$, are only defined by the ordered pairs listed below.
-\[f=(6,7),\ (5,2),\ (4,1),\ (10,8)\qquad\qquad g=(5,4),\ (3,6),\ (1,5),\ (2,10)\]
-Find the ordered pairs that comprise $(f\circ g)(x)$.
+\tnote{Not a TE item (it parallels quiz item 4, $h(x)=\sqrt{x+3}$, $k(x)=2x+7$, inputs 3, 1, $-2$, $-3$: D, $-1$; Example 4A's inside-out method with square roots; Try It 4a). Answer \textbf{17}: $h(63)=\sqrt{64}=8$, $k(8)=31$; $k(49)=195$, $h(195)=\sqrt{196}=14$; $31-14=17$. Slips: working outside first gives $h(k(63))-k(h(49))=6\sqrt7-20\sqrt2+1\approx-11.41$, not a whole number; multiplying instead of composing gives $h(63)k(63)-k(49)h(49)=2008-975\sqrt2$. Values checked (Ruling 17): no input, inside value, composed value or result is one of quiz item 4's or Form A or B items 9, 14 and 17's.}
 
-\vspace{4pt}
-\begin{minipage}[t]{0.44\textwidth}
-\vspace{0pt}
-\renewcommand{\arraystretch}{1.6}
-\begin{tabular}{|c|c|c|}
-\hline
-$x$ & $g(x)$ (inside) & $f(g(x))$ (outside) \\ \hline
-\phantom{00} & & \\ \hline
-& & \\ \hline
-& & \\ \hline
-& & \\ \hline
-\end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.52\textwidth}
-\vspace{0pt}
-$(f\circ g)(x)=\{\,\blank[5.2cm]\,\}$
+\vfill
+\textbf{2. Substitute the whole rule.} Let $f(x)=2x^2+x-3$ and $g(x)=5x+1$. Identify the rule for $g(f(x))+g(x)$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $50x^2+30x+1$ & \textbf{B.} $10x^2+10x-13$ \\[6pt]
+\rule{0pt}{14pt}\textbf{C.} $10x^3+7x^2-9x-2$ & \textbf{D.} $10x^2+6x-1$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{2.1in}
 
-\vspace{6pt}
-\textbf{Say it:} The domain of $f\circ g$ is $\{\blank[2.6cm]\}$ because each output of the inside function $g$ is \dots\lines[3]
-\end{minipage}
-}}
+\tnote{Not a TE item (it parallels quiz item 1, $g(f(x))+g(x)$ with $f(x)=3x^2-2x+6$, $g(x)=7x-4$: A, $21x^2-7x+34$; Example 5B). Answer \textbf{B}: $g(f(x))=5(2x^2+x-3)+1=10x^2+5x-14$, plus $g(x)=5x+1$ gives $10x^2+10x-13$. Distractors: A is $f(g(x))+g(x)$, the wrong order ($2(5x+1)^2+(5x+1)-3+5x+1=50x^2+30x+1$; quiz item 1's choice C is the same wrong-order slip, without the $+g(x)$); C is the product, $f(x)g(x)+g(x)$ (quiz item 1's D slip); D multiplies the 5 by the first term only ($10x^2+x-3+1$, then $+5x+1$). Forgetting the ``$+\,g(x)$'' gives $10x^2+5x-14$, not printed (at $x=0$ it gives $-14$, which the check also catches). Values at $x=0$: B $-13$, A 1, C $-2$, D $-1$. The answer is B; quiz item 1's slot is A. No choice repeats a quiz item 1 choice.}
 
-\vspace{6pt}
-\textbf{Before the quiz, finish these sentences.}
+\vfill
+\textbf{3. Domain of a composition.} Let $f(x)=\sqrt{x}+1$ and $g(x)=14-2x$.\par\vspace{4pt}
+\textbf{a.} Write the rule for $(f\circ g)(x)$. \quad $(f\circ g)(x)=\ans{3.6cm}{$\sqrt{14-2x}+1$}$\par\vspace{6pt}
+\textbf{b.} What is the domain of $f\circ g$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $x\geq0$ & \textbf{B.} $x\geq7$ & \textbf{C.} $x\leq7$ & \textbf{D.} all real numbers \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{1.2in}
 
-To find $(f\circ g)(x)$, I substitute the inside function \blank[2.2cm] for $x$ in \blank[2.2cm].
+\tnote{Not a TE item (it parallels Target question 11, Topic 5 Form A item 11: $f(x)=\sqrt{x}$, $g(x)=3-x$, domain of $f\circ g$, $x\leq3$; the Concept box, the ``Domain from a square root'' box and Example 5A are its models). Answer \textbf{a. $\sqrt{14-2x}+1$; b. C}: $14-2x\geq0$, $-2x\geq-14$, $x\leq7$ (sympy: Interval($-\infty$, 7)). Distractors: A is the domain of $f$ alone; B forgets to flip the sign when dividing by $-2$; D is the domain of $g$ alone. The check line settles it: $g(8)=-2$ (so 8 is out) and $g(0)=14$ (so 0 is in), which rules out A, B and D. Part b is the only multiple-choice piece, and Target 11 is a fill-in, so there is no slot to avoid (the answer is C). $g(x)=14-2x$ is not Target 11's $3-x$, and $f(x)=\sqrt{x}+1$ is not Target 11's $\sqrt{x}$. Cross-topic overlap flag (orchestrator Ruling 16 A, flagged, not adapted): $f(x)=\sqrt{x}+1$ is the function of Target question 17 and its Form B twin (Lesson 5-6, $f(x)=1+\sqrt{x}$, true statements about $f^{-1}$); a different problem with a different answer ($x\leq7$), so it is not a reuse under pilot rule 2.}
 
-The domain of $f\circ g$ can be smaller than the domain of $g$ because \blank[6cm].
+\tnote{\textbf{Practice 1--3, steps to walk aloud (removed from the student copy: 1: the $h(63)$, $k(\underline{\ \ })$, $k(49)$, $h(\underline{\ \ })$ frames; 2: `$g(f(x))=5(\underline{\ \ })+1$' and `Check with $x=0$'; 3b: `Check with $x=8$ and $x=0$' and the `Under the root' frame).} 1. $h(63)=8$, $k(8)=31$; $k(49)=195$, $h(195)=14$; $31-14=17$. 2. $g(f(x))=5(2x^2+x-3)+1=10x^2+5x-14$; add $g(x)=5x+1$: $10x^2+10x-13$, B ($x=0$: $-13$). 3b. $14-2x\geq0$, $-2x\geq-14$, flip: $x\leq7$, C ($x=8$ makes it negative).}
 
-In a composition the order matters: $f\circ g$ applies \blank[1.2cm] first, and $g\circ f$ applies \blank[1.2cm] first.
+\studentbreak
 
-\vspace{4pt}
-{\small\textbf{Extension (self-paced, DOK 3, Practice 32):} A music store takes \$5 off a purchase of \$20 or more, and you save an additional 15\% off your total purchase when you open a charge account. Use composition of functions to find the sale price of a \$90 purchase when the \$5 off is applied first, then when the 15\% off is applied first. In which order is the deal better for the consumer? Explain.}
+\wspart{Practice}{More for the quiz}
+\textbf{4. Rule and domain.} Let $f(x)=2x^2-1$ and $g(x)=\sqrt{x+5}$. What is the rule for the composition $f\circ g$?\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $(f\circ g)(x)=2x+9$, domain is $x\geq-5$ & \textbf{B.} $(f\circ g)(x)=\sqrt{2x^2+4}$, domain is all real numbers \\[10pt]
+\rule{0pt}{14pt}\textbf{C.} $(f\circ g)(x)=2x+9$, domain is all real numbers & \textbf{D.} $(f\circ g)(x)=\sqrt{2x^2+4}$, domain is $x\geq-5$ \\
+\end{tabular}}\par\vspace{8pt}
+\workbox{\textwidth}{3.0in}
+
+\tnote{Not a TE item (it parallels quiz item 5, $f(x)=3x^2+2$, $g(x)=\sqrt{x-4}$: D, $3x-10$, $x\geq4$; Example 5A and the Concept box's domain rule). Answer \textbf{A}: $2(\sqrt{x+5})^2-1=2(x+5)-1=2x+9$, and $x$ must be in the domain of $g$, so $x\geq-5$. Distractors: C is the quiz item 5 trap (the domain read from the simplified rule $2x+9$, all reals); B is the wrong order, $g\circ f=\sqrt{2x^2-1+5}=\sqrt{2x^2+4}$, whose domain really is all real numbers (a true statement about the wrong composition); D is the wrong order with the domain copied from $g$. Check at $x=-6$: $g(-6)=\sqrt{-1}$ is not real, so $-6$ is out even though $2(-6)+9=-3$ is a number. The answer is A; quiz item 5's slot is D, and quiz item 5's choices read differently ($\sqrt{3x^2-2}$, $3x-10$, $x\geq4$), so no choice repeats under the same letter.}
+
+\vfill
+\textbf{5. Which order?} A shoe store marks every pair 25\% off. Then a coupon takes \$15 off the sale price. Let $x$ be the original price, $s(x)=0.75x$ (the sale) and $c(x)=x-15$ (the coupon).\par\vspace{2pt}
+{\footnotesize\itshape coupon (\emph{cup\'on}) = a paper or code that takes money off the price; original price = the price before any discount.}\par\vspace{6pt}
+\textbf{a.} Write the final price as one rule in $x$. \quad $\ans{3.6cm}{$0.75x-15$}$\par\vspace{6pt}
+\textbf{b.} Which function gives the final price?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $(s\circ c)(x)$ & \textbf{B.} $(c\circ s)(x)$ & \textbf{C.} $(s\cdot c)(x)$ & \textbf{D.} $(s-c)(x)$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{2.4in}
+
+\tnote{Not a TE item (it parallels Target question 19, Topic 5 Form A item 19: 10\% sale, then \$30 off; D, $f\circ g$; Example 6 is its model). Answer \textbf{a. $0.75x-15$; b. B}: $c(s(x))=0.75x-15$ (sale first, so $s$ is the inside function). The SAT habit: write the final price as one rule first, then name the composition. Distractors: A is the story-order slip, ``$s$ happens first, so write $s$ first'' ($s(c(x))=0.75(x-15)=0.75x-11.25$; $s$ is listed first in the stem on purpose); C multiplies the two functions ($0.75x^2-11.25x$); D subtracts the coupon function ($0.75x-(x-15)=15-0.25x$). Check at $x=100$: $c(s(100))=60$; $s(c(100))=63.75$; $s\cdot c=6375$; $s-c=-10$. The answer is B; Target 19's slot is D (Form B's is C). No choice repeats Target 19's or Form B 19's wording (they use $f$ and $g$). Numbers (25\%, \$15) avoid 10\%, \$30, 20\% and \$50.}
+
+\tnote{\textbf{Practice 4--5, steps to walk aloud (removed from the student copy: 4: `$f(g(x))=2(\underline{\ \ })^2-1$', `Check with $x=-6$' and `Which $x$ can go into $g$?'; 5: `Check with $x=100$').} 4. $2(\sqrt{x+5})^2-1=2x+9$; only $x\geq-5$ can go into $g$ ($g(-6)$ is not real): A. 5. $c(s(x))=0.75x-15$; \$100: \$75, then \$60: B.}
+
+\studentbreak
+
+\wspart{Practice}{The domain of a quotient}
+\textbf{6. Rule and domain of $\dfrac fg$.} Let $f(x)=4x-32$ and $g(x)=x^2-2x-48$.\par\vspace{6pt}
+\textbf{Part A.} Identify the rule for $\dfrac fg$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.22\textwidth}p{0.22\textwidth}p{0.22\textwidth}p{0.34\textwidth}@{}}
+\rule{0pt}{26pt}\textbf{A.} $\dfrac{x+6}{4}$ & \textbf{B.} $\dfrac{4}{x-6}$ & \textbf{C.} $\dfrac{4}{x+6}$ & \textbf{D.} $\dfrac{4(x-8)}{(x+8)(x-6)}$ \\
+\end{tabular}}\par\vspace{10pt}
+\textbf{Part B.} Select all values that are NOT in the domain of $\dfrac fg$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $-6$ & \textbf{B.} $6$ & \textbf{C.} $-8$ & \textbf{D.} $8$ & \textbf{E.} $4$ \\
+\end{tabular}}\par\vspace{10pt}
+\workbox{\textwidth}{2.9in}
+
+\tnote{Not a TE item (it parallels quiz item 3, Target LQ3 (Lesson Quiz item 3): $f(x)=-3x-6$, $g(x)=x^2-x-6$; Part A D, $\frac{-3}{x-3}$; Part B B and E, 3 and $-2$; the Concept Summary box, Example 3 and Try It 3 are its models). Answer \textbf{C} (Part A) and \textbf{A and D} (Part B): $f(x)=4(x-8)$, $g(x)=(x-8)(x+6)$, so $\frac fg=\frac{4(x-8)}{(x-8)(x+6)}=\frac4{x+6}$; $g(x)=0$ at $x=8$ and $x=-6$, and both stay out of the domain (8 although its factor cancels). Distractors, Part A: A is upside down ($\frac gf$ after canceling, $\frac{x+6}4$); B is a sign slip in the factor that is left (the zero $-6$ written back as $x-6$); D factors $g$ with both signs wrong, $(x+8)(x-6)=x^2+2x-48$, so nothing cancels. Part B: choosing A alone is the usual miss (the canceled zero 8 no longer shows in $\frac4{x+6}$); B (6) and C ($-8$) are sign slips; E (4) is the numerator's 4. The check settles it: $g(-6)=0$, $g(8)=0$, $g(6)=-24$, $g(-8)=32$, $g(4)=-40$. The check's rule (``the domain of $\frac fg$ leaves out every zero of $g$, even one that cancels'') is true for quiz item 3, Example 3, both Try It 3 parts and this item, and says nothing about compositions (pilot rule 13). Slots: Part A is C (quiz 3A's slot is D); Part B is A and D (quiz 3B's are B and E). No choice repeats a quiz item 3 choice under the same letter (6 is quiz 3B's choice D and this item's choice B). The answer frame is one long blank (pilot rule 6). Numbers checked: no function or excluded value of quiz item 3, Example 3, Try It 3, Form A or B items 11, 19, 21 is reused (sympy, RUN/scratch/5-5/plan/check\_r14\_output.txt).}
+
+\tnote{\textbf{Practice 6, steps to walk aloud (removed from the student copy: the $f(x)=4(\underline{\ \ })$ and $g(x)=(\underline{\ \ })(\underline{\ \ })$ factor frames, `Part A: choice', `Check: put each value you chose into $g(x)$' and `Part B: I select').} $f=4(x-8)$, $g=(x-8)(x+6)$: $\frac fg=\frac{4}{x+6}$, C. $g=0$ at $x=8$ and $x=-6$, so A and D are not in the domain (Example 3: the canceled factor still counts).}
+
+\vfill\noindent\textbf{Problem 32: Three Reads.} This lesson's Three Reads problem, the music-store promotions, is on its own sheet.
+
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{EKJ} & $\bigstar$ & Composition of linear and quadratic functions: find an equation & \texttt{HR9} & $\bigstar$ & Domain and range of radical functions \\
+\texttt{RSP} & & Composition of linear functions: find an equation & \texttt{P9T} & & Composition of linear and quadratic functions: find a value \\
+\texttt{9PH} & $\bigstar$ & Divide functions & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{EKJ $\bigstar$}{Composition of linear and quadratic functions: find an equation}{quiz items 1 and 5 (the rule of a composition; Example 4B, 5B, Practice 2 and 4)}
+\ixlrow{HR9 $\bigstar$}{Domain and range of radical functions}{Target question 11 and the domain half of quiz item 5 (Example 5A, the ``Domain from a square root'' box, Try It 5c, Practice 3)}
+\ixlrow{RSP}{Composition of linear functions: find an equation}{Target question 19 (the final price $0.9x-30$ is a linear function of a linear function; Example 6, Try It 6, Practice 5)}
+\ixlrow{P9T}{Composition of linear and quadratic functions: find a value}{quiz item 4 (Example 4A, Try It 4a, Practice 1)}
+\ixlrow{9PH $\bigstar$}{Divide functions}{quiz item 3, Target LQ3 (the Concept Summary, Example 3, Try It 3, Practice 6)}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: EKJ quiz items 1 and 5 (the rule of a composition; Example 4B, 5B, Practice 2 and 4); RSP (unstarred) Target question 19 (the final price $0.9x-30$ is a linear function of a linear function; Example 6, Try It 6, Practice 5); HR9 Target question 11 and the domain half of quiz item 5 (Example 5A, the ``Domain from a square root'' box, Try It 5c, Practice 3); P9T (unstarred) quiz item 4 (Example 4A, Try It 4a, Practice 1); 9PH quiz item 3, Target LQ3 (the Concept Summary, Example 3, Try It 3, Practice 6). Stars: EKJ, HR9 and 9PH. 9PH took RSP's star (orchestrator Ruling 16 C: a starred skill must practice a graded item of this short form): RSP practices no graded item (Target 19, which it feeds, is not on the quiz, and quiz item 1 composes a quadratic and a linear function, which is EKJ), while 9PH practices graded item 3; HR9 keeps its star for graded item 5's domain. HR9 also asks for ranges, which this packet does not teach (domain only), and no IXL skill is ``domain of a composite function''. The three stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (U.8, U.6, S.1, U.7, U.3).}
+
+% Teacher appendix: the quiz and Topic 5 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 5-5 short-form quiz (a2\_5-5\_quiz\_fast) grades Savvas items 1, 3, 4 and 5 at 5 points each (20) and has no bonus (orchestrator Ruling 14; it supersedes ruling K1). Item 1 (5 points), $f(x)=3x^2-2x+6$, $g(x)=7x-4$, rule for $g(f(x))+g(x)$: A, $21x^2-7x+34$ (Example 5B, Example 4, Practice 2; $f(g(x))=147x^2-182x+62$ (the wrong order, with no $+g(x)$) is choice C; feeds Target 19 in part: which function acts first). Item 3 (5 points; it is Target LQ3, Lesson Quiz item 3, a supplementary target added by Ruling 14), $f(x)=-3x-6$, $g(x)=x^2-x-6$: Part A, the rule for $\frac fg$: D, $\frac{-3}{x-3}$; Part B, the values not in the domain of $\frac fg$: B and E (3 and $-2$; $-2$ stays out although its factor $x+2$ cancels) (the Concept Summary box, Example 3, Try It 3, Practice 6). Item 4 (5 points), $h(x)=\sqrt{x+3}$, $k(x)=2x+7$, the value of $\frac{h(k(3))-k(h(1))}{k(h(-2))-h(k(-3))}$: D, $-1$ (Example 4A, Try It 4a, Practice 1; inside values $k(3)=13$, $h(1)=2$, $h(-2)=1$, $k(-3)=1$, then 4, 11, 9, 2). Item 5 (5 points), $f(x)=3x^2+2$, $g(x)=\sqrt{x-4}$, the rule for $f\circ g$: D, $3x-10$, domain $x\geq4$ (Example 5A, the Concept box, the ``Domain from a square root'' box, Try It 5c, Practice 4 and 3; feeds Target 11). Left off the form: item 2 (revenue, $d(x)=500-2x$, $p(x)=x+5$: $2{,}500$; $490$; $2$; Example 2, cut; the product rule prints in the Concept Summary box). IXL replacement on the quiz: EKJ, HR9 and 9PH (9PH practices item 3 and took RSP's star, Ruling 16 C; RSP, unstarred, practices Target 19, which the quiz does not grade).}
+\topictarget{5}{Target question 11 (Topic 5 Form A item 11, Precalculus): $f(x)=\sqrt{x}$, $g(x)=3-x$; domain of $f\circ g$: $x\leq3$ (the Concept box's two questions, the ``Domain from a square root'' box with its flip, Example 5A, Try It 5c, Practice 3, IXL HR9; fed by quiz item 5). Target question 19 (Topic 5 Form A item 19, both): 10\% sale then a \$30 bicycle discount, $f(x)=x-30$, $g(x)=0.90x$: D, $f\circ g$ (Example 4's ``apply $g$, then $f$'', Example 6, Try It 6, Practice 5, IXL RSP; fed in part by quiz item 1). Supplementary Target LQ3 (Lesson Quiz item 3, Precalculus, added by Ruling 14): $f(x)=-3x-6$, $g(x)=x^2-x-6$; $\frac fg=\frac{-3}{x-3}$ (D); not in the domain: 3 and $-2$ (B, E) (the Concept Summary box, Example 3, Try It 3, Practice 6, IXL 9PH; graded on the quiz). Form A item 21 (sphere volume, $(V\circ r)(t)$: A) is mapped to 5-5 but is not a target; its numbers are protected and unused. Form B twins (not used): item 11 prints key 5 for $\sqrt{x}$ and $\frac1{x-5}$, but the true domain is $x>5$ (printed TE error, ruled; regrade by hand on a retest); item 19 is C, $g\circ f$.}
 
 \end{document}

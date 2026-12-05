@@ -1,205 +1,389 @@
-% Algebra 2 Lesson 4-5 fast-track packet: Solving Rational Equations
-% (enVision A2 2024 TE, Example 2 and Example 4 only; fast-lesson draft 2026-10-31, re-cut toward the Topic 4 test; PLC has not met on this lesson)
-% Topic 4 test (a2_T4_assessment_TE.tex): items 7 and 13 work rate (Example 2, kept); items 9 and 11 solve and check (Example 4, kept);
-% items 6 and 17 product denominator x(x-2) or x(x-3) (item 6's root is extraneous, no solution; item 17's root x = 2 is valid) (Example 3, cut; rehearsed by TE Practice 24, SEE EXAMPLE 4, in the Practice block).
-% Quiz map (TE "4-5 Lesson Quiz", all DOK 2, skill A87): item 2 work rate (Example 2; graded); item 4 extraneous solution
-% (Example 4, Part B is its structural twin; graded); item 3 a variable denominator on each side (Example 1, cut; proposed bonus,
-% rehearsed by TE Practice 32 and Practice 24 in the Practice block); items 1 (Example 1) and 5 (Example 5) full Savvas quiz only.
+% Algebra 2 Lesson 4-5 packet: Solving Rational Equations
+% (enVision A2 2024 TE, a2_4-5_TE.tex, printed pages 212A-219B)
+% 2026-11-18 rebuild in the 2-2 to 2-7 / 3-1 to 3-7 / 4-1 to 4-4 format; the Oct 31 packet (Examples 2 and 4,
+% worked, with TE Practice 26, 24 and 32 as the Practice block and P13 as the Exit question) is in
+% _backup_pre_topic34_rebuild\a2_4-5_fast.tex.
+% The teacher quiz is Robert's Oct 31 short form (a2_4-5_quiz_fast.tex; read, not edited): it grades Savvas
+% items 2 (Aaron 6 h and Anna 3 h together: h = 2) and 4 (-3/(x + 3) = x/(x + 3) - x/5: x = 5, -3 extraneous),
+% 10 points each; item 3 (3/(x - 1) = 4/(2x + 3): x = -6.5) is a 5-point bonus; items 1 (1/(2x - 3) = 4: D,
+% 13/8; Example 1) and 5 (boat, 10 mi/h, 5 mi up and back in 1 h 20 min: D, 5 mi/h; Example 5) are left off.
+% Its key says item 2 is taught by Example 2 and item 4 by Example 4 (Part B is its twin); it corrects no
+% Savvas key. Its IXL replacement is CHP and CJC (SmartScore 70). Its key also names "the packet's Practice
+% 1 (TE Practice 26, Kenji 2 h and Oscar 3 h)" for item 2 and "Practice 2 (TE Practice 24)" and "Practice 3
+% (TE Practice 32)" for item 3: those were the Oct 31 Practice block. TE Practice 26 is district Q13's numbers
+% (2 h and 3 h), so this rebuild cannot keep it; the new Practice 1 (5 h and 20 h) is item 2's parallel, and
+% items 24 and 32 are dropped (ROBERT line in the report).
+% The packet works back from the district Topic 4 form (C:\Users\rober\Downloads\topic4Assess.pdf;
+% a2_topics3-4_district_map.md); 4-5 owns six Qs:
+%   Q6 (Ex 3): 10/(x^2 - 2x) = 5/(x - 2) - 3/x: D, no solution. Clearing by x(x - 2) gives 10 = 2x + 6, one
+%      candidate, x = 2, and 2 is excluded (so are 0 and 2 in choices A-C). (A x = 0, B x = 0 and 2, C x = 2.)
+%      (Form B: (2x + 4)/(x^2 + 4x + 3) = 1/(x + 1) + 1/(x + 3): D, all x except -1 and -3.)
+%   Q7 (Ex 2): Luke and Nora peel 20 carrots in 6 min together; Luke peels 5 in 2 min; Nora's time for 10:
+%      B, 12 (Nora 20/6 - 5/2 = 5/6 carrot per min). (A 15, C 8, D 4.) (Form B: robots, 5 min together, 15
+%      alone: B, 7.5.)
+%   Q9 (Ex 4): 3(1 + x)/(4x) = 1 - 1/x: x = 7. Constructed response. (Form B: 2(1 - x)/(3x) = 1 - 3/x: 2.2.)
+%   Q11 (Ex 4): 1/3 = (x^2 + 2x - 3)/(3x^2 - 2x - 1): D, no solution (cross-multiplying gives 8x = 8, x = 1,
+%      and 3x^2 - 2x - 1 = (3x + 1)(x - 1) is 0 there). (A 8/3, B -1/3, C 1.) (Form B: x = (2x^2 + x - 7)/
+%      (2x + 8): C, -1.)
+%   Q13 (Ex 2): faucets 2 h and 3 h, together: B, 1.2. (A 0.2, C 0.8, D 1.8.) (Form B: 4 h and 6 h: B, 2.4.)
+%   Q17 (Ex 3): 1/(x(x - 3)) = 2/(x - 3) + 3/x: B, 2 (1 = 5x - 9). (A -2, C 1, D -3.) (Form B: (x^2 + x - 4)/
+%      (x - 2) = x - 1/(x - 2): B, 1.)
+% The Savvas Lesson Quiz items that feed them: item 2 (two times alone, time together) feeds Q13 and Q7;
+% item 4 (clear, solve a quadratic, cross out the extraneous root) feeds Q9, Q11, Q6 and Q17; items 1 and 3
+% (one or two binomial denominators) are the clearing move of Q9 and Q17.
+% Kept: Example 2 (work rate: Q7, Q13, quiz item 2) and Example 4 (clear, solve, check for extraneous
+% solutions: Q9, Q11, quiz item 4). Examples 2, 3 and 4 each own two district Qs, so "most Qs" ties; the tie is
+% broken by Robert's quiz (it grades Examples 2 and 4 and its key says the packet keeps them) and the item map
+% (data/a2-topic-assessments.json, topics["4"].lessons["4-5"].recommendedKept = [2, 4]).
+% Expanded Nov 18 (Robert: work back from the district form to the quiz items to the Examples; one packet,
+% no day sections): Example 3 (product denominator, an extraneous root: Q6 and Q17; no Savvas quiz item
+% teaches it) and Try It 3 are now taught, with Practice 4 (Q6, keyed A), 5 (Q17, keyed D) and 6 (Q9, Q11).
+% Try It 3 is adapted: the TE's 1/(x + 2) + 1/(x - 2) = 4/((x + 2)(x - 2)) has Q6's extraneous 2.
+% Cut: Example 1 (one binomial denominator: quiz items 1, left off, and 3, the bonus): its move is the first
+% step of Example 4A and Try It 4; Example 5 (rate of a current: quiz item 5, left off; no district Q).
+% Added (not in the TE examples): Example 2's rate table and "check" line, Example 4's "domain first" and
+% "hidden denominator" lines, the frames on every Try It, and the Practice page (all three items are new).
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals
+% box; room to write; 4 pages; IXL last; quiz and test boxes in a teacher appendix; no Try It or Practice
+% item reuses a quiz, district or Form B item's numbers (checked against Q6, Q7, Q9, Q11, Q13, Q17, their
+% Form B twins and quiz items 1-5). TE Try It 2 (12 h, three times as fast) is kept as printed. TE Try It 4
+% is adapted: 4a (x + 6/(x - 3) = 2x/(x - 3): 2, 3 extraneous) shares Q17's denominator x - 3, its excluded 3
+% and its answer 2, so it becomes x + 40/(x - 5) = 8x/(x - 5) (8; 5 extraneous); 4b (x^2/(x + 5) =
+% 25/(x + 5): 5) shares quiz item 4's answer 5 and its 5, so it becomes x^2/(x + 6) = 36/(x + 6) (6; -6
+% extraneous). TE Practice 26 (2 h, 3 h) is Q13's numbers and TE Practice 19 (4 h, 6 h) is Form B 13's: both
+% avoided. MC slots: Q6 D, Q7 B, Q11 D, Q13 B, Q17 B (quiz items 1 and 5, left off: D, D). Practice 1 (Q13,
+% quiz 2) is keyed A; Practice 2 (Q7) is keyed D; Practice 3 (Q6, Q17) is keyed C. No Practice choice repeats
+% a quiz or district choice word for word under the same letter.
+% The DOK 3 is Practice 13 (write a rational equation that cannot have 2 or -6 as solutions, DOK 3 under
+% Example 4) on its own sheet (a2_4-5_threereads_p13.pdf), with an added Priya / Luis debate (what does
+% "cannot have" mean?); see that file's header.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2; Robert's Dec 5 long-packet rule:
+% fade but keep the original 6 student pages, cut nothing else, checker run with --max-pages 6).
+% A scaffold used in an earlier Example is never repeated, and no Try It shows a scaffold. Anchor: Example 2 (work-rate table, equation, multiply by the common denominator, check) and Example 3 (domain, multiply, divide out, solve, check).
+% Try It 2 loses the 'Faster pipe / Rates / Equation / Multiply' frames and the 'More than 12 hours?' check
+% (work box; the slower pipe's hours kept). Try It 3 loses the 'Domain / Multiply / Without fractions / Solve'
+% frames (solution kept). Example 4 A and B: the 'Domain / Multiply all terms by / Without fractions' rows
+% (Example 3's moves) become one cue line each with red work; the solve and check rows stay. Try It 4 loses
+% the 'Domain / Multiply by' and 'Solutions before checking' lines (extraneous and solution kept). Practice
+% 1-5 lose their rate, programs-per-minute, factor, domain, without-fractions and 'less than 5 hours?'
+% frames (MC choices kept). Practice 6 is unchanged.
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): only the pages that introduce a sentence end with it in quotes
+% (no label); the last page (page 6) ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. Multiplying both sides by a common denominator clears the fractions.  (page 1, Explore)
+%   2. A work-rate is the part of the job done in 1 hour; when people work together, their rates add.  (page 2, Example 2)
+%   3. An extraneous solution makes a denominator 0, so I check every answer against the domain.  (page 3, Example 3)
+%   4. I factor every denominator first, then find the domain before I solve.  (page 4, Example 4)
+% Pre-fade backup: school/backups/4-5_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``Multiplying both sides by a common denominator clears the fractions.''
+``A work-rate is the part of the job done in 1 hour; when people work together, their rates add.''
+``An extraneous solution makes a denominator 0, so I check every answer against the domain.''
+``I factor every denominator first, then find the domain before I solve.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 4-5}{Solving Rational Equations}
-\goals{I can solve a rational equation, including a work-rate problem, by multiplying both sides by a common denominator, and I can identify any extraneous solutions.}{I can explain why a solution is or is not valid using the words rational equation, common denominator, rate, domain and extraneous solution.}
-\vspace{-4pt}{\footnotesize Spanish: \emph{ecuación racional} (rational equation), \emph{solución extraña} (extraneous solution), \emph{dominio} (domain).}
 
-\vspace{-4pt}\quiztarget{(2) graded: add the workers' \textbf{rates} (Example 2, Practice 1). (4) graded: clear the fractions, solve, cross out the \textbf{extraneous solution} (Example 4). (3) bonus: a variable denominator on each side (Practice 2, 3). (1), (5): full Savvas quiz only.}
-\vspace{-4pt}\topictarget{4}{Questions 7 and 13 ask for a time alone or together (Example 2). Questions 9 and 11 ask you to solve and check (Example 4). Questions 6 and 17 (a denominator like $x(x-3)$) come from Example 3, which this packet skips; Practice 2 rehearses them.}
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). Goals as on the Desk
+% (content/a2/lesson-objectives.json).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you solve rational equations and identify extraneous solutions?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can solve a rational equation, including a work-rate problem, by multiplying both sides by a common denominator, and I can identify any extraneous solutions.}{I can explain why a solution is or is not valid using the words \emph{rational equation}, \emph{common denominator}, \emph{rate}, \emph{domain} and \emph{extraneous solution}.}
+
+% R12 Opener: TE page 212B, Step 1 (Critique & Explain), verbatim: the stem, the two students' work (the TE's
+% whiteboard, redrawn as a table, Tavon's multiplication line as printed) and Parts A-C.
+\wspart{Explore}{Critique \& Explain}
+Nicky and Tavon used different methods to solve the equation $\dfrac12x+\dfrac25=\dfrac9{10}$.\par\vspace{4pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{1.45}\setlength{\tabcolsep}{5pt}\begin{tabular}{|p{3.4cm}|p{3.9cm}|}
+\hline
+\multicolumn{1}{|c|}{\rule{0pt}{12pt}\textbf{Nicky}} & \multicolumn{1}{c|}{\textbf{Tavon}} \\ \hline
+\rule{0pt}{20pt}$\dfrac12x+\dfrac25=\dfrac9{10}$ & $\dfrac12x+\dfrac25=\dfrac9{10}$ \\[8pt]
+$\dfrac12x=\dfrac9{10}-\dfrac25$ & $10\left(\dfrac12x+\dfrac25=\dfrac9{10}\right)$ \\[8pt]
+$\dfrac12x=\dfrac5{10}$ & $5x+4=9$ \\[6pt]
+$x=1$ & $5x=5$ \\[4pt]
+The solution is 1. & $x=1$ \\[4pt]
+ & The solution is 1. \\[3pt] \hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{A.} Explain the different strategies that Nicky and Tavon used and the advantages or disadvantages of each.\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}\par\vspace{10pt}
+\textbf{B.} Did Nicky use a correct method to solve the equation? Did Tavon?\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{C.} \textit{Use Structure} Why might Tavon have chosen to multiply both sides of the equation by 10? Could he have used another number? Explain.\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: both get $x=1$; Tavon's equation has no fractions after one step; 10 is a multiple of 2, 5 and 10; Nicky subtracts fractions first. Wonder: does multiplying by 10 change the answer? What if the denominators have $x$ in them? Could he multiply by 20?
+\textbf{TE answers.} A: Tavon multiplied the whole equation by 10, which gets rid of the fractions but also adds a step to solving the problem. Nicky kept the fractions, which meant having to find common denominators to do some of the solving. B: Both methods are correct. C: Tavon used 10 because it is the LCD of the fractions. He could have used another multiplier that is a common multiple of the denominators and still gotten a correct answer, but it would mean more reducing.
+\textbf{TE questions.} Before: What do you notice about the equation? (It is a linear equation; the coefficient of the $x$-term and the constants are fractions.) During: What strategy does Nicky use? (As with integers: subtract to isolate the variable term, then divide.) What strategy does Tavon use? (Multiplies each side by 10; the result is an equivalent equation.) Early finishers: solve $\frac23x-\frac45=1\frac15$ both ways. ($x=3$ both ways.) After: Rewrite each fraction with denominator 10; what do you notice? (The numerators are Tavon's numbers.) Substitute $x=1$ into $\frac12x+\frac25=\frac9{10}$ and $5x+4=9$. (Both true: equivalent equations.) Habits of Mind: if Tavon multiplied by 100, would his answer be 10 times as much? (No; multiplying each side by the same value does not change the solution.)
+\textbf{Bridge.} Tavon's move is the lesson: multiply both sides by a common denominator. When the denominator has $x$ in it, the multiplier can be 0, and that is where extraneous solutions come from (Example 4).}
+
+\pagequote{Multiplying both sides by a common denominator clears the fractions.}
+\studentbreak
 
 \wspart{Example 2}{Solve a Work-Rate Problem}
-% TE Example 2 statement, lightly compressed; "Cheyenne works twice as fast as Arthur" is the TE illustration's callout.
-Arthur and Cheyenne are making Chinese paper cutting designs to give as gifts for the coming year. Together they can complete the job in 24 hours. Cheyenne works twice as fast as Arthur. How long would it take Cheyenne to complete the job if she was working alone?
-
-\begin{minipage}[t]{0.50\textwidth}
-\vspace{0pt}\raggedright
-\textbf{Step 1} Determine the work-rates. The job done per hour is the \textbf{rate}. Let $x$ = Arthur's hours alone.\\[2pt]
-Arthur: $\frac{1\text{ job}}{x\text{ hours}}=\frac1x$ job per hour.\\[2pt]
-Cheyenne: $\frac{1\text{ job}}{\frac12x\text{ hours}}=\frac2x$ job per hour.\\[2pt]
-Together: $\frac{1\text{ job}}{24\text{ hours}}=\frac1{24}$ job per hour.\\[3pt]
-% TE Example 2 callout (COMMON ERROR), compressed.
-{\small\textbf{Watch out:} twice as fast means \emph{half} the time, $\tfrac12x$, not $2x$.}
+Arthur and Cheyenne are making Chinese paper-cutting designs as New Year gifts to wish family and friends good luck. Together, they can finish the job in 24 hours. Cheyenne works twice as fast as Arthur. How long would it take Cheyenne to finish the job alone?\par\vspace{6pt}
+\textbf{Step 1. Find the work-rates.} The part of a job finished in 1 hour is the \textbf{work-rate}. Let $x$ be the number of hours Arthur needs to finish the job alone.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.7}\begin{tabular}{|l|c|c|}
+\hline
+ & \textbf{Hours for the whole job} & \textbf{Work-rate (jobs per hour)} \\ \hline
+Arthur & $x$ & \ans{1.6cm}{$\frac1x$} \\ \hline
+Cheyenne (twice as fast) & \ans{1.6cm}{$\frac12x$} & \ans{1.6cm}{$\frac2x$} \\ \hline
+Together & $24$ & \ans{1.6cm}{$\frac1{24}$} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+{\footnotesize\itshape Common error: twice as fast does not mean twice the time. Cheyenne takes \emph{half} the time.}\par\vspace{8pt}
+\textbf{Step 2. Write the equation for their rates working together. Then solve.}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Arthur's rate $+$ Cheyenne's rate $=$ rate together:\par\vspace{8pt}
+\ans{1.2cm}{$\frac1x$} $+$ \ans{1.2cm}{$\frac2x$} $=$ \ans{1.2cm}{$\frac1{24}$}\par\vspace{12pt}
+Multiply both sides by \ans{1.4cm}{$24x$}: \quad \ans{1cm}{$24$} $+$ \ans{1cm}{$48$} $=$ \ans{1cm}{$x$}\par\vspace{12pt}
+Arthur alone: $x=$ \ans{1.2cm}{$72$} hours\par\vspace{12pt}
+Cheyenne alone: \ans{1.2cm}{$36$} hours\par\vspace{12pt}
+\textbf{Check:} put your $x$ into $\dfrac1x+\dfrac2x$: \ \ans{2.8cm}{$\frac1{72}+\frac2{72}=\frac3{72}$} $=\dfrac1{24}$?
 \end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
-\vspace{0pt}\raggedright
-\textbf{Step 2} Write the \textbf{rational equation} for their rates together. Solve. {\small Domain: $x\neq0$.}
-\vspace{-6pt}
-\begin{align*}
-\frac1x+\frac2x&=\frac1{24}\\
-24x\left(\frac1x+\frac2x\right)&=\left(\frac1{24}\right)24x\\
-24+48&=x \quad\Rightarrow\quad x=72
-\end{align*}
-\textbf{Check:} $\tfrac1{72}+\tfrac2{72}=\tfrac3{72}=\tfrac1{24}$ \checkmark\\[2pt]
-\fbox{Arthur: 72 hours. Cheyenne alone: 36 hours.}
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.45in}
 \end{minipage}
 
-\vspace{3pt}
-\textbf{Say it:} Arthur's \blank[1.4cm] is $\tfrac1x$ job per hour. I multiplied both sides of the \blank[3cm] by $24x$, the \blank[3.4cm]. The answer 72 is in the \blank[1.6cm].
+\tnote{TE answer: it takes Arthur 72 hours alone; since Cheyenne works twice as fast, it would take her 36 hours. TE callouts: the amount of a job completed per hour is the work-rate; COMMON ERROR: you might have multiplied $x$ by 2 because Cheyenne works twice as fast, but it takes her half the time; write the equation for their rates working together, then solve. The italic ``Cheyenne works twice as fast as Arthur'' is the TE illustration's callout, printed under the stem. The table and the ``Check'' line are added (not in the TE; the TE's Step 1 writes the three rates as $\frac{1\text{ job}}{x\text{ hours}}=\frac{\frac1x\text{ jobs}}{1\text{ hour}}$ and so on). TE questions: Why do you add the two work-rates? (In one hour Arthur does $\frac1x$ of the job and Cheyenne $\frac2x$; together $\frac1x+\frac2x$.) How else could you solve without multiplying by $24x$? (Add the fractions, then cross-multiply: $\frac3x=\frac1{24}$.) Why define the variable first? (Otherwise the equation is hard to set up correctly.) Habits of Mind: why can't you average the rates? (Two people together finish faster than the faster one alone; Practice 8's point: a time together longer than either time alone is unreasonable.)}
 
 \wspart{Try It 2}{Solve a work-rate problem}
-It takes 12 hours to fill a pool with two pipes, where the water in one pipe flows three times as fast as the other pipe. How long will it take the slower pipe to fill the pool by itself?
+It takes 12 hours to fill a pool with two pipes, where the water in one pipe flows three times as fast as the other pipe. How long will it take the slower pipe to fill the pool by itself?\par\vspace{6pt}
+\workbox{\textwidth}{1.45in}\par\vspace{8pt}
+The slower pipe alone: \ans{1.4cm}{$48$} hours
 
-\textbf{Hint:} $x$ = slower pipe's hours alone. \ Rates: slower \blank[1.2cm], faster \blank[1.2cm]. \ Equation: \blank[2.4cm]
-\lines[2]
-The slower pipe alone: \blank[2cm] hours
+\tnote{TE answer: 48 hours (the faster pipe alone takes 16 hours; $\frac1{48}+\frac3{48}=\frac4{48}=\frac1{12}$). TE Try It 2, kept as printed: its numbers (12 hours, three times as fast) are none of quiz item 2's (6 h, 3 h), Q7's (20 in 6 min, 5 in 2 min), Q13's (2 h, 3 h) or their Form B twins' (5 and 15 min; 4 and 6 h). The frames and the last question are added. Slip: the faster pipe's time as $3x$ (the TE's common error) gives $\frac1x+\frac1{3x}=\frac1{12}$, $x=16$, which is the \emph{faster} pipe's time. Q13 and quiz item 2 run the other way (two times alone, find the time together): Practice 1. Q7 counts carrots, not jobs: Practice 2.}
 
-\newpage
+\tnote{\textbf{Try It 2, steps to walk aloud (removed from the student copy: `Let $x$ = hours for the slower pipe', `Faster pipe alone', `Rates', `Equation', `Multiply both sides by' and `More than 12 hours? Should it be?').} 1. Let $x$ = hours for the slower pipe; the faster one takes $\frac13x$. 2. Rates $\frac1x$, $\frac3x$, together $\frac1{12}$ (Example 2's table). 3. $\frac1x+\frac3x=\frac1{12}$; multiply by $12x$: $12+36=x$, so 48 hours. 4. More than 12 hours? Yes: one pipe alone is slower than both.}
+
+\pagequote{A work-rate is the part of the job done in 1 hour; when people work together, their rates add.}
+\studentbreak
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Rational equation; extraneous solution.} A \textbf{rational equation} is an equation that contains a rational expression. An \textbf{extraneous solution} is a solution that is not valid because that value is excluded from the domain of the original equation. \ {\footnotesize (\emph{ecuaci\'on racional}; \emph{soluci\'on extra\~na})}}}\par
+
+\wspart{Example 3}{Identify an Extraneous Solution}
+What is the solution of the equation $\dfrac{1}{x-5}+\dfrac{x}{x-3}=\dfrac{2}{x^2-8x+15}$?\par\vspace{8pt}
+Factor the last denominator: \ $x^2-8x+15=(\ans{1.2cm}{$x-5$})(\ans{1.2cm}{$x-3$})$, \ so $x\neq$ \ans{1.6cm}{$5$ and $3$}.\par\vspace{10pt}
+\textbf{Step 1} Multiply each side of the equation by the common denominator, \ans{2.6cm}{$(x-5)(x-3)$}.\par\vspace{10pt}
+\textbf{Steps 2 and 3} Simplify, and divide out common factors in the numerator and the denominator.\par\vspace{8pt}
+\hspace*{1.5em}$\dfrac{(x-5)(x-3)}{x-5}+\dfrac{x(x-5)(x-3)}{x-3}=\dfrac{2(x-5)(x-3)}{x^2-8x+15}$\par\vspace{8pt}
+\hspace*{1.5em}$(\ans{1.2cm}{$x-3$})+x(\ans{1.2cm}{$x-5$})=\ans{0.8cm}{$2$}$\par\vspace{10pt}
+\textbf{Step 4} Solve the equation.\par\vspace{8pt}
+\hspace*{1.5em}$x^2-4x-3=2$, \ so \ \ans{2.6cm}{$x^2-4x-5$} $=0$, \ and \ (\ans{1.2cm}{$x-5$})(\ans{1.2cm}{$x+1$}) $=0$\par\vspace{10pt}
+\hspace*{1.5em}$x=$ \ans{0.8cm}{$5$} \ or \ $x=$ \ans{0.8cm}{$-1$}\par\vspace{10pt}
+Check both values. \ \ans{0.8cm}{$5$} is extraneous because \ans{5cm}{it is not in the domain}. \quad Solution: \ans{1.3cm}{$x=-1$}\par\vspace{10pt}
+Graph both sides on a calculator. The graphs meet only at $x=$ \ans{0.9cm}{$-1$}.
+
+\tnote{TE answer: $x=-1$; $x=5$ is extraneous because it is not in the domain of the original equation. TE callouts: you can divide out common factors assuming $\frac{x-5}{x-5}=1$ and $\frac{x-3}{x-3}=1$, true only if $x\neq5$ or 3; if a solution makes a denominator 0, it is not valid. TE questions: How do you know $(x-5)(x-3)$ divides out $x^2-8x+15$? (It is the product.) Are all values that make a denominator 0 extraneous solutions? (No: 3 makes a denominator 0, but it never came up as a solution.) TE graph: $f$ and $g$ both have vertical asymptotes $x=3$ and $x=5$, and meet only at $x=-1$; the TE prints the height there as 0.063, but both sides equal $\frac1{12}\approx0.083$. The factoring line is an added frame; it is the move Q6 and Q17 need ($x^2-2x$; $x(x-3)$). \textbf{Heads-up:} the extraneous value 5 here is quiz item 4's answer; it is the TE's own example, so it is printed as is.}
+
+\wspart{Try It 3}{Solve}
+What is the solution to the equation $\dfrac{1}{x+9}+\dfrac{1}{x-9}=\dfrac{18}{(x+9)(x-9)}$?\par\vspace{6pt}
+\workbox{\textwidth}{1.45in}\par\vspace{8pt}
+Solution: \ans{2.4cm}{no solution}
+
+\tnote{Adapted from TE Try It 3 ($\frac1{x+2}+\frac1{x-2}=\frac4{(x+2)(x-2)}$: no solution). Changed because its extraneous value 2 is district Q6's. The shape and the result are the TE's: $2x=18$, $x=9$, which is excluded, so there is no solution. TE question: how can a graph verify this? (Graph each side; the graphs do not intersect.) The frames are added.}
+
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: `Domain', `Multiply all terms by', `Without fractions' and `Solve: $x=$' lines).} 1. Domain: $x\neq\pm9$. 2. Multiply all terms by $(x+9)(x-9)$: $(x-9)+(x+9)=18$. 3. $2x=18$, $x=9$. 4. 9 is not in the domain, so no solution (Example 3).}
+
+\pagequote{An extraneous solution makes a denominator 0, so I check every answer against the domain.}
+\studentbreak
+
 \wspart{Example 4}{Check for Extraneous Solutions}
-What are the solutions to the following equations? First find the \textbf{domain}: the values that make a denominator 0 can never be solutions. A value that the cleared equation gives but the domain leaves out is an \textbf{extraneous solution}.
-
-\begin{minipage}[t]{0.45\textwidth}
-\vspace{0pt}\raggedright
-\textbf{A.} $\dfrac{5x}{x-2}=7+\dfrac{10}{x-2}$
-
-{\small Domain: $x\neq2$.\\ Common denominator: $x-2$.}
-\begin{align*}
-(x-2)\left(\frac{5x}{x-2}\right)&=\left(7+\frac{10}{x-2}\right)(x-2)\\
-5x&=7(x-2)+10\\
-5x&=7x-14+10\\
--2x&=-4\\
-x&=2
-\end{align*}
-\textbf{Check:} $x=2$ makes the denominator $x-2$ equal to 0, so 2 is an \textbf{extraneous solution}.
-
-\fbox{This equation has \textbf{no solution}.}
+What are the solutions to the following equations? \ \textbf{Domain first:} a value that makes a denominator 0 can never be a solution.\par\vspace{6pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\textbf{A.} \ $\dfrac{5x}{x-2}=7+\dfrac{10}{x-2}$\par\vspace{8pt}
+Domain, multiply, clear the fractions (\emph{as in Example 3}).\par\vspace{24pt}
+\teacheronly{\vspace{-22pt}\textcolor{red!70!black}{$x\neq2$; $\times(x-2)$: $5x=7(x-2)+10$}\par\vspace{10pt}}
+Distribute, collect like terms: \ans{2.4cm}{$-2x=-4$}\par\vspace{10pt}
+Solve: $x=$ \ans{1cm}{$2$}\par\vspace{10pt}
+Check: \ans{5.4cm}{2 makes $x-2=0$: extraneous}\par\vspace{10pt}
+This equation has \ans{2.6cm}{no solution}.
 \end{minipage}\hfill
-\begin{minipage}[t]{0.51\textwidth}
-\vspace{0pt}\raggedright
-\textbf{B.} $\dfrac{3}{x-3}=\dfrac{x}{x-3}-\dfrac{x}{4}$
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{B.} \ $\dfrac{3}{x-3}=\dfrac{x}{x-3}-\dfrac{x}{4}$\par\vspace{8pt}
+Domain, multiply, clear the fractions (\emph{as in Example 3}).\par\vspace{24pt}
+\teacheronly{\vspace{-22pt}\textcolor{red!70!black}{$x\neq3$; $\times4(x-3)$: $12=4x-x(x-3)$}\par\vspace{10pt}}
+Standard form: \ans{3cm}{$x^2-7x+12=0$}\par\vspace{10pt}
+Factor: (\ans{1.2cm}{$x-3$})(\ans{1.2cm}{$x-4$}) $=0$, \ $x=$ \ans{0.8cm}{$3$} or \ans{0.8cm}{$4$}\par\vspace{10pt}
+Check: \ans{1cm}{$3$} is extraneous because \ans{3.2cm}{it makes $x-3=0$}\par\vspace{10pt}
+Check the other value: left \ans{0.9cm}{$3$}, right \ans{1.9cm}{$4-1=3$}\par\vspace{10pt}
+Solution: \ans{1.1cm}{$x=4$}
+\end{minipage}\par\vspace{10pt}
+\textbf{Factor first.} Factor a quadratic denominator before you find the domain.\par\vspace{6pt}
+\hspace*{1.5em}$x^2-5x+4=(\ans{1.2cm}{$x-1$})(\ans{1.2cm}{$x-4$})$, \ so $x\neq$ \ans{1.6cm}{$1$ and $4$}.
 
-{\small Domain: $x\neq3$. \ Common denominator: $4(x-3)$.}
-\begin{align*}
-4(x-3)\left(\frac{3}{x-3}\right)&=\left(\frac{x}{x-3}-\frac{x}{4}\right)4(x-3)\\
-4(3)&=4(x)-x(x-3)\\
-12&=4x-x^2+3x\\
-x^2-7x+12&=0 \quad \text{\small standard form}\\
-(x-3)(x-4)&=0 \quad \text{\small factor}\\
-x=3 \quad\text{or}\quad x&=4
-\end{align*}
-\textbf{Check:} $x=3$ makes $x-3=0$, so 3 is extraneous.\\
-$x=4$: \ $\dfrac{3}{1}=3$ and $\dfrac{4}{1}-\dfrac{4}{4}=4-1=3$ \checkmark
+\tnote{TE answers: A. no solution; 2 is extraneous (it would make the denominator 0). B. $x=4$; 3 is extraneous. TE callouts: remember to multiply all terms on both sides by the least common denominator; distribute, collect like terms and solve for $x$; multiply by the LCD; write in standard form so the quadratic equals 0, then factor and solve. TE questions: How can you find values that cannot be solutions without solving? (Set each denominator equal to 0.) Do you have to multiply by the \emph{least} common denominator? (No, but by a common denominator.) Why confirm the solution in the original equation (Example 1)? (It must not make a denominator 0.) The ``Domain first'' sentence and the ``Hidden denominator'' line are added (not in the TE): district Q11's denominator $3x^2-2x-1=(3x+1)(x-1)$ is 0 at its only candidate, $x=1$, and Q6's $x^2-2x=x(x-2)$ is 0 at its only candidate, $x=2$. Part B is quiz item 4's twin ($\frac{-3}{x+3}=\frac{x}{x+3}-\frac x5$; the quiz key says so). Part A is the shape of Q9 ($\frac{3(1+x)}{4x}=1-\frac1x$: multiply by $4x$, $3+3x=4x-4$, $x=7$, in the domain) and of Q11 (one candidate, extraneous: D).}
 
-\fbox{The only solution is $x=4$; \ 3 is extraneous.}
+\wspart{Try It 4}{Solve each equation}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} \ $x+\dfrac{40}{x-5}=\dfrac{8x}{x-5}$\par\vspace{8pt}
+\workbox{\linewidth}{2.3in}\par\vspace{6pt}
+Extraneous: \ans{1cm}{$5$} \quad Solution: \ans{1.4cm}{$x=8$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} \ $\dfrac{x^2}{x+6}=\dfrac{36}{x+6}$\par\vspace{8pt}
+\workbox{\linewidth}{2.3in}\par\vspace{6pt}
+Extraneous: \ans{1cm}{$-6$} \quad Solution: \ans{1.4cm}{$x=6$}
 \end{minipage}
 
-\vspace{2pt}
+\tnote{Adapted from TE Try It 4 (TE: a. $x+\frac6{x-3}=\frac{2x}{x-3}$, answer $x=2$; b. $\frac{x^2}{x+5}=\frac{25}{x+5}$, answer $x=5$). Changed because 4a shares district Q17's denominator $x-3$, its excluded value 3 and its answer 2, and 4b shares quiz item 4's answer 5 and its 5. The shapes are the TE's. Answers: a. $x(x-5)+40=8x$, $x^2-13x+40=(x-5)(x-8)=0$, $x=5$ or 8; 5 is extraneous; $x=8$ (check: $8+\frac{40}{3}=\frac{64}{3}$ \checkmark). b. $x^2=36$, $x=\pm6$; $-6$ is extraneous; $x=6$ (check: $\frac{36}{12}=\frac{36}{12}$ \checkmark). TE Elicit Evidence on b: the denominators are equal, so set the numerators equal, then check for extraneous solutions. Slip in a: multiplying only the fractions by $x-5$ and not the lone $x$ gives $x+40=8x$, $x=\frac{40}7$. Habits of Mind (TE): an extraneous solution arises from the manipulations but is not a solution of the original problem.}
 
-\textbf{Say it:} In Part B, $x=3$ is an \blank[3.4cm] because it makes the \blank[2.6cm] equal to 0, so it is not in the \blank[2cm] of the original equation. The only solution is \blank[1.6cm].
+% Practice (R5): parallels of district Q13 with quiz item 2 (Practice 1), Q7 (Practice 2) and Q6 with Q17
+% (Practice 3, 4 and 5), and Q9 with Q11 (Practice 6), with new numbers. Each one is built so the usual slip gives a printed
+% distractor.
+\tnote{\textbf{Example 4 and Try It 4, steps to walk aloud (removed from the student copy: Example 4 A and B's `Domain / Multiply all terms by / Without fractions' rows; Try It 4's `Domain / Multiply by' and `Solutions before checking' lines).} Example 4: A. $x\neq2$; multiply by $x-2$: $5x=7(x-2)+10$. B. $x\neq3$; multiply by $4(x-3)$: $12=4x-x(x-3)$. Try It 4: 1. Domain a. $x\neq5$; b. $x\neq-6$. 2. Multiply by the denominator: a. $x(x-5)+40=8x$, $x^2-13x+40=0$, $x=5$ or 8; b. $x^2=36$, $x=\pm6$. 3. Cross out the value not in the domain: a. $x=8$; b. $x=6$.}
 
-\wspart{Try It 4}{What are the solutions to the following equations?}
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\textbf{a.} $x+\dfrac{6}{x-3}=\dfrac{2x}{x-3}$
+\pagequote{I factor every denominator first, then find the domain before I solve.}
+\studentbreak
 
-Domain: $x\neq$\,\blank[1.2cm] \quad Multiply by: \blank[1.6cm]
-\lines[4]
-Solutions of the cleared equation: \blank[2.4cm]\\[4pt]
-Extraneous: \blank[1.6cm] \quad Solution: \blank[1.6cm]
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Working together.} One printer can print the yearbooks in 5 hours. A second printer can print them in 20 hours. How many hours will it take the two printers to print the yearbooks together?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} 4 & \textbf{B.} 0.25 & \textbf{C.} 25 & \textbf{D.} 12.5 \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{0.9in}
+
+\tnote{Not a TE item (it parallels district Q13, faucets 2 h and 3 h: B, 1.2; and quiz item 2, Aaron 6 h and Anna 3 h: 2 h). Answer \textbf{A, 4 hours}: $\frac15+\frac1{20}=\frac4{20}+\frac1{20}=\frac5{20}=\frac14$ job per hour, so $t=4$; multiply $\frac15+\frac1{20}=\frac1t$ by $20t$: $4t+t=20$. Distractors: B is the rate $\frac14$, not flipped into a time (Q13's version of this slip is C, 0.8, from $\frac12+\frac13=\frac56$; Q13's A, 0.2, is $\frac1{2+3}$); C adds the times; D averages them (the TE's Habits of Mind: together must be less than the faster one alone, Practice 8). Numbers checked: not Q13's (2, 3), Form B 13's (4, 6; TE Practice 19) or quiz item 2's (6, 3); TE Practice 26 (2 h and 3 h) is Q13's numbers and is not used. The answer avoids Q13's slot B; no choice repeats a Q13, Q7 or quiz choice under the same letter.}
+
+\vfill
+\textbf{2. Folding programs.} Together, Jada and Omar can fold 28 programs in 4 min. Working alone, Jada can fold 25 programs in 5 min. How many minutes would it take Omar to fold 18 programs alone?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} 3.6 & \textbf{B.} 14 & \textbf{C.} 2 & \textbf{D.} 9 \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{0.8in}
+
+\tnote{Not a TE item (it parallels district Q7, Luke and Nora: B, 12). Answer \textbf{D, 9 min}: together $\frac{28}4=7$ programs per minute; Jada $\frac{25}5=5$; Omar $7-5=2$; 18 programs take $\frac{18}2=9$ min. As a job: the 28 programs are one job; together $\frac14$ job per min, Jada $\frac{5}{28}$, Omar $\frac14-\frac5{28}=\frac1{14}$, so 14 min for all 28 and 9 min for 18. Distractors: A uses Jada's rate for Omar ($18\div5=3.6$); B is Omar's time for all 28 programs (the right equation, the wrong count); C is Omar's rate, not his time. Numbers checked: not Q7's (20 in 6, 5 in 2, 10; choices 15, 12, 8, 4) or Form B 7's (5 min together, 15 alone); no choice is a Q7 choice. The answer avoids Q7's slot B.}
+
+\vfill
+\textbf{3. A product denominator.} Solve \ $\dfrac{x}{x-4}+\dfrac1x=\dfrac{16}{x^2-4x}$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $x=4$ & \textbf{B.} no solution & \textbf{C.} $x=-5$ & \textbf{D.} $x=-5$ and $4$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{1.15in}
+
+\tnote{Not a TE item (it parallels district Q6, $\frac{10}{x^2-2x}=\frac5{x-2}-\frac3x$: D, no solution; and Q17, $\frac1{x(x-3)}=\frac2{x-3}+\frac3x$: B, 2; both TE Example 3). Answer \textbf{C, $x=-5$}: multiply by $x(x-4)$: $x\cdot x+(x-4)=16$, $x^2+x-20=0$, $(x-4)(x+5)=0$; 4 makes $x-4$ and $x^2-4x$ zero, so it is extraneous; $-5$ checks ($\frac{-5}{-9}+\frac1{-5}=\frac{16}{45}$ and $\frac{16}{45}$ \checkmark). Distractors: D keeps both candidates (no check, the slip quiz item 4 penalizes); A keeps the wrong one; B crosses out both (``a factor of the denominator came out, so none work''). One valid and one extraneous candidate: Q17 has a valid root, Q6 an extraneous one. Numbers checked: not Q6's (10, $x^2-2x$, 5, 3), Q17's (1, $x(x-3)$, 2, 3), Form B 6's or 17's, or TE Practice 21 and 22. The answer avoids Q6's slot D and Q17's slot B; Q6's D ``no solution'' is B here.}
+
+\tnote{\textbf{Practice 1--3, steps to walk aloud (removed from the student copy: 1: `Rates', `Equation, with $t$ = hours together' and `Less than 5 hours?'; 2: the `Programs per minute' frame; 3: the factor / domain, `Multiply all terms by', `Factor' and `Extraneous' lines).} 1. Rates $\frac15$ and $\frac1{20}$; $\frac15+\frac1{20}=\frac1t$, $t=4$ (less than 5: yes), A. 2. Per minute: together 7, Jada 5, Omar 2; $18\div2=9$, D. 3. $x^2-4x=x(x-4)$, $x\neq0,4$; $x^2+(x-4)=16$, $(x-4)(x+5)=0$; 4 is extraneous, $x=-5$, C.}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. A product denominator.} Solve \ $\dfrac{12}{x^2-6x}=\dfrac{2}{x-6}-\dfrac1x$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} no solution & \textbf{B.} $x=6$ & \textbf{C.} $x=0$ & \textbf{D.} $x=0$ and $6$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{0.85in}
+
+\tnote{Not a TE item (it parallels district Q6, $\frac{10}{x^2-2x}=\frac5{x-2}-\frac3x$: D, no solution). Answer \textbf{A}: multiply by $x(x-6)$: $12=2x-(x-6)=x+6$, so $x=6$, which is excluded. Distractors: B keeps the excluded value (no check); C and D name the other excluded value. The answer avoids Q6's slot D.}
+
+\vfill
+\textbf{5. Another product denominator.} Solve \ $\dfrac{4}{x(x-7)}=\dfrac{1}{x-7}+\dfrac2x$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $x=7$ & \textbf{B.} $x=\dfrac{11}{3}$ & \textbf{C.} no solution & \textbf{D.} $x=6$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{0.85in}
+
+\tnote{Not a TE item (it parallels district Q17, $\frac1{x(x-3)}=\frac2{x-3}+\frac3x$: B, 2). Answer \textbf{D, $x=6$}: $4=x+2(x-7)=3x-14$, so $x=6$. Check: $\frac{4}{6(-1)}=-\frac23$ and $-1+\frac13=-\frac23$. Distractors: A is the excluded value; B distributes only to the $x$ ($x+2x-7=4$); C assumes a product denominator always means no solution (Practice 4's result). The answer avoids Q17's slot B.}
+
+\tnote{\textbf{Practice 4--5, steps to walk aloud (removed from the student copy: 4's `$x^2-6x=$' and `Domain' lines; 5's `Domain' and `Without fractions' lines).} 4. $x^2-6x=x(x-6)$, $x\neq0,6$; $12=2x-(x-6)$ gives $x=6$, excluded: no solution, A. 5. $x\neq0,7$; $4=x+2(x-7)$, $x=6$, D.}
+
+\vfill
+\textbf{6. Solve each equation.} Check every answer against the domain.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $\dfrac{3(2+x)}{5x}=1-\dfrac2x$\par\vspace{6pt}
+\workbox{\linewidth}{1in}\par\vspace{6pt}
+Solution: \ans{2cm}{$x=8$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\textbf{b.} $\dfrac{x^2}{x+5}=\dfrac{25}{x+5}$
-
-Domain: $x\neq$\,\blank[1.2cm] \quad Multiply by: \blank[1.6cm]
-\lines[4]
-Solutions of the cleared equation: \blank[2.4cm]\\[4pt]
-Extraneous: \blank[1.6cm] \quad Solution: \blank[1.6cm]
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $\dfrac12=\dfrac{x^2+x-12}{2x^2+9x+4}$\par\vspace{6pt}
+\workbox{\linewidth}{1in}\par\vspace{6pt}
+Solution: \ans{2.4cm}{no solution}
 \end{minipage}
 
-\vspace{4pt}
-In part b, the cleared equation has two solutions. Why is only one of them a solution of the original equation? Use the word \emph{extraneous}.
-\lines[2]
+\tnote{Not TE items. a parallels district Q9, $\frac{3(1+x)}{4x}=1-\frac1x$: 7 (Form B: $\frac{2(1-x)}{3x}=1-\frac3x$): multiply by $5x$: $6+3x=5x-10$, so $x=8$. b parallels Q11, $\frac13=\frac{x^2+2x-3}{3x^2-2x-1}$: D, no solution: $2x^2+9x+4=(2x+1)(x+4)$, so $x\neq-\frac12$, $-4$; cross-multiplying gives $2x^2+9x+4=2x^2+2x-24$, $7x=-28$, $x=-4$, which is excluded (the hidden-denominator line).}
 
-% R5 Practice, part 1: rehearses graded Lesson Quiz item 2 (Aaron 6 h and Anna 3 h; how long together?): Example 2 and Try It 2
-% find one worker's time from the time together, never the time together from two times alone. TE Practice & Problem Solving 26
-% (Example 2, DOK 2), verbatim: same structure, different setting and numbers. It is also the shape of Topic 4 test item 13 (Faucets A and B).
-% Part e is TE Practice 8 (UNDERSTAND: Reason, DOK 3, Example 2), verbatim.
-% Part 2: rehearses Topic 4 test items 6 and 17 (a product denominator; item 6's root is extraneous, item 17's root x = 2 is valid; Example 3, cut). TE Practice 24 (SEE EXAMPLE 4, DOK 1), verbatim; TE answer x = -2.
-% Part 3: rehearses bonus Lesson Quiz item 3 (3/(x-1) = 4/(2x+3)), a variable denominator on each side.
-% TE Practice & Problem Solving 32 (SAT/ACT, SEE EXAMPLE 1, DOK 1), verbatim; TE answer D (x = 11).
-\wspart{Practice}{Working together, then two denominators}
-\textbf{1. Working together (Practice 26).} Kenji can finish a puzzle in 2 hours working alone. Oscar can finish the same puzzle in 3 hours working alone. How long would it take Oscar and Kenji to finish the puzzle if they worked on it together?
+\vfill\noindent\textbf{Problem 13: Three Reads.} This lesson's Three Reads problem, an equation that cannot have 2 or $-6$ as solutions, is on its own sheet.
 
-\textbf{a.} Each rate is 1 puzzle divided by the hours. \ Kenji: \blank[1.4cm] puzzle per hour. \ Oscar: \blank[1.4cm] puzzle per hour.
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{CHP} & $\bigstar$ & Solve rational equations & \texttt{7JJ} & & Rational functions: asymptotes and excluded values \\
+\texttt{CJC} & $\bigstar$ & Solve a quadratic equation by factoring & \texttt{FEX} & & Add and subtract rational expressions \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{CHP $\bigstar$}{Solve rational equations}{quiz item 4, the item 3 bonus (and item 1, left off), district Q6, Q9, Q11 and Q17 (Examples 3 and 4, Try Its 3 and 4, Practice 3 to 6) and the rate equations of quiz item 2 (Example 2, Practice 1)}
+\ixlrow{7JJ}{Rational functions: asymptotes and excluded values}{the excluded values, the ``Domain first'' and ``Hidden denominator'' lines}
+\ixlrow{CJC $\bigstar$}{Solve a quadratic equation by factoring}{the quadratic left after clearing (Example 4B, Try It 4a, Practice 3, quiz item 4)}
+\ixlrow{FEX}{Add and subtract rational expressions}{the common denominator from Lesson 4-4}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
 
-\textbf{b.} Let $t$ = hours working together. Their rates add up to $\tfrac1t$: \quad \blank[1.4cm] $+$ \blank[1.4cm] $=$ \blank[1.4cm]
+\tnote{Feeds: CHP quiz item 4, the item 3 bonus (and item 1, left off), district Q6, Q9, Q11 and Q17 (Examples 3 and 4, Try Its 3 and 4, Practice 3 to 6) and the rate equations of quiz item 2 (Example 2, Practice 1); CJC the quadratic left after clearing (Example 4B, Try It 4a, Practice 3, quiz item 4); 7JJ (unstarred) the excluded values, the ``Domain first'' and ``Hidden denominator'' lines; FEX (unstarred) the common denominator from Lesson 4-4. No Algebra 2 IXL skill drills work-rate setup (Q7, Q13; data/a2-lesson-skills.json says so). The two stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (X.11, O.3, X.1, X.8).}
 
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}\raggedright
-\textbf{c.} Multiply both sides by the common denominator \blank[1.4cm] and solve.
-\lines[3]
-\textbf{d.} $t=$\,\blank[2cm] hours
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\vspace{0pt}
-\textbf{e. (Practice 8)} If you solve a work-rate problem and your solution, which represents the amount of time it would take working together, exceeds the individual working alone times that are given, then how do you know your solution is unreasonable? Explain.
-\lines[2]
-\end{minipage}
-
-\vspace{3pt}
-\textbf{2. A product denominator (Practice 24).} Solve the equation. \quad $\dfrac{x}{x-3}+\dfrac{2x}{x+3}=\dfrac{18}{(x+3)(x-3)}$
-
-Domain: $x\neq$\,\blank[1.2cm] and \blank[1.2cm] \quad Multiply both sides by: \blank[2.6cm]
-\lines[4]
-Solutions of the cleared equation: \blank[2.4cm] \quad Extraneous: \blank[1.6cm] \quad Solution: \blank[1.6cm]
-
-\vspace{3pt}
-\textbf{3. Two denominators (Practice 32).} Which of the following is the solution of $\dfrac{3}{x+1}=\dfrac{2}{x-3}$?
-
-\quad A. $x=-11$ \qquad B. $x=-\tfrac75$ \qquad C. $x=\tfrac75$ \qquad D. $x=11$
-
-Multiply both sides by \emph{both} denominators: \blank[2.6cm]
-\lines[3]
-Solution: $x=$\,\blank[2cm] \quad Check: \checkmark\ or \texttimes
-
-\newpage
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
-
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{CHP $\bigstar$}{Solve rational equations}{Quiz 2 (the rate equation), 3, 4; Quiz 1 (full Savvas quiz only)}
-\ixlrow{CJC $\bigstar$}{Solve a quadratic equation by factoring}{Quiz 4: the quadratic left after clearing the fractions (Example 4B)}
-\ixlrow{7JJ}{Rational functions: asymptotes and excluded values}{Warm-up: the excluded values are the numbers that can never be solutions}
-\ixlrow{FEX}{Add and subtract rational expressions}{Warm-up from 4-4: finding a common denominator}
-\bottomrule
-\end{tabularx}
-
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
-
-% R3: DOK 3 tied to kept Example 4 (Practice & Problem Solving 13, Higher Order Thinking).
-\wspart{Exit question}{Practice 13 (DOK 3)}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-\textbf{Higher Order Thinking.} Write a rational equation that cannot have 2 or $-6$ as solutions.
-
-\vspace{6pt}
-A denominator that is 0 when $x=2$: \blank[2.4cm] \qquad and when $x=-6$: \blank[2.4cm]
-
-\vspace{6pt}
-My equation:\lines[2]
-
-\vspace{4pt}
-Why can neither 2 nor $-6$ be a solution of your equation? Use the words \emph{domain} and \emph{denominator}.
-\lines[3]\vspace{2pt}}}
-
-\vspace{6pt}
-\textbf{Before the quiz, finish these sentences.}
-
-To solve a rational equation, I first find the \blank[2.4cm], then I multiply both sides by the \blank[3.6cm].
-
-After I solve, I check each answer. An answer that makes a denominator 0 is an \blank[3cm], so I cross it out.
-
-When two people work together, I \blank[2cm] their \blank[1.6cm], and the time together is \blank[2.4cm] than either time alone.
+% Teacher appendix: the quiz and Topic 4 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 4-5 short-form quiz (a2\_4-5\_quiz\_fast, Oct 31) grades Savvas items 2 and 4, 10 points each: item 2, Aaron paints a door in 6 hours and Anna in 3; together: $h=2$ hours (Example 2, Practice 1); item 4, $\frac{-3}{x+3}=\frac{x}{x+3}-\frac x5$: $x=5$, $-3$ extraneous (Example 4, Part B is its twin; Try It 4, Practice 3). Bonus (5 points): item 3, $\frac3{x-1}=\frac4{2x+3}$: $x=-6.5$ (Example 1, cut; its clearing move is Example 4's first step). Left off the form: item 1, $\frac1{2x-3}=4$: D, $\frac{13}8$ (Example 1, cut); item 5, the boat in a stream: D, 5 mi/h (Example 5, cut). The quiz corrects no Savvas key. Its key's ``taught by'' lines were updated Nov 18 to match this packet; bonus item 3 has no Practice here and stays a stretch item. IXL replacement on the quiz: CHP and CJC.}
+\topictarget{4}{Question 6 on the district test (Savvas 6): $\frac{10}{x^2-2x}=\frac5{x-2}-\frac3x$: D, no solution (clearing gives $10=2x+6$, $x=2$, excluded) (Example 3, Try It 3, Practice 3 and 4). Question 7 (Savvas 7): Luke and Nora, 20 carrots in 6 min together, Luke 5 in 2 min; Nora's minutes for 10: B, 12 (Example 2, Practice 2). Question 9 (Savvas 9): $\frac{3(1+x)}{4x}=1-\frac1x$: $x=7$ (Example 4A, Try It 4, Practice 6a). Question 11 (Savvas 11): $\frac13=\frac{x^2+2x-3}{3x^2-2x-1}$: D, no solution ($x=1$ is excluded) (Example 4, the hidden-denominator line, Practice 6b). Question 13 (Savvas 13): faucets 2 h and 3 h: B, 1.2 (Example 2, Practice 1). Question 17 (Savvas 17): $\frac1{x(x-3)}=\frac2{x-3}+\frac3x$: B, 2 (Example 3, Practice 3 and 5, IXL CHP).}
 
 \end{document}

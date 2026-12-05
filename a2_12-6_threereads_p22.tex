@@ -1,0 +1,128 @@
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 2's binomial-formula hint and P(0)/P(1) frames repeat packet Example 4 and are cut; the at-most-1
+% answer blanks stay. Steps 1, 3 and 4 stay.
+% The cut lines are in the key ("Moved from the student sheet"). The three reads, the sentence starters
+% and the debate layout are unchanged. Pre-fade backup: school/backups/12-6_prefade_2026-12-04/.
+% Algebra 2 Lesson 12-6: Practice & Problem Solving item 22 (Higher Order Thinking: the cell-phone component) as a Three Reads task.
+% Plan: overnight_T5-12/plans/12-6.md, section 7. Ruling 9 (Topic 12 targets): target = Form A item 16 (the town lottery).
+% Chain: Topic 12 Form A target 16 (Precalculus: expected value, is the game fair) is taught by Example 2 and the 12-5
+% reminder line; this sheet does NOT rehearse target 16. It goes with Example 4 (binomial decision; Lesson Quiz items 4, 5
+% and left-off item 1), the Example the packet keeps for its graded quiz items 4 and 5. Every step uses Example 4's formula
+% P(r) = nCr p^r (1 - p)^(n - r) with r = 0 or 1.
+% Source: enVision A2 2024 TE (a2_12-6_TE.tex lines 612-622), Practice 22: Higher Order Thinking, DOK 3 in the item
+% analysis (Example 4: items 13, 19, 22). Other DOK 3 items (not chosen): 13 (error analysis, one right answer), 19
+% (a computation), 18, 21 and 26 (Example 3, cut from this packet).
+% Nov 18 2026 rule (Robert; models a2_2-2_threereads_p11.tex, a2_4-5_threereads_p13.tex and a2_12-2_threereads_p29.tex):
+% the steps collect evidence and never answer the claim; the claim is a two-person debate on page 1; the Decide box is
+% (a)-(e) with a student-made rule in (c); "Test your rule" gives a mixed result; then Draft 2.
+% The TE's Part b is ONE claim question ("Is it reasonable to say the new components have a failure rate below 4%?").
+% It is kept verbatim in plain type on page 1 (the stem's first four sentences, then Part b). Part a is Step 2. Part c
+% (further testing) closes Draft 2.
+% Debate (added, not in the TE): what counts as evidence that the rate went down? Priya: the test rate is lower, so the
+% new parts are better. Tomas: the old parts would often do this well, so 50 parts is too few to tell. Both are partly
+% right. Neither line prints a number a step asks for (no 2, 40, 74, 0.13 anywhere on page 1).
+% Wrong method that reverses the TE's answer: 1 of 50 is 2 percent, less than 4 percent, so "yes".
+% Test (added): Test A is 25 parts with 0 defective and Test B is 100 parts with 0 defective. Same 0 percent rate; at the
+% old rate the chance of 0 defective is 0.96^25 (about 0.360) and 0.96^100 (about 0.017). The sample size decides. One
+% binomial term, the same arithmetic as Step 2.
+% Protected numbers (Topic 12 Form A and Form B item 16; every 12-6 Lesson Quiz item) appear nowhere on this sheet.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+\newcommand{\nb}[1]{\raisebox{4pt}{\blank[#1]}}
+\newcommand{\frm}[2]{\dfrac{\nb{#1}}{\blank[#2]}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.36\colsum}
+\setlength{\wM}{0.39\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.55in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 12-6, Problem 22: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 4: use a binomial distribution to make decisions. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain whether a test result is good evidence using the words \emph{failure rate}, \emph{sample}, \emph{binomial probability}, \emph{at most} and \emph{unusual}.}\par}
+% The picture: the 50 new parts that were tested, one marked failed, and the old design's rate. Setup only: no probabilities.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  \draw[rounded corners, thick, fill=gray!8] (-0.25,-0.25) rectangle (5.75,1.85);
+  \foreach \i in {0,...,9} \foreach \j in {0,...,4}
+    \draw[gray!70, fill=white] (0.55*\i+0.07, 0.34*\j+0.02) rectangle (0.55*\i+0.4, 0.34*\j+0.28);
+  \draw[very thick] (0.55*6+0.1, 0.34*2+0.05) -- (0.55*6+0.37, 0.34*2+0.25);
+  \draw[very thick] (0.55*6+0.1, 0.34*2+0.25) -- (0.55*6+0.37, 0.34*2+0.05);
+  \node[below=4pt] at (2.75,-0.25) {\textbf{New design: 50 parts tested}\ \ ($\boldsymbol{\times}$ = part that failed)};
+  \node[draw, rounded corners, fill=orange!8, inner sep=5pt, align=center] at (8.6,0.8) {\textbf{Old design}\\[2pt] 4\% fail};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+\textit{Higher Order Thinking} You are a consultant for a company that makes cell phone components. One component has a 4\% failure rate. Design changes have improved the quality of the component. A test of 50 new components found only 1 defective component.\par\vspace{3pt}
+Is it reasonable to say the new components have a failure rate below 4\%?\par\vspace{5pt}
+Priya says: ``Yes. Only 1 of the 50 new parts failed. The old parts would fail more often than that, so the new parts are better.''\par\vspace{3pt}
+Tomas says: ``No. Even the old parts would often have 1 or fewer bad parts out of 50, just by luck. A test this small can't tell the new parts from the old ones.''\par\vspace{4pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{4pt}
+{\mdseries\footnotesize\textit{Words:} component = a part inside a machine (\emph{componente}); defective = does not work (\emph{defectuoso}); failure rate = the percent that break (\emph{tasa de fallas}); consultant = an expert who gives advice (\emph{consultor}).}\par\vspace{3pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 22: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} What percent of the 50 new parts failed in the test? \quad \blank[1.4cm]\,\%}{\small
+\textbf{Step 2.} Suppose the new parts still fail at the old rate of 4\%. What is the probability that \emph{at most} one of 50 parts is defective?\par\vspace{7pt}
+$P(\text{at most }1)=$ \blank[1.9cm] $\approx$ \blank[1cm]\,\% \ {\footnotesize(whole percent)}\par\vspace{7pt}
+\textbf{Step 3.} Now suppose the new parts really fail at the rate you found in Step 1. Then $P(\text{at most }1\text{ defective in }50)=$ \blank[1.9cm] $\approx$ \blank[1cm]\,\%\par\vspace{7pt}
+\textbf{Step 4.} At the old rate, about how many of 50 parts would you expect to fail? \blank[1.2cm] \quad The 1 failed part in the test is \blank[1.2cm] away from that.\par\vspace{2pt}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Priya or Tomas? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Priya (use your numbers from Steps 1--4): \hrulefill\par\vspace{7pt}
+b) Evidence for Tomas: \hrulefill\par\vspace{7pt}
+c) \textbf{My rule:} A test shows the new parts are better than the old 4\% when \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{5pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule give a cutoff, a number of parts or a probability? Name one test result your rule accepts and one it rejects.}): \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Two more tests of new parts. Find each failure rate and the chance of that result if the old 4\% rate were still true (use the same arithmetic as Step 2), then use your rule from (c). \textit{Did the result change?} = a different answer than in (d)?}{\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\begin{tabular}{|>{\raggedright\arraybackslash}p{5.4cm}|>{\centering\arraybackslash}p{2.4cm}|>{\centering\arraybackslash}p{4.4cm}|>{\centering\arraybackslash}p{3.2cm}|>{\centering\arraybackslash}p{2.0cm}|}
+\hline
+Test & Failure rate & Chance of this result if the rate were still 4\% & Better than 4\% by my rule? & Did the result change? \\ \hline
+\rule{0pt}{24pt}\textbf{Test A:} 25 new parts tested, 0 defective. & & & & \\ \hline
+\rule{0pt}{24pt}\textbf{Test B:} 100 new parts tested, 0 defective. & & & & \\ \hline
+\end{tabular}}\par\vspace{4pt}
+Does your rule still work? \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{4pt}\textbf{Claim:} \hrulefill\par\vspace{4pt}\textbf{Evidence:} \hrulefill\par\vspace{4pt}\textbf{Reasoning:} \hrulefill\par\vspace{4pt}
+\textbf{Would you recommend further testing to determine whether the new parts have a lower failure rate than 4\%? Explain.} \hrulefill\par}
+
+\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can find the probability of ``at most'' some number of defective parts. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when a test is convincing, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

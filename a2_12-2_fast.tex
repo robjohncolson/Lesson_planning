@@ -1,0 +1,436 @@
+% Algebra 2 Lesson 12-2 packet: Conditional Probability
+% (enVision A2 2024 TE, a2_12-2_TE.tex, printed pages 593A-599B)
+% 2026-11-18 overnight build (Topics 5-12). PILOT LESSON (probability). Plan: overnight_T5-12/plans/12-2.md.
+% CHAIN: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% TARGET QUESTIONS (Topic 12 Assessment, Form A):
+%   Target question 3 (Form A item 3): two-thirds of the juniors volunteer; of those, 45% volunteer at least twice a
+%      week; P(volunteers at least twice a week): 30 (fill-in; no slot). "Of those who" means multiply (Example 3).
+%      Form B twin: one-third of sophomores, 54%, key 18.
+%   Target question 7 (Form A item 7): juniors and seniors by plan to attend college (288, 134 / 279, 107; totals
+%      422, 386, 567, 241, 808); select all true: A, B, D (A 52%, B 70%, D "given junior, plans to attend" 68%; C is the
+%      reverse conditional and E, F are not independent). Taught by Example 1 (A to D, and the COMMON ERROR) and
+%      Example 2 (E, F). Form B twin: Doris Brown voters, key A, B, D. Ruling 9: Practice makes students choose the
+%      denominator themselves (Practice 1 circles the total; Practice 2 and 3 repeat it).
+% FEEDING SAVVAS LESSON QUIZ ITEMS (a2_12-2_quiz_fast): item 1 (bookstore table, P(child | costs more than $10): C,
+%   315/575) 5 points, feeds target 7 (Example 1, Try It 1, Practice 1 and 3); item 2 (half took Form B, 39% passed,
+%   P(Form B and did not pass): C, 0.305) 5 points, feeds target 3 (Example 3, Try It 3, Practice 5); item 4 (research
+%   team, 14% collected insects: 3.5%) 10 points, feeds target 3 (Example 3, Practice 4). Bonus item 5 (4 blue and 6
+%   green marbles, with and without replacement: 40%, 60%; 44.44%, 66.67%) 5 points: Example 1 plus the added box
+%   "When the first pick is not put back" (TE Practice 12) and Practice 6. LEFT OFF: item 3 (select independent pairs;
+%   printed key A, D; D gives P(B | A) = 0.9, P(A and B) = 0.45 and P(A) = 0.5, which only re-checks the formula, so
+%   independence cannot be shown; the key cannot be defended).
+% EXAMPLES KEPT: Example 1 (target 7 A to D, quiz items 1 and 5), Example 2 (target 7 E and F; the Concept box is
+%   printed before it), Example 3 (target 3, quiz items 2 and 4). CUT: Example 4 (decision with search-and-buy
+%   percents: no target and no Lesson Quiz item needs it; the DOK 3 sheet, Practice 29, uses only Examples 1 and 2).
+% ADDED (not in the TE examples): the denominator line under Example 1; the box after Try It 1 (TE Practice 12,
+%   Kiyo's tiles, printed because the bonus needs a draw without replacement); the Check line under Example 3 and
+%   the frame under Try It 3; the line under Example 3, P(A and B) = P(B and A) with the two divisions (Ruling 18,
+%   Nov 19, for Form A item 12, not a target; right key A, C; the printed key A, C, D is wrong); Practice 1 to 6
+%   (all new). Examples are not worked in the student copy: every step is an \ans blank.
+% PROTECTED NUMBERS (no Try It or Practice reuses them): every Lesson Quiz item (quiz 1 bookstore; quiz 2 half and
+%   39%; quiz 3; quiz 4 three-fourths, one-fourth and 14%; quiz 5 4 blue and 6 green); Form A and B items 3, 4, 5, 7,
+%   12, 15 and 19. The TE Try Its 1, 2 and 3 and the box (TE Practice 12) collide with none.
+% MC slots: target 3 fill-in (no slot); target 7 select-all A, B, D; quiz item 1 C; quiz item 2 C. Practice 2 is
+%   keyed C, E, F (select all); Practice 3 is keyed A; Practice 5 is keyed B. No Practice choice repeats a quiz or
+%   target choice word for word under the same letter.
+% IXL: HGC, KG7 and X5U starred (the quiz's IXL replacement); HGA and 2M4 unstarred.
+% DOK 3: Practice 29 (exercise survey; Savvas files it under Example 4, which is cut; its math is Examples 1 and 2) is
+%   on its own sheet, a2_12-2_threereads_p29.pdf.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1 (table method
+% and formula), the replacement box, Example 2 One Method (independence test) and Example 3 (multiply).
+% Example 2's Another Method keeps only its new move (a probability of 1). Try Its lose their
+% denominator and intermediate frames; Practice frames and checks move to walk-aloud notes.
+% Language-goal words: conditional probability, given, independent, dependent, replacement.
+% Key sentences (teacher addition, not TE):
+%   1. $P(B\mid A)$ is the probability of $B$ given that $A$ has happened.
+%   2. For a conditional probability, I divide by the total of the given event.
+%   3. If $P(B\mid A)=P(B)$, the events are independent.
+%   4. To find $P(A\text{ and }B)$, I multiply $P(A)$ by $P(B\mid A)$.
+% Pre-fade backup: school/backups/12-2_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% circle-the-total options: \totopt{correct letter}{this option's letter}{word}; the teacher copy boxes the right one
+\newcommand{\totopt}[3]{\def\tmpA{#1}\def\tmpB{#2}\ifdefined\teachernotes\ifx\tmpA\tmpB\textcolor{red!70!black}{\fbox{#3}}\else #3\fi\else #3\fi}
+\newcommand{\tot}[1]{\totopt{#1}{r}{row total}\quad\totopt{#1}{c}{column total}\quad\totopt{#1}{g}{grand total}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``$P(B\mid A)$ is the probability of $B$ given that $A$ has happened.''
+``For a conditional probability, I divide by the total of the given event.''
+``If $P(B\mid A)=P(B)$, the events are independent.''
+``To find $P(A\text{ and }B)$, I multiply $P(A)$ by $P(B\mid A)$.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 12-2}{Conditional Probability}
+
+% Essential question: verbatim from the TE (lesson overview). Goals: no target or protected number appears here.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How are conditional probability and independence related in experiments?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find a conditional probability from a two-way table by dividing by the total of the given event, find the probability that two events both happen when a percent is ``of those who,'' and test whether two events are independent.}{I can explain a probability using the words \emph{given}, \emph{conditional probability}, \emph{row total}, \emph{column total}, \emph{grand total}, \emph{independent} and \emph{dependent}. \emph{Frame:} ``Given \underline{\hspace{3.2cm}}, the probability that \underline{\hspace{3.2cm}} is \underline{\hspace{1.4cm}}, because I divide by the \underline{\hspace{2.2cm}} total.''}
+
+% R12 Opener: TE page 593B, Step 1 (Explore \& Reason), verbatim: the stem and Parts A and B.
+\wspart{Explore}{Explore \& Reason}
+At Central High School, 85\% of all senior girls and 65\% of all senior boys attended the Spring Dance. Of all attendees, 20\% won a prize.\par\vspace{1pt}
+{\footnotesize\itshape attendees = people who went (\emph{asistentes}); prize = something you win (\emph{premio}); estimate = find an approximate answer (\emph{estimar}).}\par\vspace{4pt}
+\textbf{A.} Assuming that the number of senior girls at Central High School is about equal to the number of senior boys, estimate the probability that a randomly selected senior won a prize at the dance. Explain.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{B.} \textit{Construct Arguments} If you knew whether the selected student was a boy or a girl, would your estimate change? Explain.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{18pt}
+\hrulefill\par\vspace{18pt}
+\hrulefill\par\vspace{18pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{18pt}
+\hrulefill\par\vspace{18pt}
+\hrulefill\par\vspace{18pt}
+\hrulefill
+\end{minipage}\par
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: two percents for girls and boys, and a third percent (20\%) for everyone who attended; not every senior went; the answer does not depend on how many seniors there are. Wonder: what if there were more girls than boys? Is 20\% the prize rate for girls and for boys separately? Does knowing the student's gender change the probability?
+\textbf{TE answers.} A: 0.15 or 15\%. Sample: assume 200 seniors, 100 girls and 100 boys; 85 girls and 65 boys attended, 150 in all, which is 75\% of 200; 20\% of 75\% is 15\%. B: Yes; since a greater percent of senior girls attended than senior boys, the probability that a randomly chosen senior girl won a prize is greater than 15\% and the probability for a senior boy is less than 15\%. TE note: Part B's printed answer assumes girls and boys who attended win prizes at the same 20\% rate; only the overall 20\% is given.
+\textbf{TE questions.} Before: Without calculating, what conclusions can you draw? (Not all seniors attended.) During: Would it help to pick a specific number of seniors? Would 200 or 2,000 change the answer? (No; a specific number makes the calculation easier.) Early finishers: if 80\% of senior girls and 90\% of senior boys attended? (About 85\% attended, so 17\% won a prize; girls below 17\%, boys above.) After: What strategies did you use for A? For B? Habits of Mind: if only 60\% of senior girls and 50\% of senior boys attended? (11\%: $(0.2)(0.55)=0.11$.)
+\textbf{Bridge.} Part B is the idea of the lesson: the probability changes once you know something about the student. That is a conditional probability, $P(\text{prize}\mid\text{girl})$.}
+
+\studentbreak
+
+\wspart{Example 1}{Understand Conditional Probability}
+\pagequote{$P(B\mid A)$ is the probability of $B$ given that $A$ has happened. For a conditional probability, I divide by the total of the given event.}
+A school is forming a student committee to decide how to fund after-school activities. Members are chosen at random from current club members. The frequency table shows how many students are in each club.\par\vspace{4pt}
+\begin{center}
+\textbf{Monday Club Memberships by Grade}\par\vspace{2pt}
+\begin{tabular}{|l|c|c|c|c|}\hline
+ & Drama & Science & Art & Total \\ \hline
+Sophomore & 3 & 9 & 24 & 36 \\ \hline
+Junior & 6 & 18 & 16 & 40 \\ \hline
+Senior & 8 & 13 & 18 & 39 \\ \hline
+Total & 17 & 40 & 58 & 115 \\ \hline
+\end{tabular}
+\end{center}\par\vspace{2pt}
+What is the probability that a member of the art club selected at random is a junior?\par\vspace{6pt}
+\textbf{One Method} \ Use the frequency table to find the probability that the student chosen is a junior given that the student is a member of the art club.\par\vspace{4pt}
+The probability that an event $B$ will occur given that another event $A$ has already occurred is called a \textbf{conditional probability} and is written as $P(B\mid A)$.\par\vspace{8pt}
+$P(\text{junior}\mid\text{member of the art club})=\dfrac{\text{number of juniors in art club}}{\text{total number of art club members}}$\par\vspace{8pt}
+\hspace{2.2cm}$=\dfrac{\nans{1.2cm}{$16$}}{\ans{1.2cm}{$58$}}=\dfrac{\nans{1.2cm}{$8$}}{\ans{1.2cm}{$29$}}$\par\vspace{16pt}
+\textbf{Which total goes in the denominator?} The total of the \emph{given} event, the art club. Is that a row total, a column total or the grand total? \ans{3cm}{column total}\par\vspace{20pt}
+\textbf{Another Method} \ Use the formula for conditional probability. For any two events $A$ and $B$, with $P(A)\neq0$, $P(B\mid A)=\dfrac{P(B\text{ and }A)}{P(A)}$.\par\vspace{6pt}
+$P(\text{junior and art})=\dfrac{\nans{1.1cm}{$16$}}{\ans{1.1cm}{$115$}}$ \qquad $P(\text{art})=\dfrac{\nans{1.1cm}{$58$}}{\ans{1.1cm}{$115$}}$\par\vspace{10pt}
+$P(\text{junior}\mid\text{art})=\dfrac{P(\text{junior and art})}{P(\text{art})}=\dfrac{\nans{1.6cm}{$\frac{16}{115}$}}{\ans{1.6cm}{$\frac{58}{115}$}}=\dfrac{\nans{1.1cm}{$8$}}{\ans{1.1cm}{$29$}}$\par\vspace{18pt}
+{\small\textit{COMMON ERROR} \ Do not confuse $P(A\mid B)$ with $P(B\mid A)$. In $P(A\mid B)$, the given event is $B$; in $P(B\mid A)$, the given event is $A$.}
+
+\tnote{TE answer: $\frac{8}{29}$. TE question: Why do the two methods produce the same answer? (115 is in the numerator and the denominator of the complex fraction, so $\frac{16/115}{58/115}=\frac{16}{115}\cdot\frac{115}{58}=\frac{16}{58}$.) The COMMON ERROR is the TE's (line 177); it is the trap in target question 7, statements C and D. The ``Which total goes in the denominator?'' line is added (not in the TE): it is Ruling 9's move, choose the denominator yourself (row, column or grand total). TE definition of conditional probability printed in plain type. Not printed in the student copy because each states a blank's answer: the TE side note ``Of the 115 Monday club members and 58 art club members, 16 are juniors and in the art club'' and the TE's closing sentence ``The probability that the student chosen is a junior member from the art club is $\frac{8}{29}$.'' Optional oral check, TE Additional Example 1 (Diego's coffee and sleep): $P(8\text{ hours}\mid0\text{ cups})=\frac{12}{22}\approx55\%$; TE question: how is $P(0\text{ cups}\mid6\text{ hours})$ different from $P(6\text{ hours}\mid0\text{ cups})$? (Which event is given.) Overlap flagged: Example 1 and target question 7 both use ``junior'' (different tables).}
+
+\studentbreak
+
+\wspart{Try It 1}{Conditional probabilities from the club table}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\textbf{a.} What is the probability that a member of the drama club is a sophomore, $P(\text{sophomore}\mid\text{drama})$?\par\vspace{10pt}
+$P=\ans{1.8cm}{$\frac{3}{17}$}$\par\vspace{16pt}
+\textbf{b.} What is the probability that a sophomore is a member of the drama club, $P(\text{drama}\mid\text{sophomore})$?\par\vspace{10pt}
+$P=\ans{1.8cm}{$\frac{1}{12}$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}\par\vspace{8pt}
+Is $P(\text{sophomore}\mid\text{drama})$ the same as $P(\text{drama}\mid\text{sophomore})$? Explain.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answers: a. $\frac{3}{17}$. b. $\frac{1}{12}$; No: $P(\text{sophomore}\mid\text{drama})$ compares sophomores in drama club to all members of drama club, and $P(\text{drama}\mid\text{sophomore})$ compares sophomores in drama club to sophomores in all clubs. The comparisons are not the same. The ``Total I divide by'' lines are added frames (the denominator move). No protected numbers.}
+\tnote{\textbf{Try It 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): name the total you divide by first, as in Example 1: a. drama, 17; b. sophomore, 36.}
+
+\vspace{8pt}
+% Added (not a TE example): TE Practice 12 (Kiyo's tiles), printed so the bonus quiz item can be taught.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{When the first pick is not put back.} \ Kiyo is decorating a table using mosaic tiles chosen and placed at random. She is picking tiles without looking. The pile has 15 tiles:\par\vspace{4pt}
+\begin{center}\begin{tikzpicture}[x=0.66cm,y=0.66cm]
+\foreach \l/\c [count=\i] in {B/blue!30,B/blue!30,B/blue!30,B/blue!30,B/blue!30,B/blue!30,G/green!30,G/green!30,G/green!30,G/green!30,Y/yellow!50,Y/yellow!50,Y/yellow!50,R/red!30,R/red!30}{
+\node[draw,fill=\c,minimum size=0.56cm,inner sep=0pt] at (\i,0) {\footnotesize\l};}
+\end{tikzpicture}\end{center}\par\vspace{-2pt}
+{\footnotesize\itshape B = blue (6), G = green (4), Y = yellow (3), R = red (2). \ tiles = \emph{azulejos}; without replacement = the tile is not put back.}\par\vspace{4pt}
+How does $P(\text{yellow second}\mid\text{blue first})$ compare to $P(\text{yellow second}\mid\text{yellow first})$ if the tiles are selected \emph{without replacement}? If the tiles are selected and returned to the pile because Kiyo wants a different color?\par\vspace{4pt}
+\begin{center}\renewcommand{\arraystretch}{1.5}\begin{tabular}{|l|c|c|}\hline
+ & Without replacement & With replacement \\ \hline
+\rule[-13pt]{0pt}{32pt}$P(\text{yellow second}\mid\text{blue first})$ & $\dfrac{\nans{1.0cm}{$3$}}{\ans{1.0cm}{$14$}}$ & $\dfrac{\nans{1.0cm}{$3$}}{\ans{1.0cm}{$15$}}$ \\ \hline
+\rule[-13pt]{0pt}{32pt}$P(\text{yellow second}\mid\text{yellow first})$ & $\dfrac{\nans{1.0cm}{$2$}}{\ans{1.0cm}{$14$}}$ & $\dfrac{\nans{1.0cm}{$3$}}{\ans{1.0cm}{$15$}}$ \\ \hline
+\end{tabular}\end{center}\par\vspace{2pt}
+Without replacement, the first pick changes what is left in the pile: the given event shrinks the sample space. \ How many tiles are left after a blue one is taken? \ans{1cm}{14}}}\par
+
+\tnote{Added, not a TE example. This is TE Practice 12 (DOK 2, Generalize), which Savvas's Item Analysis files under Example 1; it is printed here because quiz item 5 (the bonus) needs a draw without replacement and no Example works one. TE answer: without replacement $P(\text{yellow second}\mid\text{blue first})=\frac{3}{14}$, greater than $P(\text{yellow second}\mid\text{yellow first})=\frac{2}{14}=\frac17$; with replacement both equal $\frac{3}{15}=\frac15$. The tile counts (6 blue, 4 green, 3 yellow, 2 red; the TE picture shows them as B, G, Y and R) come from the TE figure on printed page 598; the TE stem does not print them. The sentence about the shrinking sample space and the last question are added. Not a protected item.}
+
+\vspace{6pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Conditional Probability and Independent Events.} \ Let $A$ and $B$ be events with $P(A)\neq0$ and $P(B)\neq0$.\par\vspace{3pt}
+If events $A$ and $B$ are independent, then the conditional probability of $B$ given $A$ equals the probability of $B$ and the conditional probability of $A$ given $B$ equals the probability of $A$.\par\vspace{2pt}
+If the conditional probability of $B$ given $A$ equals the probability of $B$ and the conditional probability of $A$ given $B$ equals the probability of $A$, then events $A$ and $B$ are independent.\par\vspace{6pt}
+If events $A$ and $B$ are independent, then $P(B\mid A)=P(B)$ and $P(A\mid B)=P(A)$.\par\vspace{2pt}
+If $P(B\mid A)=P(B)$ and $P(A\mid B)=P(A)$, then events $A$ and $B$ are independent.}}\par
+
+\tnote{Concept box: TE lines 228-235, printed in plain type as the TE prints it, with no blanks (a blank here would be answered by the TE sentence printed in front of it; pilot rule 12). TE Extend Student Thinking (use with Example 2): when $P(A)$ and $P(B)$ are both nonzero, showing $P(A\mid B)=P(A)$ is enough, because it is equivalent to $P(B\mid A)=P(B)$; you do not have to check both. That is why statements E and F of target question 7 have the same answer. ELL (TE): the word \emph{independent} here means ``not requiring or relying on something else''; \emph{dependent} means ``requiring or determined by something.''}
+
+\studentbreak
+
+\wspart{Example 2}{Use the Test for Independence}
+\pagequote{If $P(B\mid A)=P(B)$, the events are independent.}
+The table below shows the vehicles in a parking garage one afternoon. A vehicle in the garage will be selected at random. Let $B$ represent ``the vehicle is black'' and $V$ represent ``the vehicle is a van.'' Are the events $B$ and $V$ independent or dependent?\par\vspace{4pt}
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}\hline
+ & Car & Van & Pickup & Totals \\ \hline
+Red & 5 & 0 & 2 & 7 \\ \hline
+White & 0 & 0 & 2 & 2 \\ \hline
+Black & 6 & 3 & 4 & 13 \\ \hline
+Totals & 11 & 3 & 8 & 22 \\ \hline
+\end{tabular}
+\end{center}\par\vspace{4pt}
+\textbf{One Method} \ $P(B)=\dfrac{\nans{1.0cm}{$13$}}{\ans{1.0cm}{$22$}}\neq0$ and $P(V\text{ and }B)=\dfrac{\nans{1.0cm}{$3$}}{\ans{1.0cm}{$22$}}$.\par\vspace{8pt}
+$P(V\mid B)=\dfrac{P(V\text{ and }B)}{P(B)}=\dfrac{\nans{1.4cm}{$\frac{3}{22}$}}{\ans{1.4cm}{$\frac{13}{22}$}}=\dfrac{\nans{1.0cm}{$3$}}{\ans{1.0cm}{$13$}}$ \qquad $P(V)=\dfrac{\nans{1.0cm}{$3$}}{\ans{1.0cm}{$22$}}$\par\vspace{8pt}
+Since $P(V\mid B)$ \ans{0.8cm}{$\neq$} $P(V)$, $B$ and $V$ are \ans{2.4cm}{dependent} events.\par\vspace{2pt}
+{\small\textit{STUDY TIP} \ When looking at a table of probabilities, consider events that are impossible or guaranteed to occur. For example, it is impossible to select a red van.}\par\vspace{8pt}
+\textbf{Another Method} \ Use $V$ as the given event.\par\vspace{8pt}
+$P(B\mid V)=\ans{1.0cm}{$1$}$\par\vspace{6pt}
+What does this probability tell you about a van in this garage? \ans{5.5cm}{it is certain to be black}\par\vspace{6pt}
+Compare with $P(B)$: since $P(B\mid V)$ \ans{0.8cm}{$\neq$} $P(B)$, the events are again \ans{2.4cm}{dependent}.
+
+\tnote{TE answer: dependent events. Changed from the TE's wording so the student copy does not print a blank's answer: the TE's ``B and V are not independent events, they are dependent events'' is printed as ``B and V are \underline{\ \ \ } events''; the TE callout ``A probability of 1, or 100\%, indicates that the event is certain. Given that a van is selected, it must be black.'' (which prints the answer 1 right under its blank) became the question ``What does this probability tell you about a van in this garage?''; the TE's ``Again, since $P(B\mid V)\neq P(B)$, the events $B$ and $V$ are dependent events'' is printed as the frame ``since $P(B\mid V)$ \underline{\ \ \ } $P(B)$, the events are again \underline{\ \ \ }.'' TE questions: What would you need to show to prove $B$ and $V$ independent? ($P(V\mid B)=P(V)$ and $P(B\mid V)=P(B)$.) To show them dependent? (One unequal pair is enough: $P(V\mid B)\neq P(V)$ or $P(B\mid V)\neq P(B)$.) Do you also need $P(B\mid V)\neq P(B)$ once you have shown $P(V\mid B)\neq P(V)$? (No.) How can you tell from the table that $P(B\mid V)=1$? (All 3 vans are black.) Habits of Mind (use with Examples 1 and 2): if $A$ and $B$ are independent and $P(B\mid A)=P(A\mid B)$, what else do you know? ($P(A)=P(B)$.) The TE shows four small vehicle drawings over the table; they are not redrawn. Optional oral independent case, TE Additional Example 2 (French by gender: $P(G\mid F)=\frac{45}{75}=0.6=P(G)=\frac{300}{500}$ and $P(F\mid G)=0.15=P(F)$: independent), so students see an ``equal'' outcome once.}
+\tnote{\textbf{Example 2, Another Method, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $P(V)=\frac3{22}\neq0$ and $P(B\text{ and }V)=P(V\text{ and }B)$; $P(B\mid V)=\frac{3/22}{3/22}=1$; $P(B)=\frac{13}{22}$.}
+
+\wspart{Try It 2}{Red vehicles and cars}
+Let $R$ represent ``the vehicle is red'' and $C$ represent ``the vehicle is a car.'' Are the events $R$ and $C$ independent or dependent? Explain.\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+The events are \ans{2.4cm}{dependent}\par\vspace{16pt}
+because \ans{3.6cm}{$P(R\mid C)\neq P(R)$}
+\end{minipage}
+
+\tnote{TE answer: dependent; $P(R\mid C)\neq P(R)$, so the events are not independent. ($P(R\mid C)=\frac{5}{11}\approx45\%$ against $P(R)=\frac{7}{22}\approx32\%$. Or $P(C\mid R)=\frac57$ against $P(C)=\frac12$.) Kept as printed; no protected numbers. The two probability blanks and the ``because'' line are added frames.}
+\tnote{\textbf{Try It 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): find $P(R\mid C)=\frac5{11}$ and $P(R)=\frac7{22}$ first, as in Example 2.}
+
+\studentbreak
+
+\wspart{Example 3}{Apply the Conditional Probability Formula}
+\pagequote{To find $P(A\text{ and }B)$, I multiply $P(A)$ by $P(B\mid A)$.}
+A band's marketing agent conducted a survey to determine how many high school fans the band has. What is the probability that a surveyed student plans to attend the band's concert and is a fan of the group?\par\vspace{4pt}
+\textbf{Concert Survey Results}\par\vspace{2pt}
+\begin{minipage}[t]{0.48\textwidth}
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Students who plan to attend concert}\par\vspace{2pt}
+$\bullet$ 70\% of students plan to attend,\par
+$\bullet$ 80\% of students who plan to attend are fans of the band.}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{Students who do not plan to attend}\par\vspace{2pt}
+$\bullet$ 30\% of students do not plan to attend,\par
+$\bullet$ 25\% are fans of the band.}}
+\end{minipage}\par\vspace{6pt}
+Use the conditional probability formula to find the combined probability.\par\vspace{6pt}
+Event $A$ is ``\ans{1.8cm}{attend}.'' \ Event $B$ is ``\ans{1.4cm}{fan}.''\par\vspace{8pt}
+Rewrite $P(B\mid A)=\dfrac{P(A\text{ and }B)}{P(A)}$ as \ $P(A\text{ and }B)=\ans{3.2cm}{$P(A)\cdot P(B\mid A)$}$.\par\vspace{6pt}
+$P(\text{attend and fan})=P(\ans{1.6cm}{attend})\cdot P(\ans{2.6cm}{fan $\mid$ attend})$\par\vspace{6pt}
+\hspace{1.2cm}$=(\ans{1.2cm}{$0.7$})\cdot(\ans{1.2cm}{$0.8$})$\par\vspace{6pt}
+\hspace{1.2cm}$=\ans{1.4cm}{$0.56$}$, or \ans{1.2cm}{$56$}\%\par\vspace{6pt}
+\textbf{Check.} The probability of ``attend and fan'' must be smaller than both percents you multiplied. Is it? \ans{1.2cm}{yes}\par\vspace{4pt}
+The probability that a surveyed student plans to attend the concert and is a fan of the group is \ans{1.4cm}{$0.56$}, or \ans{1.2cm}{$56$}\%.\par
+{\small\raggedright\textit{Note.} ``$A$ and $B$'' is the same event as ``$B$ and $A$,'' so $P(A\text{ and }B)=P(B\text{ and }A)$. Divide it by $P(A)$ to get $P(B\mid A)$, or by $P(B)$ to get $P(A\mid B)$.\par}
+
+\tnote{TE answer: 0.56, or 56\%. TE callouts: event $A$ is ``attend,'' event $B$ is ``fan''; substitute 0.7 for $P(\text{attend})$ and 0.8 for $P(\text{fan}\mid\text{attend})$. TE questions: Which sentence gives $P(\text{fan}\mid\text{attend})$? (``80\% of students who plan to attend are fans of the band.'') How is $P(A\text{ and }B)$ related to $P(B\text{ and }A)$? (They are the same event.) LOOK FOR RELATIONSHIPS (TE): why might $P(\text{fan}\mid\text{attend})$ not equal $P(\text{attend}\mid\text{fan})$ here? Habits of Mind (TE): the two formulas $P(A\text{ and }B)=P(A)\cdot P(B\mid A)$ and $P(B\mid A)=\frac{P(A\text{ and }B)}{P(A)}$ are the same equation; use the first to find the probability that both occur and the second to find a conditional probability. The ``25\% are fans'' in the not-attending panel is never used (a distractor in the TE itself). The Check line is added (not in the TE). The line under the Example (``$A$ and $B$'' is the same event as ``$B$ and $A$,'' with the two divisions) is added (Ruling 18, Nov 19) for Form A item 12, select the true conditional-probability equations (right key A, C; the printed key also marks D, which is false as printed): it answers the TE question ``How is $P(A\text{ and }B)$ related to $P(B\text{ and }A)$?'' for any two events and prints none of item 12's equations, choices or keyed sentence. Ask: multiply each division back out; what two products equal $P(A\text{ and }B)$? The TE's line $P(\text{attend and fan})=P(\text{attend})\cdot P(\text{fan}\mid\text{attend})$ is blanked in the student copy so it does not print the rewrite blank's answer. Optional oral warm-up, TE Support Struggling Students: 60\% girls and 40\% of the girls plan to go to the play (24\%); 70\% like chocolate and 50\% of those like strawberry (35\%); which percent is the conditional probability? (The 40\%; given a girl, the chance she plans to go.) TE Coherence note: Example 3 ``is not necessarily expected to be addressed on high-stakes assessments''; it is kept because target question 3 (of those who: multiply) and quiz items 2 and 4 need it. Overlap flagged: Example 3 and quiz item 2 both use a percent ``of those.''}
+
+\wspart{Try It 3}{Attend but not a fan}
+What is the probability that a surveyed student plans to attend but is not a fan of the group?\par\vspace{4pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.65in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+$P(\text{attend and not a fan})=\ans{1.6cm}{$0.14$}$
+\end{minipage}
+
+\tnote{TE answer: 0.14. TE Elicit Evidence: $P(\text{attend and not a fan})=P(\text{attend})\cdot P(\text{not a fan}\mid\text{attend})$; $P(\text{attend})=70\%$; given attend, $P(\text{fan})=80\%$, so $P(\text{not a fan}\mid\text{attend})=100\%-80\%=20\%$; multiply 70\% and 20\% to get 14\%. The two-line frame at the right is added. This is the ``did not'' move of quiz item 2 (39\% passed, so 61\% did not): the complement comes first, then multiply. No protected numbers.}
+\tnote{\textbf{Try It 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $P(\text{not a fan}\mid\text{attend})=1-0.8=0.2$; then multiply by $P(\text{attend})=0.7$, as in Example 3.}
+
+\studentbreak
+
+\wspart{Practice}{Choose the denominator, then calculate}
+\textbf{1.} A sample of 10th and 11th graders was asked whether they have a part-time job. One student is chosen at random. For each probability, circle the total that goes in the denominator, then write the fraction and the percent (nearest whole percent).\par\vspace{4pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|}\hline
+ & Has a Job & No Job & Total \\ \hline
+10th Grade & 42 & 168 & 210 \\ \hline
+11th Grade & 108 & 132 & 240 \\ \hline
+Total & 150 & 300 & 450 \\ \hline
+\end{tabular}\par\vspace{6pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}\par\vspace{6pt}
+{\renewcommand{\arraystretch}{2.3}\begin{tabular}{@{}l l c@{}}
+\textbf{a.} $P(\text{has a job})$ & Denominator: \tot{g} & $=\dfrac{\nans{1.3cm}{$150$}}{\ans{1.3cm}{$450$}}\approx\ans{1.1cm}{$33$}\%$ \\
+\textbf{b.} $P(\text{11th grader and has a job})$ & Denominator: \tot{g} & $=\dfrac{\nans{1.3cm}{$108$}}{\ans{1.3cm}{$450$}}\approx\ans{1.1cm}{$24$}\%$ \\
+\textbf{c.} $P(\text{has a job}\mid\text{11th grader})$ & Denominator: \tot{r} & $=\dfrac{\nans{1.3cm}{$108$}}{\ans{1.3cm}{$240$}}\approx\ans{1.1cm}{$45$}\%$ \\
+\textbf{d.} $P(\text{11th grader}\mid\text{has a job})$ & Denominator: \tot{c} & $=\dfrac{\nans{1.3cm}{$108$}}{\ans{1.3cm}{$150$}}\approx\ans{1.1cm}{$72$}\%$ \\
+\end{tabular}}\par\vspace{4pt}
+\textbf{e.} Are ``is an 11th grader'' and ``has a job'' independent or dependent? Write the two probabilities you compare: \ans{1.1cm}{$45$}\% and \ans{1.1cm}{$33$}\%. \ The events are \ans{2.4cm}{dependent}.\par\vspace{4pt}
+
+\tnote{Not a TE item (it parallels target question 7, statements A to D, and quiz item 1: choosing the denominator is Ruling 9's move). Answers: a. grand total, $\frac{150}{450}\approx0.33$, about 33\%. b. grand total, $\frac{108}{450}=24\%$. c. row total (11th grade), $\frac{108}{240}=45\%$. d. column total (has a job), $\frac{108}{150}=72\%$. e. $45\%\neq33\%$, so dependent. Also correct in e: d against $P(\text{11th grader})=\frac{240}{450}\approx0.53$, about 53\% ($72\%\neq53\%$), or $P(\text{has a job}\mid\text{10th grader})=\frac{42}{210}=20\%$ against 33\%. In the teacher copy the correct total is boxed. Slips: b with a row or column total gives 45\% or 72\% (the c and d values, so the slip shows); c and d swapped gives 72\% and 45\% (the target 7 C versus D trap); e comparing c with d instead of with a. Verified with exact fractions. Numbers checked: no cell of the table matches quiz item 1, target 7, Form B item 7, or Form A and B items 15 and 19.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the word after ``given'' (or after the bar) names the total you divide by; find that total in the table first.}
+
+\vspace{4pt}
+\textbf{2.} Students in 9th and 10th grade were asked whether they have a library card. One student is chosen at random. \textbf{Select all true statements.} Percents are rounded.\par\vspace{2pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.15}\begin{tabular}{|l|c|c|c|}\hline
+ & Has a Card & No Card & Totals \\ \hline
+9th Grade & 133 & 57 & 190 \\ \hline
+10th Grade & 167 & 143 & 310 \\ \hline
+Totals & 300 & 200 & 500 \\ \hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+I select: \ans{3.2cm}{C, E, F}\par\vspace{4pt}
+\end{minipage}\par\vspace{4pt}
+\textbf{A.} The probability the student is a 9th grader is 60\%.\par\vspace{1pt}
+\textbf{B.} Given the student has a card, the probability the student is a 9th grader is 70\%.\par\vspace{1pt}
+\textbf{C.} Given the student is a 9th grader, the probability the student has a card is 70\%.\par\vspace{1pt}
+\textbf{D.} The probability the student is a 9th grader and has a card is 44\%.\par\vspace{1pt}
+\textbf{E.} The probability the student has a card is 60\%.\par\vspace{1pt}
+\textbf{F.} Events ``is a 10th grader'' and ``has a library card'' are dependent.\par\vspace{6pt}
+\vspace{4pt}\workbox{\textwidth}{0.6in}
+
+\tnote{Not a TE item (it parallels target question 7: select all true statements, percents rounded). \textbf{Key: C, E, F.} A false: $\frac{190}{500}=38\%$ (60\% is $P(\text{has a card})$, the wrong total). B false: $\frac{133}{300}\approx0.44$, about 44\% (70\% is the reverse conditional, target 7's C trap). C true: $\frac{133}{190}=70\%$. D false: $\frac{133}{500}=0.266$, about 27\% (44\% divides by the column total). E true: $\frac{300}{500}=60\%$. F true: $P(\text{card}\mid10\text{th})=\frac{167}{310}\approx0.54$, about 54\% against $P(\text{card})=60\%$. The true set (C, E, F) shares no letter with target 7's key (A, B, D); no statement repeats a target 7 or Form B 7 statement under the same letter (different contexts and numbers); F says ``dependent'' where target 7's E and F say ``independent,'' so a student cannot match by pattern. The ``I select'' line is one long blank so it does not show how many are true.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): for each ``given'' statement, write the fraction first: which total is on the bottom?}
+
+\studentbreak
+
+\textbf{3.} A shoe store sorts its pairs of shoes by customer, style and price. What is the probability that a pair selected at random is a kids' pair, given that it costs \$50 or more?\par\vspace{2pt}
+\begin{center}
+\begin{tabular}{|l|l|c|c|}\hline
+ & & Under \$50 & \$50 or More \\ \hline
+Kids & Sneakers & 86 & 48 \\ \hline
+Kids & Boots & 26 & 42 \\ \hline
+Adult & Sneakers & 96 & 134 \\ \hline
+Adult & Boots & 52 & 118 \\ \hline
+\end{tabular}
+\end{center}\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $\dfrac{90}{342}$ & \textbf{B.} $\dfrac{90}{602}$ & \textbf{C.} $\dfrac{90}{202}$ & \textbf{D.} $\dfrac{202}{342}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Choice \ans{0.6cm}{A}\par\vspace{6pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.6in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 1, the bookstore table, C, $\frac{315}{575}$, and target question 7's C and D). \textbf{Answer A}: kids' pairs at \$50 or more are $48+42=90$; all pairs at \$50 or more are $48+42+134+118=342$; $\frac{90}{342}\approx0.26$, about 26\%. Totals not printed (students find them): kids 202, grand 602. Distractors: B is the joint probability, dividing by the grand total ($\approx15\%$); C is the reverse conditional, dividing by the kids' total, $P(\text{\$50 or more}\mid\text{kids})\approx45\%$; D puts all kids' pairs over the \$50-or-more total ($\approx59\%$). The percent line is a check value: each slip gives a different percent. Slot: the answer is A; quiz item 1 is C. No choice repeats a quiz item 1 choice under the same letter.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): total I divide by: \$50 or more, 342; pairs in both groups: 90; about 26\%.}
+
+\vfill
+\textbf{4.} Five-eighths of the members of a hiking club go on the spring trip. Of the members who go on the trip, 32\% camp overnight. What is the probability that a randomly chosen member goes on the trip and camps overnight?\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.5in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+Answer: \ans{1.4cm}{20} \%\par\vspace{10pt}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 3 and quiz item 4: a fraction of a group, then a percent ``of those''). Answer \textbf{20\%}: $\frac58\times0.32=0.625\times0.32=0.20$. Slips and their check values: 32\% (no multiplication); 30.5\% ($62.5-32$); 51.2\% ($32\div62.5$, dividing). The Check line catches 32\% (not smaller than 32\%) and 51.2\% (larger than 32\%); it does not catch 30.5\% (smaller than both percents), so that slip, subtracting instead of multiplying, shows only in the Work box. Numbers checked: target 3 used $\frac23$ and 45\%, Form B used $\frac13$ and 54\%, quiz item 4 used $\frac34$, $\frac14$ and 14\%; none appears here.}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the answer must be smaller than both percents you multiplied.}
+
+\vfill
+\textbf{5.} Sixty percent of a club's members signed up for the morning session and the rest signed up for the afternoon session. Of the afternoon members, 30\% brought a guest. What is the probability that a randomly chosen member signed up for the afternoon session and did not bring a guest?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} 0.12 & \textbf{B.} 0.28 & \textbf{C.} 0.42 & \textbf{D.} 0.70 \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Choice \ans{0.6cm}{B}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.9in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 2, half took Form B and 39\% passed: C, 0.305). \textbf{Answer B}: $P(\text{afternoon})=1-0.6=0.4$; $P(\text{no guest}\mid\text{afternoon})=1-0.3=0.7$; $0.4\times0.7=0.28$. Distractors: A $=0.4\times0.3$ (forgot ``did not''); C $=0.6\times0.7$ (used the morning share); D $=0.70$ (stopped at $P(\text{no guest}\mid\text{afternoon})$). Slot: B against quiz item 2's C; quiz item 2's choices are A 0.055, B 0.195, C 0.305, D 0.390, so no choice repeats under the same letter. The frame is added.}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $P(\text{afternoon})=0.4$, $P(\text{no guest}\mid\text{afternoon})=0.7$; product 0.28.}
+
+\studentbreak
+
+\textbf{6.} A bag holds 5 red and 7 yellow counters. Two counters are drawn at random. Find each probability as a percent. Round to two decimal places if needed.\par\vspace{4pt}
+\begin{center}\renewcommand{\arraystretch}{1.9}\begin{tabular}{|l|c|c|}\hline
+ & With replacement & Without replacement \\ \hline
+$P(\text{red second}\mid\text{yellow first})$ & \ans{1.7cm}{41.67}\% & \ans{1.7cm}{45.45}\% \\ \hline
+$P(\text{yellow second}\mid\text{red first})$ & \ans{1.7cm}{58.33}\% & \ans{1.7cm}{63.64}\% \\ \hline
+\end{tabular}\end{center}\par\vspace{4pt}
+\workbox{\textwidth}{4.6in}
+
+\tnote{Not a TE item (it parallels the bonus, quiz item 5: 4 blue and 6 green marbles, with and without replacement; the added box after Try It 1 is its model). Answers: with replacement $\frac{5}{12}\approx0.4167$ (41.67\%) and $\frac{7}{12}\approx0.5833$ (58.33\%); without replacement $\frac{5}{11}\approx0.4545$ (45.45\%) and $\frac{7}{11}\approx0.6364$ (63.64\%). Slip with a different check value: removing a counter of the wrong color gives $\frac{4}{11}\approx0.3636$ (36.36\%) and $\frac{6}{11}\approx0.5455$ (54.55\%). Numbers checked against quiz item 5 (4 blue, 6 green: none reused).}
+\tnote{\textbf{Practice 6, steps to walk aloud} (removed from the student copy in the Dec 5 fade): without replacement, how many counters are left after the first draw? Which color lost one?}
+
+\vfill\noindent\textbf{Problem 29: Three Reads.} This lesson's Three Reads problem, the exercise survey, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\texttt{HGC} & $\bigstar$ & Find conditional probabilities using two-way frequency tables \\
+\texttt{KG7} & $\bigstar$ & Determine independence using conditional probabilities given two way frequency tables \\
+\texttt{X5U} & $\bigstar$ & Probability of independent and dependent events \\
+\texttt{HGA} & & Find probabilities using two-way frequency tables \\
+\texttt{2M4} & & Find conditional probabilities \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{HGC $\bigstar$}{Find conditional probabilities using two-way frequency tables}{See the Feeds note below.}
+\ixlrow{KG7 $\bigstar$}{Determine independence using conditional probabilities given two way frequency tables}{See the Feeds note below.}
+\ixlrow{X5U $\bigstar$}{Probability of independent and dependent events}{See the Feeds note below.}
+\ixlrow{HGA}{Find probabilities using two-way frequency tables}{See the Feeds note below.}
+\ixlrow{2M4}{Find conditional probabilities}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: HGC target question 7 (C and D), quiz item 1 (Example 1, Try It 1, Practice 1 and 3); KG7 target 7 (E and F; Example 2, Try It 2, Practice 1e and 2F); X5U target 3, quiz items 2 and 4 and the bonus item 5 (Example 3, Try It 3, the added tile box, Practice 4 to 6); HGA (unstarred) target 7 A and B, cell over grand total (Practice 1a and 1b); 2M4 (unstarred) the conditional probability formula (Example 1 Another Method, Example 3). The three stars are the short-form quiz's IXL replacement. Codes and names copied from data/ixl-algebra2-skills.json (PP.10, PP.11, PP.7, PP.5, PP.8); KG7's name has ``two way'' with no hyphen there.}
+
+% Teacher appendix: the quiz and Topic 12 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 12-2 short-form quiz (a2\_12-2\_quiz\_fast) grades Savvas items 1 and 2, 5 points each, and item 4, 10 points: item 1, bookstore table, $P(\text{child's book}\mid\text{costs more than \$10})$: C, $\frac{315}{575}$ (A $\frac{315}{1005}$, B $\frac{470}{1005}$, D $\frac{470}{575}$) (Example 1, Try It 1, Practice 1 and 3, IXL HGC; feeds target 7); item 2, half took Form A and half Form B, 39\% of Form B passed, $P(\text{Form B and did not pass})$: C, 0.305 (Example 3, Try It 3, Practice 5, IXL X5U; feeds target 3); item 4, three-fourths of a research team in a lab, one-fourth near a pond, 14\% of the pond group collected insects: 3.5\% (Example 3, Practice 4; feeds target 3). Bonus (5 points): item 5, 4 blue and 6 green marbles, with and without replacement: 40\% and 60\%; 44.44\% and 66.67\% (Example 1, the added tile box, Practice 6). Left off the form: item 3, select the independent pairs, printed key A, D; choice D gives $P(B\mid A)=0.9$, $P(A\text{ and }B)=0.45$ and $P(A)=0.5$, which only re-checks the formula ($0.45\div0.5=0.9$) and gives no $P(B)$, so independence cannot be shown (if the 0.9 were $P(B)$, $0.5\times0.9=0.45$ and D would be independent); choice A rests on a real-world judgment. Its Example is Example 2. IXL replacement on the quiz: HGC, KG7 and X5U.}
+\topictarget{12}{Target question 3 (Form A item 3): two-thirds of the juniors volunteer and 45\% of those volunteer at least twice a week; $P(\text{at least twice a week})=\frac23\times0.45=0.30$: 30 (Example 3, Try It 3, Practice 4 and 5, IXL X5U). Form B twin: one-third of the sophomores, 54\%: 18. Target question 7 (Form A item 7): the juniors-and-seniors table (288, 134, 422; 279, 107, 386; 567, 241, 808): select all true statements: A, B, D (A $\frac{422}{808}\approx52\%$ and B $\frac{567}{808}\approx70\%$ are cell or total over the grand total; D $P(\text{attend}\mid\text{junior})=\frac{288}{422}\approx68\%$; C is false, $P(\text{junior}\mid\text{attend})=\frac{288}{567}\approx51\%$, the reverse conditional; E and F are false: $51\%\neq52\%$ and $P(\text{senior}\mid\text{attend})\approx49\%\neq48\%$) (Example 1 and its COMMON ERROR, Example 2, Try Its 1 and 2, Practice 1, 2 and 3, IXL HGC and KG7). Form B twin: Doris Brown voters, same shapes, key A, B, D. Items 4, 5, 12, 15 and 19 are mapped to this lesson but are not targets (their numbers are protected here). Form A item 12 (select the true equations): the printed key A, C, D is wrong; choice D as printed, $P(A\mid B)=\frac{P(A\text{ and }B)}{P(A)}$, is false (the true law has $P(B)$ in the denominator), so the right key is A and C. It is taught by Example 1 Another Method ($P(B\mid A)=\frac{P(B\text{ and }A)}{P(A)}$), the rewrite step of Example 3 ($P(A\text{ and }B)=P(A)\cdot P(B\mid A)$) and the added line under Example 3 ($P(A\text{ and }B)=P(B\text{ and }A)$; divide by $P(A)$ or by $P(B)$), from which A, $P(A)\cdot P(B\mid A)=P(B)\cdot P(A\mid B)$, and C, $P(B\text{ and }A)=P(B)\cdot P(A\mid B)$, follow. Do not grade it by the Savvas key.}
+
+\end{document}

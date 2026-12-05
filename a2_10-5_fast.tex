@@ -1,0 +1,449 @@
+% Algebra 2 Lesson 10-5 packet: Inverse Matrices and Systems of Equations
+% (enVision A2 2024 TE, a2_10-5_TE.tex, printed pages 517A-523B)
+% 2026-11-18 overnight build (Topics 5-12). No old packet or Oct 31 quiz exists for 10-5.
+% The chain: target question(s) -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+%   Target 7 (Topic 10 Form A item 7, Precalculus): "Select all the equations that are represented by the matrix
+%      equation [[2,-4],[1,6]][x;y] = [8;-1]": A. 2x-4y=8, B. 2x+y=-1, C. -4x+6y=-1, D. 2x+y=8, E. x+6y=-1,
+%      F. -4x+6y=8. Key A, E (slots A and E). Needs Example 2 run in reverse (read the rows back out): the TE
+%      callout USE STRUCTURE, the Explore & Reason parts A-B and Do You Understand 2; the packet adds a labeled
+%      "read it back" line under Example 2 and Practice 1. (Form B twin, protected: [[3,5],[2,-2]][x;y]=[13;-2].)
+%   Target 14 (Topic 10 Form A item 14, both Precalculus and SAT): scarves, labor $19,500 and materials $25,000,
+%      table rows Long 4, 5 / Short 3, 4; complete [[4,a],[b,c]][x;y]=[d;e] and solve. Key a=3, b=5, c=4,
+%      d=19,500, e=25,000, x=3,000, y=2,500 (fill-in, no slot). The trap: the table's rows are the products, so its
+%      columns become the matrix rows. Needs Example 4 (labor and materials -> system -> matrix equation ->
+%      inverse -> interpret), Example 2 (writing the matrix equation) and Example 1 (X = A^-1 B for a 2 x 2).
+%      (Form B twin, protected: cardigans and pullovers, 18,500 and 16,000.)
+% The Savvas Lesson Quiz items that feed them (all five are on the short-form quiz, see the appendix):
+%   item 1 ({2x+3y=8; 4x-y=5}, complete the matrix equation; printed key has -3 where the computed entry is -1)
+%      feeds target 7 (Example 2); item 3 (boots, table turned: C) feeds target 14 (Example 4 and the added
+%      "Turn the table" box); item 5 ([[5,3],[2,1]][x;y]=[-5;-1]: (2,-5)) and item 4 ([[-1,2],[2,-1]]...: B) feed
+%      target 14's solve step (Example 1); item 2 ({4x+3y=12; 8x+6y=4}: A, C) is the 5-point bonus (Example 3 B).
+% Examples kept (all four; each is needed by a target or a quiz item on the form): Example 1 (the solve step of
+%   target 14, quiz items 4 and 5), Example 2 (target 7, quiz item 1, the writing step of target 14), Example 3
+%   (Part B: determinant first, quiz item 2; Part A: the 3 x 3 by technology rule), Example 4 (target 14, quiz
+%   item 3). Examples cut: none (the lesson has four).
+% Added (not in the TE): the box "By hand or by calculator?" under Example 1 (from the TE's Example 1 teacher
+%   question and Concept Summary), the "Read it back" line under Example 2, the by-hand line in Example 4, the
+%   "Turn the table" box under Example 4 (Example 4's own numbers, turned), the check lines, and Practice 1-5.
+% Technology: 2 x 2 inverses are found BY HAND with Lesson 10-4's formula (target 14 has determinant 1, so
+%   Example 1, Example 4's by-hand line, Try It 4, Practice 4 (det 6) and Practice 5 (det -5) rehearse a
+%   fractional 1/det); 3 x 3 inverses by technology (TE Concept Summary: n >= 3).
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box;
+%   room to write; one packet; IXL last; quiz and test boxes in a teacher appendix. No Try It or Practice item
+%   reuses a Lesson Quiz item, Form A 7 or 14 or Form B 7 or 14 (checked in the teacher notes). TE Try It 3a's
+%   constants (8, 5) equal quiz item 1's constants: different matrix, task and answer, so kept as printed and
+%   flagged in its note. MC slots: quiz 3 C, quiz 4 B; Practice 3 is keyed B, Practice 5 is keyed C; Practice 1
+%   (select all) is keyed C, F against target 7's A, E.
+% The DOK 3 is Practice 28 (the ammonia performance task) on its own sheet (a2_10-5_threereads_p28.pdf).
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1 (by-hand
+% inverse, multiply on the left), Example 2 (coefficient, variable, constant matrices), Example 3A (four
+% steps with technology) and Example 4 (formulate, compute, interpret). Example 3B keeps only the det = 0
+% move and the elimination; Example 4 drops its by-hand line (Example 1). Try Its lose their A^{-1}, det,
+% step and matrix frames; Practice frames and checks move to walk-aloud notes.
+% Language-goal words: matrix equation, coefficient, variable, constant, inverse, determinant.
+% Key sentences (teacher addition, not TE):
+%   1. To solve $AX=B$, I multiply both sides on the left by $A^{-1}$.
+%   2. Each row of the coefficient matrix comes from one equation.
+%   3. If the determinant is 0, I use another method, such as elimination.
+%   4. In a word problem, each total gives one equation.
+% Pre-fade backup: school/backups/10-5_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% matrix blanks (added for this lesson): \ca = one entry blank, \cw = a wider one for fractions
+\newcommand{\ca}[1]{\ans{0.8cm}{$#1$}}
+\newcommand{\cw}[1]{\ans{1.15cm}{$#1$}}
+\newcommand{\mtwo}[4]{\begingroup\renewcommand{\arraystretch}{1.45}\begin{bmatrix}\ca{#1}&\ca{#2}\\\ca{#3}&\ca{#4}\end{bmatrix}\endgroup}
+\newcommand{\mtwow}[4]{\begingroup\renewcommand{\arraystretch}{1.8}\begin{bmatrix}\cw{#1}&\cw{#2}\\\cw{#3}&\cw{#4}\end{bmatrix}\endgroup}
+\newcommand{\mthree}[9]{\begingroup\renewcommand{\arraystretch}{1.45}\begin{bmatrix}\ca{#1}&\ca{#2}&\ca{#3}\\\ca{#4}&\ca{#5}&\ca{#6}\\\ca{#7}&\ca{#8}&\ca{#9}\end{bmatrix}\endgroup}
+\newcommand{\mthreew}[9]{\begingroup\renewcommand{\arraystretch}{1.45}\begin{bmatrix}\cw{#1}&\cw{#2}&\cw{#3}\\\cw{#4}&\cw{#5}&\cw{#6}\\\cw{#7}&\cw{#8}&\cw{#9}\end{bmatrix}\endgroup}
+\newcommand{\vtwo}[2]{\begingroup\renewcommand{\arraystretch}{1.45}\begin{bmatrix}\ca{#1}\\\ca{#2}\end{bmatrix}\endgroup}
+\newcommand{\vtwow}[2]{\begingroup\renewcommand{\arraystretch}{1.8}\begin{bmatrix}\cw{#1}\\\cw{#2}\end{bmatrix}\endgroup}
+\newcommand{\vthree}[3]{\begingroup\renewcommand{\arraystretch}{1.45}\begin{bmatrix}\ca{#1}\\\ca{#2}\\\ca{#3}\end{bmatrix}\endgroup}
+% printed (not blank) variable columns and the 2 x 2 / 3 x 3 columns of x, y, z
+\newcommand{\Xy}{\begin{bmatrix}x\\y\end{bmatrix}}
+\newcommand{\Xyz}{\begin{bmatrix}x\\y\\z\end{bmatrix}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``To solve $AX=B$, I multiply both sides on the left by $A^{-1}$.''
+``Each row of the coefficient matrix comes from one equation.''
+``If the determinant is 0, I use another method, such as elimination.''
+``In a word problem, each total gives one equation.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 10-5}{Inverse Matrices and Systems of Equations}
+
+% Essential question: verbatim from the TE (lesson overview, Do You Understand? 1).
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can matrix inverses be used to simplify the process of solving a system of linear equations?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can write a system of linear equations as a matrix equation $AX=B$, read the equations back out of a matrix equation, and solve it with $X=A^{-1}B$ (by hand for $2\times2$, with technology for $3\times3$).}{I can explain each part of $AX=B$ and each step of the solution using the words \emph{coefficient matrix}, \emph{variable matrix}, \emph{constant matrix}, \emph{inverse}, \emph{identity matrix}, \emph{determinant} and \emph{invertible}. {\footnotesize (\emph{matriz de coeficientes, matriz variable, matriz de constantes, matriz inversa, determinante})}}
+
+% Step 1 warm-up: TE page 517B, EXPLORE & REASON, verbatim (stem and parts A-D). Digital answer fields become work boxes.
+\wspart{Explore}{Explore \& Reason}
+Investigate this matrix equation by answering the questions.
+\begin{center}$\begin{bmatrix}1&1&1\\2&-1&-1\\1&2&-2\end{bmatrix}\cdot\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}55\\-7\\10\end{bmatrix}$\end{center}\par\vspace{-4pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\textbf{A.} Multiply the matrices on the left-hand side of the equation. Then write a new matrix equation substituting in your answer.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.15in}
+\end{minipage}\par\vspace{6pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\textbf{B.} What system of linear equations does your new matrix equation represent?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.8in}
+\end{minipage}\par\vspace{6pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\textbf{C.} What is the product of these matrices?\par\vspace{4pt}
+$\begin{bmatrix}1&1&1\\2&-1&-1\\1&2&-2\end{bmatrix}\cdot\begin{bmatrix}16\\18\\21\end{bmatrix}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.1in}
+\end{minipage}\par\vspace{6pt}
+\textbf{D.} \textit{Look for Relationships} How does the product in part C relate to the system of linear equations?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the first matrix is all numbers, the second is $x$, $y$, $z$, the third is the numbers 55, $-7$, 10; the matrix on the left has 3 rows and the system will have 3 equations; part C puts numbers where $x$, $y$, $z$ were. Wonder: is $(16,18,21)$ the solution? How would you get it without guessing? Do all 3-by-3 equations have one solution?
+\textbf{TE answers.} A: the product is a $3\times1$ column, $\begin{bmatrix}x+y+z\\2x-y-z\\x+2y-2z\end{bmatrix}=\begin{bmatrix}55\\-7\\10\end{bmatrix}$ (the TE's printed sample work shows a $3\times3$ array of $x$, $y$, $z$ terms, which is not what a $3\times3$ times a $3\times1$ gives; the column is the right product, checked with sympy). B: $x+y+z=55$, $2x-y-z=-7$, $x+2y-2z=10$. C: $\begin{bmatrix}55\\-7\\10\end{bmatrix}$. D: the product is the same as the $3\times1$ constant matrix, so $(16,18,21)$ is the solution. Parts A and B are target 7's skill (read the equations out of a matrix equation) in $3\times3$; Example 2 and Practice 1 do it with $2\times2$.
+\textbf{TE questions.} Before: What does it mean for a system to have infinitely many solutions? What do you notice about the matrix equation? (Coefficients, variables, constants.) During: What do the first rows of the first and third matrices represent together? (Together with the variables, the first equation.) How does knowing this help? (Repeat for each row.) Early finishers: what steps give $\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}16\\18\\21\end{bmatrix}$? (Multiply both sides by the inverse of the first matrix. The TE prints ``on the right''; it must be on the LEFT, $A^{-1}AX=A^{-1}B$; the TE's own Habits of Mind in Examples 1 and 2 and Practice 9 say so.) After: what pattern do you see between the coefficient matrix and the number of solutions? (The TE's sample answer, a row of zeros means infinitely many, is loose because it ignores the constants: do not quote it as a rule; Example 3 Part B shows determinant 0 with infinitely many solutions, Try It 3a with none.) Habits of Mind: the product in part C is the right side of the equation; what does that mean? (The new matrix is the solution.)}
+
+\studentbreak
+
+\wspart{Example 1}{Solve a Matrix Equation}
+\pagequote{To solve $AX=B$, I multiply both sides on the left by $A^{-1}$.}
+How can you solve the matrix equation \ $\begin{bmatrix}2&-1\\0&2\end{bmatrix}\Xy=\begin{bmatrix}2\\8\end{bmatrix}$?\par\vspace{4pt}
+Let $A$ represent the matrix $\begin{bmatrix}2&-1\\0&2\end{bmatrix}$, and let $A^{-1}$ represent the inverse of the matrix. The goal is to isolate the variable matrix to determine the values of $x$ and $y$. In symbols, $AX=B$. \ {\footnotesize\itshape Look for Relationships: multiplying by an inverse matrix is like multiplying by the reciprocal of a real number.}\par\vspace{3pt}
+\textbf{1. Find $A^{-1}$ by hand} (a $2\times2$ inverse, Lesson 10-4).\par\vspace{1pt}
+$\det A=(2)(2)-(-1)(0)=\ans{1cm}{$4$}$ \qquad $A^{-1}=\dfrac{1}{\ans{0.8cm}{$4$}}\mtwo{2}{1}{0}{2}=\mtwow{\frac12}{\frac14}{0}{\frac12}$\par\vspace{3pt}
+\textbf{2. Multiply both sides on the left by $A^{-1}$:} \ $A^{-1}\cdot A\cdot X=A^{-1}\cdot B$\par\vspace{1pt}
+$\mtwow{\frac12}{\frac14}{0}{\frac12}\begin{bmatrix}2&-1\\0&2\end{bmatrix}\Xy=\mtwow{\frac12}{\frac14}{0}{\frac12}\begin{bmatrix}2\\8\end{bmatrix}$\par\vspace{3pt}
+\textbf{3. Simplify each side:} \ $A^{-1}A=I$, the identity matrix. \ {\footnotesize\itshape (The right side is $A^{-1}B$.)}\par\vspace{1pt}
+$\mtwo{1}{0}{0}{1}\Xy=\vtwo{3}{4}$ \qquad \textbf{4. Write the solution:} \ $x=\ans{1cm}{$3$}$ and $y=\ans{1cm}{$4$}$\par\vspace{3pt}
+\textbf{5. Check:} multiply $A$ by the solution. \ $\begin{bmatrix}2&-1\\0&2\end{bmatrix}\vtwo{3}{4}=\vtwo{2}{8}$. Is the product $B$?
+
+\tnote{TE answer: $\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}3\\4\end{bmatrix}$ ($A^{-1}=\begin{bmatrix}\frac12&\frac14\\0&\frac12\end{bmatrix}$; $\det A=4$, $A^{-1}=\frac14\begin{bmatrix}2&1\\0&2\end{bmatrix}$). TE callout (LOOK FOR RELATIONSHIPS): multiplying by an inverse matrix is like multiplying by the reciprocal of a real number. TE: check by multiplying $A$ by the solution to be sure the product is $B$. TE questions: What method finds the inverse of a $2\times2$ matrix? (Determinant; if it is not 0, $A^{-1}=\frac{1}{\det A}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.) Does the order matter when multiplying? (Yes: columns of the first matrix must equal rows of the second, so $A^{-1}$ goes on the LEFT.) The TE prints $A^{-1}$ as given; the packet asks students to find it by hand (step 1) and the numbered step labels, the ``simplify each side'' line and the check are added scaffolds. Why this Example: it is the solve step of target 14 and of quiz items 4 and 5.}
+
+\vspace{4pt}
+% Added: the by-hand rule the orchestrator asked every packet to state (TE Example 1 teacher question and the Concept Summary).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{By hand or by calculator?} \ For a $2\times2$ matrix, find $A^{-1}$ by hand: $A^{-1}=\dfrac{1}{\det A}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$ (Lesson 10-4); you may keep the $\dfrac{1}{\det A}$ in front until the last step, as in Example 4. For a $3\times3$ matrix or larger, use technology. Always multiply by $A^{-1}$ on the \emph{left}: $X=A^{-1}B$, not $BA^{-1}$.}}\par
+
+\tnote{Added, not in the TE (it states the by-hand and by-calculator rule from the TE's Example 1 teacher question and the Concept Summary: ``For an $n\times n$ matrix, where $n\geq3$, use technology''; the last sentence is the TE's Habits of Mind for Examples 1 and 2 and Practice 9: $BA^{-1}$ does not exist when $B$ has one column and $A^{-1}$ has more than one row). Checked against every quiz item and target of the lesson: all the targets and quiz items are $2\times2$ and by hand.}
+
+\wspart{Try It 1}{Solve the matrix equation $AX=B$}
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+$A=\begin{bmatrix}-1&4&-2\\2&-1&0\\-1&-4&2\end{bmatrix}$ \ and \ $B=\begin{bmatrix}6\\8\\2\end{bmatrix}$ \ \ $A$ is $3\times3$, so use technology.\par\vspace{2pt}
+$X=\vthree{-4}{-16}{-33}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.5in}
+\end{minipage}
+
+\tnote{\textbf{Try It 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): find $A^{-1}$ with technology first: $\left[\begin{smallmatrix}-\frac12&0&-\frac12\\-1&-1&-1\\-\frac94&-2&-\frac74\end{smallmatrix}\right]$, then $X=A^{-1}B$.}
+\tnote{TE answer: $X=\begin{bmatrix}-4\\-16\\-33\end{bmatrix}$. Technology item ($\det A=4$). Added (not in the TE): the sentence ``$A$ is $3\times3$, so use technology.'' and the $A^{-1}$ and $X$ answer frames. If students have no calculator, the inverse is $A^{-1}=\begin{bmatrix}-\frac12&0&-\frac12\\-1&-1&-1\\-\frac94&-2&-\frac74\end{bmatrix}$ (the Desmos matrix calculator also works). TE Habits of Mind (Examples 1 and 2): Justice found $A^{-1}$ here and then multiplied $BA^{-1}$; why did the calculator show an error? ($B$ has one column and $A^{-1}$ has three rows, so the product does not exist.) Check: row 1 of $A$ times $X$ is $(-1)(-4)+4(-16)+(-2)(-33)=4-64+66=6$.}
+
+\studentbreak
+
+\wspart{Example 2}{Write a System of Linear Equations as a Matrix Equation}
+\pagequote{Each row of the coefficient matrix comes from one equation.}
+How can each system of linear equations be represented as a matrix equation?\par\vspace{4pt}
+In the \textbf{coefficient matrix}, each row holds the coefficients from one equation, and each column holds the coefficients of one variable.\par\vspace{2pt}
+The \textbf{variable matrix} has one column that represents all the variables in the system of equations.\par\vspace{2pt}
+Use the constant values from the right-hand side of the equations to make the \textbf{constant matrix}.\par\vspace{5pt}
+\textbf{A.} \ $\begin{cases}3x-5y=7\\2x+y=4\end{cases}$\par\vspace{6pt}
+$\mtwo{3}{-5}{2}{1}\vtwo{x}{y}=\vtwo{7}{4}$\par\vspace{6pt}
+Name the three matrices, in order: \ \ans{3.3cm}{coefficient matrix}, \ \ans{3cm}{variable matrix}, \ \ans{3.2cm}{constant matrix}\par\vspace{6pt}
+\textbf{Read it back:} \ row 2 of the coefficient matrix times the variable matrix gives \ $\ans{0.8cm}{$2$}\,x+\ans{0.8cm}{$1$}\,y$; \ set it equal to row 2 of the constant matrix: \ \ans{2.2cm}{$2x+y=4$}\par\vspace{2pt}
+{\footnotesize\itshape Use Structure: multiply the matrices on the left side and use properties of equivalent matrices (match corresponding entries) to get back the original system of linear equations.}\par\vspace{5pt}
+\textbf{B.} \ $\begin{cases}x-2y+4z=9\\2x-8z=-24\\3x+y-2z=-1\end{cases}$\par\vspace{6pt}
+$\mthree{1}{-2}{4}{2}{0}{-8}{3}{1}{-2}\vthree{x}{y}{z}=\vthree{9}{-24}{-1}$
+
+\tnote{TE answers: A. $\begin{bmatrix}3&-5\\2&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}7\\4\end{bmatrix}$ (TE side note: the coefficient of $y$ in the second equation is 1). B. $\begin{bmatrix}1&-2&4\\2&0&-8\\3&1&-2\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}9\\-24\\-1\end{bmatrix}$. TE callout (USE STRUCTURE, printed in italics): multiply the matrices on the left-hand side and use properties of equivalent matrices to recover the original system. TE questions: How do you arrange the variables in the variable matrix? (Top to bottom in the same order as left to right in the system.) Why is there a zero in the coefficient matrix? (There is no $y$-term in the middle equation.) Why this Example: it is target 7 run in reverse (the rows of the matrix equation are the equations) and the writing step of target 14 and quiz items 1 and 3. The ``Name the three matrices'' line and the ``Read it back'' line are added (labeled added here; the callout under it is the TE's). Do You Understand 2 (TE) is a good extra question for target 7: Corey writes $\begin{bmatrix}3&2\\-1&4\\2&6\end{bmatrix}$ for a three-variable system; the matrix needs an entry for each variable in each row, with zeros. Printed-key reminder: quiz item 1's TE key prints $-3$ in the lower-right box of $\{2x+3y=8;\,4x-y=5\}$; the coefficient of $y$ in the second equation is $-1$.}
+
+\wspart{Try It 2}{Express each system as a matrix equation}
+\textbf{a.} \ $10x-9y=1$, \ $7x+6y=13$\par\vspace{4pt}
+$\mtwo{10}{-9}{7}{6}\vtwo{x}{y}=\vtwo{1}{13}$\par\vspace{12pt}
+\textbf{b.} \ $4x+2y-z=14$, \ $2x-3y+5z=20$, \ $3x-6y=8$\par\vspace{4pt}
+$\mthree{4}{2}{-1}{2}{-3}{5}{3}{-6}{0}\vthree{x}{y}{z}=\vthree{14}{20}{8}$
+
+\tnote{TE answers: a. $\begin{bmatrix}10&-9\\7&6\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}1\\13\end{bmatrix}$. b. $\begin{bmatrix}4&2&-1\\2&-3&5\\3&-6&0\end{bmatrix}\begin{bmatrix}x\\y\\z\end{bmatrix}=\begin{bmatrix}14\\20\\8\end{bmatrix}$. TE Elicit Evidence: what do you notice about the third equation in part b? (There is no $z$-term, so the entry in row 3, column 3 is 0.) Common slip (TE Concept Summary): putting the zero in the wrong place; rewrite $3x-6y=8$ as $3x-6y+0z=8$.}
+
+\vfill
+
+\studentbreak
+
+\wspart{Example 3}{Solve a System of Linear Equations Using an Inverse Matrix}
+How can you use matrix inverses to solve a system of linear equations?\par\vspace{4pt}
+\textbf{A.} If possible, use inverse matrices to solve \ $\begin{cases}-3x+z=-9\\-x+2z=2\\2x-y=10\end{cases}$\par\vspace{5pt}
+\textbf{Step 1} Express the system as a matrix equation.\par\vspace{4pt}
+$\mthree{-3}{0}{1}{-1}{0}{2}{2}{-1}{0}\vthree{x}{y}{z}=\vthree{-9}{2}{10}$\par\vspace{14pt}
+\textbf{Step 2} Find the inverse of the $3\times3$ coefficient matrix using technology. The inverse of the coefficient matrix is\par\vspace{2pt}
+\begin{center}$\begin{bmatrix}-0.4&0.2&0\\-0.8&0.4&-1\\-0.2&0.6&0\end{bmatrix}$\end{center}\par\vspace{-2pt}
+{\footnotesize\itshape Study Tip: the original matrix has to be invertible for this method to work.}\par\vspace{14pt}
+\textbf{Step 3} Multiply each side of the matrix equation by the inverse matrix, on the left.\par\vspace{4pt}
+Left side: the inverse times the coefficient matrix is the \ans{3.2cm}{identity matrix}: \ $\mthree{1}{0}{0}{0}{1}{0}{0}{0}{1}\Xyz$\par\vspace{6pt}
+Right side, row by row (the inverse times the constant matrix $\vthree{-9}{2}{10}$):\par\vspace{2pt}
+\begin{tabular}{@{}l l@{}}
+row 1: & \ans{7.2cm}{$-0.4(-9)+0.2(2)+0(10)$} $=\ans{1cm}{$4$}$\\[8pt]
+row 2: & \ans{7.2cm}{$-0.8(-9)+0.4(2)-1(10)$} $=\ans{1cm}{$-2$}$\\[8pt]
+row 3: & \ans{7.2cm}{$-0.2(-9)+0.6(2)+0(10)$} $=\ans{1cm}{$3$}$\\
+\end{tabular}\par\vspace{12pt}
+{\footnotesize\itshape Use Structure: matrix multiplication needs the columns of the left matrix to equal the rows of the right matrix, so insert the inverse matrix on the left.}\par\vspace{6pt}
+\textbf{Step 4} Multiply by the identity matrix. \ The solution of the system is $(\ans{0.9cm}{$4$},\ \ans{0.9cm}{$-2$},\ \ans{0.9cm}{$3$})$.
+
+\tnote{TE answer A: $(4,-2,3)$. The TE prints the inverse in Step 2 (it is found with technology); the packet prints it too, so students need no calculator and only multiply. The inverse is exact: $\begin{bmatrix}-\frac25&\frac15&0\\-\frac45&\frac25&-1\\-\frac15&\frac35&0\end{bmatrix}$ (the coefficient matrix has determinant $-5$). TE callouts: study tip (the original matrix has to be invertible); multiplying a matrix by its inverse gives the identity matrix; multiplying the inverse by the constant matrix gives the solution matrix; USE STRUCTURE (insert the inverse properly). TE questions: What do you notice about the system and its coefficient matrix? (Three variables so $3\times3$; zeros are placeholders for missing variables.) What happens when you multiply a matrix by its inverse? (The identity matrix.) The ``row by row'' products are the TE's printed expressions made into blanks; the words ``on the left'' in Step 3 and the ``Left side'' and ``Right side'' frame are added. Why Part A is kept: no target needs a $3\times3$ solve; it is where the packet shows the TE rule ``$3\times3$ or larger: technology'' (Concept Summary).}
+
+\studentbreak
+
+\pagequote{If the determinant is 0, I use another method, such as elimination.}
+\textbf{B.} If possible, use inverse matrices to solve \ $\begin{cases}\dfrac14x-\dfrac58y=\dfrac12\\[3pt]-2x+5y=-4\end{cases}$\par\vspace{6pt}
+To use the method from Part A you need an invertible matrix. Find the determinant of the coefficient matrix $C$.\par\vspace{4pt}
+$\det C=\ans{1cm}{$0$}$\par\vspace{6pt}
+So this matrix \ \ans{3cm}{does not have} \ an inverse. Use a different method, such as substitution or elimination.\par\vspace{5pt}
+Multiply the first equation by 8: \ \ans{3.2cm}{$2x-5y=4$}\par\vspace{6pt}
+Add it to the second equation: \ \ans{3cm}{$0=0$}\par\vspace{6pt}
+What does that tell you about the solutions of the system? \ \ans{5cm}{infinitely many solutions}
+
+\tnote{TE answer B: the determinant of $C$ is 0, so $C$ has no inverse; elimination gives $0=0$, so the system has infinitely many solutions. TE question: What does the value of the determinant tell you? (If it is not 0 an inverse exists; if it is 0 no inverse exists.) TE Habits of Mind (Examples 3 and 4): if the coefficient matrix has no inverse, does the system have no solution? (No: it could have infinitely many or none; Try It 3a has none.) The TE's Concept Summary gives the method: find $\det A$ first; if it is not 0, solve with the inverse; if it is 0, use substitution or elimination. Why Part B is kept: Lesson Quiz item 2 (the bonus) and the determinant-first check; ELL (TE): an \emph{invertible} matrix is a matrix that can be inverted (the suffix \emph{-ible}).}
+\tnote{\textbf{Example 3B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): write $CX=D$ as in Part A: $\left[\begin{smallmatrix}\frac14&-\frac58\\-2&5\end{smallmatrix}\right]\left[\begin{smallmatrix}x\\y\end{smallmatrix}\right]=\left[\begin{smallmatrix}\frac12\\-4\end{smallmatrix}\right]$; $\det C=\frac54-\frac54=0$.}
+
+\wspart{Try It 3}{Solve using inverse matrices, if possible}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} \ $3x+4y=8$, \ $\dfrac32x+2y=5$\par\vspace{5pt}
+\workbox{\linewidth}{3.9in}\par\vspace{6pt}
+Result: \ \ans{3.6cm}{no solution}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} \ $x+2y-4z=4$, \ $x-2y+2z=-10$, \ $-x-y+z=4$\par\vspace{5pt}
+\workbox{\linewidth}{3.7in}\par\vspace{6pt}
+$(x,y,z)=(\ans{0.9cm}{$-6$},\ \ans{0.9cm}{$-1$},\ \ans{0.9cm}{$-3$})$
+\end{minipage}
+
+\tnote{TE answers: a. no solution (the determinant of $\begin{bmatrix}3&4\\\frac32&2\end{bmatrix}$ is $6-6=0$; doubling the second equation gives $3x+4y=10$, which contradicts $3x+4y=8$). b. $x=-6$, $y=-1$, $z=-3$ (technology; $\det=6$, $A^{-1}=\begin{bmatrix}0&\frac13&-\frac23\\-\frac12&-\frac12&-1\\-\frac12&-\frac16&-\frac23\end{bmatrix}$ for classes without calculators). Added (not in the TE): in part a the ``$\det=$'' line, the ``Second equation times 2'' line and the result line; in part b the ``Matrix equation, then $A^{-1}$ (technology)'' line and the answer frame. Overlap flagged (kept as printed): the constants 8 and 5 of Try It 3a equal the constants of Lesson Quiz item 1's system; the matrix, the task (decide if there is an inverse, versus write a matrix equation) and the answer all differ, and nothing printed here gives a quiz answer. Fallback if a reviewer rules it a collision: $\frac32x+2y=6$ (still determinant 0, still no solution: $3x+4y=12$ against 8).}
+\tnote{\textbf{Try It 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): a. $\det=0$; second equation times 2 gives $3x+4y=10$, which contradicts $3x+4y=8$. b. write the matrix equation, then find $A^{-1}$ with technology.}
+
+\studentbreak
+
+\wspart{Example 4}{Solve a Real-World System of Equations With an Inverse}
+\pagequote{In a word problem, each total gives one equation.}
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+A company makes men's and women's sneakers. Last week, the company spent \$340 on labor and \$420 on materials. How many sneakers of each type did the company produce?\par\vspace{2pt}
+{\footnotesize\itshape labor = pay for the workers (\emph{mano de obra}); materials = what the shoes are made of (\emph{materiales}).}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}
+\begin{tabular}{@{}l c c@{}}
+ & \textbf{Women's} & \textbf{Men's}\\\hline
+Labor & \$10 & \$14\\
+Materials & \$12 & \$18\\
+\end{tabular}
+\end{minipage}\par\vspace{4pt}
+\textbf{Formulate.} Let $w$ be the number of pairs of women's sneakers and $m$ the number of pairs of men's sneakers.\par\vspace{3pt}
+Labor: \ $\ans{0.9cm}{$10$}\,w+\ans{0.9cm}{$14$}\,m=\ans{1cm}{$340$}$ \qquad Materials: \ $\ans{0.9cm}{$12$}\,w+\ans{0.9cm}{$18$}\,m=\ans{1cm}{$420$}$\par\vspace{4pt}
+$\mtwo{10}{14}{12}{18}\vtwo{w}{m}=\vtwo{340}{420}$\par\vspace{4pt}
+\textbf{Compute.} Use technology to find that the inverse of $\begin{bmatrix}10&14\\12&18\end{bmatrix}$ is $\begin{bmatrix}\frac32&-\frac76\\-1&\frac56\end{bmatrix}$. Multiply each side of the matrix equation by the inverse matrix.\par\vspace{3pt}
+$\begin{bmatrix}1&0\\0&1\end{bmatrix}\begin{bmatrix}w\\m\end{bmatrix}=\begin{bmatrix}\frac32(340)+\left(-\frac76\right)(420)\\-1(340)+\frac56(420)\end{bmatrix}=\vtwo{20}{10}$\par\vspace{4pt}
+\textbf{Interpret.} The company made \ \ans{1cm}{$20$} \ pairs of women's sneakers and \ \ans{1cm}{$10$} \ pairs of men's sneakers.
+
+\tnote{TE answer: 20 pairs of women's sneakers and 10 pairs of men's sneakers. TE: $w$ and $m$ defined; $10w+14m=340$ is the labor equation and $12w+18m=420$ the materials equation; the TE says ``use technology'' for the inverse (printed in the Example). The by-hand line is added (not in the TE): $\det=10(18)-14(12)=12$, $\begin{bmatrix}18&-14\\-12&10\end{bmatrix}$, and $\frac{1}{12}$ is multiplied in last ($\frac{1}{12}\begin{bmatrix}240\\120\end{bmatrix}$); $\begin{bmatrix}\frac32&-\frac76\\-1&\frac56\end{bmatrix}$ is the same inverse. TE questions: What are you solving for? (The numbers of women's and men's sneakers.) How could you find the labor costs? (\$340 is the cost of the women's pairs plus the cost of the men's pairs.) Same for materials (\$420). The illustration of the TE (a sewing picture) is not redrawn.}
+\tnote{\textbf{Example 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): by hand instead, as in Example 1: $\det=12$, $\frac1{12}\left[\begin{smallmatrix}18&-14\\-12&10\end{smallmatrix}\right]\left[\begin{smallmatrix}340\\420\end{smallmatrix}\right]=\left[\begin{smallmatrix}20\\10\end{smallmatrix}\right]$.}
+
+\vspace{3pt}
+% Added: no TE Example shows the table turned (products in rows), which target 14 and quiz item 3 print.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}
+\raggedright\textbf{Turn the table.} In Example 4, each \emph{row} of the table gives one equation. In other problems, the table may list the products in rows, like the table on the right (using the same numbers).\par\vspace{3pt}
+Then each \emph{column} is one equation: the column of the first total (here labor) gives row 1 of the coefficient matrix. Row 1 is \ [\ \ans{0.7cm}{$10$}\ \ \ans{0.7cm}{$14$}\ ]; \ row 2 is \ [\ \ans{0.7cm}{$12$}\ \ \ans{0.7cm}{$18$}\ ].\par\vspace{3pt}
+Check: row 1 of your matrix times the variable matrix must give the labor total.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}\vspace{3pt}
+\begin{tabular}{@{}l c c@{}}
+\textbf{Style} & \textbf{Labor} & \textbf{Materials}\\\hline
+Women's & \$10 & \$12\\
+Men's & \$14 & \$18\\
+\end{tabular}
+\end{minipage}}}\par
+
+\tnote{Added, not a TE item. It fills the gap between Example 4 (table in matrix orientation: rows Labor and Materials) and target 14 and quiz item 3 (table rows are the products; the TE shows no Example with a turned table). It uses Example 4's numbers, so nothing new is solved and no protected number is used. The hint is true for every target and quiz item of the lesson: in target 14's and quiz 3's problems the first total is labor, so the labor column is row 1; in Practice 3 the first total is wax.}
+
+\wspart{Try It 4}{Three weeks of production}
+For a three-week period, the same company budgets \$860 for labor and \$1,080 for materials. How many pairs of men's and women's sneakers can they make in three weeks?\par\vspace{2pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Women's: \ans{1cm}{$30$} \ pairs \qquad Men's: \ans{1cm}{$40$} \ pairs
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}
+
+\tnote{TE answer: 30 pairs of women's sneakers and 40 pairs of men's sneakers ($\frac{1}{12}\begin{bmatrix}360\\480\end{bmatrix}$; $10(30)+14(40)=860$, $12(30)+18(40)=1080$). Added (not in the TE): the matrix-equation frame and the ``Women's / Men's'' answer line. TE Elicit Evidence and Common Error: only the constant matrix changes (the coefficient and variable matrices stay the same); have students write the new system and compare. By hand, $\frac{1}{12}\begin{bmatrix}18&-14\\-12&10\end{bmatrix}\begin{bmatrix}860\\1080\end{bmatrix}=\frac{1}{12}\begin{bmatrix}360\\480\end{bmatrix}$.}
+\tnote{\textbf{Try It 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): same coefficient matrix as Example 4: $\left[\begin{smallmatrix}10&14\\12&18\end{smallmatrix}\right]\left[\begin{smallmatrix}w\\m\end{smallmatrix}\right]=\left[\begin{smallmatrix}860\\1080\end{smallmatrix}\right]$.}
+
+% Practice: parallels of target 7 (Practice 1), quiz item 1 (Practice 2), target 14 and quiz item 3 (Practice 3 and 4),
+% quiz items 4 and 5 (Practice 5), with new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Read the equations out of a matrix equation.} Select all the equations that are represented by the matrix equation \ $\begin{bmatrix}6&-1\\2&5\end{bmatrix}\Xy=\begin{bmatrix}7\\-3\end{bmatrix}$.\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}@{}}
+\rule{0pt}{18pt}\textbf{A.} $6x+2y=7$ & \textbf{D.} $-x+5y=7$ \\
+\rule{0pt}{18pt}\textbf{B.} $6x-y=-3$ & \textbf{E.} $2x+5y=7$ \\
+\rule{0pt}{18pt}\textbf{C.} $6x-y=7$ & \textbf{F.} $2x+5y=-3$ \\
+\end{tabular}}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.85in}
+\end{minipage}\par\vspace{4pt}
+I select: \ \ans{4.8cm}{C and F}\par\vspace{5pt}
+
+\tnote{Not a TE item (it parallels target 7, Topic 10 Form A item 7: A, E; Example 2 run in reverse is its model). Answer \textbf{C and F}: row 1 gives $6x-y=7$ and row 2 gives $2x+5y=-3$. Slips: A is column 1 read as an equation ($6x+2y$; the target's B and D slip); D is column 2 read as an equation ($-x+5y$; the target's C and F slip); B and E are the right row with the OTHER row's constant (a slip the target does not print, added so a row-reader must still match the constant). The check line is added. Slots C, F: not A, E (Form A) and not A, B, E (Form B's computed set). No choice repeats a target 7 choice under its letter; the numbers are new ($\begin{bmatrix}6&-1\\2&5\end{bmatrix}$, $\begin{bmatrix}7\\-3\end{bmatrix}$ against $\begin{bmatrix}2&-4\\1&6\end{bmatrix}$, $\begin{bmatrix}8\\-1\end{bmatrix}$ and Form B's $\begin{bmatrix}3&5\\2&-2\end{bmatrix}$, $\begin{bmatrix}13\\-2\end{bmatrix}$). The response frame is one long blank, so it does not say how many answers there are.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): row 2 of the matrix times the variable matrix gives $2x+5y$, and it must equal $-3$.}
+
+\vspace{8pt}
+\textbf{2. Complete the matrix equation} for the system \ $5x-2y=9$, \ $-y+3x=4$.\par\vspace{4pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+$\begingroup\renewcommand{\arraystretch}{1.45}\begin{bmatrix}5&\ca{-2}\\\ca{3}&\ca{-1}\end{bmatrix}\endgroup\Xy=\vtwo{9}{4}$\par\vspace{5pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.8in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 1, $\{2x+3y=8;\,4x-y=5\}$; Example 2 is its model). Answer: $\begin{bmatrix}5&-2\\3&-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}9\\4\end{bmatrix}$. Slips: copying the second equation in printed order, $\begin{bmatrix}5&-2\\-1&3\end{bmatrix}$ (the variables must line up in the same order in every row; TE Additional Example 2 question); writing 1 or 0 for the coefficient of $-y$ (quiz item 1's own printed key misprints this entry, $-3$ for $-1$). The ``read it back'' line is added. Solution (for the teacher only): $(-1,-7)$. Numbers checked: not quiz item 1's.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): read row 2 back: $3x+(-1)y=4$.}
+
+\vfill
+\needspace{3.2in}
+\textbf{3. Which matrix equation models the situation?} A candle shop makes jar candles and pillar candles. Last month it spent \$620 on wax and \$240 on labor. Let $j$ be the number of jar candles and $p$ the number of pillar candles.\par\vspace{2pt}
+{\footnotesize\itshape wax = cera; pillar candle = vela de pilar.}\par\vspace{4pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\textbf{Cost per Candle (\$)}\par\vspace{2pt}
+\begin{tabular}{@{}l c c@{}}
+\textbf{Candle} & \textbf{Wax} & \textbf{Labor}\\\hline
+Jar & 5 & 2\\
+Pillar & 8 & 3\\
+\end{tabular}
+\end{minipage}\hfill
+\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.25in}
+\end{minipage}\par\vspace{6pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.50\textwidth}p{0.48\textwidth}@{}}
+\rule{0pt}{34pt}\textbf{A.} $\begin{bmatrix}5&2\\8&3\end{bmatrix}\begin{bmatrix}j\\p\end{bmatrix}=\begin{bmatrix}240\\620\end{bmatrix}$ & \textbf{C.} $\begin{bmatrix}5&2\\8&3\end{bmatrix}\begin{bmatrix}j\\p\end{bmatrix}=\begin{bmatrix}620\\240\end{bmatrix}$ \\[6pt]
+\rule{0pt}{34pt}\textbf{B.} $\begin{bmatrix}5&8\\2&3\end{bmatrix}\begin{bmatrix}j\\p\end{bmatrix}=\begin{bmatrix}620\\240\end{bmatrix}$ & \textbf{D.} $\begin{bmatrix}5&8\\2&3\end{bmatrix}\begin{bmatrix}j\\p\end{bmatrix}=\begin{bmatrix}240\\620\end{bmatrix}$ \\
+\end{tabular}}\par\vspace{6pt}
+Choice \ans{0.7cm}{B}.
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 3, boots: C, and target 14's table step; the ``Turn the table'' box is its model). Answer \textbf{B}: wax $5j+8p=620$, labor $2j+3p=240$ ($j=60$, $p=40$: $300+320=620$, $120+120=240$). Slips: C copies the table as printed, $\begin{bmatrix}5&2\\8&3\end{bmatrix}$ (it gives $j=-1380$, $p=3760$, nonsense: the check line catches it); A is the table as printed with the totals swapped; D is turned correctly but with the totals swapped. The answer is slot B, not quiz item 3's slot C; quiz item 3's C is ``turned, totals in order'' and here C is ``as printed'', so no choice repeats a quiz item 3 choice under its letter, and every number is new (quiz item 3: 15, 22, 24, 30, 855, 1150; target 14: 4, 3, 5, 4, 19,500, 25,000; Form B: 15, 11, 12, 10, 18,500, 16,000). The check line is added.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): row 1 of the matrix must give the wax total: $5j+8p=620$.}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. Write and solve.} A company makes backpacks and duffel bags. Last week, the company spent \$12,000 on labor and \$16,200 on materials. Let $x$ be the number of backpacks and $y$ the number of duffel bags. Complete the matrix equation, then solve for $x$ and $y$.\par\vspace{2pt}
+{\footnotesize\itshape duffel bag = bolsa de lona.}\par\vspace{4pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\textbf{Manufacturing Costs per Bag (\$)}\par\vspace{2pt}
+\begin{tabular}{@{}l c c@{}}
+\textbf{Bag Style} & \textbf{Labor} & \textbf{Materials}\\\hline
+Backpack & 7 & 9\\
+Duffel & 4 & 6\\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+$\begingroup\renewcommand{\arraystretch}{1.45}\begin{bmatrix}7&\ca{4}\\\ca{9}&\ca{6}\end{bmatrix}\endgroup\Xy=\vtwow{12{,}000}{16{,}200}$
+\end{minipage}\par\vspace{5pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+$x=\ans{1.5cm}{$1{,}200$}$ backpacks \quad $y=\ans{1.5cm}{$900$}$ duffel bags\par\vspace{5pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.8in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target 14, Topic 10 Form A item 14, scarves: $[[4,a],[b,c]]$, key 3, 5, 4, 19,500, 25,000, 3,000, 2,500; and quiz item 3's turned table). The frame after the matrix equation is added: target 14 has determinant 1, so this item makes the student keep a fractional $\frac{1}{\det}$ (determinant 6). Answer: $a=4$, $b=9$, $c=6$, $d=12{,}000$, $e=16{,}200$; $\det=7(6)-4(9)=6$; $A^{-1}=\frac16\begin{bmatrix}6&-4\\-9&7\end{bmatrix}=\begin{bmatrix}1&-\frac23\\-\frac32&\frac76\end{bmatrix}$; $\frac16\begin{bmatrix}7{,}200\\5{,}400\end{bmatrix}=\begin{bmatrix}1{,}200\\900\end{bmatrix}$: $x=1{,}200$ backpacks, $y=900$ duffel bags. Slips: the table copied as printed, $\begin{bmatrix}7&9\\4&6\end{bmatrix}$ (also determinant 6), gives $x=-12{,}300$, $y=10{,}900$ (a negative count: the check catches it); forgetting $\frac16$ gives $7{,}200$ and $5{,}400$ (labor check $7(7200)+4(5400)=72{,}000$, not 12,000). Check: $7(1200)+4(900)=12{,}000$ and $9(1200)+6(900)=16{,}200$. Numbers new: none of target 14's, Form B's, quiz item 3's.}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $\det=6$, $A^{-1}=\frac16\left[\begin{smallmatrix}6&-4\\-9&7\end{smallmatrix}\right]$; $\frac16\left[\begin{smallmatrix}7200\\5400\end{smallmatrix}\right]$; labor check $7x+4y=12{,}000$.}
+
+\vfill
+\textbf{5. In which quadrant?} The coordinates $(x,y)$ of a point are the solution of \ $\begin{bmatrix}1&2\\3&1\end{bmatrix}\Xy=\begin{bmatrix}-2\\9\end{bmatrix}$. In which quadrant is the point located?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.18\textwidth}p{0.18\textwidth}p{0.18\textwidth}p{0.18\textwidth}@{}}
+\rule{0pt}{18pt}\textbf{A.} III & \textbf{B.} I & \textbf{C.} IV & \textbf{D.} II \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+$(x,y)=(\ans{0.9cm}{$4$},\ \ans{0.9cm}{$-3$})$ \qquad Choice \ans{0.7cm}{C}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.8in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 4, $\begin{bmatrix}-1&2\\2&-1\end{bmatrix}$: B, and item 5's solve step, with a fractional inverse). Answer \textbf{C} (IV): $\det=1-6=-5$; $A^{-1}=\frac{1}{-5}\begin{bmatrix}1&-2\\-3&1\end{bmatrix}$; $\frac{1}{-5}\begin{bmatrix}-20\\15\end{bmatrix}=\begin{bmatrix}4\\-3\end{bmatrix}$. Check: $4+2(-3)=-2$ and $3(4)+(-3)=9$. Slips (each lands on a different printed choice): D (II) forgets $\frac{1}{\det}$, $(-20,15)$, or loses the sign of the determinant; B (I) multiplies $A$ times $B$, $(16,3)$ (TE Practice 11's error); A (III) skips the sign changes in the inverse, $\frac{1}{-5}\begin{bmatrix}1&2\\3&1\end{bmatrix}\begin{bmatrix}-2\\9\end{bmatrix}=(-\frac{16}{5},-\frac35)$. Quiz item 4's slips land on the right letter for a wrong reason ($A$ times $B$ is also Quadrant II there), so ask for the check. The answer is slot C: not B (quiz item 4) and not D (TE Practice 27). Quiz item 4 prints A I, B II, C III, D IV; here A III, B I, C IV, D II, so no choice repeats a quiz choice under its letter. The check line is added.}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $\det=-5$; check row 1 times $(x,y)$ is $-2$ and row 2 is 9.}
+
+\vfill\noindent\textbf{Problem 28: Three Reads.} This lesson's Three Reads problem, balancing the ammonia reaction, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{Y6B} & $\bigstar$ & Solve matrix equations using inverses & \texttt{ARY} & $\bigstar$ & Solve a system of equations using elimination: word problems \\
+\texttt{ZAA} & $\bigstar$ & Inverse of a matrix & \texttt{M8R} & & Is a matrix invertible? \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{Y6B $\bigstar$}{Solve matrix equations using inverses}{See the Feeds note below.}
+\ixlrow{ARY $\bigstar$}{Solve a system of equations using elimination: word problems}{See the Feeds note below.}
+\ixlrow{ZAA $\bigstar$}{Inverse of a matrix}{See the Feeds note below.}
+\ixlrow{M8R}{Is a matrix invertible?}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: Y6B (solving $X=A^{-1}B$: Examples 1, 3 and 4, quiz items 4 and 5, target 14's solve step, Practice 4 and 5); ZAA (the by-hand $2\times2$ inverse with $\frac{1}{\det}$: Examples 1 and 4, Practice 4 and 5; Lesson 10-4 review); ARY (the context of target 14: a system from a labor and materials table, Example 4, Try It 4, Practice 3 and 4; the SAT form of target 14); M8R (unstarred: the determinant check, Example 3 Part B, Try It 3a, quiz item 2, the bonus). No IXL skill writes a system as a matrix equation or reads one back (target 7, quiz item 1, Example 2, Practice 1 and 2): there is none to star. The three stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (UU.15, UU.13, E.9, UU.12).}
+
+% Teacher appendix: the quiz and Topic 10 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 10-5 short-form quiz (a2\_10-5\_quiz\_fast) grades Savvas items 1 (5 points), 3 (5), 4 (5) and 5 (5); item 2 is the 5-point bonus; no item is left off. Item 1, complete $\begin{bmatrix}2&\_\\\_&\_\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}\_\\\_\end{bmatrix}$ for $\{2x+3y=8;\,4x-y=5\}$: computed 3, 4, $-1$ and 8, 5 (the TE prints $-3$ in the lower-right box; the coefficient of $y$ is $-1$; the quiz key prints $-1$ and names the printed error) (Example 2, Try It 2, Practice 2; feeds target 7). Item 2, select all true for $\{4x+3y=12;\,8x+6y=4\}$: A, C (bonus; Example 3 Part B, Try It 3a, IXL M8R). Item 3, boots, labor \$855 and materials \$1,150, table rows Short 15, 22 and Tall 24, 30: C, $\begin{bmatrix}15&24\\22&30\end{bmatrix}\begin{bmatrix}s\\t\end{bmatrix}=\begin{bmatrix}855\\1150\end{bmatrix}$ (Example 4, the ``Turn the table'' box, Practice 3, IXL ARY; feeds target 14). Item 4, $\begin{bmatrix}-1&2\\2&-1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}11\\-10\end{bmatrix}$, which quadrant: B, $(-3,4)$ (Example 1, Practice 5, IXL Y6B and ZAA; feeds target 14's solve). Item 5, $\begin{bmatrix}5&3\\2&1\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}-5\\-1\end{bmatrix}$: $(2,-5)$ (Example 1, Try It 4, Practice 4 and 5, IXL Y6B; feeds target 14's solve). IXL replacement on the quiz: Y6B, ZAA and ARY.}
+\topictarget{10}{Target question 7 (Topic 10 Form A item 7): select all equations represented by $\begin{bmatrix}2&-4\\1&6\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}8\\-1\end{bmatrix}$: A ($2x-4y=8$) and E ($x+6y=-1$) (Example 2 and its ``Read it back'' line, the Explore \& Reason parts A and B, Try It 2, Practice 1; no IXL skill). Target question 14 (Topic 10 Form A item 14): scarves, labor \$19,500 and materials \$25,000, table Long 4, 5 and Short 3, 4: $\begin{bmatrix}4&3\\5&4\end{bmatrix}\begin{bmatrix}x\\y\end{bmatrix}=\begin{bmatrix}19{,}500\\25{,}000\end{bmatrix}$, $x=3{,}000$ long scarves, $y=2{,}500$ short scarves; $\det=1$, $A^{-1}=\begin{bmatrix}4&-3\\-5&4\end{bmatrix}$ (Example 4 and the ``Turn the table'' box for the table; Example 2 for the matrix equation; Example 1 for $X=A^{-1}B$ by hand; Try It 4, Practice 3 and 4; IXL ARY, Y6B, ZAA). The trap: copying the table as printed gives $\begin{bmatrix}4&5\\3&4\end{bmatrix}$ and $x=-47{,}000$, $y=41{,}500$.}
+
+\end{document}

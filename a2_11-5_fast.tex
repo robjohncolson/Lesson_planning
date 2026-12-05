@@ -1,0 +1,399 @@
+% Algebra 2 Lesson 11-5 packet: Margin of Error
+% (enVision A2 2024 TE, a2_11-5_TE.tex, printed pages 561A-568B)
+% 2026-11-18 overnight build (Topics 5-12). Plan: overnight_T5-12/plans/11-5.md (accepted as written by the
+% orchestrator; the 18 rules of RUN/WORKER_BRIEF.md "Learned from the pilot" win where the plan differs).
+% CHAIN: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% TARGET QUESTIONS (Topic 11 Assessment, Form A):
+%   Target question 1 (Form A item 1): a poll, Candidate X 53%, Candidate Y 47%, margin of error 5%; select all true
+%      statements: A, B, D (X as little as 48%; Y as little as 42%; Y as much as 52%; C 63% is the 2 x margin slip;
+%      E and F read a margin of error as a chance of winning). Needs the move "sample result +/- margin of error",
+%      centered on the SAMPLE RESULT (Try It 4, which belongs to Example 4), and the Concept box (E and F; Ruling 8).
+%      Form B twin (protected): X 56%, Y 44%, margin 5%; printed key A, B, D, computed A only (suspected TE error,
+%      Ruling 8; this packet does not use Form B).
+%   Target question 10 (Form A item 10): statewide mean 74, SD 12; West County sample mean 79, margin +/-1.9. Part A,
+%      sample size to the nearest whole number: 160 (1.9 = 2(12)/sqrt(n)); Part B, range of reasonable means: 72.1 or
+%      75.9 (74 +/- 1.9, centered on the POPULATION mean; the sample mean 79 is not used). Fill-in, no letter slot.
+%      Needs Example 4 (2 sigma/sqrt(n); range = population mean +/- margin), the Concept box, and an added labeled
+%      bridge for solving a margin formula for n (a Lesson 5-4 move; Ruling 8). Form B twin (protected): mean 76, SD 11,
+%      sample mean 75, +/-2.2; key 100; 73.8 or 78.2.
+% FEEDING SAVVAS LESSON QUIZ ITEMS (a2_11-5_quiz_fast): item 1 (23% have a pet, margin 5%, estimate the number polled:
+%   B, 400) 5 points, feeds target 10 Part A (margin given, solve for n; Bridge part 1, Practice 3); item 4 (light
+%   bulbs, mean 1,500, SD 150, sample of 100 with mean 1,400; margin of error: A, 30) 5 points, feeds target 10
+%   (Example 4, Practice 4); item 5 (120 twelfth-graders, 36% carry more than $15: 27% to 45%) 10 points, feeds target 1
+%   (Try It 4, Practice 2). Bonus item 2 (Malia's willow leaves, 100 to 400: C) 5 points: the Concept box and
+%   Practice 6. LEFT OFF: item 3 (2,000 applications, 17% blue eyes: 2.2%); 1/sqrt(n) forward only, the same
+%   computation is step 1 of item 5.
+% EXAMPLES KEPT: Example 4 (target 10, quiz item 4; its Try It 4 is target 1 and quiz item 5) and the TE's
+%   CONCEPT: Margin of Error box (target 1 E and F, every quiz item). CUT: Example 1 (sample proportion from raw
+%   data), Example 2 (reading a histogram of sample results) and Example 3 (simulation): no target or quiz item on the
+%   form needs them; the warm-up gives the "sample results cluster" experience by hand and the Concept box states the
+%   95% / two-standard-deviation rule. (Option for the teacher: Example 3, about 1.5 pages.)
+% ADDED (not in the TE): the step labels and blanks of Example 4 and Try It 4; Try It 4's sample size (64 seniors for the TE's 100, Ruling 16 A); the box "What does a margin of error measure?"
+%   (a distance, not a chance; target 1 E and F); the box "Which center?" (Ruling 8); the box "Bridge: solve for n" (Part 1 is TE
+%   Practice 11, with its own answer steps as blanks; Part 2 is new numbers); Practice 1 to 6 (all new).
+%   Examples are not worked in the student copy: every step is an \ans blank.
+% PROTECTED NUMBERS (no Try It or Practice reuses them): every Lesson Quiz item (quiz 1: 23%, 5%, 400; quiz 2: 100 and
+%   400 willow leaves; quiz 3: 2,000, 17%; quiz 4: 1,500, 150, 100, 1,400; quiz 5: 120, 36%, $15, 27%, 45%); Form A
+%   item 1 (53%, 47%, 5%), item 10 (74, 12, 79, 1.9, 160, 72.1, 75.9); Form B item 1 (56%, 44%, 5%) and item 10
+%   (76, 11, 75, 2.2, 100, 73.8, 78.2). TE Try It 4 (100 seniors, 40%) is ADAPTED to 64 seniors
+%   (Ruling 16 A): its 1/sqrt(100) = 0.1 is the first step of quiz item 2 (the bonus) by the same method. New answer:
+%   1/sqrt(64) = 0.125 (12.5%), 27.5% to 52.5%; the TE's original is in its teacher note.
+% MC slots: target 1 select-all A, B, D; quiz item 1 B; quiz item 2 C; quiz item 4 A. Practice 1 is keyed C, E
+%   (select all); Practice 2 C; Practice 3 D; Practice 4a C; Practice 6 A. No Practice choice repeats a quiz or target
+%   choice word for word under the same letter.
+% IXL: QAD, EHE and MNM starred (the quiz's IXL replacement); JVK and 7YZ unstarred.
+% DOK 3: no DOK 3 item is printed for 11-5; Practice 20 (phone unlocks, DOK 2, the most demanding item with a claim,
+%   Example 4) is on its own sheet, a2_11-5_threereads_p20.pdf.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: the Margin of Error
+% Concept box, Example 4 (type, formula, interpret, range, decide), the Which center box and Bridge Part 1
+% (solve for n). Try It 4 loses its type and formula frames; Bridge Part 2 keeps only its answer (Part 1
+% modeled the steps). Practice checks move to walk-aloud notes.
+% Language-goal words: margin of error, sample, population, parameter, mean, proportion.
+% Key sentences (teacher addition, not TE):
+%   1. The margin of error is how far a sample result may be from the true value.
+%   2. The margin of error is about $2\sigma/\sqrt{n}$ for a mean and $1/\sqrt{n}$ for a proportion.
+%   3. The range is the center plus or minus the margin of error.
+%   4. A bigger sample gives a smaller margin of error.
+% Pre-fade backup: school/backups/11-5_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``The margin of error is how far a sample result may be from the true value.''
+``The margin of error is about $2\sigma/\sqrt{n}$ for a mean and $1/\sqrt{n}$ for a proportion.''
+``The range is the center plus or minus the margin of error.''
+``A bigger sample gives a smaller margin of error.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 11-5}{Margin of Error}
+
+% Essential question: verbatim from the TE (lesson overview). Goals: no target or protected number appears here;
+% the language frame is Example 4's own callout wording.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you determine how far a statistic is likely to be from a parameter?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find a margin of error (using the formula for quantitative data or the formula for categorical data), use it to find a range of reasonable values, and work a margin-of-error formula backward to find a sample size.}{I can explain what a margin of error does and does not tell me, using the words \emph{statistic}, \emph{parameter}, \emph{margin of error}, \emph{sample size} and \emph{range of reasonable means}. \emph{Frame:} ``It is reasonable to expect a mean as low as \underline{\hspace{1.2cm}} and as high as \underline{\hspace{1.2cm}}.'' \emph{(margen de error, par\'ametro, estad\'istico)}}
+
+% R12 Opener: TE page 561B, Step 1 (Model \& Discuss), verbatim: the stem and Parts A to C. The TE's digital results
+% table (Trial 1-10, 11-20, 21-30) is redrawn; the three sample histograms are in the teacher copy only.
+\wspart{Explore}{Model \& Discuss}
+With a partner or a group, toss a number cube 30 times and record the number showing on each toss.\par\vspace{1pt}
+{\footnotesize\itshape toss = throw (\emph{lanzar}); number cube = a die (\emph{dado}); mean = average (\emph{media}); histogram = \emph{histograma}.}\par\vspace{4pt}
+\begin{center}
+\textbf{Results of the Tosses}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1}
+\begin{tabular}{|l|*{10}{p{1.12cm}|}}\hline
+Trial 1--10 \rule[-8pt]{0pt}{22pt} & & & & & & & & & & \\ \hline
+Trial 11--20 \rule[-8pt]{0pt}{22pt} & & & & & & & & & & \\ \hline
+Trial 21--30 \rule[-8pt]{0pt}{22pt} & & & & & & & & & & \\ \hline
+\end{tabular}
+\end{center}\par\vspace{4pt}
+\textbf{A.} Compute the means of the numbers in the first five tosses, the first ten tosses, and all thirty tosses.\par\vspace{5pt}
+Mean of the first 5 tosses: \ans{1.8cm}{2.4} \quad Mean of the first 10 tosses: \ans{1.8cm}{2.9} \quad Mean of all 30 tosses: \ans{1.8cm}{3.7}\par\vspace{6pt}
+\textbf{B.} \textit{Use Appropriate Tools} Compile the results for your entire class in three sets of data: the means of the first five tosses, the means of the first ten tosses, and the means of all thirty tosses. Create a histogram for each data set.\par\vspace{4pt}
+\noindent\begin{minipage}[t]{0.325\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[width=4.7cm,height=3.5cm,ybar interval,x tick label as interval=false,xmin=0,xmax=6,ymin=0,ymax=10,xtick={0,1,...,6},ytick={0,2,...,10},
+tick label style={font=\tiny},xlabel={Mean},ylabel={Frequency},label style={font=\scriptsize},
+title={Means of 5 Tosses},title style={font=\scriptsize\bfseries},ymajorgrids,grid style={gray!35}]
+\addplot+[draw=none,fill=none] coordinates {(0,0) (6,0)};
+\teacheronly{\addplot+[fill=red!35,draw=red!70!black] coordinates {(1,2) (2,7) (3,10) (4,1) (5,0)};}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[width=4.7cm,height=3.5cm,ybar interval,x tick label as interval=false,xmin=0,xmax=6,ymin=0,ymax=10,xtick={0,1,...,6},ytick={0,2,...,10},
+tick label style={font=\tiny},xlabel={Mean},ylabel={Frequency},label style={font=\scriptsize},
+title={Means of 10 Tosses},title style={font=\scriptsize\bfseries},ymajorgrids,grid style={gray!35}]
+\addplot+[draw=none,fill=none] coordinates {(0,0) (6,0)};
+\teacheronly{\addplot+[fill=red!35,draw=red!70!black] coordinates {(2,7) (3,10) (4,3) (5,0)};}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[width=4.7cm,height=3.5cm,ybar interval,x tick label as interval=false,xmin=0,xmax=6,ymin=0,ymax=20,xtick={0,1,...,6},ytick={0,5,...,20},
+tick label style={font=\tiny},xlabel={Mean},ylabel={Frequency},label style={font=\scriptsize},
+title={Means of 30 Tosses},title style={font=\scriptsize\bfseries},ymajorgrids,grid style={gray!35}]
+\addplot+[draw=none,fill=none] coordinates {(0,0) (6,0)};
+\teacheronly{\addplot+[fill=red!35,draw=red!70!black] coordinates {(2,3) (3,17) (4,0)};}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\par\vspace{6pt}
+\textbf{C.} Compare the histograms. Describe how the distribution of the mean changes as the number of tosses increases.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{14pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{14pt}
+\hrulefill
+\end{minipage}\par
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the means of 5 tosses are spread out and the means of 30 tosses are bunched together; every histogram is centered near 3.5; the more tosses in each mean, the narrower the histogram. Wonder: would 60 tosses be even narrower? Why is the middle near 3.5? How close is close enough?
+\textbf{TE answers (sample student work, TE lines 146 and 156).} A: 5 tosses: 2.4; 10 tosses: 2.9; 30 tosses: 3.7 (the red numbers in the teacher copy are the TE's sample; students use their own tosses). B: the three sample histograms are printed in red in the teacher copy (bars over 1--2, 2--3, 3--4, 4--5 with heights 2, 7, 10, 1; over 2--3, 3--4, 4--5 with 7, 10, 3; over 2--3 and 3--4 with 3 and 17); students draw their class's histograms. C: ``As the number of tosses increases, the distribution of data more closely represents a normal curve, with an approximate mean of 3.5.''
+\textbf{TE questions.} Before: What strategy can you use to organize the results? (A frequency table.) During: What value would you expect the mean to be? (Between 3 and 4; the numbers 1 to 6 are equally likely, so the mean is near the center of the range.) Early finishers: toss 30 more times; how does the mean of 60 tosses compare with the mean of 30? (TE: ``closer to 3.5''; a larger sample is generally less variable, but one particular sample need not be closer.) After: What do you notice about the means of 10 tosses compared with 30? (The means of 10 tosses are more varied.) What can you conclude? (The mean of 30 tosses is a more accurate representation of the actual mean.) Habits of Mind (Generalize): if one group got the same number five times in its first ten trials, what does its distribution look like? (The TE says ``uniform, but with the bar for one value extending higher''; that is not uniform, it is one tall bar.)
+\textbf{Notes on the TE (transcriber).} The early-finisher line about ``cards and a game'' does not match this activity, and ``closer'' is printed as a certainty; neither is used on the student page.
+\textbf{Bridge.} The experiment is the lesson's idea in miniature: a statistic (a mean) varies from sample to sample, the variation shrinks as the sample grows, and the margin of error measures how far a statistic is likely to be from the parameter (here 3.5).}
+
+\vspace{8pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{CONCEPT \ Margin of Error}\par\vspace{4pt}
+The sampling distributions of means and proportions tend to be normal. The mean of such a sampling distribution is the population parameter, and the standard deviation decreases as the sample size increases.\par\vspace{3pt}
+According to the Empirical Rule, 95\% of values in a normal distribution fall within two standard deviations of the mean. So, 95\% of all sample results fall within two standard deviations of the population parameter being evaluated.\par\vspace{3pt}
+The margin of error gives the maximum expected difference between the sample result and the population parameter.\par\vspace{6pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}p{8.3cm}p{8.3cm}@{}}
+\textbf{Quantitative Data} & \textbf{Categorical Data} \\
+$\text{Margin of Error}\approx\dfrac{2\sigma}{\sqrt{n}}$ & $\text{Margin of Error}\approx\dfrac{1}{\sqrt{n}}$ \\
+{\small $\sigma$ = population standard deviation; $n$ = sample size.} & {\small for samples of size $n$.} \\
+\end{tabular}}}\par\vspace{1pt}
+{\footnotesize\itshape sampling distribution = the distribution of means (or proportions) of many same-size samples (\emph{distribuci\'on de muestreo}).}\par
+
+\tnote{Concept box: TE lines 401-414, printed in plain type as the TE prints it, with no blanks (each blank would be answered by the TE sentence in front of it; pilot rule 18); students produce the ideas in Example 4, Try It 4, the Bridge and Practice. TE callout (not printed on the student page): ``These formulas give the maximum difference between the parameter and the statistic for 95\% of samples.'' This box is the only place the lesson says what a margin of error is (Ruling 8: it teaches target 1, statements E and F) and it holds the two formulas that every quiz item and target 10 use. TE Habits of Mind (Examples 3 and 4): as the sample size increases the margin of error decreases, because $\frac{1}{\sqrt{n}}$ decreases (the TE prints ``number of samples''; it means sample size). Quiz item 2 (bonus) and Practice 6 use this fact. The gloss under the box is added (Ruling 16 G; the TE defines the term only in the cut Example 3).}
+
+\vspace{6pt}
+\wspart{Example 4}{Use a Margin of Error for a Mean}
+\pagequote{The margin of error is how far a sample result may be from the true value. The margin of error is about $2\sigma/\sqrt{n}$ for a mean and $1/\sqrt{n}$ for a proportion.}
+The College Board recently reported that the mean score on the SAT mathematics exam is 508, with standard deviation 121. Washington High believes that its seniors score considerably higher than the national average, so the school randomly sampled scores from 200 seniors, finding a mean score of 550. Is Washington High correct in its belief?\par\vspace{1pt}
+{\footnotesize\itshape considerably = by a lot (\emph{considerablemente}); randomly = by chance (\emph{al azar}); belief = what you think is true (\emph{creencia}).}\par\vspace{4pt}
+{\small\textit{STUDY TIP} \ Before calculating the margin of error, check whether the data are categorical or quantitative. Each type uses a different formula.}\par\vspace{8pt}
+\textbf{1. Type of data.} The scores are \ans{3cm}{quantitative} data (quantitative or categorical).\par\vspace{8pt}
+\textbf{2. Margin of error.}\par\vspace{4pt}
+$\text{Margin of Error}\approx\dfrac{\nans{1.5cm}{$2\sigma$}}{\ans{1.5cm}{$\sqrt{n}$}}=\dfrac{\nans{2.2cm}{$2(121)$}}{\ans{2.2cm}{$\sqrt{200}$}}\approx\ans{1.2cm}{$17$}$\par\vspace{10pt}
+\textbf{3. Interpret it.} About 95\% of random samples with 200 participants will have mean values within \ans{1.2cm}{17} points of the population parameter, $\mu=508$.\par\vspace{8pt}
+\textbf{4. Range of reasonable means.} \ $508-\ans{1cm}{17}=\ans{1.2cm}{491}$ \qquad $508+\ans{1cm}{17}=\ans{1.2cm}{525}$\par\vspace{8pt}
+\textbf{5. Decide.} The sample mean 550 is \ans{1.8cm}{above} the range of reasonable means (above, inside or below). Is Washington High correct in its belief? \ans{2cm}{Yes}\par\vspace{8pt}
+Explain in a sentence: \hrulefill
+
+\tnote{TE answer: yes; the sample mean 550 is above the range of reasonable means (491 to 525), so they can conclude their seniors perform better than the national average. TE callouts: the red arrow from 508 minus 17 to 491 and the blue arrow from 508 plus 17 to 525 (``It is reasonable to expect a mean value as low as 491 / as high as 525'', the language goal's frame); STUDY TIP as printed. The TE sentences ``Since the data in this example is quantitative'', ``the margin of error \ldots\ is $\frac{2\sigma}{\sqrt{200}}\approx17$'', ``is above the range \ldots\ so they can conclude'' are turned into blanks so that the student copy does not print a blank's answer (pilot rule 18); the numbered step labels are added frames. TE Purposeful Questions: How does increasing the sample size affect the margin of error? (It decreases.) What is meant by ``reasonable mean''? (A mean within the margin of error of the mean; it could be the mean of the sample.) Habits of Mind (Reason) as in the Concept box note. Additional Example 4 (TE): $\sigma=54$, $n=450$: $\frac{2(54)}{\sqrt{450}}\approx5.09$; decreasing the sample size increases the margin of error. Common Error (TE Concept Summary): students forget to multiply $\sigma$ by 2; the TE's Do You Understand 2 is the sit-ups sample whose teacher used the categorical formula. RtI Extend (optional): $\mu=45$, $\sigma=4.5$, $n=400$: 44.55 to 45.45; $\mu=372$, $\sigma=21.2$, $n=200$: 369 to 375; $\mu=86.5$, $\sigma=8.1$, $n=500$: 85.78 to 87.22. Center used here: the POPULATION mean 508 (the parameter is known; the question is whether the sample is unusual); the ``Which center?'' box says so (Ruling 8). Both centers give the same verdict in this Example: $508\pm17$ is 491 to 525, which excludes 550; $550\pm17$ is 533 to 567, which excludes 508.}
+
+\studentbreak
+
+\wspart{Try It 4}{Use the margin of error for a proportion}
+A random sample of 64 Washington High seniors reveals that 40\% plan to take the SAT this year. Use the margin of error to predict the actual proportion of seniors planning to take the exam.\par\vspace{8pt}
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+{\raggedright The actual proportion is likely between \ans{1.4cm}{27.5}\% and \ans{1.4cm}{52.5}\%.\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.4in}
+\end{minipage}
+
+\tnote{Adapted (orchestrator's Ruling 16 A, gate G6); the context, the 40\% and the wording are the TE's. The TE prints 100 seniors: margin of error $\frac{1}{\sqrt{100}}=10\%$; the actual proportion is likely between 30\% and 50\% (TE line 452). That $\frac{1}{\sqrt{100}}=10\%$ is the first step of quiz item 2 (the bonus: Malia's 100 willow leaves, then 400) by the same method, so the sample size is changed to 64. Answer: categorical data; margin of error $\frac{1}{\sqrt{64}}=\frac18=0.125$, or 12.5\%; the actual proportion is likely between 27.5\% and 52.5\% ($40\pm12.5$). The frame (type of data, the margin, the two ends) is added. Overlap flags (rule 2, not a reuse): 12.5 is the sample mean in 11-6 Lesson Quiz item 1 (12.5 psi, a null hypothesis); 64 is the ``64 GB'' tablet in 11-6 Lesson Quiz item 3 (a product name; that sample is 100); 52.5\% sits next to target 1's 52\% (Candidate Y's upper end); each is a different problem with a different answer. The TE's Reteach 2 also uses a sample of 64 (William's $\frac18$ error; not a protected item). 40\% of 64 is 25.6 seniors, not a whole number; Savvas quiz item 5 does the same (36\% of 120). Center used here: the SAMPLE result 40\% (the true proportion is unknown); this is the move target question 1 and quiz item 5 need.}
+\tnote{\textbf{Try It 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): as in Example 4: categorical data, so margin of error $\approx\frac{1}{\sqrt{64}}=12.5\%$.}
+
+\vspace{6pt}
+% Added (not a TE box): Ruling 8. Applies the rule to Example 4 and Try It 4 instead of blanking the printed rule.
+\pagequote{The range is the center plus or minus the margin of error. A bigger sample gives a smaller margin of error.}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\raggedright\textbf{Which center?} \ A range of values is the \emph{center} plus or minus the margin of error. The center depends on what you know.\par\vspace{3pt}
+$\bullet$ You \textbf{know} the population value (the parameter) and ask whether a sample is unusual: the center is the parameter.\par\vspace{2pt}
+$\bullet$ You \textbf{only have a sample} and want to estimate the unknown population value: the center is the sample result.\par\vspace{6pt}
+Example 4: known parameter or only a sample? \ans{3.2cm}{known parameter} \ So the center is 508 or 550? \ans{1.2cm}{508}\par\vspace{10pt}
+Try It 4: known parameter or only a sample? \ans{3.2cm}{only a sample} \ So the center is 40\% or 64? \ans{1.2cm}{40\%}}}\par
+
+\tnote{Added, not in the TE (Ruling 8, printed errors and centers). The two bullets state when each center applies; the two questions make students apply the rule instead of copying it. Target question 10 Part B follows Example 4 (74 $\pm$ 1.9; the sample's 79 is not used); target question 1, Try It 4, quiz item 5 and the SAT convention center on the sample result. The 11-6 packet's Example 4 also centers on the sample. A hint that holds for every quiz item and target: quiz item 4 asks only for the margin (the sample mean 1,400 is a distractor); quiz item 5 and target 1 are sample-centered; target 10 Part B is population-centered.}
+
+\vspace{4pt}
+% Added (not a TE box): target 1, statements E and F.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\raggedright\textbf{What does a margin of error measure?} \ A poll reports that Candidate Z is preferred by 58\% of voters, with a margin of error of 3\%.\par\vspace{4pt}
+Circle what the margin of error tells you:\teacheronly{ \textcolor{\tred}{(ii)}}\par\vspace{2pt}
+\hspace{0.4cm}(i) the chance that Candidate Z loses \hspace{0.8cm} (ii) how far 58\% may be from the true percent\par\vspace{6pt}
+Why is the other choice not what a margin of error measures? \hrulefill}}\par
+
+\tnote{Added, not in the TE. It teaches target 1, statements E and F (``a 5\% chance that Candidate X will win'' / ``a 95\% chance'': a margin of error is not a probability of winning), which only the Concept box (``the maximum expected difference between the sample result and the population parameter'') supports. Answer: (ii); a margin of error is a distance on the same scale as the data, not the probability of an event. The numbers 58\% and 3\% are not those of target 1, quiz item 5 or Form B.}
+
+\vspace{2pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\raggedright\textbf{Bridge: solve for $n$.} \ When you know the margin of error and need the sample size, choose the formula for the type of data and solve for $n$.\par\vspace{4pt}
+\begin{minipage}[t]{0.485\linewidth}\raggedright\vspace{0pt}
+\textbf{Part 1.} A poll reports that 48\% of voters are going to vote for Candidate A. The poll reports a margin of error of $\pm4\%$. Estimate the number of voters in the poll.\par\vspace{6pt}
+A percent of voters is \ans{2.6cm}{categorical} data.\par\vspace{9pt}
+Margin of error as a decimal: \ $\ans{1.2cm}{0.04}=\dfrac{\nans{0.8cm}{$1$}}{\ans{1.2cm}{$\sqrt{n}$}}$\par\vspace{7pt}
+Multiply both sides by $\sqrt{n}$:\par\vspace{2pt}
+$\ans{2.2cm}{$0.04\sqrt{n}$}=\ans{1cm}{$1$}$\par\vspace{7pt}
+Divide both sides by \ans{1.2cm}{0.04}: \ $\sqrt{n}=\ans{1.4cm}{25}$\par\vspace{7pt}
+Square both sides: \ $n=\ans{1.6cm}{625}$ voters
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\linewidth}\raggedright\vspace{0pt}
+\textbf{Part 2.} A sample has $\sigma=9$ and a margin of error of 1.5. Find $n$.\par\vspace{6pt}
+$n=\ans{1.6cm}{144}$\par\vspace{1.9cm}
+\end{minipage}\par\vspace{3pt}
+{\small\raggedright If $\sqrt{n}$ is not a whole number, keep the decimal, square it, and round $n$ at the end.\par}}}\par
+
+\tnote{Added, not in the TE (Ruling 8: the Lesson 5-4 move, solving a radical equation; target 10 Part A and quiz item 1 run a margin formula backward and no TE Example does). Part 1 is TE Practice 11 verbatim, and its blanks are the TE's own answer steps: ``Substitute 0.04 for margin of error in the formula; multiply both sides by $\sqrt{n}$: $0.04\sqrt{n}=1$; divide both sides by 0.04: $\sqrt{n}=25$; square both sides: $n=625$'' (the TE asks ``Explain how you found your answer''). It shares the 48\% with target question 1's choice A and the 25 (the value of $\sqrt{n}$) with quiz item 1's choice D, but it is a different problem with a different answer (625), so it stays as the TE prints it (rule 2). Part 2 is new numbers (not protected): $1.5=\frac{2(9)}{\sqrt{n}}$, $1.5\sqrt{n}=18$, $\sqrt{n}=12$, $n=144$; check $\frac{2(9)}{12}=1.5$. The closing line is a method, not a shortcut, and holds for every use here: target 10 Part A gives $\sqrt{n}=\frac{24}{1.9}\approx12.63$, $n\approx159.56$, so 160. IXL EHE (solve radical equations) practices exactly this.}
+\tnote{\textbf{Bridge Part 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): same steps as Part 1: quantitative, $1.5=\frac{2(9)}{\sqrt n}$, $1.5\sqrt n=18$, $\sqrt n=12$, $n=144$; check $18\div\sqrt{144}=1.5$.}
+
+\vspace{8pt}
+\wspart{Practice}{Get ready for the quiz and the test}
+\textbf{1. Read the margin.} A survey of city residents showed that 61\% favor building a new park and 39\% do not. The margin of error was 4\%. Select all the statements that are true.\par\vspace{1pt}
+{\footnotesize\itshape survey = a way to ask many people (\emph{encuesta}); residents = people who live in a place (\emph{residentes}).}\par\vspace{4pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{A.} There is a 4\% chance that the park will not be built.\par\vspace{3pt}
+\textbf{B.} Support for the park could be as high as 69\%.\par\vspace{3pt}
+\textbf{C.} Support for the park could be as low as 57\%.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{D.} There is a 96\% chance that the park will be built.\par\vspace{3pt}
+\textbf{E.} Opposition to the park could be as high as 43\%.\par\vspace{3pt}
+\textbf{F.} Support for the park among all residents is exactly 61\%.
+\end{minipage}\par\vspace{8pt}
+I select: \ans{8cm}{C and E}\par\vspace{6pt}
+\workbox{\textwidth}{1.0in}
+
+\tnote{Not a TE item (it parallels target question 1, Form A item 1: select all, A, B, D). Answer \textbf{C, E}: support $61\pm4$ is 57\% to 65\%; opposition $39\pm4$ is 35\% to 43\%. Slips: A and D read the margin of error as a probability (target E and F; $100-4=96$); B adds twice the margin ($61+8=69$, target C's slip); F treats the statistic as the parameter (the margin of error exists because the sample result is not exact). Slots C, E: none of target 1's A, B, D; no choice repeats a target choice word for word under its letter. The Check line is added. Overlap flag (rule 2, not a reuse): 61\% and 39\% are also the ends of Form B item 1's computed ranges (X 51\% to 61\%, Y 39\% to 49\%; Form B choice A is ``Y could have as little as 39\%''); here they are the sample results, with a different margin and different answers.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): support is between 57 and 65\%; opposition between 35 and 43\%.}
+
+\vspace{10pt}
+\textbf{2. Interval for a proportion.} A survey of 180 ninth-graders finds that 44\% walk to school. Use the margin of error to find an interval that will likely include the proportion of all ninth-graders who walk to school. Round to the nearest whole percent.\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 43\% to 45\% & \textbf{B.} 29\% to 59\% & \textbf{C.} 37\% to 51\% & \textbf{D.} 43.93\% to 44.07\% \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Answer: \ans{1cm}{C}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 5, 120 twelfth-graders, 36\%: 27\% to 45\%, and target question 1's move, a statistic plus or minus the margin of error, centered on the sample result). Answer \textbf{C}: $\frac{1}{\sqrt{180}}\approx0.0745$, about 7\%; $44\pm7.45$ is 36.55 to 51.45, which rounds to 37\% to 51\% (rounding the margin to 7\% first gives the same). Slips: A uses $\frac{1}{n}$ (about 0.56\%, so 43.4 to 44.6); B doubles the margin (about 14.9\%, so 29\% to 59\%); D adds the decimal 0.07 to the percent 44. The Check line is added. Slot C: target 1 uses A, B, D and quiz item 5 has no letters; no choice repeats a quiz or target choice. Overlap flag (rule 2, not a reuse): 44\% is also Candidate Y's result in Form B item 1 ($44\pm5$); here the margin is $\frac{1}{\sqrt{180}}$ and the answer differs.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $\frac{1}{\sqrt{180}}\approx0.0745\approx7\%$.}
+
+\vspace{10pt}
+\textbf{3. Find the sample size.} A poll reports that 31\% of students ride a bike to school. The margin of error is 2\%. Estimate the number of students polled.\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 50 & \textbf{B.} 1,550 & \textbf{C.} 10,000 & \textbf{D.} 2,500 \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Answer: \ans{1cm}{D}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 1, 23\%, margin 5\%: B, 400, and target question 10 Part A's backward move; the Bridge is its model). Answer \textbf{D}: $0.02=\frac{1}{\sqrt{n}}$, $\sqrt{n}=50$, $n=2{,}500$; check $\frac{1}{\sqrt{2500}}=0.02$. Slips: A forgets to square ($\sqrt{n}=50$); B divides the poll percent by the margin ($\frac{31}{0.02}=1{,}550$); C uses the quantitative formula, $\frac{2}{\sqrt{n}}=0.02$, $n=10{,}000$ (the TE's Do You Understand 2 error). Slot D: not quiz item 1's B; quiz item 1's choices (500, 400, 40, 25) appear nowhere. The Check line is added.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: $\frac{1}{\sqrt{n}}$ should equal 0.02.}
+
+\studentbreak
+\textbf{4. A mean and its range.} A brand of printer cartridges prints a mean of 400 pages, with a standard deviation of 30 pages. A sample of 25 cartridges printed a mean of 390 pages.\par\vspace{4pt}
+\textbf{a.} What is the margin of error for the sample? \hfill Answer to a: \ans{1cm}{C}\par\vspace{3pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 0.2 & \textbf{B.} 6 & \textbf{C.} 12 & \textbf{D.} 2.4 \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\textbf{b.} Find the range of reasonable means for a sample of 25 cartridges: \ans{1.4cm}{388} to \ans{1.4cm}{412}.\par\vspace{8pt}
+Is 390 pages unusual? \ans{1.6cm}{no}\par\vspace{4pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.0in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 4, light bulbs, 1,500 / 150 / 100 / 1,400: A, 30, and target question 10 Part B's center). Answer \textbf{a. C}: $\frac{2(30)}{\sqrt{25}}=12$. \textbf{b. 388 to 412; no} (390 is inside). Slips for a: A uses the categorical formula, $\frac{1}{\sqrt{25}}=0.2$ (the data are quantitative); B forgets the 2 ($\frac{30}{5}=6$); D divides by $n$ ($\frac{60}{25}=2.4$). Slip for b: centering on the sample mean 390 gives 378 to 402 (the brand's mean 400 is known, so the center is the parameter). Slot C: not quiz item 4's A. Overlap flag (rule 2, not a reuse): the standard deviation 30 is quiz item 4's key, and the mean 400 and the sample of 25 are quiz item 1's key and choice D; each is one number in a different role, and the margin here is 12. The Check line is added and holds for every target: target 10 Part B is also centered on the known population mean.}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the range is centered on 400, because the brand's mean is known.}
+
+\vspace{4pt}
+\textbf{5. Size and range.} The mean on a statewide history test was 68 with a standard deviation of 14. North County sampled the scores of some of its students and reported a mean of 72 with a margin of error of $\pm2.1$.\par\vspace{6pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\textbf{Part A} To the nearest whole number, how many students were in North County's sample? \ans{1.6cm}{178}\par\vspace{4pt}
+\textbf{Part B} What is the range of reasonable means for a sample of this size? \ans{1.5cm}{65.9} to \ans{1.5cm}{70.1}\par\vspace{4pt}
+\textbf{Part C} Is North County's mean of 72 unusual for a sample of this size? \ans{1.6cm}{yes}\par\vspace{4pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.35in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 10, Form A item 10, Parts A and B; Part C is added). Answer: A: $2.1=\frac{2(14)}{\sqrt{n}}$, $\sqrt{n}=\frac{28}{2.1}\approx13.33$, $n\approx177.78$, so \textbf{178} (rounding up also gives 178; the numbers were chosen so that nearest and round-up agree). B: $68\pm2.1$ is 65.9 to 70.1 (the answer). C: \textbf{yes}; 72 is above 70.1. Check: $\frac{2(14)}{\sqrt{178}}\approx2.0987$, about 2.1. Slips: forgetting the 2 gives $n\approx44.4$ (44); not squaring gives 13; centering on the sample mean 72 gives 69.9 to 74.1, and Part C would wrongly say ``no''. The numbers 68, 14 and 72 are not protected; 2.1 is also the margin in 11-6 Lesson Quiz item 5 ($37.8\pm2.1$), one shared number in a different problem with a different answer (rule 2, not a reuse).}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: $\frac{2(14)}{\sqrt n}\approx2.1$.}
+
+\vspace{4pt}
+\textbf{6. Bigger sample.} A researcher found the margin of error for a survey of 30 people. If she increases her sample to 270 people, how will this affect her margin of error?\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{A.} It will reduce the margin of error to one-third of its original value.\par\vspace{3pt}
+\textbf{B.} It will triple the margin of error.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{C.} It will reduce the margin of error to one-ninth of its original value.\par\vspace{3pt}
+\textbf{D.} The margin of error will stay the same.
+\end{minipage}\par\vspace{2pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Answer: \ans{1cm}{A}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.8in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 2, the bonus: 100 willow leaves to 400: C). Answer \textbf{A}: $\frac{1/\sqrt{270}}{1/\sqrt{30}}=\sqrt{\frac{30}{270}}=\frac13$ (0.0609 against 0.1826). Slips: B has the right factor in the wrong direction; C uses $\frac{1}{n}$ ($\frac{30}{270}=\frac19$, quiz item 2's D slip); D thinks only the percent matters. Slot A: not quiz item 2's C; D is reworded so that it does not repeat quiz item 2's A under another letter. The Check line is added. Wording note (quiz item 2, Savvas): ``reduce the margin of error by one-half'' means ``to one-half''; this item says ``to'' on purpose.}
+\tnote{\textbf{Practice 6, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $\frac{1}{\sqrt{30}}\approx0.183$ and $\frac{1}{\sqrt{270}}\approx0.061$; which choice matches?}
+
+\vspace{2pt}\noindent\textbf{Problem 20: Three Reads.} This lesson's Three Reads problem, Isabel's phone claim, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\texttt{QAD} & $\bigstar$ & Find confidence intervals for population proportions \\
+\texttt{MNM} & $\bigstar$ & Interpret confidence intervals for population means \\
+\texttt{EHE} & $\bigstar$ & Solve radical equations \\
+\texttt{JVK} & & Find confidence intervals for population means \\
+\texttt{7YZ} & & Distributions of sample means \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{QAD $\bigstar$}{Find confidence intervals for population proportions}{See the Feeds note below.}
+\ixlrow{MNM $\bigstar$}{Interpret confidence intervals for population means}{See the Feeds note below.}
+\ixlrow{EHE $\bigstar$}{Solve radical equations}{See the Feeds note below.}
+\ixlrow{JVK}{Find confidence intervals for population means}{See the Feeds note below.}
+\ixlrow{7YZ}{Distributions of sample means}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: QAD (starred) quiz item 5, target question 1 (Try It 4, Practice 1 and 2); MNM (starred) target 1's reading of an interval (the box ``What does a margin of error measure?'', Practice 1) and the Three Reads sheet; EHE (starred) quiz item 1 and target 10 Part A (the Bridge, Practice 3 and 5); JVK (unstarred) quiz item 4, Example 4, Practice 4 and 5; 7YZ (unstarred) the Concept box, the warm-up and quiz item 2 (Practice 6). The three stars are the short-form quiz's IXL replacement. Note: IXL's confidence-interval skills center on the sample statistic and may use 1.96 or other critical values instead of Savvas's 2, so IXL answers can differ slightly from the packet's $\frac{2\sigma}{\sqrt{n}}$ and $\frac{1}{\sqrt{n}}$. Codes and names checked against data/ixl-algebra2-skills.json.}
+
+% Teacher appendix: the quiz and Topic 11 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 11-5 short-form quiz (a2\_11-5\_quiz\_fast) grades Savvas items 1 and 4, 5 points each, and item 5, 10 points: item 1, 23\% have a pet, margin 5\%, estimate the number polled: B, 400 (the Bridge, Practice 3, IXL EHE; feeds target 10 Part A); item 4, light bulbs, mean 1,500 h, SD 150 h, sample of 100 with mean 1,400 h, the margin of error: A, 30; B 15 forgets the 2, C 3 divides by $n$, D 1 no clear slip (Example 4, Practice 4; feeds target 10); item 5, 120 twelfth-graders, 36\% carry more than \$15, interval to the nearest whole percent: 27\% to 45\% ($\frac{1}{\sqrt{120}}\approx0.0913$, $36\pm9.13$) (Try It 4, Practice 2, IXL QAD; feeds target 1). Bonus (5 points): item 2, Malia's willow leaves, sample from 100 to 400: C, the margin of error is reduced to one-half ($\sqrt{\frac{100}{400}}=\frac12$; D is the $\frac1n$ slip, B the right factor in the wrong direction; the TE's ``by one-half'' means ``to one-half'') (the Concept box, Practice 6). Left off the form: item 3, 2,000 driver's license applications, 17\% blue eyes: 2.2 ($\frac{1}{\sqrt{2000}}\approx0.0224$), a forward use of $\frac{1}{\sqrt{n}}$ that is step 1 of item 5. IXL replacement on the quiz: QAD, EHE and MNM.}
+\topictarget{11}{Question 1 on the Topic 11 test (Form A item 1), the poll with 53\% and 47\% and a 5\% margin: A, B, D (X as little as 48\%, Y as little as 42\%, Y as much as 52\%; C is the $2\times$ margin slip; E and F read a margin as a chance of winning) (Try It 4, the box ``What does a margin of error measure?'', the Concept box, Practice 1 and 2, IXL QAD and MNM). Question 10 (Form A item 10), mean 74, SD 12, West County sample mean 79 with margin $\pm1.9$: Part A 160 ($1.9=\frac{2(12)}{\sqrt{n}}$, $\sqrt{n}\approx12.63$, $n\approx159.56$); Part B 72.1 or 75.9 ($74\pm1.9$, the population mean as the center; the sample mean 79 is a distractor) (Example 4, the Bridge, the box ``Which center?'', Practice 3, 4 and 5, IXL EHE and JVK).}
+
+\end{document}

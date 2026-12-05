@@ -1,0 +1,144 @@
+% Algebra 2 Lesson 2-6: Practice & Problem Solving item 36 (the rock on Mars) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_2-6_TE.tex), Practice 36: Make Sense and Persevere, DOK 3 in the item
+% analysis, filed under Example 4 (interpret the discriminant: will the ball reach a height?).
+% Nov 17 2026 rule (after the 2-1 co-teach in G with Ms. Bonnevie): a Three Reads works on ONE question and
+% ends in a claim. P36 has five parts (a-e), so page 1 shows the situation and one added claim question
+% (not in the TE): the astronaut says the rock goes higher than 30 ft. Setting h(t) = 30 gives
+% -6t^2 + 24t - 24 = 0, discriminant 576 - 576 = 0: one solution, t = 2, so the rock touches 30 ft once
+% (its highest point) and never goes higher. That is the same "discriminant = 0" idea as Example 5 and
+% district Q9. The TE's part a (when is the rock 30 ft up? 2 s) is a step on the work page.
+% Picture redrawn from the TE illustration (an astronaut tossing a rock straight up on Mars, a rover, the
+% function as a callout). No height scale is drawn.
+% Nov 18 2026 (Robert's DOK 3 rule; model a2_2-2_threereads_p11.tex): Steps 1-3 (D = 0, "how many times is the
+% rock at 30 ft?") read the answer off, so the claim was DOK 2. The steps stay as "collect your evidence" (h(0),
+% standard form, discriminant, TE part a) with the readout lines cut; Steps 2 and 3 share one box. The claim is
+% now the Priya-vs-Malik debate: "it reaches 30, that counts" vs. "it starts 6 ft up, so the toss doesn't carry
+% it 30 ft". Only the debate question is bold (Grok's 2-2 audit). Students write their own rule for "higher
+% than" (c), apply it (d), say when the other side is right (e), then test the rule at 24 ft in a fill-in
+% frame: above the surface h(t) = 24 gives D = 144, t = 1 and 3 (higher); 24 ft above the hand is h(t) = 30,
+% D = 0 (reaches, never higher). Same number, the verdict flips with the reference point.
+% The Priya/Malik lines, h(0) and the test are added, not from the TE.
+% Nov 18, after Grok's audit: the TE stem is verbatim again ("measured in feet after t seconds ... the function
+% h(t)"); the line "h(t) = -6t^2 + 24t + 6 gives the rock's height above the surface." is added. Steps 2-3
+% work area 1.05 in; Test your rule has a Work strip and "t = ___ and ___".
+% Dec 4 fade (teacher; packet rule carried to the Three Reads): the frames that repeat packet Example 3 are
+% cut: Step 1's a = _, b = _, c = _ blanks and Step 3's '(Quadratic Formula)' method cue. They are in the
+% key ('Moved from the student sheet'). The answer spaces (h(0), the equation, b^2 - 4ac, t), the three
+% reads, the sentence starters, the Decide box, the test and the self-check are unchanged.
+% Pre-fade backup: school/backups/2-6_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.45in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 2-6, Problem 36: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 3 and 5: what the discriminant tells you. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain what the discriminant tells me about a height using the words \emph{standard form}, \emph{discriminant}, \emph{real solution} and \emph{highest point}.}\par}
+\begin{center}
+\begin{tikzpicture}[x=0.5cm, y=0.5cm, font=\footnotesize]
+  % sky and ground
+  \fill[orange!8] (-1,0) rectangle (17,8.5);
+  \fill[orange!45!brown!60] plot[smooth] coordinates {(-1,0) (2,0.3) (5,-0.1) (9,0.4) (13,0) (17,0.3)} -- (17,-1.2) -- (-1,-1.2) -- cycle;
+  \fill[orange!35!brown!50] (11.5,0.2) -- (13.5,2.2) -- (15.5,0.2) -- cycle;
+  % rover
+  \fill[gray!55] (1,0.9) rectangle (3.6,1.8); \draw (1,0.9) rectangle (3.6,1.8);
+  \foreach \wx in {1.4, 2.3, 3.2} {\fill[black] (\wx,0.7) circle (0.32);}
+  \draw[thick] (3.2,1.8) -- (3.2,2.7); \fill[gray] (3.2,2.8) circle (0.2);
+  \node[below] at (2.3,0.1) {rover};
+  % astronaut
+  \fill[white] (7,2.6) circle (0.75); \draw[thick] (7,2.6) circle (0.75);
+  \fill[blue!30] (7.2,2.7) ellipse (0.42 and 0.3);
+  \fill[white] (6.4,0.6) rectangle (7.6,1.9); \draw[thick] (6.4,0.6) rectangle (7.6,1.9);
+  \draw[thick] (6.6,0.6) -- (6.6,0) (7.4,0.6) -- (7.4,0);
+  \draw[thick] (7.6,1.7) -- (8.2,2.9);
+  % the rock and its path straight up
+  \fill[orange!70!red] (8.3,3.2) circle (0.25);
+  \draw[dashed, thick, ->] (8.3,3.6) -- (8.3,7.6);
+  \draw[dashed, thick, ->] (8.9,7.4) -- (8.9,3.6);
+  \node[right, fill=white, draw, rounded corners, inner sep=3pt] at (10,6) {$h(t)=-6t^2+24t+6$};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+In a Mars trip simulation, an astronaut tosses a rock straight up. The function $h(t)$ gives the rock's height $h$ (in feet) after $t$ seconds.\par\vspace{4pt}
+$h(t)=-6t^2+24t+6$ gives the rock's height above the surface.\par\vspace{8pt}
+The astronaut says, ``On Mars, I can toss this rock higher than 30 feet.''\par\vspace{4pt}
+Priya says: ``The astronaut is right. The rock makes it all the way up to 30 feet, and that counts.''\par\vspace{2pt}
+Malik says: ``The astronaut is wrong. The rock leaves the astronaut's hand 6 feet up, so the toss doesn't carry it 30 feet.''\par\vspace{4pt}
+\textbf{Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\clearpage
+% ======================================================== page 2: steps and the claim
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 36: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape $h(t)=-6t^2+24t+6$: the rock's height in feet above the surface, $t$ seconds after the toss.}\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} Find $h(0)$ and say in a sentence what it means. Then set the height equal to 30 and write the equation in standard form, $at^2+bt+c=0$.}{%
+\small $h(0)=\blank[1.2cm]$, which means \hrulefill\par\vspace{7pt}
+$\blank[3.2cm]=30$ \quad so \quad $\blank[3.8cm]=0$\par\vspace{2pt}}
+
+\partbox{\small\textbf{Step 2. The discriminant.} Find $b^2-4ac$ for your Step 1 equation. How many real solutions does it have?\par
+\textbf{Step 3. When?} After how many seconds will the rock be 30 feet above the surface?}{%
+\begin{minipage}[t]{0.56\linewidth}\vspace{0pt}\small
+\textit{Work:}\par\vspace*{1.05in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\linewidth}\vspace{4pt}\small
+Step 2: \ $b^2-4ac=\blank[2.2cm]$\par\vspace{11pt}
+Number of real solutions: \blank[1.2cm]\par\vspace{11pt}
+Step 3:\par\vspace{7pt}$t=\blank[2cm]$ seconds
+\end{minipage}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time). \ Priya: ``Right: it reaches 30.'' \quad Malik: ``Wrong: it starts 6\,ft up.''}{%
+\small\textbf{Draft 1} (alone):\par\vspace{2pt}
+a) Evidence for Priya (use your numbers from Steps 1--3): \hrulefill\par\vspace{9pt}
+b) Evidence for Malik: \hrulefill\par\vspace{9pt}
+c) \textbf{My rule:} A tossed rock goes higher than a height when \hrulefill\par\vspace{9pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+d) Using my rule, I agree with \blank[2.2cm] because \hrulefill\par\vspace{9pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Measured from where? Is reaching a height the same as going higher?}):\par\vspace{9pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Does the rock go higher than 24 feet? Set $h(t)=24$, find $b^2-4ac$ and solve. Then measure from the astronaut's hand instead (24 feet above the hand is $h(t)=$ \blank[0.8cm]).}{\textit{Work:}\par\vspace*{0.3in}
+Surface: \ $b^2-4ac=\blank[1.3cm]$, \ $t=\blank[0.9cm]$ and \blank[0.9cm], higher? \blank[0.9cm]\hfill Hand: \ $b^2-4ac=\blank[1.3cm]$, higher? \blank[0.9cm]\par\vspace{9pt}
+Did the answer change? \blank[3.2cm]\quad Does your rule still work? \hrulefill\par\vspace{5pt}
+\small\textbf{Draft 2} (revise your rule if you need to): \textbf{Claim:} \hrulefill\par\vspace{7pt}\textbf{Evidence:} \hrulefill\par\vspace{7pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can set a height equal to a number and write the equation in standard form. & 1 \quad 2 \quad 3 \\ \hline
+I can use the discriminant to tell how many solutions there are. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for ``higher than'' and tested it with numbers. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

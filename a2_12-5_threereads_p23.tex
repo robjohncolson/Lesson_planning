@@ -1,0 +1,158 @@
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 2's chance-times-cost frames and Step 3's cost-component table repeat packet Example 3 and are cut;
+% the total blanks stay. Step 1, Step 4's cases table and Step 5's independence line (not modeled in
+% this packet) stay.
+% The cut lines are in the key ("Moved from the student sheet"). The three reads, the sentence starters
+% and the debate layout are unchanged. Pre-fade backup: school/backups/12-5_prefade_2026-12-04/.
+% Algebra 2 Lesson 12-5: Practice & Problem Solving item 23 (Higher Order Thinking: the TV warranty) as a Three Reads task.
+% Plan: overnight_T5-12/plans/12-5.md, section 7.
+% Chain: Topic 12 Form A target 8 (expected value of a table of outcomes) and target 16 (expected payoff of a game, taught in
+% 12-6) -> Lesson Quiz items 1 and 3 -> Example 1 (E = sum of x P(x)) and Example 2 (expected payoff: each outcome signed,
+% weighted by its probability) -> this sheet. The sheet rehearses "chance x amount, then add" with a decision at the end.
+% Source: enVision A2 2024 TE (a2_12-5_TE.tex line 621), Practice 23, Higher Order Thinking, DOK 3 in the item analysis, filed under
+% Example 2 (kept). The item is ONE question and a claim ("What would you advise your family to do ...? Explain your
+% reasoning."), kept verbatim in plain type. It has no lettered parts, so the page-2 steps are added.
+% Other DOK 3 items (not chosen): 14 (a one-line recall), 27 (chip board, Parts A-C; the doubled-board computation would refute
+% "it doubles" outright), 21 (solar panels; its TE answer charges the $200,000 every year, a suspected slip), 13 (Example 3, health insurance; Example 3 restored Nov 19, item not chosen),
+% 22 (coin tossed 4 times; Example 4's table, a calculation).
+% Nov 18 2026 rule (Robert; models a2_2-2_threereads_p11.tex and a2_4-5_threereads_p13.tex): the steps collect evidence and
+% never answer the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made rule in (c);
+% "Test your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): what counts, the chance that nothing breaks or the cost when something does. Nadia: the
+% warranty is the safe choice if the TV breaks. Omar: the TV will probably not break, so most families would pay for nothing.
+% Both are partly right; neither line states a number a step produces, and no step settles it (Step 3's averages favor no
+% warranty on average but do not touch Nadia's "if it breaks"; Step 4 shows the 3-year warranty is the cap on the bill; Step 5
+% supports "probably").
+% Protected numbers (Lesson Quiz items 1-5; Form A and B items 2, 6, 8 and 16) appear nowhere here: the picture, the debate, the
+% steps and the test use only the TE item's numbers and the test model 0.25 and 0.03.
+% Test (added): the same TV with a different repair record, chance 0.25 in year 2 and 0.03 in year 3. No warranty $676.84,
+% 2-year $662.34, 3-year $679.00: the 2-year warranty, never best before, is cheapest on average; the 3-year warranty is
+% still not the cheapest; the worst-case verdict does not move. Math: overnight_T5-12/scratch/12-5/author_dok3/verify_dok3.py.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.40\colsum}
+\setlength{\wM}{0.38\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.62in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 12-5, Problem 23: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 1 and 2: multiply each amount by its chance, then add. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain which choice costs the family less using the words \emph{expected cost}, \emph{probability}, \emph{average} and \emph{worst case}.}\par}
+% The picture: the situation only. No totals, and no bracket showing which years a warranty covers.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  % the TV set
+  \draw[rounded corners=3pt, thick] (0,0.35) rectangle (2.4,1.95);
+  \draw[black!60, fill=black!8] (0.17,0.52) rectangle (2.23,1.78);
+  \draw[thick] (0.85,0.35) -- (0.6,0.05) -- (1.8,0.05) -- (1.55,0.35);
+  \node at (1.2,1.15) {\textbf{TV set}};
+  \node at (1.2,0.67) {\textbf{\$599}};
+  % the three years
+  \foreach \x/\y/\lab in {3.5/1/Year 1, 6.5/2/Year 2, 9.5/3/Year 3} {
+    \draw[thick, fill=blue!7] (\x,0.55) rectangle (\x+2.2,1.55);
+    \node at (\x+1.1,1.05) {\textbf{\lab}};
+  }
+  \node[align=center, font=\scriptsize] at (7.6,0.1) {chance it needs\\service: 0.05};
+  \node[align=center, font=\scriptsize] at (10.6,0.1) {chance it needs\\service: 0.08};
+  \draw[->, thick] (5.75,1.05) -- (6.45,1.05);
+  \draw[->, thick] (8.75,1.05) -- (9.45,1.05);
+  % the price tags
+  \draw[thick, fill=yellow!25] (12.3,1.95) -- (12.6,2.2) -- (16.9,2.2) -- (16.9,1.7) -- (12.6,1.7) -- cycle;
+  \node at (14.75,1.95) {2-year warranty: \$55};
+  \draw[thick, fill=yellow!25] (12.3,1.2) -- (12.6,1.45) -- (16.9,1.45) -- (16.9,0.95) -- (12.6,0.95) -- cycle;
+  \node at (14.75,1.2) {3-year warranty: \$80};
+  \draw[thick, fill=red!8] (12.3,0.45) -- (12.6,0.7) -- (16.9,0.7) -- (16.9,0.2) -- (12.6,0.2) -- cycle;
+  \node at (14.75,0.45) {average repair cost: \$278};
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\normalsize
+\textit{Higher Order Thinking} Your family wants to buy a new TV set for \$599. You find out that the probability that the TV set will need to be serviced in the second year is 0.05 and the probability that the TV set will need to be serviced in the third year is 0.08. A 2-year warranty costs \$55, and a 3-year warranty costs \$80. The average cost of repairing the TV set is \$278. What would you advise your family to do: buy a 2-year extended warranty, buy a 3-year extended warranty, or buy no extended warranty? Explain your reasoning.\par\vspace{4pt}
+Nadia says: ``Get the 3-year warranty. If the TV breaks, one repair costs \$278 and the warranty costs only \$80. The warranty is the safe choice.''\par\vspace{3pt}
+Omar says: ``Get no warranty. The TV will probably not need a repair at all, so most families would be paying for something they never use.''\par\vspace{4pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{4pt}
+{\mdseries\footnotesize\textit{Words:} warranty = a promise to repair the TV (\emph{garant\'ia}); extended = longer (\emph{extendida}); serviced = repaired (\emph{reparado}); advise = give a recommendation (\emph{aconsejar}); TV set = the TV itself (\emph{aparato}).}\par\vspace{3pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.35in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+\renewcommand{\small}{\footnotesize}
+{\large\bfseries Problem 23: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{1pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1. Who pays for a repair?} The problem gives a chance of service only for years 2 and 3. \textit{Assume the TV needs no repair in year 1.} For each choice, write the years in which the family would pay for a repair itself.}{\small\vspace{3pt}
+No extended warranty: years \blank[2cm]\hfill 2-year warranty: years \blank[2cm]\hfill 3-year warranty: years \blank[2cm]\par\vspace{4pt}
+\textbf{Step 2. Chance times cost.} Without a warranty, what does a repair in each year cost the family \textit{on average}?\par\vspace{4pt}
+Year 2: \ \blank[1.6cm]\hspace{1.2cm} Year 3: \ \blank[1.6cm]\par\vspace{1pt}}
+
+\noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small
+\begin{minipage}[t]{0.505\linewidth}\vspace{0pt}\small
+\textbf{Step 3. The expected 3-year cost.} Add the TV's price, the warranty's price and the average repair costs the family itself pays (use Step 1).\par\vspace{3pt}
+\vspace{4pt}No warranty: \blank[1.6cm]\par\vspace{12pt}
+2-year warranty: \blank[1.6cm]\par\vspace{12pt}
+3-year warranty: \blank[1.6cm]\par\vspace{6pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.465\linewidth}\vspace{0pt}\small
+\textbf{Step 4. What the family actually pays.} Write the total each choice costs in each case.\par\vspace{3pt}
+{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}\begin{tabular}{|>{\raggedright\arraybackslash}p{2.9cm}|c|c|c|}
+\hline
+Case & No warranty & 2-year & 3-year \\ \hline
+\rule{0pt}{19pt}no repair at all & \blank[1.2cm] & \blank[1.2cm] & \blank[1.2cm] \\ \hline
+\rule{0pt}{19pt}one repair, in year 2 only & \blank[1.2cm] & \blank[1.2cm] & \blank[1.2cm] \\ \hline
+\rule{0pt}{19pt}a repair in year 2 and in year 3 & \blank[1.2cm] & \blank[1.2cm] & \blank[1.2cm] \\ \hline
+\end{tabular}}
+\end{minipage}\par\vspace{4pt}
+\textbf{Step 5. Does it break at all?} Assume what happens in year 2 does not change the chance in year 3 (independent events).\par\vspace{4pt}
+$P(\text{no repair, year 2})=\blank[1.4cm]$ \qquad $P(\text{no repair, year 3})=\blank[1.4cm]$ \qquad $P(\text{no repair in either year})=\blank[1.6cm]$\par}}\par\vspace{3pt}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Nadia or Omar? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Nadia (use your numbers from Steps 1--5): \hrulefill\par\vspace{5pt}
+b) Evidence for Omar: \hrulefill\par\vspace{5pt}
+c) \textbf{My rule:} A family should buy an extended warranty when \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule use the chances, the costs, or both? Does it tell you which warranty to buy, or only whether to buy one?}): \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} A different repair record: the chance of service is $0.25$ in year 2 and $0.03$ in year 3 (same prices, same \$278 repair). Find each choice's expected 3-year cost as in Step 3, then use your rule from (c). \textit{Did the result change?} = a different answer than in (d)?}{\small\vspace{2pt}
+\textbf{No extended warranty:} \hrulefill\ $=\blank[2cm]$\par\vspace{8pt}
+\textbf{2-year extended warranty:} \hrulefill\ $=\blank[2cm]$\par\vspace{8pt}
+\textbf{3-year extended warranty:} \hrulefill\ $=\blank[2cm]$\par\vspace{6pt}
+Cheapest on average: \blank[3.4cm] \quad By my rule I would choose: \blank[3.4cm] \quad Did the result change? \blank[1.6cm]\par\vspace{4pt}
+Does your rule still work? \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{4pt}\textbf{Claim:} \hrulefill\par\vspace{4pt}\textbf{Evidence:} \hrulefill\par\vspace{4pt}\textbf{Reasoning:} \hrulefill\par}
+
+{\footnotesize\renewcommand{\arraystretch}{1.0}\noindent\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own\par\vspace{1pt}
+\noindent\begin{tabular}{|l|c|}
+\hline
+I can find an expected cost by multiplying each cost by its chance and adding. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when to buy a warranty, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

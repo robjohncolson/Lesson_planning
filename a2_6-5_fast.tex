@@ -1,0 +1,371 @@
+% Algebra 2 Lesson 6-5 packet: Properties of Logarithms
+% (enVision A2 2024 TE, a2_6-5_TE.tex, printed pages 315A-320B; TE PDF pages 60-69)
+% 2026-11-18 overnight build (Topics 5-12). No old packet or Oct 31 quiz exists for 6-5. PILOT LESSON (algebraic).
+% The chain: Topic 6 Form A items 13 and 14 (targets) -> Savvas Lesson Quiz items 3 and 1 (feed 13) and 5 and 4
+% (feed 14) -> TE Examples 3, 5 and 6 -> this packet.
+%   Target question 13 (Topic 6 Form A item 13): 2 log 5 + 5 log x as a single logarithm: C, log(25x^5).
+%      Slot C. (A log(10 + 5x), B log(10x^5), D log(25 + x^5).) Form B twin: x log 2 - log(1/3), key D.
+%   Target question 14 (Topic 6 Form A item 14): the rocket height 3^x = 8 miles; exact solution as a logarithm and an
+%      approximate solution: B, D (log_3 8 and 1.893). Slots B and D. Form B twin: profit 5^x, $15,000 (key B, D).
+%   Not a target but protected: Form A 16 (steps from log a + 3 log b - 2 log c to log(ab^3/c^2): Power; Product;
+%      Quotient) and Form B 16. It is taught anyway: Example 3A, Lesson Quiz 1, Practice 3.
+% The Savvas Lesson Quiz items that feed them: item 3 ((1/2) ln 4 + 2 ln x: B, ln(2x^2); the target's own task) and
+% item 1 (5 log_3 a + log_3 b - 2 log_3 c, naming Power; Product; Quotient) feed target 13; item 5 (5^x = 7: B, D) and
+% item 4 (select all logarithms evaluated correctly: B, C) feed target 14. Item 2 (pH, vinegar: B) is left off.
+% Kept: the TE's "Properties of Logarithms" concept box (reference, printed as the TE prints it); Example 3 (single
+% logarithms: target 13, quiz items 3 and 1; Part B's "2 ln 5 = ln 25" is target 13's first move in base e) with
+% Try It 3; Example 5 (change of base: the formula itself; quiz items 4 and 5, target 14) with Try It 5; Example 6
+% (solve 2^x = 7 exactly, then with the formula: target 14, quiz item 5) with Try It 6.
+% Cut: Example 1 (prove the Product Property; Try It 1 proves the Quotient Property): no target or quiz item needs a
+%   proof; the lesson's DOK 3 item, Practice 13 (prove the Power Property, filed under Example 1), is on its own
+%   Three Reads sheet, whose Step 1 carries the proof. Example 2 (expand log_5(a^2 b^7) and ln(25/3)): every target and
+%   quiz item condenses, none expands. Example 4 (pH of acid rain): only quiz item 2 uses it, and item 2 is left off.
+% Added (not in the TE): the property-name blanks beside Example 3A's steps; the estimate and "Change of base" frames
+%   in Try It 5 and Try It 6; Example 6's check line is the TE's; the whole Practice block (five new items, each with a
+%   check line where it helps). The Change of Base Formula line in Example 5 is the TE's formula, printed as a fill-in.
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box; one
+%   packet, no day sections; room to write; IXL last; quiz and test boxes in a teacher appendix; no Try It or
+%   Practice item reuses the numbers of a protected item (all five Lesson Quiz items, Form A 13, 14, 16 and Form B 13,
+%   14, 16). The TE Try Its 3, 5 and 6 are kept as printed: none collides (Try It 6, 3^x = 15, shares a base with
+%   Form A 14 and the 15 with Form B 14 but is neither equation; see its teacher note).
+% MC slots: target 13 C, quiz item 3 B, target 14 B and D, quiz item 5 B and D, quiz item 4 B and C. Practice 1 is
+%   keyed D, Practice 2 A, Practice 4 A and E, Practice 5 A and D. No Practice choice repeats a target or quiz choice
+%   word for word under the same letter.
+% The DOK 3 is Practice 13 (prove the Power Property of Logarithms, DOK 3 under Example 1) on its own sheet
+%   (a2_6-5_threereads_p13.pdf), with an added Theo / Nadia debate (is log(x^2) the same expression as 2 log x?).
+% Dec 5 progressive-fade rebuild (teacher request, same rules as 2-3 / 2-4; page count kept at 6, no cuts):
+% Example 3 (single logarithm) and Example 5 (change of base) are the anchors and keep their full skeletons.
+% Example 6 keeps only its new move (rewrite 2^x = 7 as x = log_2 7) and its check; the change-of-base fraction
+% skeleton (Example 5's) is gone. Try It 5 and Try It 6 lose the estimate / change-of-base / exact-solution
+% frames; Practice 1, 2, 4 and 5 lose their check and estimate frames and get an answer line and a Why line.
+% Every removed line is a \tnote (teacher PDF only) listing the steps to walk aloud.
+% Quoted sentences (teacher addition, not TE), language-goal words product, quotient, power, single logarithm,
+% exact, approximate, Change of Base Formula:
+%   1. A sum of logs is the log of a product; a difference is the log of a quotient.  (page 2, Example 3)
+%   2. A coefficient in front of a log becomes a power inside it.  (page 2, Example 3)
+%   3. The Change of Base Formula: log_b m = log m / log b.  (page 3, Example 5)
+%   4. The exact answer is a logarithm; the calculator gives the approximate answer.  (page 4, Example 6)
+% Pre-fade backup: school/backups/6-5_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.6in}
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill, printed over the curves
+\pgfplotsset{tgrid/.style={sheetgrid, grid=major, major grid style={gray!40},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the last-page closer.
+% Dec 5 (Topics 6-8): \enlargethispage lets the quoted line sit in the bottom margin, so it never pushes
+% content to a new page (the page count stays what it was before the fade).
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A sum of logs is the log of a product; a difference is the log of a quotient.'' ``A coefficient in front of a log becomes a power inside it.'' ``The Change of Base Formula: $\log_b m=\dfrac{\log m}{\log b}$.'' ``The exact answer is a logarithm; the calculator gives the approximate answer.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\small\sayitbody}\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 6-5}{Properties of Logarithms}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How are the properties of logarithms used to simplify expressions and solve logarithmic equations?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can write a sum or difference of logarithms as a single logarithm, and I can solve an equation like $2^x=7$ exactly (as a logarithm) and approximately (with the Change of Base Formula).}{I can name the property I use at each step with the words \emph{product}, \emph{quotient}, \emph{power}, \emph{single logarithm}, \emph{exact} and \emph{approximate}, and I can explain the \emph{Change of Base Formula}.}
+
+% R12 Opener: TE page 315B, Step 1 (Explore & Reason), verbatim: the stem, the table, Parts B and C. The TE's graph is
+% redrawn (window narrowed) with its three labeled points; the table is read from them.
+\wspart{Explore}{Explore \& Reason}
+Look at the graph of $y=\log x$ and the ordered pairs shown.\par\vspace{4pt}
+\begin{minipage}[t]{0.66\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-1, xmax=16.6, ymin=-1.2, ymax=1.75, x=0.58cm, y=1.6cm,
+  xtick={2,4,...,16}, ytick={-1,0,1}, ylabel style={at={(axis cs:0.3,1.65)}, anchor=west}, xlabel style={at={(axis cs:16.6,0)}, anchor=north west}]
+\addplot[thick, blue!70!black, domain=0.065:16, samples=140] {ln(x)/ln(10)};
+\addplot[only marks, mark=*, mark size=1.6pt, blue!70!black] coordinates {(3,0.477) (5,0.699) (15,1.176)};
+\node[pl, anchor=north west] at (axis cs:3.1,0.38) {$(3,\,0.477)$};
+\node[pl, anchor=south] at (axis cs:6.2,1.02) {$(5,\,0.699)$};
+\draw[gray] (axis cs:5,0.699) -- (axis cs:5.9,0.97);
+\node[pl, anchor=south east] at (axis cs:15.9,1.32) {$(15,\,1.176)$};
+\node[pl, anchor=north, text=blue!70!black] at (axis cs:11.5,0.62) {$y=\log x$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}
+\textbf{A.} Complete the table shown.\par\vspace{6pt}
+\renewcommand{\arraystretch}{1.6}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|c|c|c|c|}\hline
+$x$ & $3$ & $5$ & $15$ \\\hline
+$\log x$ & \ans{1.0cm}{$0.477$} & \ans{1.0cm}{$0.699$} & \ans{1.0cm}{$1.176$} \\\hline
+\end{tabular}
+\end{minipage}\par\vspace{8pt}
+\textbf{B.} \textit{Look for Relationships} What is the relationship between the numbers 3, 5, and 15? What is the relationship between the logarithms of 3, 5, and 15?\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{C.} What is your prediction for the value of $\log 45$? $\log 75$? Explain.\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: 3 times 5 is 15; the log of 15 is the sum of the other two logs; the curve climbs fast at first and then slowly; the labeled points are not evenly spaced. Wonder: does it work for any two numbers? Does it work for $\ln$? What happens to a quotient, or to $\log 9 = \log 3 + \log 3$?
+\textbf{TE answers.} A: 0.477, 0.699, 1.176 (read from the labeled points). B: $3\times5=15$, so 3 and 5 are both factors of 15; $0.477+0.699=1.176$, so $\log3+\log5=\log15$. C: $45=3\times15$, so $\log45=\log3+\log15\approx1.653$; $75=5\times15$, so $\log75=\log5+\log15\approx1.875$.
+\textbf{TE questions.} Before: What are some features of the graph of $y=\log x$? (x-intercept at 1, vertical asymptote at the y-axis.) What kinds of problems is a graph or a table useful in solving? (Finding a pattern.) During: What do you notice about the labeled points? (3 and 5 are factors of 15.) Early finishers: choose four composite numbers; compare the log of each with the logs of a pair of its factors. (Yes: the sum of the logs of the factors equals the log of the number.) After: What do you notice about the values in the table? (The first two add to the third.) How did you apply Part B to Part C? Habits of Mind (Generalize): does it hold for natural logarithms? (Yes: $\ln3+\ln5=\ln15$.)
+\textbf{TE misprint.} The TE caption says Critique \& Explain is available; the activity printed is Explore \& Reason. The TE's graph window is $-2$ to 16 by $-3$ to 5; here it is narrowed to the part where the three labeled points can be read. \textbf{Bridge.} The Product Property is what Part B found; Example 3 uses it, with the other two, to condense.}
+
+\studentbreak
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Properties of Logarithms.} For positive numbers $b$, $m$, and $n$ with $b\neq1$, these properties are true:\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}ll@{}}
+Product Property of Logarithms & $\log_b mn=\log_b m+\log_b n$ \\
+Quotient Property of Logarithms & $\log_b\dfrac mn=\log_b m-\log_b n$ \\
+Power Property of Logarithms & $\log_b m^n=n\log_b m$ \\
+\end{tabular}}}}\par
+
+\tnote{TE concept box (TE page 316), printed as the TE prints it: with Example 1 cut it is where students first see the three properties after the warm-up discovers the Product Property. The TE's Introduce the Essential Question: What do you notice about the Product Property? (The log of a product equals the sum of the logs of the factors.) The TE restricts $n$ to positive numbers; the Power Property holds for any real $n$ (the DOK 3 key may use this). Spanish (TE): logaritmo, producto, cociente; the TE glossary gives \emph{poder} for power, but the math word is \emph{potencia}.}
+
+\wspart{Example 3}{Write Expressions as Single Logarithms}
+What is each expression written as a single logarithm?\par\vspace{6pt}
+\textbf{A.} \ $4\log_4 m+3\log_4 n-\log_4 p$\par\vspace{6pt}
+{\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.68\textwidth}@{}p{0.30\textwidth}@{}}
+\rule{0pt}{26pt}$=\log_4(\ans{1.2cm}{$m^4$})+\log_4(\ans{1.2cm}{$n^3$})-\log_4 p$ & Property used: \ans{1.9cm}{Power} \\
+\rule{0pt}{26pt}$=\log_4(\ans{1.9cm}{$m^4n^3$})-\log_4 p$ & Property used: \ans{1.9cm}{Product} \\
+\rule{0pt}{34pt}$=\log_4\left(\dfrac{\nans{1.9cm}{$m^4n^3$}}{\ans{1cm}{$p$}}\right)$ & Property used: \ans{1.9cm}{Quotient} \\
+\end{tabular}}\par\vspace{8pt}
+\textbf{B.} \ $3\ln2-2\ln5$\par\vspace{4pt}
+$=\ln(\ans{1.1cm}{$2^3$})-\ln(\ans{1.1cm}{$5^2$})$\par\vspace{10pt}
+$=\ln\left(\dfrac{\nans{1.1cm}{$2^3$}}{\ans{1.1cm}{$5^2$}}\right)$\par\vspace{10pt}
+$=\ln\left(\dfrac{\nans{1.1cm}{$8$}}{\ans{1.1cm}{$25$}}\right)$\par\vspace{8pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{Study Tip.} Each property matches a different operation: \emph{addition} goes with the Product Property, \emph{subtraction} goes with the Quotient Property, and \emph{multiplication by a constant} goes with the Power Property.}}\par
+
+\tnote{TE answers: A. $\log_4\frac{m^4n^3}{p}$. B. $\ln\frac{8}{25}$. TE Study Tip: as printed in the box above. TE questions: How do writing a single logarithm and expanding relate? (The reverse process.) Is it necessary to apply the properties in a specific order? (Sample: yes, you cannot apply the Quotient Property until after the Power Property.) ELL (TE): the words \emph{single} and \emph{signal}; the expressions at the start are not ``single'' because they have more than one term; look first for multiplication by a constant, the signal for the Power Property. Habits of Mind (Examples 2 and 3): $\log 2\approx0.3010$ and $\log3\approx0.4771$ give $\log18=\log2+\log3+\log3\approx1.2553$ (TE prints 1.2553; the rounded values sum to 1.2552). Added (not in the TE): the ``Property used'' blanks beside Part A's steps; they rehearse Lesson Quiz item 1, which names Power, Product, Quotient for a three-step reduction. \textbf{Overlap, flagged:} Part B's $2\ln5=\ln25$ is the first move of Topic 6 target 13 ($2\log5+5\log x$) in base $e$; the TE Example stays as printed. Part A is Form A 16's shape ($\log a+3\log b-2\log c$); Example 3A uses $m,n,p$ and a base 4, so no number is shared.}
+
+\wspart{Try It 3}{Write each expression as a single logarithm}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $5\log_2 c-7\log_2 n$\par\vspace{6pt}
+\workbox{\linewidth}{1.8in}\par\vspace{6pt}
+Answer: \ans{4cm}{$\log_2\left(\dfrac{c^5}{n^7}\right)$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $2\ln7+\ln2$\par\vspace{6pt}
+\workbox{\linewidth}{1.8in}\par\vspace{6pt}
+Answer: \ans{3cm}{$\ln98$}
+\end{minipage}
+
+\tnote{TE answers: a. $\log_2\left(\frac{c^5}{n^7}\right)$. b. $\ln98$ ($\ln7^2+\ln2=\ln49+\ln2=\ln(49\cdot2)$). Kept as printed: neither shares numbers with a protected item. Common slip: $2\ln7+\ln2=\ln14+\ln2=\ln16$ or $\ln(2\cdot7\cdot2)$ (the coefficient multiplied into the number instead of becoming an exponent): the same slip as target 13's choice B.}
+
+\pagequote{A sum of logs is the log of a product; a difference is the log of a quotient.'' \ ``A coefficient in front of a log becomes a power inside it.}
+\studentbreak
+
+\wspart{Example 5}{Evaluate Logarithmic Expressions by Changing the Base}
+How can you use base 10 logarithms to evaluate base 2 logarithms? \ To evaluate $\log_2 3$ with a calculator, rewrite $\log_2 3$ using base 10 logarithms.\par\vspace{8pt}
+$\log_2 3=\dfrac{\log_2 3\cdot\nans{1.5cm}{$\log2$}}{\ans{1.5cm}{$\log2$}}$\par\vspace{16pt}
+$=\dfrac{\log\,2^{\,\raisebox{6pt}{\ans{1.5cm}{$\log_2 3$}}}}{\log2}$\par\vspace{16pt}
+$=\dfrac{\nans{1.6cm}{$\log3$}}{\ans{1.6cm}{$\log2$}}$\par\vspace{16pt}
+$=\dfrac{\nans{1.5cm}{$0.477$}}{\ans{1.5cm}{$0.301$}}\approx\ans{1.8cm}{$1.585$}$\par\vspace{12pt}
+{\footnotesize\itshape Remember that exponents and logarithms are inverse operations, so they undo one another.}\par\vspace{6pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{Study Tip.} To divide logs with a calculator using one expression, be sure to include parentheses in the correct places. To evaluate $\log_2 3$, press [LOG] [3] [$\div$] [(] [LOG] [2] [)] [ENTER].}}\par\vspace{8pt}
+This illustrates the \textbf{Change of Base Formula:} for positive numbers $m$, $b$, and $a$, with $b\neq1$ and $a\neq1$,\par\vspace{6pt}
+\begin{center}$\log_b m=\dfrac{\nans{1.8cm}{$\log_a m$}}{\ans{1.8cm}{$\log_a b$}}$\end{center}
+
+\tnote{TE answer: $\log_2 3=\frac{\log3}{\log2}\approx1.585$ ($\frac{0.477}{0.301}\approx1.5847$ with the rounded logs; $\log_2 3\approx1.58496$). TE Pose Purposeful Questions: What does each variable represent when you use the Power Property? ($n=\log_2 3$, $b=10$, $m=2$.) TE RtI Support: why multiply by $\frac{\log2}{\log2}$? (Most calculators cannot take a base-2 log; the first step rewrites in base 10.) How do you go from step 2 to step 3? (Exponents and logs are inverse operations: $\log2^{\log_23}$ leaves $\log3$.) Why can a calculator evaluate $\frac{\log3}{\log2}$? (Both logs are base 10.) The Change of Base Formula line is the TE's own, printed as a fill-in so that the student copy does not print the result of the blanks above it; the TE's Concept Summary writes the auxiliary base $p$ where the Example writes $a$. Habits of Mind (Use Appropriate Tools): standard calculators have only base 10 and base $e$ keys. The formula is what Example 6 and target 14 use; Example 6 uses it with no derivation.}
+
+\wspart{Try It 5}{Estimate, then evaluate to the nearest thousandth}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $\log_2 7$\par\vspace{10pt}
+\workbox{\linewidth}{2.7in}\par\vspace{6pt}
+$\log_2 7\approx$ \ans{2cm}{$2.807$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $\log_5 3$\par\vspace{10pt}
+\workbox{\linewidth}{2.7in}\par\vspace{6pt}
+$\log_5 3\approx$ \ans{2cm}{$0.683$}
+\end{minipage}
+
+\tnote{TE answers: a. 2.807 (between 2 and 3: $2^2=4$, $2^3=8$). b. 0.683 (between 0 and 1: $5^0=1$, $5^1=5$). Kept as printed: neither collides ($\log_4 7$ is quiz item 4's; $\log_5 7$ is quiz item 5's). The ``Estimate'' and ``Change of base'' frames are added scaffolds. TE Elicit Evidence: do you need every step of the Example? (No: the Example derives the formula; the Try It uses it directly.) Common slip: dividing in the wrong order ($\frac{\log2}{\log7}\approx0.356$), the reversed-base slip behind target 14's choice E and quiz item 5's choice C.}
+\tnote{\textbf{Try It 5, steps to walk aloud (removed from the student copy: the 'Estimate: between \underline{\ \ } and \underline{\ \ }' and 'Change of base' fraction frames under a and b).} 1. Estimate with powers of the base: $2^2=4<7<8=2^3$, so $\log_27$ is between 2 and 3; $5^0=1<3<5$, so $\log_53$ is between 0 and 1. 2. Change of base (Example 5): $\frac{\log7}{\log2}$ and $\frac{\log3}{\log5}$. 3. One keystroke line with parentheses (Study Tip). 4. Compare with the estimate.}
+
+\pagequote{The Change of Base Formula: $\log_b m=\dfrac{\log m}{\log b}$.}
+\studentbreak
+
+\wspart{Example 6}{Use the Change of Base Formula}
+What is the solution of the equation $2^x=7$? Express the solution as a logarithm and then evaluate. Round to the nearest thousandth.\par\vspace{14pt}
+$2^x=7$\par\vspace{20pt}
+$x=\ans{2.4cm}{$\log_2 7$}$\par\vspace{20pt}
+\vspace{30pt}
+$x\approx\ans{2cm}{$2.807$}$\par\vspace{20pt}
+Check: \ $2^{\,\raisebox{6pt}{\ans{1.6cm}{$2.807$}}}\approx\ans{1.2cm}{$7$}$\par\vspace{16pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{Study Tip.} The equation $2^x=7$ can also be solved using natural logarithms.}}\par
+
+\tnote{TE answer: $x=\log_2 7\approx2.807$. Check: $2^{2.807}\approx6.998\approx7$. TE Study Tip as printed. TE Implement Tasks: why can you use both base 10 and natural logs? (The only restrictions on the base are that it is positive and not 1.) Additional Example 6 (TE): $3^x=10$ with common and with natural logs, both $x\approx2.096$. TE Habits of Mind (Use Appropriate Tools): the formula lets a calculator evaluate a log of any base. \textbf{Overlaps, flagged:} the 7 is shared with Lesson Quiz item 5 ($5^x=7$), a different equation; Example 5, Try It 5a and this Example all reach $\log_27\approx2.807$ (the TE's own repetition).}
+\tnote{\textbf{Example 6, steps to walk aloud (removed from the student copy: the change-of-base row $x=\frac{\underline{\ \ }}{\underline{\ \ }}$, already modeled in Example 5).} After $x=\log_27$, rewrite with the Change of Base Formula: $x=\frac{\log7}{\log2}\approx2.807$, then check $2^{2.807}\approx7$.}
+
+\wspart{Try It 6}{Solve, estimate, then evaluate}
+What is the solution to the equation $3^x=15$? Express the solution as a logarithm, make an estimate, and then evaluate. Round to the nearest thousandth.\par\vspace{4pt}
+\workbox{\linewidth}{4.1in}\par\vspace{10pt}
+Exact solution: \ $x=\ans{2.4cm}{$\log_3 15$}$ \qquad Approximate: \ $x\approx\ans{2cm}{$2.465$}$
+
+
+\tnote{TE answer: $x=\log_3 15=\frac{\log15}{\log3}\approx2.465$ (between 2 and 3: $3^2=9$, $3^3=27$; check $3^{2.465}\approx15.0$). TE Common Error: students may divide each side by the base of the exponent ($15\div3=5$) instead of using logarithms; emphasize that this is an exponential equation and logarithms are the inverse of exponents. The ``Estimate'' and ``Change of base'' frames are added. \textbf{Near-overlap, flagged:} the base 3 is Form A 14's ($3^x=8$) and the 15 is Form B 14's ($5^x=15$), but this is neither equation and its answer, 2.465, appears on no protected item; kept as the TE prints it (provisional ruling K4 in the plan). Fallback if ruled a collision: $3^x=20$, $\log_320\approx2.727$.}
+\tnote{\textbf{Try It 6, steps to walk aloud (removed from the student copy: the 'Estimate: $x$ is between' and 'Change of base: $x=\frac{\ }{\ }$' frames).} 1. Exact: $3^x=15$ means $x=\log_315$ (Example 6). 2. Estimate: $3^2=9<15<27=3^3$, so between 2 and 3. 3. Change of base (Example 5): $\frac{\log15}{\log3}\approx2.465$. 4. Check $3^{2.465}\approx15$.}
+
+\pagequote{The exact answer is a logarithm; the calculator gives the approximate answer.}
+\studentbreak
+
+% Practice (R5): parallels of target 13 and quiz 3 (Practice 1, 2), quiz 1 (Practice 3), target 14 and quiz 5
+% (Practice 4) and quiz 4 (Practice 5), with new numbers. Each is built so the usual slip gives a printed distractor
+% or a different check value.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Single logarithm.} Write $3\log4+2\log x$ as a single logarithm.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $\log(12+2x)$ & \textbf{B.} $\log(64+x^2)$ & \textbf{C.} $\log(12x^2)$ & \textbf{D.} $\log(64x^2)$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{D}\par\vspace{10pt}Why: \hrulefill\par\vspace{14pt}\hrulefill\par
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.6in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 13,Topic 6 Form A item 13, $2\log5+5\log x$: C; and Lesson Quiz item 3, $\frac12\ln4+2\ln x$: B). Answer \textbf{D}: $3\log4=\log4^3=\log64$ and $2\log x=\log x^2$, so $\log(64x^2)$. Distractors: A multiplies the coefficients into the arguments ($3\cdot4=12$, and $2x$) and adds them (target 13's choice A); B gets the powers right but adds the arguments; C writes $3\cdot4=12$ instead of $4^3=64$ (target 13's choice B, the main slip). Check at $x=10$: $3\log4+2\approx3.806$; A gives $\log32\approx1.505$, B $\log164\approx2.215$, C $\log1200\approx3.079$, D $\log6400\approx3.806$. The answer avoids slot C (target 13) and slot B (quiz item 3); no choice repeats a target 13 or quiz item 3 choice under its letter. Note: $2\log x=\log x^2$ is the first move of 6-6's target ($2\log x=\log(5x-4)$).}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the 'Check with $x=10$' line and 'The choice that gives this value' frame).} Power first: $3\log4=\log64$, $2\log x=\log x^2$; then Product: $\log(64x^2)$, D. Optional check: with $x=10$ both sides are about 3.806.}
+
+\vfill
+\textbf{2. Single logarithm.} Write $\dfrac12\ln9+4\ln x$ as a single logarithm.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $\ln(3x^4)$ & \textbf{B.} $\ln(4.5x^4)$ & \textbf{C.} $\ln(9x^4)$ & \textbf{D.} $\ln(3+x^4)$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{A}\par\vspace{10pt}Why: \hrulefill\par\vspace{14pt}\hrulefill\par
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.6in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 3,$\frac12\ln4+2\ln x$: B; and Target question 13: C). Answer \textbf{A}: $\frac12\ln9=\ln9^{1/2}=\ln3$ and $4\ln x=\ln x^4$, so $\ln(3x^4)$. Distractors: B multiplies $\frac12\cdot9=4.5$ instead of taking $9^{1/2}$ (the coefficient-times-number slip with a fraction); C ignores the $\frac12$ (quiz item 3's choice D slip); D adds the arguments. Check at $x=1$: the original is $\ln3\approx1.099$; A gives 1.099, B $\ln4.5\approx1.504$, C $\ln9\approx2.197$, D $\ln4\approx1.386$. The answer avoids slot B (quiz item 3) and slot C (target 13); quiz item 3's choice A is $4\ln(2x)$ and no choice here repeats it. Not $\frac12\ln4$ or $2\ln x$ (quiz item 3's numbers).}
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the 'Check with $x=1$' line and 'The choice that gives this value' frame).} Power: $\frac12\ln9=\ln9^{1/2}=\ln3$, $4\ln x=\ln x^4$; Product: $\ln(3x^4)$, A. Optional check with $x=1$: about 1.099.}
+
+\vfill
+\textbf{3. Name the property.} In each step below, write the property used: \emph{Power}, \emph{Product} or \emph{Quotient}.\par\vspace{6pt}
+{\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.68\textwidth}@{}p{0.30\textwidth}@{}}
+$2\log_7 m-5\log_7 n+\log_7 p$ & \\
+\rule{0pt}{26pt}$=\log_7 m^2-\log_7 n^5+\log_7 p$ & Property used: \ans{1.9cm}{Power} \\
+\rule{0pt}{34pt}$=\log_7\left(\dfrac{m^2}{n^5}\right)+\log_7 p$ & Property used: \ans{1.9cm}{Quotient} \\
+\rule{0pt}{34pt}$=\log_7\left(\dfrac{m^2p}{n^5}\right)$ & Property used: \ans{1.9cm}{Product} \\
+\end{tabular}}\par\vspace{8pt}
+In the final answer, where does $p$ end up, the numerator or the denominator? \ans{2.4cm}{numerator}\par\vspace{4pt}
+\workbox{\textwidth}{0.8in}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 1, $5\log_3a+\log_3b-2\log_3c$, and Form A 16's shape; neither is reused). Answer: Power; Quotient; Product; $p$ is in the numerator. Built so the order is \textbf{not} Power, Product, Quotient (quiz item 1 and Form A 16 both are): a student who copies the memorized order gets steps 2 and 3 wrong. Slip: $p$ in the denominator, $\log_7\frac{m^2}{n^5p}$, because it comes after a subtraction (it is added, so it is a product with the quotient). Check at $m=2$, $n=3$, $p=5$: both sides equal $-1.283$; the wrong form gives $-2.938$.}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. Solve and select.} The number of bacteria in a dish, in thousands, is modeled by $4^x$, where $x$ is time in hours. Find the time when the dish holds 12 thousand bacteria. Select the exact solution as a logarithm, and select an approximate solution. {\footnotesize\itshape (bacteria = tiny living things; Spanish: \emph{bacterias})}\par\vspace{6pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\textbf{A.} $x=\log_4 12$ & \textbf{D.} $x=0.558$ \\[8pt]
+\textbf{B.} $x=\log_{12}4$ & \textbf{E.} $x=1.792$ \\[8pt]
+\textbf{C.} $x=3$ & \textbf{F.} $x=1.079$ \\
+\end{tabular}}\par\vspace{8pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+I select: \ans{1.2cm}{A} \ and \ans{1.2cm}{E}\par\vspace{10pt}Why: \hrulefill\par\vspace{14pt}\hrulefill\par
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.6in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 14, Topic 6 Form A item 14, $3^x=8$: B, D; and Lesson Quiz item 5, $5^x=7$: B, D). Answer \textbf{A and E}: $4^x=12$, $x=\log_412=\frac{\log12}{\log4}\approx1.792$ (1.7925). Distractors: B and D reverse the base ($\log_{12}4\approx0.558$, exact and decimal); C divides 12 by the base ($12\div4=3$; the TE's Common Error, Try It 6); F is $\log12\approx1.079$, forgetting to divide by $\log4$. Check lines: $4^1=4$ and $4^2=16$ rule out B, D (0.558) and C (3); $4^{1.792}\approx11.99$ rules in E, and $4^{1.079}\approx4.46$ rules out F, which passes the between-check. The answers avoid slots B and D; no choice repeats a target 14 or quiz item 5 choice under its letter. Word gloss for English learners: bacteria = tiny living things (Spanish: bacterias); the context is invented, the $12$ and $4$ are not in any protected item.}
+\tnote{\textbf{Practice 4, steps to walk aloud (removed from the student copy: the 'Estimate (use powers of 4)' and 'Check: $4^{\text{(your decimal)}}$' frames).} $4^x=12$, so $x=\log_412$ (A); $\frac{\log12}{\log4}\approx1.792$ (E). Estimate: $4<12<16$, between 1 and 2. Check $4^{1.792}\approx12$.}
+
+\vfill
+\textbf{5. Evaluate and select.} Select all the logarithms that have been evaluated correctly (to the nearest hundredth).\par\vspace{6pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.34\textwidth}p{0.34\textwidth}@{}}
+\textbf{A.} $\log_6 20=1.67$ & \textbf{D.} $\log_9 4=0.63$ \\[8pt]
+\textbf{B.} $\log_5 40=0.90$ & \textbf{E.} $\log_3 7=0.56$ \\[8pt]
+\textbf{C.} $\log_2 50=1.70$ & \\
+\end{tabular}}\par\vspace{8pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+I select: \ans{3.2cm}{A and D}\par\vspace{10pt}Why: \hrulefill\par\vspace{14pt}\hrulefill\par
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.4in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 4, the bonus: B, C; and the decimal of target 14). Answer \textbf{A and D}: $\log_620\approx1.6720$, $\log_94\approx0.6309$. Distractors: B is $\log\frac{40}{5}=\log8\approx0.903$ (divided the arguments; quiz item 4's choice A slip; true value 2.292); C is $\log50\approx1.699$ (forgot to divide by $\log2$; quiz item 4's choice D slip; true value 5.644); E is $\log_73\approx0.565$ (reversed; true value 1.771). The answers avoid slots B and C; no choice repeats a quiz item 4 choice under its letter. Estimate check: 50 lies between $2^5$ and $2^6$, so $\log_250$ is between 5 and 6 and C (1.70) fails at once.}
+\tnote{\textbf{Practice 5, steps to walk aloud (removed from the student copy: the 'Estimate (use powers of 2)' frame).} Change of base on each choice; estimate $\log_250$ between 5 and 6 ($32<50<64$), so C (1.70) is wrong. A and D are correct.}
+
+\vfill\noindent\textbf{Problem 13: Three Reads.} This lesson's Three Reads problem, proving the Power Property of Logarithms, is on its own sheet.
+
+\tnote{Practice 13 (DOK 3, filed under the cut Example 1) is the lesson's only DOK 3 item in the Item Analysis; Lesson Quiz item 1 is also DOK 3 per Savvas. The Three Reads sheet's Step 1 carries the proof the cut Example 1 would have shown. Its added debate (Theo and Nadia): is $\log(x^2)$ the same expression as $2\log x$?}
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{7T3} & & Power property of logarithms & \texttt{5LL} & $\bigstar$ & Properties of logarithms: mixed review \\
+\texttt{N59} & & Identify properties of logarithms & \texttt{J2R} & $\bigstar$ & Change of base formula \\
+\texttt{9F2} & $\bigstar$ & Solve exponential equations using common logarithms & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{7T3}{Power property of logarithms}{see the IXL teacher note}
+\ixlrow{5LL $\bigstar$}{Properties of logarithms: mixed review}{see the IXL teacher note}
+\ixlrow{N59}{Identify properties of logarithms}{see the IXL teacher note}
+\ixlrow{J2R $\bigstar$}{Change of base formula}{see the IXL teacher note}
+\ixlrow{9F2 $\bigstar$}{Solve exponential equations using common logarithms}{see the IXL teacher note}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: 5LL target 13, quiz items 1 and 3 (Example 3, Try It 3, Practice 1 to 3); J2R Example 5, Try It 5, quiz item 4 (the bonus) and Practice 5; 9F2 target 14, quiz item 5 (Example 6, Try It 6, Practice 4); 7T3 (unstarred) the coefficient becoming an exponent (target 13's first move, quiz item 3, Practice 1 and 2); N59 (unstarred) naming the property at each step (quiz item 1, Practice 3). The three stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (AA.11, AA.12, AA.8, AA.6, CC.2). No IXL skill fits Example 5's base-10 derivation or Practice 4's context; the change of base work is J2R.}
+
+% Teacher appendix: the quiz and Topic 6 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{the 6-5 short-form quiz (a2\_6-5\_quiz\_fast) uses Savvas Lesson Quiz items only. Graded: item 3 (5 points), write $\frac12\ln4+2\ln x$ as a single logarithm: B, $\ln(2x^2)$ (Example 3, Try It 3, Practice 1 and 2); item 1 (5 points), select the steps to write $5\log_3a+\log_3b-2\log_3c$ as a single logarithm: Power; Product; Quotient (Example 3A with its ``Property used'' blanks, Practice 3); item 5 (10 points), solve $5^x=7$, select the exact solution and an approximate one: B, $\log_57$, and D, 1.209 (Example 6, Try It 6, Practice 4; Example 5 for the formula). Bonus (5 points): item 4, select all logarithms evaluated correctly: B, C ($\log_36=1.63$, $\log_45=1.16$; A is $\log\frac83\approx0.43$, D is $\log32\approx1.51$, E has no single slip, true $\log_47\approx1.40$) (Example 5, Try It 5, Practice 5). Left off the form: item 2, the pH of vinegar (2.5): B, $10^{-2.5}$ (Example 4, cut: no target needs it; retake pool). Printed errors, kept: item 5's choices E and F print as ``$x=\log^5$'' and ``$x=\log^7$'' (intended $\log5$ and $\log7$; the key B, D is unaffected). IXL replacement on the quiz: 5LL, J2R and 9F2.}
+\topictarget{6}{Question 13 on the Topic 6 test (Form A item 13): $2\log5+5\log x$ as a single logarithm: C, $\log(25x^5)$ ($2\log5=\log25$, $5\log x=\log x^5$, then the Product Property) (Example 3, especially Part B; Try It 3; Practice 1 and 2; IXL 5LL, 7T3). Question 14 (Form A item 14): the rocket height $3^x=8$: B, $x=\log_38$, and D, $x=1.893$ (Example 6 with Example 5's formula; Try It 6; Practice 4; IXL 9F2, J2R). Not a target but taught: Form A 16 (naming Power, Product, Quotient for $\log a+3\log b-2\log c\to\log\frac{ab^3}{c^2}$) by Example 3A, Practice 3. Form B twins (protected): 13, $x\log2-\log\frac13$ (D, $\log(3\cdot2^x)$), needs a variable coefficient and the log of a fraction, which no 6-5 Example shows (6-6 Example 3 teaches $x\log2=\log2^x$); 14, profit $5^x$, \$15,000 (B, D; the printed 1.689 for $\log_515\approx1.683$ is a Form B error already ruled).}
+
+\end{document}

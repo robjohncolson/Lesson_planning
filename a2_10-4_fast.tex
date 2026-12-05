@@ -1,0 +1,442 @@
+% Algebra 2 Lesson 10-4 packet: Inverses and Determinants
+% (enVision A2 2024 TE, a2_10-4_TE.tex, printed pages 508A-516B). No older packet or Oct 31 quiz exists for 10-4.
+% Built Nov 18 2026 to RUN/plans/10-4.md (accepted as written by the orchestrator: Example 2 in full, Examples 4 and 5
+% with a labeled two-cases step) and to RUN/WORKER_BRIEF.md "Learned from the pilot".
+% THE CHAIN. Target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet.
+%   Target question 13 (Topic 10 Form A item 13, "Which matrix has an inverse?": D, [[1,4],[-2,8]], det 16; PRECALC)
+%     <- Lesson Quiz item 4 (select all that have an inverse: A, B, E, F; graded, 5 points)
+%     <- the Concept box (det A != 0 if and only if A has an inverse) + Example 2 (2B: det 0, no inverse), taught in
+%        full per the orchestrator's Ruling 7: 2A also finds the inverse by the formula, 2C is the 3 x 3 by calculator.
+%   Target question 12 (Topic 10 Form A item 12, parallelogram with vertices at the origin, (2,5) and (-2,y), area 12:
+%     B and D, y = -11 or 1; select all; both lenses; DOK 3)
+%     <- Lesson Quiz item 3 (parallelogram <4,6> and <-3,a>, area 6: A, B; graded, 10 points)
+%     <- Example 5 (5A: area = |det T|; 5B: the two-case solve of |det| = area, with a labeled "Two cases" frame) +
+%        TE Additional Example 5 (|9 - 3c| = 36) as "Your turn". Example 4 (triangle = (1/2)|det T|) is kept as
+%        the base of Example 5A ("twice the area of the triangle"); it also teaches Form A item 4's skill (not a target)
+%        and Lesson Quiz item 5 (the bonus).
+%   Lesson Quiz item 1 (inverse of [[3,2],[4,1]]: A; graded, 5 points) <- Concept box formula + Example 2A. No target
+%     asks for an inverse, but 10-5 cannot work without it (Ruling 7).
+%   Short-form quiz (a2_10-4_quiz_fast): graded items 1 (5), 4 (5) and 3 (10); bonus item 5 (5, Example 4B); item 2 left
+%     off (its fourth choice is printed "C" a second time).
+% Kept: Concept box (with Example 1's two definition lines), Example 2 (A, B, C) + Try It 2, Example 4 (A, B) +
+%   Try It 4, Example 5 (A, B) + Try It 5, TE Additional Example 5.
+% Cut: Example 1 (find an inverse by solving four equations: no target or form quiz item needs the system method; the
+%   definition lines and Example 2A's check carry the meaning of "inverse"), Example 3 (encode and decode: no target, no
+%   quiz item, and the TE says the lesson "is not necessarily expected to be addressed on high stakes assessments").
+% Added (not in the TE): the Concept box heading and Spanish cognates; the "Two cases" frame and its one-line reminder
+%   in Example 5B; the "Your turn" label and frame on Additional Example 5; Example 2's check-product frame; the
+%   Practice page (4 items, all new). The TE's Example 2A "product will be the identity matrix" sentence is not
+%   printed (it would answer the check blank); its text is in the teacher note.
+% MC slots: target 13 D, target 12 B and D, quiz 1 A, quiz 3 A and B, quiz 4 A, B, E and F, Form A item 4 B.
+%   Practice 1 (target 13, quiz 4) is keyed C; Practice 2 (quiz 1) is keyed B; Practice 3 (target 12, quiz 3) is keyed C
+%   and E; Practice 4 (the bonus, quiz 5, Form A item 4) is keyed A (Form A item 4's key is B, Form B item 4's key is D). No Practice choice repeats a target or quiz choice
+%   word for word under the same letter.
+% Protected numbers (every Lesson Quiz item and every Form A and Form B item mapped to 10-4: items 4, 12, 13) appear
+%   nowhere a student reads except the TE items kept as printed; none of the Examples, Try Its or Practice items reuses
+%   them (checked in the teacher notes). The DOK 3 is Practice 15 (find a, b, c, d with A = A^-1) on its own sheet
+%   (a2_10-4_threereads_p15.pdf).
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 2A (det and
+% inverse formula), Example 2C (calculator), Example 4 (triangle area) and Example 5B (two cases).
+% Example 2B and 5A keep only their new move. Try It 2 loses its det blanks. The ``Your turn'' item
+% (TE Additional Example 5) becomes practice: prompt, work box, answers; its two-case frame repeats
+% Example 5B and moves to a walk-aloud note, as do the Practice frames and checks.
+% Language-goal words: inverse, identity, determinant, absolute value, area.
+% Key sentences (teacher addition, not TE):
+%   1. A matrix times its inverse gives the identity matrix.
+%   2. If the determinant is 0, the matrix has no inverse.
+%   3. The triangle's area is half the absolute value of the determinant.
+%   4. The parallelogram's area is the absolute value of the determinant.
+%   5. An absolute-value equation splits into two cases.
+% Pre-fade backup: school/backups/10-4_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill, printed over the curves
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!40}, minor grid style={gray!22},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+% one matrix cell blank (cell width 1.0 cm holds -1/9 and 3-digit numbers)
+\newcommand{\mc}[1]{\ans{1.0cm}{#1}}
+% a matrix of blanks with roomier rows (the blank sits on the row's baseline, so the rows need air)
+\newcommand{\bmat}[1]{{\renewcommand{\arraystretch}{1.8}\begin{bmatrix}#1\end{bmatrix}}}
+% an answer box for a matrix (or the words "does not exist"): #1 width, #2 height, #3 label, #4 answer
+\newcommand{\ansbox}[4]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape #3\ifdefined\teachernotes\par\vspace{2pt}\centering\textcolor{\tred}{#4}\fi}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A matrix times its inverse gives the identity matrix.''
+``If the determinant is 0, the matrix has no inverse.''
+``The triangle's area is half the absolute value of the determinant.''
+``The parallelogram's area is the absolute value of the determinant.''
+``An absolute-value equation splits into two cases.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 10-4}{Inverses and Determinants}
+
+% Essential question: verbatim from the TE (lesson overview, TE line 35; Do You Understand? 1).
+% The goals use Example 5B's instance (|u| = 5), never a target's or quiz item's numbers.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How do you find and use an inverse matrix?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can use the determinant to decide whether a $2\times2$ matrix has an inverse, find the inverse when it exists, and use the absolute value of a determinant to find an area or a missing coordinate.}{I can explain my reasoning with the words \emph{determinant}, \emph{inverse matrix}, \emph{identity matrix}, \emph{absolute value} and \emph{vector}, in sentences like ``The matrix has no inverse because its determinant is 0'' and ``There are two cases because $|u|=5$ means $u=5$ or $u=-5$.'' \ {\footnotesize (\emph{determinante, matriz inversa, matriz identidad, valor absoluto, vector})}}
+
+% R12 Opener: TE page 508B, Step 1 (Explore & Reason), verbatim: the board, Part A (Carolina) and Part B. The TE's
+% digital whiteboard is replaced by a framed board with the three equations.
+\wspart{Explore}{Explore \& Reason}
+A teacher writes these three equations on the board.\par\vspace{4pt}
+\begin{center}
+\fbox{\parbox{0.62\textwidth}{\centering\vspace{3pt}
+$\dfrac23\,m=1$\par\vspace{5pt}
+$(2+3i)(p+qi)=1$\par\vspace{5pt}
+$\begin{bmatrix}2&0\\0&2\end{bmatrix}\cdot\begin{bmatrix}w&x\\y&z\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}$\vspace{3pt}}}
+\end{center}\par\vspace{2pt}
+\textbf{A.} Carolina notices that the solution to the first equation is given by $\dfrac32$, and she hypothesizes that $p+qi=\dfrac{1}{2+3i}$ and $\begin{bmatrix}w&x\\y&z\end{bmatrix}=\dfrac{\begin{bmatrix}1&0\\0&1\end{bmatrix}}{\begin{bmatrix}2&0\\0&2\end{bmatrix}}$. Is Carolina correct?\par
+{\footnotesize\itshape hypothesizes = makes a guess that she can test (\emph{hip\'otesis})}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\textbf{B.} \textit{Look for Relationships} What do the methods for solving these equations have in common?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: all three equations equal 1 or the identity matrix; each has an unknown multiplied by something known; the third has two matrices and four unknowns. Wonder: can you always ``undo'' a matrix? Is there a number-like inverse for a matrix? Does every matrix have one?
+\textbf{TE answers.} A: Yes. B: Each solution method shows a multiplicative inverse. (TE Habits of Mind, Communicate Precisely: a multiplicative inverse is a number, expression or matrix whose product with the original is the identity.)
+\textbf{TE questions.} Before: What do you notice about the three equations? (Sample: all equal the multiplicative identity.) During: How does knowing what a multiplicative inverse is help you solve these? (Each product is set equal to the identity.) Early finishers: solve $\frac34t=1$ ($t=\frac43$); $(6+4i)(m+ni)=1$ ($m+ni=\frac{1}{6+4i}$); $\begin{bmatrix}3&1\\0&4\end{bmatrix}\begin{bmatrix}w&x\\y&z\end{bmatrix}=\begin{bmatrix}1&0\\0&1\end{bmatrix}$ ($\begin{bmatrix}\frac13&-\frac1{12}\\0&\frac14\end{bmatrix}$). After: Is it possible to solve for all the variables in the matrix? (Yes; write the matrices as four equations.)
+The gloss line (hypothesizes) is added. \textbf{Printed as the TE prints it.} Carolina's hypothesis and the early finishers' answer use a quotient of matrices; matrix division is not defined, and the meaning is ``multiply by the inverse'' (the lesson's subject). Say so aloud if a student asks.}
+
+\studentbreak
+
+% Concept box: the TE's Concept box (between Try It 1 and Example 2), headed by the two definition lines from
+% Example 1 (cut). The formula is the tool, not an answer.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Inverse matrix.} \ An \textbf{inverse matrix} of a matrix $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ is a matrix $\begin{bmatrix}w&x\\y&z\end{bmatrix}$ such that the product of the two matrices is the \textbf{identity matrix}. For a matrix $A$ and its inverse matrix $B$, $AB=BA=I$, where $I$ is the identity matrix. \ {\footnotesize (\emph{matriz inversa, matriz identidad})}\par\vspace{5pt}
+\textbf{CONCEPT \ The Inverse of a $2\times2$ Matrix}\par\vspace{2pt}
+For $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$, the \textbf{determinant} of a $2\times2$ matrix $A$, denoted $\det A$, is the value $ad-bc$. \ {\footnotesize (\emph{determinante})}\par\vspace{2pt}
+The inverse of $A$ is denoted $A^{-1}$ and exists if and only if $\det A\neq0$.\par\vspace{2pt}
+If $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ and $A$ has an inverse, then $A^{-1}=\dfrac{1}{\det A}\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.}}\par
+
+\tnote{The two definition lines at the top come from TE Example 1 (cut): the definition (TE line 212) and ``LOOK FOR RELATIONSHIPS: for a matrix $A$ and its inverse matrix $B$, $AB=BA=I$'' (TE line 214). The CONCEPT box is the TE's, verbatim. The Spanish cognates are from the TE's Vocabulary Builder (determinante, matriz inversa, matriz identidad). Heading and the labeled definition box are added framing, not new content. TE Habits of Mind (Examples 1, 2, 3): What must be true in order for a matrix to have an inverse? (Sample: its determinant is not zero.)}
+
+\wspart{Example 2}{Find Inverses of Square Matrices}
+\pagequote{A matrix times its inverse gives the identity matrix. If the determinant is 0, the matrix has no inverse.}
+\textbf{A.} What is the inverse of $A=\begin{bmatrix}4&1\\-1&2\end{bmatrix}$?\par\vspace{6pt}
+The matrix is a square matrix, \ans{1.6cm}{$2\times2$}. \ $\det A=ad-bc=\ans{2.8cm}{$4(2)-1(-1)$}=\ans{1.0cm}{$9$}$\par\vspace{6pt}
+Does the inverse exist? \ans{1.4cm}{Yes} \ \ How do you know? \ans{6.2cm}{$\det A=9$, which is not 0}\par\vspace{8pt}
+\textbf{Use the formula.}\par\vspace{2pt}
+$A^{-1}=\dfrac{1}{\ans{0.9cm}{$9$}}\bmat{\mc{$2$}&\mc{$-1$}\\\mc{$1$}&\mc{$4$}}=\bmat{\mc{$\frac29$}&\mc{$-\frac19$}\\\mc{$\frac19$}&\mc{$\frac49$}}$\par\vspace{8pt}
+\textbf{Check your work.} Multiply $A$ by the matrix you found for $A^{-1}$ (use your calculator, or by hand). Write the product.\par\vspace{2pt}
+\begin{center}
+$A\cdot A^{-1}=\begin{bmatrix}4&1\\-1&2\end{bmatrix}\bmat{\mc{$\frac29$}&\mc{$-\frac19$}\\\mc{$\frac19$}&\mc{$\frac49$}}=\bmat{\mc{$1$}&\mc{$0$}\\\mc{$0$}&\mc{$1$}}$
+\end{center}
+\textbf{The product is the} \ans{3.2cm}{identity matrix}, so $A^{-1}$ is correct.
+
+\tnote{TE answer: $A^{-1}=\begin{bmatrix}\frac29&-\frac19\\\frac19&\frac49\end{bmatrix}$ ($\det A=4(2)-1(-1)=9$; $A^{-1}=\frac19\begin{bmatrix}2&-1\\1&4\end{bmatrix}$). TE text: ``The matrix is a square matrix, $2\times2$. The inverse exists because $\det A=9$.'' VOCABULARY callout: a determinant is a number associated with a square matrix that determines whether or not the matrix has an inverse. TE check line: ``Check your work by using your calculator to multiply $A$ by the matrix you found for $A^{-1}$. If your answer is correct, the product will be the identity matrix.'' (The last sentence is not printed on the student page, because it would answer the check blank; the product frame is added.) TE questions, Part A: How is the determinant helpful in finding the inverse? (First it tells whether an inverse exists: $\det=0$ means none. Then, when $\det\neq0$, its reciprocal is the coefficient of the inverse.) How can you determine whether your inverse is correct? (Multiply the matrix by its inverse and see if the product is the identity matrix.) Common slip, from the TE Concept Summary: not swapping $a$ and $d$ or not negating $b$ and $c$. This is the move quiz item 1 needs.}
+
+\vspace{6pt}
+\textbf{B.} What is the inverse of $B=\begin{bmatrix}6&8\\3&4\end{bmatrix}$?\par\vspace{6pt}
+The matrix is a square matrix, \ans{1.6cm}{$2\times2$}. \ $\det B=\ans{1.0cm}{$0$}$\par\vspace{6pt}
+So the inverse matrix \ans{4.2cm}{does not exist}.\par\vspace{4pt}
+{\footnotesize\itshape In your own words: why does a determinant of 0 mean there is no inverse? (Look at the formula for $A^{-1}$.)}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\tnote{\textbf{Example 2B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): substitute into $ad-bc$ as in Part A: $6(4)-8(3)=0$.}
+
+\studentbreak
+
+\textbf{C.} What is the inverse of $C=\begin{bmatrix}1&2&1\\0&-1&0\\2&1&4\end{bmatrix}$?\par\vspace{6pt}
+The matrix is a square matrix, \ans{1.6cm}{$3\times3$}. The formulas in the box work only for $2\times2$ matrices. Use a calculator to find the determinant and the inverse of a $3\times3$ matrix.\par\vspace{6pt}
+$\det C=\ans{1.2cm}{$-2$}$ \quad Does the inverse exist? \ans{1.4cm}{Yes}\par\vspace{6pt}
+\begin{center}
+$C^{-1}=\bmat{\ans{1.2cm}{$2$}&\ans{1.2cm}{$\frac72$}&\ans{1.2cm}{$-\frac12$}\\\ans{1.2cm}{$0$}&\ans{1.2cm}{$-1$}&\ans{1.2cm}{$0$}\\\ans{1.2cm}{$-1$}&\ans{1.2cm}{$-\frac32$}&\ans{1.2cm}{$\frac12$}}$
+\end{center}
+
+\tnote{TE answers: B. The inverse matrix does not exist ($\det B=6(4)-8(3)=0$; this is the test target question 13 and quiz item 4 use). TE questions, Part B: How do you know if the inverse of a matrix does not exist? (If the determinant equals 0.) C. $\det C=-2$, so the inverse exists; the calculator shows $C^{-1}=\begin{bmatrix}2&\frac72&-\frac12\\0&-1&0\\-1&-\frac32&\frac12\end{bmatrix}$; accept the decimals 3.5, $-0.5$, $-1.5$, 0.5 (TE calculator display: $[C]^{-1}=\begin{bmatrix}2&3.5&-.5\\0&-1&0\\-1&-1.5&.5\end{bmatrix}$; the TE's calculator picture is not reprinted because it shows the answer). TE Part C question: Do the formulas for $2\times2$ matrices apply to $3\times3$ matrices? (No; use a calculator.) The ``in your own words'' line is added (not in the TE). Needs a matrix-capable calculator (TI-84 [MATRIX] or the Desmos matrix calculator). TE Extend (early finishers): the determinant of $A$ is 6 and its inverse is $\begin{bmatrix}1&-2\\-\frac13&\frac56\end{bmatrix}$; find $A$ (a=5, b=12, c=2, d=6).}
+
+\wspart{Try It 2}{Does each given matrix have an inverse? If so, find it.}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $P=\begin{bmatrix}-4&2\\-6&3\end{bmatrix}$\par\vspace{6pt}
+\workbox{\linewidth}{2.5in}\par\vspace{6pt}
+\ansbox{\linewidth}{1.7cm}{The inverse is\ldots (a matrix, or ``does not exist''):}{$P^{-1}$ does not exist}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $Q=\begin{bmatrix}7&3\\2&1\end{bmatrix}$\par\vspace{6pt}
+\workbox{\linewidth}{2.5in}\par\vspace{6pt}
+\ansbox{\linewidth}{1.7cm}{The inverse is\ldots (a matrix, or ``does not exist''):}{$Q^{-1}=\begin{bmatrix}1&-3\\-2&7\end{bmatrix}$}
+\end{minipage}\par\vspace{8pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\textbf{c.} $R=\begin{bmatrix}5&1&-1\\2&0&5\\1&0&2\end{bmatrix}$ \ (use a calculator)\par\vspace{6pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\ansbox{\linewidth}{2.7cm}{The inverse is\ldots (a matrix, or ``does not exist''):}{$R^{-1}=\begin{bmatrix}0&-2&5\\1&11&-27\\0&1&-2\end{bmatrix}$}
+\end{minipage}
+
+\tnote{\textbf{Try It 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): find each determinant first, as in Example 2: $\det P=0$, $\det Q=1$, $\det R=1$ (calculator).}
+\tnote{TE answers: a. $P^{-1}$ does not exist ($\det P=-12-(-12)=0$). b. $Q^{-1}=\begin{bmatrix}1&-3\\-2&7\end{bmatrix}$ ($\det Q=7-6=1$). c. $R^{-1}=\begin{bmatrix}0&-2&5\\1&11&-27\\0&1&-2\end{bmatrix}$ ($\det R=1$). Kept as printed, no collision with a protected item. The three answer boxes have the same shape on purpose, so the shape does not say which matrix has an inverse; the ``$\det=$'' lines are added frames. TE Elicit Evidence: How does $Q$ compare to its inverse? (Because $\det Q=1$, the inverse of $\begin{bmatrix}a&b\\c&d\end{bmatrix}$ is just $\begin{bmatrix}d&-b\\-c&a\end{bmatrix}$.)}
+
+\studentbreak
+
+% Example 4: the base of Example 5A (area of the parallelogram = twice the triangle); also quiz item 5 (bonus) and Form A item 4.
+\wspart{Example 4}{Use Determinants to Find the Area of a Triangle}
+\pagequote{The triangle's area is half the absolute value of the determinant.}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{A.} How can you use vectors and determinants to find the area of a triangle?\par\vspace{4pt}
+Orient the triangle so that one vertex is at the origin. Use the two sides that start at the origin as the vectors $\langle a,b\rangle$ and $\langle c,d\rangle$.\par
+{\footnotesize\itshape orient = turn or place a figure a certain way (\emph{orientar})}\par\vspace{4pt}
+Use the vectors to form a matrix, placing one point in each column:\par\vspace{2pt}
+\[T=\begin{bmatrix}a&c\\b&d\end{bmatrix}\]
+You can find the area of the triangle by subtracting the areas of the three shaded triangles from the area of the rectangle.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.85cm,y=0.85cm]
+\fill[red!18] (0,0)--(0,3.4)--(2.2,3.4)--cycle;
+\fill[blue!15] (2.2,3.4)--(4.4,3.4)--(4.4,0.9)--cycle;
+\fill[green!20] (0,0)--(4.4,0)--(4.4,0.9)--cycle;
+\draw[thick] (0,0)--(4.4,0)--(4.4,3.4)--(0,3.4)--cycle;
+\draw[thick] (0,0)--(2.2,3.4)--(4.4,0.9)--cycle;
+\draw[->] (-0.4,0)--(5.2,0) node[right,font=\scriptsize]{$x$};
+\draw[->] (0,-0.4)--(0,4.1) node[above,font=\scriptsize]{$y$};
+\fill (0,0) circle (1.5pt) (2.2,3.4) circle (1.5pt) (4.4,0.9) circle (1.5pt) (4.4,3.4) circle (1.5pt);
+\node[pl,anchor=north east] at (-0.05,-0.05) {$O$};
+\node[pl,anchor=south] at (2.2,3.5) {$(c,d)$};
+\node[pl,anchor=west] at (4.5,0.9) {$(a,b)$};
+\node[pl,anchor=south west] at (4.45,3.45) {$(a,d)$};
+\node[pl,text=red!70!black,anchor=east] at (-0.1,2.6) {Area $=\frac12cd$};
+\node[pl,text=blue!70!black,anchor=west,align=left] at (4.55,2.2) {Area $=$\\$\frac12(a-c)(d-b)$};
+\node[pl,text=green!40!black,anchor=north] at (2.2,-0.15) {Area $=\frac12ab$};
+\end{tikzpicture}
+\end{minipage}\par\vspace{6pt}
+If you compute the area this way, the result is the following.\par\vspace{4pt}
+\[\text{area of the triangle}=\ans{0.9cm}{$\frac12$}\,\bigl|\ans{2.2cm}{$\det T$}\bigr|=\ans{0.9cm}{$\frac12$}\,\bigl|\ans{2.4cm}{$ad-bc$}\bigr|\]
+In words: the area of the triangle is \ans{1.6cm}{half} the \ans{3cm}{absolute value} of the \ans{2.6cm}{determinant}.\par\vspace{10pt}
+\textbf{B.} What is the area of the triangle defined by the vectors $\langle3,4\rangle$ and $\langle-1,2\rangle$?\par\vspace{6pt}
+The vector matrix is $T=\bmat{\mc{$3$}&\mc{$-1$}\\\mc{$4$}&\mc{$2$}}$.\par\vspace{6pt}
+$|\det T|=\bigl|\ans{3.2cm}{$3(2)-(4)(-1)$}\bigr|=\ans{1.0cm}{$10$}$\par\vspace{6pt}
+Area of the triangle $=\ans{0.9cm}{$\frac12$}\,(\ans{1.0cm}{$10$})=\ans{1.0cm}{$5$}$ square units.
+
+\tnote{TE answers: A. The area of the triangle is half the absolute value of the determinant, area of $T=\frac12(ad-bc)=\frac12|\det T|$. B. 5 square units ($|\det T|=|3(2)-(4)(-1)|=10$). The diagram is redrawn from the TE (rectangle from $O$ to $(a,d)$; the three surrounding triangles carry the TE's area labels, which are setup, not answers). TE callouts: use the vectors to form a matrix, one point in each column; USE APPROPRIATE TOOLS: determinants do more than decide whether an inverse exists, they also find areas in the coordinate plane. TE questions, Part A: What do you notice about the white triangle on the graph? (It has one vertex at the origin and is defined by $\langle a,b\rangle$ and $\langle c,d\rangle$.) How is its area related to the determinant? (Half the absolute value.) Part B: Why is a matrix used to represent the vectors? (To organize them and compute the determinant.) The gloss line (orient) is added; the TE's ELL note explains the word. TE ELL note (not printed): the rectangle's area is printed ``$b\times c$''; it should be $a\times d$. This Example teaches quiz item 5 (the bonus), $\langle2,4\rangle$ and $\langle-1,6\rangle$: 8, and Form A item 4 (not a target); its numbers are different.}
+
+\wspart{Try It 4}{Find the area of each triangle}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} The triangle determined by the vectors $\langle-2,10\rangle$ and $\langle-1,-5\rangle$.\par\vspace{6pt}
+\workbox{\linewidth}{1.1in}\par\vspace{6pt}
+Area $=\ans{1.6cm}{$10$}$ square units
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} The triangle determined by the vectors $\langle8,4\rangle$ and $\langle7,-3\rangle$.\par\vspace{6pt}
+\workbox{\linewidth}{1.1in}\par\vspace{6pt}
+Area $=\ans{1.6cm}{$26$}$ square units
+\end{minipage}
+
+\tnote{TE answers: a. 10 square units ($\det=(-2)(-5)-(10)(-1)=20$). b. 26 square units ($\det=8(-3)-4(7)=-52$). Kept as printed; no protected item uses these vectors. TE Common Error (4b): students forget the absolute value of the determinant ($-52$); have them write the formula as $\frac12|\text{determinant}|$.}
+
+\studentbreak
+
+\wspart{Example 5}{Use a Determinant to Find the Area of a Parallelogram}
+\pagequote{The parallelogram's area is the absolute value of the determinant.}
+\textbf{A.} What is the area of a parallelogram with one vertex at the origin and defined by the vectors $\langle5,7\rangle$ and $\langle2,-5\rangle$?\par\vspace{6pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-3, xmax=11, ymin=-6, ymax=8, x=0.5cm, y=0.5cm,
+  xtick={-3,...,11}, xticklabels={,$-2$,,,,$2$,,$4$,,$6$,,$8$,,$10$,},
+  ytick={-6,...,8}, yticklabels={,,$-4$,,$-2$,,,,$2$,,$4$,,$6$,,}]
+\teacheronly{\draw[\tred, thick] (axis cs:0,0)--(axis cs:5,7)--(axis cs:7,2)--(axis cs:2,-5)--cycle;
+\draw[\tred, dashed] (axis cs:2,-5)--(axis cs:5,7);
+\fill[\tred] (axis cs:5,7) circle (1.6pt) (axis cs:7,2) circle (1.6pt) (axis cs:2,-5) circle (1.6pt);
+\node[pl, anchor=south west] at (axis cs:5.1,7.1) {$(5,7)$};
+\node[pl, anchor=north west] at (axis cs:2.1,-5.1) {$(2,-5)$};}
+\fill (axis cs:0,0) circle (1.6pt);
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}\vspace{0pt}
+\raggedright{\footnotesize\itshape Use the origin as the initial point for both given vectors. Then graph a copy of each vector starting at the terminal point of the other to complete the parallelogram.\par}\vspace{8pt}
+The area of the parallelogram formed by the vectors is twice the area of the triangle, so area of $P=\ans{1.9cm}{$|\det T|$}$.\par\vspace{8pt}
+Using the matrix $T=\begin{bmatrix}5&2\\7&-5\end{bmatrix}$, the area of the parallelogram is \ans{1.0cm}{$39$} square units.
+\end{minipage}
+
+\tnote{TE answer: 39 square units. The graph is the TE's (parallelogram with vertices $O$, $(5,7)$, $(7,2)$, $(2,-5)$ and the dashed diagonal from $(2,-5)$ to $(5,7)$; the fourth vertex is unlabeled in the TE). In the student copy the grid shows only the origin $O$: the italic line is the TE's callout asking students to graph the two vectors from $O$ and a copy of each from the other's tip to complete the parallelogram, so the completed figure (red, with the fourth vertex $(7,2)$ and the diagonal) prints only in the teacher copy. Students draw it; check the fourth vertex at $(7,2)$. TE questions, Part A: What do you notice about the parallelogram? (One vertex at the origin, defined by $\langle5,7\rangle$ and $\langle2,-5\rangle$.) How are the area of a parallelogram, the area of a triangle and the determinant related? (The area of the parallelogram is $|\det|$, which is twice the area of the triangle.) TE COMMON ERROR: the sign of the determinant changes with the order of the vectors in the matrix; remember the absolute value. Teacher note on the reading move: it does not matter which vertex sits opposite the origin; any three vertices of a parallelogram cut off a triangle that is half of it, so the area is $|\det|$ in every arrangement (target 12 says ``vertices'', Example 5 says ``vectors'').}
+\tnote{\textbf{Example 5A, steps to walk aloud} (removed from the student copy in the Dec 5 fade): expand as in Example 4B: $|5(-5)-7(2)|=|-39|=39$.}
+
+\vspace{6pt}
+\textbf{B.} A parallelogram has one vertex at the origin, is defined by the vectors $\langle-2,1\rangle$ and $\langle1,a\rangle$, and has an area of 5 square units. What are the possible value(s) of $a$?\par\vspace{6pt}
+Write the matrix defined by the two vectors: \ $T=\begin{bmatrix}-2&1\\1&a\end{bmatrix}$\par\vspace{6pt}
+Find the absolute value of the determinant, and set it equal to the area:\par\vspace{4pt}
+$\bigl|\ans{3.4cm}{$(-2)(a)-(1)(1)$}\bigr|=5$ \qquad Simplify: \ $\bigl|\ans{1.8cm}{$-2a-1$}\bigr|=5$\par\vspace{8pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Two cases} \ (definition of absolute value). \ \textit{If $|u|=k$ and $k>0$, then $u=k$ or $u=-k$.}\par\vspace{6pt}
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Case 1:} \ $\ans{1.8cm}{$-2a-1$}=\ans{0.8cm}{$5$}$\par\vspace{9pt}
+$\ans{1.0cm}{$-2a$}=\ans{0.8cm}{$6$}$\par\vspace{9pt}
+$a=\ans{0.8cm}{$-3$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\linewidth}
+\textbf{Case 2:} \ $\ans{1.8cm}{$-2a-1$}=\ans{0.8cm}{$-5$}$\par\vspace{9pt}
+$\ans{1.0cm}{$-2a$}=\ans{0.8cm}{$-4$}$\par\vspace{9pt}
+$a=\ans{0.8cm}{$2$}$
+\end{minipage}\vspace{4pt}}}\par\vspace{8pt}
+\textbf{Check the solutions.}\par\vspace{4pt}
+$a=\ans{0.8cm}{$-3$}$: \ $\bigl|\ans{2.6cm}{$(-2)(-3)-(1)(1)$}\bigr|=\ans{0.8cm}{$5$}$ \qquad\qquad $a=\ans{0.8cm}{$2$}$: \ $\bigl|\ans{2.6cm}{$(-2)(2)-(1)(1)$}\bigr|=\ans{0.8cm}{$5$}$\par\vspace{8pt}
+The possible values for $a$ are \ans{1.2cm}{$-3$} and \ans{1.2cm}{$2$}.\par\vspace{4pt}
+\textbf{Look for Relationships.} Find the area of the triangle defined by the vectors $\langle2,6\rangle$ and $\langle-1,-3\rangle$. How do you explain the result?\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: $-3$ and 2 ($|-2a-1|=5$; $-2a-1=5$ or $-2a-1=-5$; $-2a=6$ or $-2a=-4$; check both: 5 = 5). TE step labels: write the matrix defined by the two vectors; find the absolute value of the determinant and set it equal to the area; simplify; ``rewrite using definition of absolute value''; solve; check the solutions. The TE's check matrices print $-3$ and 2 filled in, which would answer the check blanks; here they are blanks. \textbf{The ``Two cases'' frame and its italic reminder are added} (the TE has only the words ``Rewrite using definition of absolute value''); this is the labeled two-case step Ruling 7 asks for. TE question, Part B: Why are there two possible values for $a$? (The area is the absolute value of the determinant; the definition of absolute value says the expression equals 5 or $-5$.) The ``Look for Relationships'' line below the Example is the TE's Habits of Mind (Examples 4 and 5), verbatim: the area is $\frac12|2(-3)-6(-1)|=0$ because the vectors lie along the same line and do not form a triangle (it also shows why $\det=0$ has a geometric meaning, like Example 2B). This Example teaches quiz item 3 (area 6) and target question 12 (area 12); the numbers are different. Its answer $-3$ is also one of quiz item 3's two answers ($-6$ and $-3$); a different problem, kept as printed.}
+
+\studentbreak
+
+\wspart{Try It 5}{Find the area of the parallelogram}
+\begin{minipage}[t]{\textwidth}\vspace{0pt}
+The parallelogram is defined by the vectors $\langle3,8\rangle$ and $\langle1,4\rangle$.\par\vspace{6pt}
+\workbox{\linewidth}{1.2in}\par\vspace{6pt}
+Area $=\ans{1.6cm}{$4$}$ square units
+\end{minipage}
+
+\tnote{TE answer: 4 square units ($\det=3(4)-8(1)=4$). Kept as printed; no protected item uses these vectors. TE Elicit Evidence: How do you find the determinant of a $2\times2$ matrix? ($ad-bc$.)}
+
+\wspart{Your turn}{Two cases again}
+\pagequote{An absolute-value equation splits into two cases.}
+A parallelogram has one vertex at the origin, is defined by the vectors $\langle-3,3\rangle$ and $\langle c,-3\rangle$, and has an area of 36 square units. What are the possible values of $c$?\par\vspace{6pt}
+\workbox{\textwidth}{2.5in}\par\vspace{6pt}
+The possible values are $c=\ans{0.9cm}{$-9$}$ and $c=\ans{0.9cm}{$15$}$.
+
+\tnote{TE Additional Example 5 (SavvasRealize; not in the student edition; stem verbatim): $c=-9$ or $c=15$. The label ``Your turn'' and the two-case frame are added. The TE forms $T=\begin{bmatrix}-3&3\\c&-3\end{bmatrix}$ with the vectors as rows; the determinant is the same, and here the vectors go in columns, as in Example 4. The TE's graph of the two parallelograms is not printed (it shows the answers). TE question: How do you know both values for $c$ are accurate? (Find $|\det|$ with both values and check that each equals 36.) The sign trap is dividing by $-3$: $-3c=27$ gives $c=-9$ (not 9) and $-3c=-45$ gives $c=15$ (not $-15$). This Example shares the number $-3$ with quiz item 3's $\langle-3,a\rangle$ in a different role (the answers, $-9$ and 15, differ); not a reuse.}
+\tnote{\textbf{Your turn, steps to walk aloud} (removed from the student copy in the Dec 5 fade): form $T=\left[\begin{smallmatrix}-3&c\\3&-3\end{smallmatrix}\right]$, $|9-3c|=36$; Case 1: $9-3c=36$, $c=-9$; Case 2: $9-3c=-36$, $c=15$; substitute each back to check.}
+
+\vspace{4pt}
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1.} Which matrix has an inverse?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{26pt}\textbf{A.} $\begin{bmatrix}3&6\\-1&-2\end{bmatrix}$ & \textbf{B.} $\begin{bmatrix}-5&10\\2&-4\end{bmatrix}$ & \textbf{C.} $\begin{bmatrix}3&6\\-1&2\end{bmatrix}$ & \textbf{D.} $\begin{bmatrix}4&-2\\-10&5\end{bmatrix}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{C}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.1in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 13, $\begin{bmatrix}1&4\\-2&8\end{bmatrix}$: D, and quiz item 4's select-all). Answer \textbf{C}: $\det=3(2)-6(-1)=12$. A: $3(-2)-6(-1)=0$; B: $(-5)(-4)-10(2)=0$; D: $4(5)-(-2)(-10)=0$. Slips: A and C differ in one sign, as quiz 4's A/D and C/F do; a student who drops the sign of $c$ gets $-6-6=-12$ for A (``has one'') and $6-6=0$ for C (rejects the right answer). B and D are the Reteach ``Enrique'' slip ($ad+bc$ gives 40, so ``has an inverse''). Slot check: the key is C; target 13's key is D; quiz 4's keys are A, B, E, F. No choice repeats a target 13 or quiz 4 matrix, or its negative (C's determinant, 12, is also quiz 4 F's; the matrices differ). The first version's C, $\begin{bmatrix}2&6\\-1&3\end{bmatrix}$, was quiz 4 F with every sign flipped and was replaced in the cross-check. The check line (``$\det=ad-bc$'') is added and is true for every item of this lesson.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $\det=ad-bc$ for each: A 0, B 0, C 12, D 0.}
+
+\vspace{10pt}
+\needspace{16\baselineskip}
+\textbf{2.} What is the inverse of $\begin{bmatrix}4&3\\2&1\end{bmatrix}$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{40pt}\textbf{A.} ${\renewcommand{\arraystretch}{2.4}\begin{bmatrix}\dfrac12&-\dfrac32\\-1&2\end{bmatrix}}$ & \textbf{B.} ${\renewcommand{\arraystretch}{2.4}\begin{bmatrix}-\dfrac12&\dfrac32\\1&-2\end{bmatrix}}$ \\[6pt]
+\rule{0pt}{40pt}\textbf{C.} ${\renewcommand{\arraystretch}{2.4}\begin{bmatrix}\dfrac1{10}&-\dfrac3{10}\\-\dfrac15&\dfrac25\end{bmatrix}}$ & \textbf{D.} ${\renewcommand{\arraystretch}{2.4}\begin{bmatrix}-2&\dfrac32\\1&-\dfrac12\end{bmatrix}}$ \\
+\end{tabular}}\par\vspace{8pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{B}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 1, $\begin{bmatrix}3&2\\4&1\end{bmatrix}$: A; Example 2A is its model). Answer \textbf{B}: $\det=4(1)-3(2)=-2$; $A^{-1}=-\frac12\begin{bmatrix}1&-3\\-2&4\end{bmatrix}=\begin{bmatrix}-\frac12&\frac32\\1&-2\end{bmatrix}$; the product with the matrix is $I$. A divides by 2 instead of $-2$ (uses $|\det|$), or negates $a$ and $d$ instead of $b$ and $c$ (same matrix); its product with the original is $-I$. C finds the determinant as $ad+bc=10$. D does not swap $a$ and $d$ (the TE Concept Summary common error). The original times each choice (the check frame's order): A $-I$, C $-\frac15 I$, D $\begin{bmatrix}-5&\frac92\\-3&\frac52\end{bmatrix}$. Slot: the key is B; quiz item 1's key is A; no choice repeats a quiz item 1 choice. The fractional inverse is on purpose (10-5 needs inverses with $\det\neq1$). The check frame is added.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $\det=-2$; check the choice by multiplying: the product should be $I$.}
+
+\vspace{10pt}
+\needspace{20\baselineskip}
+\textbf{3.} A parallelogram has vertices at the origin, $(3,2)$, and $(-3,y)$, and has an area of 18 square units. Select all the possible values of $y$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.30\textwidth}p{0.30\textwidth}@{}}
+\rule{0pt}{16pt}\textbf{A.} $8$ & \textbf{D.} $10$ \\[6pt]
+\textbf{B.} $-4$ & \textbf{E.} $4$ \\[6pt]
+\textbf{C.} $-8$ & \textbf{F.} $-14$ \\
+\end{tabular}}\par\vspace{6pt}
+I select: \ans{6.4cm}{C and E}\par\vspace{6pt}
+\workbox{\textwidth}{2.3in}
+
+\tnote{Not a TE item (it parallels target question 12, origin, $(2,5)$, $(-2,y)$, area 12: B and D; and quiz item 3, $\langle4,6\rangle$, $\langle-3,a\rangle$, area 6: A and B). Answer \textbf{C and E}: $T=\begin{bmatrix}3&-3\\2&y\end{bmatrix}$, $\det=3y-2(-3)=3y+6$, $|3y+6|=18$; $3y+6=18$ gives $y=4$ (E), $3y+6=-18$ gives $y=-8$ (C). Areas of the six choices: 30, 6, 18, 36, 18, 36. Slips: A and B are the sign slip, $\det$ written $3y-6$ ($|3y-6|=18$ gives 8 and $-4$); D and F are the triangle slip, $\frac12|\det|=18$ ($|3y+6|=36$ gives 10 and $-14$); choosing only E is the one-case slip. Slot check: the key is C and E; target 12's keys are B and D, quiz 3's are A and B; no choice repeats a target 12, quiz 3 or Form B item 12 choice under the same letter. The one-line ``I select'' frame is added so that it does not show how many answers there are. The two-case frame of Example 5B is deliberately not printed here (it would show that there are two answers). Reading move: the vectors run from the origin to the two other vertices (any arrangement of the three vertices gives area $|\det|$).}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): vectors from the origin are $\langle3,2\rangle$ and $\langle-3,y\rangle$; check a choice you did not select: $y=8$ gives $|\det|=30$, not 18.}
+
+\studentbreak
+
+\textbf{4.} What is the area of the triangle with vertices at the origin, $(5,2)$, and $(-3,4)$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} $13$ & \textbf{B.} $26$ & \textbf{C.} $14$ & \textbf{D.} $7$ \\
+\end{tabular}}\par\vspace{8pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{A}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.4in}
+\end{minipage}
+
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $T=\left[\begin{smallmatrix}5&-3\\2&4\end{smallmatrix}\right]$, $|\det T|=26$, so the area is 13.}
+\tnote{Not a TE item (it parallels the bonus quiz item 5, $\langle2,4\rangle$ and $\langle-1,6\rangle$: 8; Example 4 is its model; it also rehearses Form A item 4's skill, which is not a target). Answer \textbf{A}: $T=\begin{bmatrix}5&-3\\2&4\end{bmatrix}$, $\det=20-(-6)=26$, area $=\frac12(26)=13$. D is the sign slip ($20-6=14$, halved); B forgets the $\frac12$ (the parallelogram's area, target 12's slip); C is both slips. Slot check: the key is A; Form A item 4's key is B and Form B item 4's key is D; no choice repeats a Form A item 4 choice (6, 11, 12, 22) or a Form B item 4 choice (3, 6, 7, 11) under the same letter.}
+
+\vspace{10pt}
+\noindent\textbf{Problem 15: Three Reads.} This lesson's Three Reads problem, a matrix that equals its own inverse, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{M8R} & $\bigstar$ & Is a matrix invertible? & \texttt{KLQ} & & Determinant of a matrix \\
+\texttt{ZAA} & $\bigstar$ & Inverse of a matrix & \texttt{VB6} & & Identify inverse matrices \\
+\texttt{2JZ} & $\bigstar$ & Solve absolute value equations & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{M8R $\bigstar$}{Is a matrix invertible?}{See the Feeds note below.}
+\ixlrow{KLQ}{Determinant of a matrix}{See the Feeds note below.}
+\ixlrow{ZAA $\bigstar$}{Inverse of a matrix}{See the Feeds note below.}
+\ixlrow{VB6}{Identify inverse matrices}{See the Feeds note below.}
+\ixlrow{2JZ $\bigstar$}{Solve absolute value equations}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: M8R target 13 and quiz item 4 (the Concept box, Example 2B, Try It 2a, Practice 1); ZAA quiz item 1 (Example 2A, Try It 2b, Practice 2); 2JZ target 12 and quiz item 3 (the two-case step in Example 5B, ``Your turn'', Practice 3); KLQ (unstarred) every element ($ad-bc$); VB6 (unstarred) Example 2A's check ($A\cdot A^{-1}=I$) and the DOK 3 sheet. The three stars are the short-form quiz's IXL replacement. No IXL skill covers area by a determinant (Examples 4 and 5); the packet's Examples, Try Its and Practice 3 and 4 are the practice for it. Codes and names checked in data/ixl-algebra2-skills.json (UU.12, UU.13, G.1, UU.11, UU.14).}
+
+% Teacher appendix: the quiz and Topic 10 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Lesson Quiz items (short form a2\_10-4\_quiz\_fast). (1) Inverse of $\begin{bmatrix}3&2\\4&1\end{bmatrix}$: A, $\begin{bmatrix}-\frac15&\frac25\\\frac45&-\frac35\end{bmatrix}$ (Concept box formula, Example 2A, Try It 2b, Practice 2, IXL ZAA); graded, 5 points. (2) Triangle $(0,0)$, $(4,1)$, $(5,6)$ on a mural, area in ft$^2$: C, 9.5 (Example 4; its printed fourth choice is a second ``C''); left off the form. (3) Parallelogram defined by $\langle4,6\rangle$ and $\langle-3,a\rangle$, area 6, select all: A, B ($-6$ and $-3$) (Example 5B, ``Your turn'', Practice 3, IXL 2JZ; feeds target 12); graded, 10 points. (4) Which matrices have an inverse, select all: A, B, E, F (Concept box, Example 2B, Try It 2a, Practice 1, IXL M8R; feeds target 13); graded, 5 points. (5) Area of the triangle defined by $\langle2,4\rangle$ and $\langle-1,6\rangle$: 8 (Example 4B, Try It 4, Practice 4); optional bonus, 5 points. IXL replacement: M8R, ZAA and 2JZ (SmartScore 70).}
+\topictarget{10}{Target question 13 (Topic 10 Form A item 13, ``Which matrix has an inverse?''): D, $\begin{bmatrix}1&4\\-2&8\end{bmatrix}$ ($\det=8+8=16$); taught by the Concept box, Example 2 (2B: $\det=0$, no inverse; 2A: the inverse itself), Try It 2a, Practice 1, IXL M8R. Target question 12 (Topic 10 Form A item 12, parallelogram with vertices at the origin, $(2,5)$ and $(-2,y)$, area 12, select all): B and D ($y=-11$ or $1$); taught by Example 5 (5A: area $=|\det T|$; 5B: the two-case step), Example 4 (the triangle is half of it), ``Your turn'' (TE Additional Example 5), Practice 3, IXL 2JZ. (Form A item 4, the triangle area, is mapped to 10-4 but is not a target; Example 4 and Practice 4 teach its skill.)}
+
+\end{document}

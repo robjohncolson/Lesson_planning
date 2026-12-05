@@ -1,0 +1,140 @@
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 2's z-score formula repeats packet Example 3 and is cut (``Find each z-score.''). Step 4's
+% unknown-SD frame is a generalization no packet example models; it stays.
+% The cut lines are in the key ("Moved from the student sheet"). The three reads, the sentence starters
+% and the debate layout are unchanged. Pre-fade backup: school/backups/11-4_prefade_2026-12-04/.
+% Algebra 2 Lesson 11-4: Practice & Problem Solving item 10 (Sineen's English and French tests) as a Three Reads task.
+% Plan: overnight_T5-12/plans/11-4.md, section 7. Orchestrator ruling: Topic 11 Form A item 5 is the lesson's target (Ruling 8).
+% Chain: Topic 11 Form A target 5 (z-score of a value; the percent of a normal distribution above a value) -> Lesson Quiz item 4
+% (z-scores) and item 5 (compare by z-score) -> Example 3 (compare values using z-scores) -> this sheet. The sheet rehearses the
+% z-score formula of target 5 Part A and quiz items 4 and 5 in a new setting: how the standard deviation decides what a
+% score "stands out".
+% Source: enVision A2 2024 TE (a2_11-4_TE.tex), Practice 10: Higher Order Thinking, DOK 3 in the item analysis, filed under
+% Example 3 (kept). The other DOK 3 item, 34 (Performance Task: outliers of 14 temperatures by the IQR method and by the
+% z-score method), is not chosen: it needs the mean, standard deviation and quartiles of 14 values (11-3 work) and ends in one
+% computed answer (49 deg F is an outlier both ways), so its claim would be a readout.
+% Nov 18 2026 rule (Robert; models a2_2-2_threereads_p11.tex, a2_4-5_threereads_p13.tex and a2_12-2_threereads_p29.tex): the
+% steps collect evidence and never answer the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e)
+% with a student-made rule in (c); "Test your rule" gives a mixed result; then Draft 2.
+% The TE stem and question are ONE question ("What condition would have to exist ...?") and are kept verbatim in plain type.
+% Debate (added, not in the TE): how much smaller does the English standard deviation have to be? Mei: smaller is not enough,
+% the English scores have to be a lot less spread out. Darius: any smaller standard deviation does it. Both are partly right
+% (Darius has the mechanism, Mei sees that the size of the gap matters); the debate turns on enough cases (the TE's own
+% case works for Darius's rule) versus all cases. Neither line prints a number a step asks for (no "4" or "8").
+% No step settles it: Step 2 (equal standard deviations: French wins) meets neither side's condition; Step 3 (the TE's pair,
+% English wins) meets both; Step 4 only writes the two z-scores with unknown standard deviations and never asks students to
+% compare them.
+% Test (added): Case 1, English SD 3 and French SD 5: the English test has the smaller SD but its z-score is the smaller one.
+% Case 2, English SD 3 and French SD 6: the French SD is exactly twice the English SD and the two z-scores are exactly equal,
+% so English is not more impressive. "Any smaller" fails in both, "at most half" fails in Case 2, "less than half" holds.
+% Protected numbers (every Lesson Quiz item; Form A and Form B item 5) appear nowhere on the student pages: this sheet uses
+% mean 84, scores 88 and 92, standard deviations 2, 3, 4, 5, 6 and 8 only.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+\newcommand{\nb}[1]{\raisebox{4pt}{\blank[#1]}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.34\colsum}
+\setlength{\wM}{0.41\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.65in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 11-4, Problem 10: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 3: compare values using z-scores. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain which score stands out more using the words \emph{mean}, \emph{standard deviation}, \emph{z-score} and \emph{spread}.}\par}
+% The picture: two sketched curves, same shape, same center 84. Setup only: the two scores from the stem, the spread unknown.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  \foreach \cx/\sc/\sclab/\ttl in {0/1.0/88/{English test}, 8.6/2.0/92/{French test}} {
+    \begin{scope}[xshift=\cx cm]
+      \draw[thick, domain=-3.4:3.4, samples=60, smooth] plot (\x, {1.6*exp(-\x*\x/3.38)});
+      \draw[->] (-3.7,0) -- (3.9,0);
+      \draw[dashed] (0,0) -- (0,1.8);
+      \node[above=1pt] at (0,1.8) {mean 84};
+      \draw[thick] (\sc,0) -- (\sc,{1.6*exp(-\sc*\sc/3.38)});
+      \fill (\sc,0) circle (2.2pt);
+      \node[below=3pt] at (\sc,0) {\textbf{\sclab}};
+      \node[font=\footnotesize\bfseries] at (-2.3,1.85) {\ttl};
+      \node at (0,-0.85) {standard deviation = \,?};
+    \end{scope}
+  }
+\end{tikzpicture}\\[-2pt]
+{\scriptsize\itshape The curves are sketches: each test's standard deviation is not known.}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+Sineen took an English test and a French test. The mean score for both tests was 84. Sineen got an 88 on the English test and a 92 on the French test. What condition would have to be true for Sineen's English score to be more impressive, relative to his classmates' scores, than his French score?\par\vspace{6pt}
+Mei says: ``A smaller standard deviation on the English test is not enough. The French score is farther above the mean, so the English scores have to be a lot less spread out.''\par\vspace{4pt}
+Darius says: ``Any smaller standard deviation does it. When scores are packed closer together, the same score stands out more. If the English test has the smaller standard deviation, the 88 is more impressive.''\par\vspace{6pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\mdseries\footnotesize\textit{Words:} impressive = it makes people notice (\emph{impresionante}); relative to = compared with (\emph{en comparaci\'on con}); condition = something that has to be true (\emph{condici\'on}); standard deviation = how spread out the scores are (\emph{desviaci\'on est\'andar}).}\par\vspace{6pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.35in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 10: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} How many points above the mean is each score?}{\vspace{4pt}\small
+English score: \blank[1.4cm] points above the mean \hfill French score: \blank[1.4cm] points above the mean\hspace{2em}\par\vspace{6pt}
+\textbf{Step 2.} Suppose both tests had a standard deviation of 4. Find each z-score.\par\vspace{10pt}
+$z_{\text{English}}=$ \blank[2cm] \quad $z_{\text{French}}=$ \blank[2cm] \hfill The more impressive score is on the \blank[2.2cm] test.\par\vspace{4pt}
+\textbf{Step 3.} Now suppose the English test had a standard deviation of 2 and the French test had a standard deviation of 8.\par\vspace{4pt}
+$z_{\text{English}}=$ \blank[2cm] \quad $z_{\text{French}}=$ \blank[2cm] \hfill The more impressive score is on the \blank[2.2cm] test.\par\vspace{4pt}
+\textbf{Step 4.} Now leave the standard deviations unknown. Call them $s_E$ (English) and $s_F$ (French). Write each z-score using them.\par\vspace{6pt}
+\hspace{1.5em}$z_{\text{English}}=\dfrac{\nb{1.3cm}}{s_E}$ \qquad\qquad $z_{\text{French}}=\dfrac{\nb{1.3cm}}{s_F}$\par\vspace{3pt}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Mei or Darius? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Mei (use your numbers from Steps 1--4): \hrulefill\par\vspace{6pt}
+b) Evidence for Darius: \hrulefill\par\vspace{6pt}
+c) \textbf{My rule:} The English score is more impressive when \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{8pt}
+\hspace*{1em}Standard deviations that fit my rule: English \blank[1.4cm], French \blank[1.4cm]\par\vspace{5pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule say how much smaller? Try a pair of standard deviations your rule allows. Does the English z-score really win?}): \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Two more pairs of standard deviations (the scores and the mean are the same). Find both z-scores to the nearest hundredth. \textit{Did the result change?} = is the result different from what your rule in (c) said?}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}\begin{tabular}{|>{\raggedright\arraybackslash}p{4.6cm}|*{2}{>{\raggedright\arraybackslash}p{1.9cm}|}>{\raggedright\arraybackslash}p{3.3cm}|>{\raggedright\arraybackslash}p{2.9cm}|>{\raggedright\arraybackslash}p{1.8cm}|}
+\hline
+Standard deviations & English z-score & French z-score & Which score is more impressive? & Does my rule say English? (yes / no) & Did the result change? \\ \hline
+\rule{0pt}{20pt}Case 1: English 3, French 5 & & & & & \\ \hline
+\rule{0pt}{20pt}Case 2: English 3, French 6 & & & & & \\ \hline
+\end{tabular}}\par\vspace{6pt}
+Does your rule still work? \hrulefill\par\vspace{10pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{5pt}\textbf{Claim:} \hrulefill\par\vspace{5pt}\textbf{Evidence:} \hrulefill\par\vspace{5pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can find a z-score and use it to compare two scores. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when the English score is more impressive, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

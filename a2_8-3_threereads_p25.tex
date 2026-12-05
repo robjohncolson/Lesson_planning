@@ -1,0 +1,141 @@
+% Algebra 2 Lesson 8-3: Practice & Problem Solving item 25 (prove the tangent sum formula) as a Three Reads task.
+% Chain: Target question 9 (Topic 8 Form A item 9, tan(-75 deg)) -> Lesson Quiz item 4 (sin 15 deg) -> Example 4
+% and the Sum and Difference Formulas box -> the packet. The tangent sum formula is the formula Target 9 uses;
+% this sheet is the proof of it and a claim about where it can be used.
+% Source: enVision A2 2024 TE (a2_8-3_TE.tex), Practice 25, DOK 3 in the item analysis, filed under Example 3
+% (prove the sum and difference formulas), which the 8-3 packet cuts. The only DOK 3 items are 25 and 26 (the
+% tangent sum and the tangent difference proofs); the proof needs only the quotient identity and the sine and
+% cosine sum formulas, which are in the packet's concept boxes, so page 2 Step 1 scaffolds the TE proof itself.
+% Nov 18 2026 rule (Robert; model a2_2-2_threereads_p11.tex and a2_4-5_threereads_p13.tex): the steps collect
+% evidence and never answer the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e)
+% with a student-made rule in (c); "Test your rule" gives a mixed result; then Draft 2.
+% Added, not in the TE: the claim question, the Lucia / Dev debate, the picture, Steps 2-4, the Decide box,
+% the test and Draft 2, the word gloss. Step 1 is the TE's proof, broken into blanks.
+% Debate: Lucia says the formula is true for every pair (it comes from the sine and cosine sum formulas, which
+% are true for every angle). Dev says it is not (the proof divides by cos alpha cos beta, and the formula does
+% not work for alpha = 60 deg, beta = 30 deg). Each is partly defensible: Dev's pair makes the right side
+% undefined, but tan 90 deg, the left side, is undefined too, so nothing is contradicted there; Lucia's
+% "every pair" is false at a pair like alpha = 90 deg, where the left side has a value and the right side has none.
+% Steps: 1 proof; 2 which angles make cos = 0 (neutral); 3 alpha = beta = 30 deg, works (leans Lucia);
+% 4 alpha = 60 deg, beta = 30 deg, both sides undefined (leans Dev's observation but not his conclusion).
+% Test (added): alpha = 150 deg, beta = 30 deg gives 0 = 0 (works, although the angles add to 180 deg);
+% alpha = 90 deg, beta = 60 deg gives a left side of -sqrt(3)/3 and a right side that cannot be computed
+% (tan 90 deg does not exist). Mixed: the same formula works in one case and cannot be used in the other.
+% No protected number is on the student pages (angles used: 30, 60, 90, 150, 180 deg; none is a Form A or B
+% item's angle or answer, none is a Lesson Quiz item).
+% Layout (brief, from Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question + "Make a
+% claim and support it with math." bold; the steps and the test have fill-in slots.
+%% Dec 5 fade (teacher request, same rules as 2-3 / 2-4): the work-page skeletons and hints that repeat this
+%% lesson's packet examples are cut from the student sheet and listed in the key ('Moved from the student sheet').
+%% House layout, the three reads, the sentence starters and the set-up frames no example models are unchanged.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+\newcommand{\nb}[1]{\raisebox{4pt}{\blank[#1]}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.34\colsum}
+\setlength{\wM}{0.41\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.45in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 8-3, Problem 25: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with the Sum and Difference Formulas box and Example 4. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain whether a formula works for every pair of angles using the words \emph{prove}, \emph{defined}, \emph{undefined}, \emph{pair} and \emph{rule}.}\par}
+% The picture: an angle alpha, then a further angle beta. Setup only: no values, no coordinates.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  \draw[gray!55] (0,0) circle (1.8);
+  \draw[->] (-2.2,0) -- (2.6,0) node[right] {$x$};
+  \draw[->] (0,-2.1) -- (0,2.3) node[above] {$y$};
+  \draw[thick] (0,0) -- (52:1.8);
+  \draw[thick] (0,0) -- (128:1.8);
+  \draw[->, thick] (0.6,0) arc (0:52:0.6);
+  \node at (24:0.86) {$\alpha$};
+  \draw[->, thick] (52:1.2) arc (52:128:1.2);
+  \node at (90:0.9) {$\beta$};
+  \node[anchor=west, align=left] at (52:1.95) {terminal side\\of $\alpha$};
+  \node[anchor=east, align=right] at (128:1.95) {terminal side\\of $\alpha+\beta$};
+  \node[anchor=north west] at (0.1,-0.05) {\scriptsize initial side};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+Prove the following sum formula:\par\vspace{3pt}
+\centerline{$\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$}\par\vspace{6pt}
+Is the tangent sum formula true for every pair of angles $\alpha$ and $\beta$?\par\vspace{5pt}
+Lucia says: ``Yes. We prove it from the sine and cosine sum formulas, and those are true for every angle. So the tangent formula is true for every $\alpha$ and $\beta$.''\par\vspace{4pt}
+Dev says: ``No. The proof divides by $\cos\alpha\cos\beta$, and when I tried $\alpha=60^\circ$ and $\beta=30^\circ$, the formula was undefined. A formula that is undefined for some angles is not true for every pair.''\par\vspace{5pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{5pt}
+{\mdseries\footnotesize\textit{Words:} prove = show with steps that a statement is true (demostrar); pair = two angles, $\alpha$ and $\beta$ (par); defined = has a value; undefined = has no value, like dividing by 0 (indefinido).}\par\vspace{4pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in, top=0.3in, bottom=0.3in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{2pt}}
+{\Large\bfseries Problem 25: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1: prove it.} Use the sum formulas for sine and for cosine:}{\small
+$\tan(\alpha+\beta)=\dfrac{\sin(\alpha+\beta)}{\cos(\alpha+\beta)}=\dfrac{\nb{4.6cm}}{\nb{4.6cm}}$\par\vspace{4pt}
+Divide the top and the bottom by $\cos\alpha\cos\beta$. \ Top: $\blank[1.7cm]\;+\;\blank[1.7cm]$ \ Bottom: $\blank[1.7cm]\;-\;\blank[2.1cm]$\par\vspace{3pt}
+\textbf{Step 2.} You cannot divide by 0. Which angles $\alpha$ from $0^\circ$ to $360^\circ$ make $\cos\alpha=0$? \ $\alpha=$ \blank[1.6cm] or \blank[1.6cm]\par}
+
+\partbox{\small\textbf{Step 3.} Let $\alpha=30^\circ$ and $\beta=30^\circ$. \ \textbf{Step 4.} Let $\alpha=60^\circ$ and $\beta=30^\circ$. \ Use $\tan 30^\circ=\dfrac{\sqrt3}{3}$ and $\tan 60^\circ=\sqrt3$.}{\small
+\textbf{3.} Left side: $\tan 60^\circ=$ \blank[1.6cm] \hfill Right side: \ $\dfrac{\tan30^\circ+\tan30^\circ}{1-\tan30^\circ\tan30^\circ}=$ \blank[1.6cm] \hfill Same? \blank[1.3cm]\par\vspace{3pt}
+\textbf{4.} Left side: $\tan 90^\circ=$ \blank[2cm] \hfill Right side: \ $\tan60^\circ\tan30^\circ=$ \blank[1.2cm], \ $1-\tan60^\circ\tan30^\circ=$ \blank[1.2cm]\par\vspace{3pt}
+\hspace*{1.1em}So the right side $\dfrac{\tan60^\circ+\tan30^\circ}{1-\tan60^\circ\tan30^\circ}$ is \blank[2.2cm]\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Lucia or Dev? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Lucia (use your numbers from Steps 1--4): \hrulefill\par\vspace{6pt}
+b) Evidence for Dev: \hrulefill\par\vspace{6pt}
+c) \textbf{My rule:} The tangent sum formula gives the value of $\tan(\alpha+\beta)$ when \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule say what happens when $\tan\alpha$ or $\tan\beta$ is undefined? Could you check it with a pair you have not tried?}): \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Find each side, as in Steps 3 and 4. Use $\tan 30^\circ=\dfrac{\sqrt3}{3}$ and $\tan 60^\circ=\sqrt3$; find any other tangent from its reference angle.}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|*{4}{>{\raggedright\arraybackslash}p{2.9cm}|}}
+\hline
+ & Left side $\tan(\alpha+\beta)$ & $\tan\alpha$ and $\tan\beta$ & Right side & Same? \\ \hline
+\rule{0pt}{19pt}(1) $\alpha=150^\circ$, $\beta=30^\circ$ & & & & \\ \hline
+\rule{0pt}{19pt}(2) $\alpha=90^\circ$, $\beta=60^\circ$ & & & & \\ \hline
+\end{tabular}}\par\vspace{4pt}
+Did it flip? \hrulefill\par\vspace{7pt}
+Does your rule still work? \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{5pt}\textbf{Claim:} \hrulefill\par\vspace{5pt}\textbf{Evidence:} \hrulefill\par\vspace{5pt}\textbf{Reasoning:} \hrulefill\par}
+
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can prove the tangent sum formula from the sine and cosine sum formulas. & 1 \quad 2 \quad 3 \\ \hline
+I can find an angle where a tangent is undefined, and say what that does to a formula. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when the formula can be used, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

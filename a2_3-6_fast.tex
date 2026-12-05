@@ -1,0 +1,314 @@
+% Algebra 2 Lesson 3-6 packet: Theorems About Roots of Polynomial Equations
+% (enVision A2 2024 TE, a2_3-6_TE.tex)
+% 2026-11-18 first build in the 2-2 to 2-7 / 3-1 to 3-5 format. There is no earlier 3-6 fast packet (the plan
+% marked 3-6 "skip, no fast lesson"; the item map's topics["3"].lessons["3-6"] is empty, so the byItem note on
+% Savvas Topic item 2 is the source). Teacher quiz: a2_3-6_quiz_fast.tex was checked on Nov 18 and does NOT
+% exist, so the packet works from the full Savvas Lesson Quiz (TE page 166A): item 1, the possible rational
+% roots of x^4 - x^3 - 3x^2 - 8x + 20 = 0: F, G, H, I, J, K (+-1, 2, 4, 5, 10, 20); item 2, the box
+% V(x) = x^3 - 4x = 15: Part A C, Part B x = 3, height 3 in.; item 3, all roots of x^3 + 2x^2 + 3x + 6 = 0: C
+% (-2, +-i sqrt 3); item 4, select all roots of x^3 - x^2 - x - 15 = 0: B, C, E (3, -1 +- 2i); item 5, select
+% all roots of x^4 - 2x^2 - 24 = 0: A, D, F, G (+-sqrt 6, +-2i).
+% The packet works back from the district Topic 3 form (C:\Users\rober\Downloads\topic3Assess.pdf;
+% a2_topics3-4_district_map.md):
+%   Q2 (Savvas Topic item 2, Form A): the coefficients of a cubic with one rational zero a and the zeros
+%      sqrt(b) and -sqrt(b), b rational; key C (all rational): (x - a)(x^2 - b) = x^3 - ax^2 - bx + ab.
+%      Form B: zeros a, +-i sqrt(b); key B (all real). Q2 is the only district Q for 3-6. Example 4.
+% No Savvas Lesson Quiz item tests Example 4, so Q2 is taught by Example 4 Parts A and B plus TE Practice 29
+% (SEE EXAMPLE 4; the cubic with a rational zero c and the pair a +- sqrt b, i.e. Q2 in general form), added
+% as Part C. The second Example comes from the quiz: items 3, 4 and 5 (all real and complex roots) are
+% Example 3's move, and item 1 (possible rational roots) is its Steps 1-2.
+% Kept: Example 3 (Rational Root Theorem list, test, synthetic division, Quadratic Formula, Fundamental
+% Theorem count: quiz items 1, 3, 4, 5) and Example 4 (irrational / complex zeros and the coefficients: Q2).
+% Cut: Example 1 (possible rational roots of an equation; its move is Example 3's Steps 1-2 and Practice 3),
+% Example 2 (the shed volume, quiz item 2; owns no district Q), Example 5 (write a polynomial from conjugate
+% roots; owns no district Q and no quiz item; its conjugate product (x - 4i)(x + 4i) is Try It 4's move,
+% and its DOK 3, Practice 18, is the Three Reads).
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals
+% box; room to write; 4 pages; IXL last; quiz and test boxes in a teacher appendix; no Practice item reuses
+% a quiz or district item's numbers (quiz: 20; 15, 3; -2, +-i sqrt 3; 3, -1 +- 2i and distractors -3, 1 +- 2i;
+% +-sqrt 6, +-2i; Q2 is letters only); an MC answer never sits in a single-answer district or quiz slot (Q2
+% Form A: C, Form B: B, quiz items 2A and 3: C), so Practice 1's answer is A, and no Practice choice repeats
+% a Q2 or quiz choice word for word under the same letter.
+% The DOK 3 is Practice 18 (least number of terms of a fifth-degree polynomial with real coefficients and
+% root 3i) on its own sheet (a2_3-6_threereads_p18.pdf), with an added Jada / Marco debate.
+% IXL: data/a2-lesson-skills.json has no 3-6 entry; the codes below are PROPOSED from
+% data/ixl-algebra2-skills.json (names verified there), not assigned on the Desk.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchor: Example 3 (Steps 1-4: factors, possible rational roots, divide, Quadratic Formula) and Example 4A (multiply the factors, check the coefficients); 4B and 4C each add a new move and stay whole.
+% Try It 3 loses the 'Possible rational roots / Test / Quotient' chain and the empty division grid (work
+% box + 'All the roots' answer line). Try It 4 loses its four-line multiply skeleton (a repeat of 4B; work box,
+% the yes/no and the Explain lines stay). Practice 1 loses 'Multiply the pair first' and the p(x) frame
+% (work box; choices kept). Practice 2 loses the (x-1)(x-4) / (your product)(x - sqrt2) / coefficient frames;
+% its parts are now asked as questions with one answer line each. Practice 3 loses the possible-roots /
+% root-that-works / Quadratic Formula chain (work box; choices kept). The IXL line now says 'SmartScore 70
+% or above on each starred skill replaces your quiz score.' (the checker's wording, as in every other packet).
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): pages 1--3 end with that page's sentence(s) in quotes, no
+% label; page 4 ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. A rational root is a factor of the constant term over a factor of the leading coefficient.  (page 1, Explore)
+%   2. A polynomial of degree n has exactly n complex roots.  (page 2, Example 3 / Try It 3)
+%   3. When the coefficients are real, complex roots come in conjugate pairs.  (page 3, Example 4 / Try It 4)
+% Pre-fade backup: school/backups/3-6_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+% synthetic-division cell: empty for students, the red entry for the teacher
+\newcommand{\sd}[1]{\teacheronly{\textcolor{red!70!black}{#1}}}
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% synthetic-division tables: a | coefficients, one centered math column per entry
+\newcolumntype{C}{>{\centering\arraybackslash$}p{0.95cm}<{$}}
+\newcolumntype{A}{>{\centering\arraybackslash$}p{0.9cm}<{$}}
+\newcommand{\sdstrut}{\rule[-7pt]{0pt}{24pt}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A rational root is a factor of the constant term over a factor of the leading coefficient.''
+``A polynomial of degree $n$ has exactly $n$ complex roots.''
+``When the coefficients are real, complex roots come in conjugate pairs.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 3-6}{Theorems About Roots of Polynomial Equations}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). Goals written Nov 18
+% (3-6 has no entry in content/a2/lesson-objectives.json).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How are the roots of a polynomial equation related to the coefficients and degree of the polynomial?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can list the possible rational roots of a polynomial equation, find all of its complex roots, and tell when its coefficients must be rational.}{I can explain why some roots come in pairs using the words \emph{root}, \emph{rational}, \emph{irrational}, \emph{conjugate} and \emph{coefficient}.}
+
+% R12 Opener: TE page 159B, Step 1 Explore (Critique & Explain), print version, verbatim (stem, g, h, A, B).
+\wspart{Explore}{Critique \& Explain}
+Look at the polynomial functions shown.\par\vspace{4pt}
+\centerline{$g(x)=x^2-7x-18$\qquad\qquad $h(x)=5x^2+24x+16$}\par\vspace{6pt}
+\textbf{A.} Elijah makes a conjecture (a guess) that the zeros of a polynomial function must be positive or negative factors of its constant term. Factor $g(x)$ completely. Are the zeros of $g$ factors of $-18$?\par\vspace{8pt}
+$g(x)=\ans{4cm}{$(x-9)(x+2)$}$\qquad Zeros: \ans{2.4cm}{$9$ and $-2$}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{B.} \textit{Look for Relationships} Now test Elijah's conjecture by factoring $h(x)$. Does Elijah's conjecture work? If so, explain why. If not, make a new conjecture.\par\vspace{8pt}
+$h(x)=\ans{4cm}{$(x+4)(5x+4)$}$\qquad Zeros: \ans{2.4cm}{$-4$ and $-\tfrac45$}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: both are quadratics; $g$ has leading coefficient 1 and $h$ has 5; the zeros of $g$ are whole numbers, and one zero of $h$ is a fraction. Wonder: can a zero be a fraction whose top is a factor of 16? Does the leading coefficient matter? What about zeros that are not rational?
+\textbf{TE answers.} A. $g(x)=(x-9)(x+2)$; 9 and $-2$ are both factors of $-18$. B. $h(x)=(x+4)(5x+4)$, zeros $-4$ and $-\tfrac45$; No, the zeros of a polynomial function are a factor of the last coefficient divided by a factor of the first coefficient. (The TE notes that this describes \emph{rational} zeros only, not irrational or nonreal zeros.)
+\textbf{TE questions.} Before: How are the two polynomial functions similar? How are they different? (Both quadratic; the $x^2$ coefficient of $g$ is 1, of $h$ is 5.) During: How can you test Elijah's conjecture in Part A? (Factor $g$, list the factors of $-18$, check each zero is one.) Early finishers: factor $i(x)=8x^2+2x-1$; does the revised conjecture work? (Yes: $(4x-1)(2x+1)$, zeros $\tfrac14$ and $-\tfrac12$.) After: What relationships between the zeros of $h$ did you use to revise the conjecture? (The numerator of $-\tfrac45$ is a factor of 16 and the denominator a factor of 5; $-4=-\tfrac41$.) Does your revised conjecture apply to $g$? (Yes; the denominators are 1, and the $x^2$ coefficient is 1.) Habits of Mind: $k(x)=(ax+b)(cx+d)$ has coefficients $ac$, $ad+bc$, $bd$.
+\textbf{Added, not in the TE:} the ``$g(x)=$ / Zeros'' and ``$h(x)=$ / Zeros'' lines. \textbf{Bridge.} The revised conjecture is the Rational Root Theorem in Example 3, Step 2.}
+
+\pagequote{A rational root is a factor of the constant term over a factor of the leading coefficient.}
+\studentbreak
+
+\wspart{Example 3}{Find All Complex Roots}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Rational Root Theorem.} Let $P(x)=a_nx^n+a_{n-1}x^{n-1}+\cdots+a_1x+a_0$ be a polynomial with integer coefficients. If $P(x)=0$ has any rational roots, then each rational root is of the form $\dfrac{p}{q}$, where $p$ is a factor of the constant term, $a_0$, and $q$ is a factor of the leading coefficient, $a_n$.\\[3pt]
+\textbf{Fundamental Theorem of Algebra.} If $P(x)$ is a polynomial of degree $n\geq1$, then $P(x)=0$ has exactly $n$ solutions in the set of complex numbers. (A factor of multiplicity $m$ counts $m$ times.)}}\par\vspace{4pt}
+What are all the complex roots of the polynomial equation \ $3x^4+4x^3+2x^2-x-2=0$?\par\vspace{4pt}
+\textbf{Step 1} List the factors of the constant term and leading coefficient.\par\vspace{4pt}
+constant term $=\ans{0.9cm}{$-2$}$ \ factors: \ans{2.4cm}{$\pm1,\ \pm2$}\qquad leading coefficient $=\ans{0.9cm}{$3$}$ \ factors: \ans{2.4cm}{$\pm1,\ \pm3$}\par\vspace{6pt}
+\textbf{Step 2} List the possible rational roots $\frac{p}{q}$: \ \ans{6.4cm}{$\pm\tfrac13,\ \pm\tfrac23,\ \pm1,\ \pm2$}\par\vspace{4pt}
+\textbf{Step 3} Testing shows that $\tfrac23$ and $-1$ are roots. Divide by $x-\tfrac23$, then divide the cubic factor by $x-(-1)$.\par\vspace{0pt}
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}\centering
+\begin{tabular}{A|CCCCC}
+\sdstrut\dfrac23 & 3 & 4 & 2 & -1 & -2 \\
+\sdstrut & & \sd{2} & \sd{4} & \sd{4} & \sd{2} \\ \cline{2-6}
+\sdstrut & \sd{3} & \sd{6} & \sd{6} & \sd{3} & \sd{0} \\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}
+\vspace{0pt}\centering
+\begin{tabular}{A|CCCC}
+\sdstrut -1 & \sd{3} & \sd{6} & \sd{6} & \sd{3} \\
+\sdstrut & & \sd{-3} & \sd{-3} & \sd{-3} \\ \cline{2-5}
+\sdstrut & \sd{3} & \sd{3} & \sd{3} & \sd{0} \\
+\end{tabular}
+\end{minipage}\par\vspace{4pt}
+The quotient is \ans{2.2cm}{$3x^2+3x+3$} $=3(\ans{2.2cm}{$x^2+x+1$})$, so \ $3\left(x-\tfrac23\right)(x+1)(\ans{2.2cm}{$x^2+x+1$})=0$.\par\vspace{4pt}
+\textbf{Step 4} Use the Quadratic Formula to find the roots of the quadratic factor.\par\vspace{2pt}
+\begin{minipage}[c]{0.46\textwidth}
+$x=\dfrac{-1\pm\sqrt{\ans{2.6cm}{$1^2-4(1)(1)$}}}{2(1)}=\ans{2.4cm}{$\dfrac{-1\pm i\sqrt3}{2}$}$
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+All the roots: \ans{0.8cm}{$\tfrac23$}, \ans{0.8cm}{$-1$}, \ans{1.7cm}{$\tfrac{-1+i\sqrt3}{2}$}, \ans{1.7cm}{$\tfrac{-1-i\sqrt3}{2}$}
+\end{minipage}\par\vspace{6pt}
+The degree is \ans{0.8cm}{4}, so the Fundamental Theorem of Algebra says there are exactly \ans{0.8cm}{4} roots. The two non-real roots differ only in the sign of the \ans{2.4cm}{imaginary part}.
+
+\tnote{TE answer: $\frac23$, $-1$, $\frac{-1-i\sqrt3}{2}$ and $\frac{-1+i\sqrt3}{2}$; degree 4, so by the Fundamental Theorem of Algebra these are the only four roots. Tables: $\tfrac23\cdot3=2$, $4+2=6$, $\tfrac23\cdot6=4$, $2+4=6$, $\tfrac23\cdot6=4$, $-1+4=3$, $\tfrac23\cdot3=2$, $-2+2=0$; then $-1$: $3$, $3$, $3$, remainder 0. TE callout: $3x^3+6x^2+6x+3=(x+1)(3x^2+3x+3)=3(x+1)(x^2+x+1)$. Study tip: synthetic division also gives the quotient after division by the factor. TE questions: Does the order in which you test the possible rational roots matter? (No; keep track of the ones tested.) How are synthetic division and the Quadratic Formula useful here? (Synthetic division finds the rational roots; the Quadratic Formula finds the rest, real or complex.) How might the Fundamental Theorem be helpful? (A fourth-degree equation with one root found still has three more.) \textbf{TE erratum:} the TE's Rational Root box prints the second exponent as $n$; it is $n-1$ here. \textbf{Added, not in the TE:} the ``$3(\ \ )$'' line, the ``All the roots'' line and the last sentence (the pair is Example 4's idea). Quiz items 3, 4 and 5 are this move (cubics and a quartic in quadratic form); quiz item 1 is Steps 1--2.}
+
+\wspart{Try It 3}{All the complex roots}
+What are all the complex roots of the equation $x^3-2x^2+5x-10=0$?\par\vspace{2pt}
+\workbox{\linewidth}{1.45in}\par\vspace{6pt}
+All the roots: \blank[5cm]
+
+\tnote{TE answer: 2, $-i\sqrt5$, $i\sqrt5$. TE question: What do you know about the solutions by looking at the equation? (Degree 3, so 3 solutions; the leading coefficient is 1, so every possible rational root is an integer.) Grouping also works: $x^2(x-2)+5(x-2)=(x-2)(x^2+5)$. RtI (Support): list the possible rational roots of $x^4+4x^3-7x^2-16$ ($\pm1,\pm2,\pm4,\pm8,\pm16$). The frame (possible roots, test, table, quotient) is added, not in the TE. Quiz item 3 ($x^3+2x^2+3x+6$: $-2$, $\pm i\sqrt3$, C) has the same shape.}
+
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: `Possible rational roots', `Test: $x=\underline{\ \ }$ is a root. Divide', `Quotient $=0$ so $x=$' and the empty division grid).} 1. Factors of $-10$ over factors of 1: $\pm1,\pm2,\pm5,\pm10$. 2. Test: $x=2$ works. 3. Divide: bottom row $1, 0, 5\mid0$, so $x^2+5=0$. 4. $x=\pm i\sqrt5$. Roots $2, i\sqrt5, -i\sqrt5$ (degree 3, three roots).}
+
+\pagequote{A polynomial of degree $n$ has exactly $n$ complex roots.}
+\studentbreak
+
+\wspart{Example 4}{Irrational Roots and the Coefficients of a Polynomial}
+How are the types of zeros of a polynomial function related to the coefficients of the polynomial?\par\vspace{4pt}
+\textbf{A.} Suppose a quadratic polynomial function $P$ has one rational zero $c$ and one irrational zero $a+\sqrt b$ where $a$ and $b$ are rational numbers. Are all the coefficients of $P$ rational?\par\vspace{6pt}
+Write $P(x)$ in terms of its factors: \ $P(x)=(x-c)\bigl(x-(a+\sqrt b)\bigr)$\par\vspace{6pt}
+\hspace*{2.2cm}$=x^2-\bigl(\ans{2.4cm}{$a+\sqrt b+c$}\bigr)x+\ans{2.4cm}{$(a+\sqrt b)c$}$ \quad {\footnotesize\itshape multiply and combine like terms}\par\vspace{6pt}
+Try numbers: $c=2$, $a=1$, $b=3$: \ $P(x)=x^2-\bigl(\ans{1.6cm}{$3+\sqrt3$}\bigr)x+\ans{1.8cm}{$2+2\sqrt3$}$\par\vspace{6pt}
+All coefficients rational? \ans{1cm}{No} \quad Which are irrational? \ans{5cm}{the $x$-coefficient and the constant}\par\vspace{6pt}
+\textbf{B.} Suppose a quadratic polynomial function $R$ has two irrational zeros: a conjugate pair, $a+\sqrt b$ and $a-\sqrt b$ (where $a$ and $b$ are rational numbers). Are all the coefficients of $R$ rational?\par\vspace{6pt}
+$R(x)=\bigl(x-(a+\sqrt b)\bigr)\bigl(x-(a-\sqrt b)\bigr)=\bigl((x-a)-\sqrt b\bigr)\bigl((x-a)+\sqrt b\bigr)$\par\vspace{8pt}
+\hspace*{1.0cm}$=(\ans{1.4cm}{$x-a$})^2-(\ans{1cm}{$\sqrt b$})^2$ \quad {\footnotesize\itshape difference of squares}\par\vspace{8pt}
+\hspace*{1.0cm}$=x^2-\ans{1.2cm}{$2a$}\,x+\bigl(\ans{1.8cm}{$a^2-b$}\bigr)$ \qquad All coefficients rational? \ans{1cm}{Yes}\par\vspace{6pt}
+\textbf{C.} A \emph{cubic} $f$ has one rational zero $c$ and the conjugate pair $a\pm\sqrt b$ ($a$, $b$ rational). Multiply $R(x)$ from Part B by $x-c$.\par\vspace{6pt}
+$f(x)=(x-c)\cdot R(x)=x^3-\bigl(\ans{1.6cm}{$2a+c$}\bigr)x^2+\bigl(\ans{2.4cm}{$a^2-b+2ac$}\bigr)x-\ans{1.8cm}{$c(a^2-b)$}$\par\vspace{6pt}
+All coefficients rational? \ans{1cm}{Yes} \quad because \ans{7cm}{sums and products of rational numbers are rational}\par\vspace{4pt}
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
+\textbf{Conjugate Root Theorems.} Let $P$ be a polynomial function with \emph{rational} coefficients, and let $a$ and $b$ be rational with $\sqrt b$ irrational. If $a+\sqrt b$ is a root of $P(x)=0$, then \ans{1.6cm}{$a-\sqrt b$} is also a root.\\[3pt]
+Let $P$ be a polynomial function with \emph{real} coefficients, and let $a$ and $b$ be real numbers. If $a+bi$ is a root of $P(x)=0$, then \ans{1.6cm}{$a-bi$} is also a root.}}
+
+\tnote{TE answers: A. No, the function $P$ has two irrational coefficients (true when $c\neq0$; if $c=0$ the constant is 0). B. Yes, $R$ has only rational coefficients: $x^2-2ax+(a^2-b)$. TE questions: A. What do you know about the product of a rational and an irrational number? (The product of a nonzero rational and an irrational number is irrational, so there is at least one irrational coefficient.) B. How is the difference of two squares helpful? (The $+\sqrt b$ and $-\sqrt b$ terms are eliminated.) ELL: conjugate means ``joined''; conjugate pairs are multiplied to eliminate radicals or $i$. \textbf{Part C is TE Practice 29} (SEE EXAMPLE 4; TE answer yes, assuming a rational leading coefficient), added here because it is district Q2 in general form: Q2 is Part C with $a=0$ and the rational zero called $a$: $(x-a)(x^2-b)=x^3-ax^2-bx+ab$, all rational (C). Form B's complex pair $\pm i\sqrt b$ is Try It 4's idea: $(x-a)(x^2+b)$, all real (B). The ``Try numbers'' line, ``Which are irrational?'' and the Part C frame are added, not in the TE. \textbf{TE erratum:} the TE's first Conjugate Root Theorem says $a$ and $b$ are real numbers; the irrational case needs $a$, $b$ rational with $\sqrt b$ irrational, as printed here.}
+
+\wspart{Try It 4}{A complex conjugate pair}
+Suppose a quadratic polynomial function $f$ has two complex zeros which are a conjugate pair, $a-bi$ and $a+bi$ (where $a$ and $b$ are real numbers). Are all the coefficients of $f$ real? Explain.\par\vspace{6pt}
+\workbox{\linewidth}{0.95in}\par\vspace{6pt}
+All coefficients real? \blank[1.2cm] \quad Explain: \hrulefill\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\tnote{TE answer: yes; $f(x)=[x-(a-bi)][x-(a+bi)]=[(x-a)+bi][(x-a)-bi]=(x-a)^2-(bi)^2=x^2-2ax+a^2+b^2$; $a$ and $b$ are real, so $-2a$ and $a^2+b^2$ are real. TE question: What do you notice about the conjugate pair $a-bi$ and $a+bi$? (They are factors of a difference of two squares; multiplying them eliminates $i$.) Habits of Mind: Could a polynomial with real coefficients have two complex roots that are not conjugates as its only roots? (No; then a coefficient is not real.) The ``$(bi)^2=$'' prompt is added (not in the TE). This is the district Form B move and the Three Reads move: $(x-3i)(x+3i)=x^2+9$.}
+
+\tnote{\textbf{Try It 4, steps to walk aloud (removed from the student copy: the four-line skeleton $f(x)=[x-(a-bi)][x-(a+bi)]=[(x-a)+bi][(x-a)-bi]=(x-a)^2-(bi)^2=x^2-2ax+a^2+b^2$).} 1. Write $f$ from its zeros, as in 4B. 2. Regroup as $(x-a)\pm bi$: a difference of squares. 3. $(bi)^2=-b^2$. 4. $x^2-2ax+a^2+b^2$: real, since $a$ and $b$ are real.}
+
+\pagequote{When the coefficients are real, complex roots come in conjugate pairs.}
+\studentbreak
+
+% Practice (R5): a parallel of district Q2 (Practice 1), the unpaired-radical case that defeats ``always
+% rational'' (Practice 2), and a parallel of quiz items 1, 3 and 4 (Practice 3), with new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Coefficients from the zeros.} A cubic polynomial function $p$ with leading coefficient 1 has one rational zero, $-4$, and two irrational zeros, $\sqrt7$ and $-\sqrt7$. Describe the coefficients of $p$.\par\vspace{2pt}
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+{\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{}}
+\textbf{A.} They are all rational numbers. \\
+\textbf{B.} Only the leading coefficient is rational. \\
+\textbf{C.} Some are irrational numbers. \\
+\textbf{D.} None of them are real numbers. \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}
+
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: `Multiply the pair first: $(x-\sqrt7)(x+\sqrt7)=\underline{\ \ }$', the $p(x)$ frame and the Answer line).} 1. Multiply the conjugate pair first: $x^2-7$. 2. Times $x+4$: $x^3+4x^2-7x-28$. 3. All rational: A.}
+\tnote{Not a TE item (it parallels district Q2: one rational zero and $\pm\sqrt b$, leading coefficient 1). $(x-\sqrt7)(x+\sqrt7)=x^2-7$; $p(x)=x^3+4x^2-7x-28$: coefficients 1, 4, $-7$, $-28$, all rational. \textbf{A.} Distractors: C is the ``an irrational zero makes an irrational coefficient'' shortcut (multiplying $(x+4)(x-\sqrt7)$ first and stopping); B is Example 4A's pattern carried over without the pair; D confuses irrational with non-real. The answer avoids Q2's slot C (Form A) and B (Form B) and quiz slots C (items 2A, 3). No choice repeats a Q2 choice under the same letter (Q2: A some irrational, B all complex, C all rational, D all irrational; Form B: A none real, B all real, C one real, D two real). Q2's choice B, ``all complex'', is technically true of rational numbers too; worth a word in class.}
+
+\vspace{2pt}
+\ifdefined\teachernotes\needspace{12\baselineskip}\fi
+\textbf{2. One radical, no partner.} A polynomial $q$ with leading coefficient 1 has exactly the zeros $1$, $4$ and $\sqrt2$.\par\vspace{2pt}
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}\small
+\textbf{a.} Write $q(x)$ in standard form. Are all of its coefficients rational?\par\vspace{22pt}
+$q(x)=\blank[5cm]$\par\vspace{8pt}
+All coefficients rational? \blank[1.2cm]\par\vspace{10pt}
+\textbf{b.} What zero must you add so that every coefficient is rational? Write the new polynomial $Q(x)$ and give its degree.\par\vspace{20pt}
+Zero: \blank[1.2cm] \quad $Q(x)=\blank[4.2cm]$, degree \blank[0.8cm]
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{1.95in}
+\end{minipage}
+
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: a's $(x-1)(x-4)=\underline{\ \ }$ and $q(x)=(\text{your product})(x-\sqrt2)$ frames with the coefficient blanks; b's `(your product)$(\underline{\ \ })$' frame).} 1. Multiply the rational pair: $(x-1)(x-4)=x^2-5x+4$. 2. Times $x-\sqrt2$: $x^3-(5+\sqrt2)x^2+(4+5\sqrt2)x-4\sqrt2$; not rational. 3. Add the conjugate $-\sqrt2$: $(x-\sqrt2)(x+\sqrt2)=x^2-2$. 4. $Q(x)=(x^2-5x+4)(x^2-2)=x^4-5x^3+2x^2+10x-8$, degree 4.}
+\tnote{Not a TE item (it is Example 4A's case, and TE Practice 15's error: an irrational root without its conjugate). a. $q(x)=x^3-(5+\sqrt2)x^2+(4+5\sqrt2)x-4\sqrt2$: three irrational coefficients, so ``a cubic with irrational zeros has rational coefficients'' fails when the radical has no partner. b. By the Conjugate Root Theorem a polynomial with rational coefficients that has $\sqrt2$ as a root also has $-\sqrt2$: $Q(x)=(x^2-5x+4)(x^2-2)=x^4-5x^3+2x^2+10x-8$, degree 4 (TE Do You Understand 2: Renaldo's ``degree 4 or greater''). Wrong method it catches: a student who memorized Q2's answer (``all rational'') writes Yes in part a.}
+
+\vspace{2pt}
+\ifdefined\teachernotes\needspace{12\baselineskip}\fi
+\textbf{3. All the roots.} Select all real and complex solutions of $x^3-3x^2+x+5=0$.\par\vspace{2pt}
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}\small
+{\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{\qquad}l@{\qquad}l@{}}
+\textbf{A.} $-1$ & \textbf{B.} $1$ & \textbf{C.} $-2+i$ \\
+\textbf{D.} $2+i$ & \textbf{E.} $-2-i$ & \textbf{F.} $2-i$ \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{1.85in}
+\end{minipage}
+
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the `Possible rational roots', `A root that works / Quotient', `Quadratic Formula' and Answer lines).} 1. Possible rational roots $\pm1,\pm5$. 2. $x=-1$ works; quotient $x^2-4x+5$. 3. Quadratic Formula: $2\pm i$. 4. A, D, F.}
+\tnote{Not a TE item (it parallels quiz item 4, $x^3-x^2-x-15$: B, C, E, and item 3; the possible-roots line is quiz item 1's move). Possible rational roots $\pm1,\pm5$; $P(1)=4$, $P(-1)=0$, $P(5)=60$, $P(-5)=-200$. Synthetic division by $-1$: $1\ \ -3\ \ 1\ \ 5\to1\ \ -4\ \ 5\ |\ 0$. $x^2-4x+5=0$: $x=\frac{4\pm\sqrt{16-20}}{2}=2\pm i$. \textbf{A, D, F.} Distractors: B (the sign of the tested root: $P(1)=4$); C and E (the Quadratic Formula without the minus on $b$). The non-real roots come as a conjugate pair, as Example 4 says. No root or choice is a quiz item's (item 4: $\pm3$, $\pm1\pm2i$), no choice repeats an item 4 choice under the same letter, and A, D, F shares no letter with item 4's B, C, E. Items 4 and 5 together use A--G, so some overlap is unavoidable: A, D, F are three of item 5's A, D, F, G.}
+
+\vspace{4pt}\noindent\textbf{Problem 18: Three Reads.} This lesson's Three Reads problem, the fifth-degree polynomial with root $3i$, is on its own sheet.
+
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{FCX} & $\bigstar$ & Rational root theorem & \texttt{YS8} & & Fundamental Theorem of Algebra \\
+\texttt{ZMG} & $\bigstar$ & Find the roots of polynomials & \texttt{D6D} & & Divide polynomials using synthetic division \\
+\texttt{EYD} & $\bigstar$ & Conjugate root theorems & \texttt{5WU} & & Complex conjugate theorem \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{FCX $\bigstar$}{Rational root theorem}{quiz item 1 (Example 3 Steps 1--2, Try It 3, Practice 3)}
+\ixlrow{YS8}{Fundamental Theorem of Algebra}{the root count in Example 3}
+\ixlrow{ZMG $\bigstar$}{Find the roots of polynomials}{quiz items 3, 4 and 5 (Example 3, Try It 3, Practice 3)}
+\ixlrow{D6D}{Divide polynomials using synthetic division}{the division in Example 3 and Practice 3}
+\ixlrow{EYD $\bigstar$}{Conjugate root theorems}{district Q2 (Example 4, Try It 4, Practice 1--2)}
+\ixlrow{5WU}{Complex conjugate theorem}{Form B's complex pair}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{\textbf{Stars approved Nov 18} (FCX, ZMG, EYD; not on the Desk, which is retired): data/a2-lesson-skills.json has no 3-6 entry; codes and names are from data/ixl-algebra2-skills.json (Q.6 FCX, Q.11 ZMG, Q.8 EYD, Q.10 YS8, Q.7 5WU) and 3-4's D6D. Feeds: FCX quiz item 1 (Example 3 Steps 1--2, Try It 3, Practice 3); ZMG quiz items 3, 4 and 5 (Example 3, Try It 3, Practice 3); EYD district Q2 (Example 4, Try It 4, Practice 1--2); YS8 (unstarred) the root count in Example 3; D6D (unstarred) the division in Example 3 and Practice 3; 5WU (unstarred) Form B's complex pair. No short-form quiz for 3-6 (approved Nov 18): use the full Savvas Lesson Quiz.}
+
+% Teacher appendix: the quiz and Topic 3 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{No short-form quiz exists for 3-6 (\texttt{a2\_3-6\_quiz\_fast.tex} checked Nov 18; the plan marked 3-6 ``skip''), so this is the full Savvas Lesson Quiz (TE page 166A). Item 1: possible rational solutions of $x^4-x^3-3x^2-8x+20=0$: \textbf{F, G, H, I, J, K} ($\pm1,\pm2,\pm4,\pm5,\pm10,\pm20$) (Example 3 Steps 1--2, Try It 3, Practice 3). Item 2: box with $V(x)=x^3-4x$, volume 15 in.$^3$: Part A \textbf{C} ($x^3-4x=15$); Part B $x=3$, height 3 inches (Example 2, cut; not rehearsed in this packet). Item 3: all solutions of $x^3+2x^2+3x+6=0$: \textbf{C} ($-2$, $\pm i\sqrt3$) (Example 3, Try It 3). Item 4: $x^3-x^2-x-15=0$: \textbf{B, C, E} ($3$, $-1\pm2i$) (Example 3, Practice 3). Item 5: $x^4-2x^2-24=0$: \textbf{A, D, F, G} ($\pm\sqrt6$, $\pm2i$; $(x^2-6)(x^2+4)$) (Example 3's Quadratic-Formula step on a quartic in quadratic form; not rehearsed directly). No quiz item tests Example 4.}
+\topictarget{3}{Question 2 on the district test (Savvas 2): describe the coefficients of a cubic $f$ that has one rational zero $a$ and two irrational zeros $\sqrt b$ and $-\sqrt b$, $b$ rational: \textbf{C, they are all rational numbers} ($(x-a)(x^2-b)=x^3-ax^2-bx+ab$; for a leading coefficient 1, or any rational one) (Example 4B--C, Practice 1). Form B (zeros $a$, $\pm i\sqrt b$): \textbf{B, all real} (Try It 4). The SY25-26 district print lost the radicals (``b and $-b$''); check the copy you give.}
+
+\end{document}

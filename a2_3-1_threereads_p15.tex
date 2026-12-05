@@ -1,0 +1,143 @@
+% Algebra 2 Lesson 3-1: Practice & Problem Solving item 15 (the CEO and the revenue model) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_3-1_TE.tex), Practice 15: Reason, DOK 3 in the item analysis, filed under
+% Example 3 (graph a polynomial function); the move is Example 2's end behavior.
+% Nov 17 2026 rule (after the 2-1 co-teach in G with Ms. Bonnevie): a Three Reads works on ONE question and
+% ends in a claim. P15 already is one question and a claim ("Should the CEO expect the company to be
+% successful? Explain."), so the stem is the TE's, verbatim, with no added question. The wrong methods give
+% the opposite answer: taking the largest coefficient, 6x^4, as the leading term (TE Common Error, Try It 2)
+% gives "both ends up, yes"; looking only at the first three years (f(1) = 64, f(2) = 106, f(3) = 86, all
+% positive) gives "yes". The right method (leading term -2x^5: odd degree, negative leading coefficient, so
+% f(x) -> -infinity as x -> infinity) gives "no". Step 3's table (years 0 to 4, worded neutrally: "what does
+% the model predict after year 3?") is added, not in the TE; f(4) = -422.
+% Picture: the TE has none, so a setup is drawn (an analyst at a whiteboard with the model and a blank
+% revenue axis; the first three years are marked; no curve, no data).
+% Nov 18 2026 (Robert's DOK 3 rule; model a2_2-2_threereads_p11): the old Steps 2-3 ("what does that mean
+% for the revenue", "in year 4 ... what does that mean?") answered the claim, so it was DOK 2. The TE
+% question stays verbatim; the claim is now the Rosa-vs-Tyler debate (Rosa: the model's first three years
+% look good, a 3-year model can't see far; Tyler: the model says the company loses $422 in year 4 and keeps losing).
+% Neither line is the TE's end-behavior answer. Steps 1-2 are "collect your evidence" (leading term and end
+% behavior; f(0) to f(4), and which years are data), with no interpretation. Students write their own rule
+% for when a model's prediction can be trusted (c), then test it with a second model (the TE gives no data,
+% only f; the sheet treats f's years 0-3 as the data range, an added assumption)
+% g(x) = x^5 - 6x^4 - 4x^3 + 53x^2 - 30x + 50 = f(x) + 3x(x-1)(x-2)(x-3)(x+2): the same revenue in years
+% 0 to 3, g(4) = 10, g(5) = 100, g -> +infinity (same data, opposite future). The Rosa/Tyler lines, the steps
+% and the test are added, not from the TE. Layout (Grok's 2-2 audit): the TE stem and question are in plain type; only the debate question,
+% ending "Make a claim and support it with math.", is bold. Step 1 and the test are fill-in frames.
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 1's frame 'Leading term _ degree _ (odd / even)
+% leading coefficient _ (positive / negative)' repeats packet Example 2 (and was cut from Try It 2), so it is
+% cut; one writing line and the 'As x -> infinity, f(x) -> _' answer stay. Step 2's evaluations and the test's
+% g(2)..g(5) row are context evidence no Example models, so they stay; the three reads, the sentence
+% starters, the Decide box, the test and the self-check are unchanged.
+% Pre-fade backup: school/backups/3-1_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.45in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 3-1, Problem 15: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 2: end behavior from the degree and the leading coefficient. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain when to trust what a model predicts using the words \emph{leading term}, \emph{end behavior}, \emph{model} and \emph{prediction}.}\par}
+\begin{center}
+\begin{tikzpicture}[x=0.5cm, y=0.5cm, font=\footnotesize]
+  % whiteboard
+  \fill[gray!8] (0,0) rectangle (20,8.4); \draw[thick, gray!70!black] (0,0) rectangle (20,8.4);
+  \draw[thick, gray!70!black] (3,-0.6) -- (4,0) (17,-0.6) -- (16,0);
+  % axes on the board (no curve, no data)
+  \draw[->, thick] (1.5,1.6) -- (12.4,1.6);
+  \node[above left] at (12.4,1.7) {$x$ (years)};
+  \draw[->, thick] (1.5,1.2) -- (1.5,7.9) node[right] {revenue};
+  \foreach \t/\lab in {3.5/1, 5.5/2, 7.5/3, 9.5/4, 11.5/5} {\draw (\t,1.45) -- (\t,1.75); \node[below] at (\t,1.45) {\lab};}
+  \node[below left] at (1.5,1.6) {$0$};
+  \fill[blue!10] (1.55,1.65) rectangle (7.5,6.6);
+  \node[align=center, font=\scriptsize] at (4.5,5.6) {first three years\\ of revenue data};
+  \node[font=\Huge, gray!70!black] at (10,4.2) {?};
+  % the model
+  \node[draw, rounded corners, fill=white, inner sep=3pt, anchor=north east] at (19.7,8.1) {$f(x)=-2x^5+6x^4-x^3+5x^2+6x+50$};
+  % analyst and CEO
+  \begin{scope}[shift={(15.2,1.2)}]
+    \draw[thick] (0,3.4) circle (0.45); \draw[thick] (0,2.95) -- (0,1.3) (0,1.3) -- (-0.5,0) (0,1.3) -- (0.5,0);
+    \draw[thick] (0,2.5) -- (-1.4,3.6) (0,2.5) -- (0.6,1.6);
+    \node[below] at (0,-0.05) {analyst};
+  \end{scope}
+  \begin{scope}[shift={(18.3,1.2)}]
+    \draw[thick] (0,3.4) circle (0.45); \draw[thick] (0,2.95) -- (0,1.3) (0,1.3) -- (-0.5,0) (0,1.3) -- (0.5,0);
+    \draw[thick] (0,2.5) -- (-0.6,1.6) (0,2.5) -- (0.6,1.6);
+    \draw[thick] (-0.2,2.9) -- (0,2.2) -- (0.2,2.9);
+    \node[below] at (0,-0.05) {CEO};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+An analyst for a new company used the first three years of revenue data to project future revenue for the company. The analyst predicts the function
+\[\begin{aligned}f(x)=-2x^5&+6x^4-x^3\\[-2pt]&+5x^2+6x+50\end{aligned}\hspace*{-6pt}\]
+will give the revenue after $x$ years. Should the CEO expect the company to be successful? Explain.\par\vspace{6pt}
+Rosa says: ``Yes. The first three years look good: the revenue grew. A model made from three years of data can't see that far ahead.''\par Tyler says: ``No. The model says the company makes $-422$ in year 4 and keeps losing more. It will go out of business.''\par\vspace{3pt}{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{5pt}
+{\mdseries\scriptsize\textit{Words:} analyst = a person who studies data; revenue = the money a company takes in; project = predict from data; CEO = the head of the company.}\par\vspace{3pt}
+{\mdseries\itshape\footnotesize Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\clearpage
+% ======================================================== page 2: steps and the claim
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 15: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape $f(x)=-2x^5+6x^4-x^3+5x^2+6x+50$: the projected revenue after $x$ years.}\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} The leading term of $f$ and what it tells you.}{\vspace{12pt}\rule{\linewidth}{0.4pt}\par\vspace{8pt}\small
+As $x\to\infty$, $f(x)\to\blank[1.6cm]$\par\vspace{2pt}}
+
+\partbox{\small\textbf{Step 2.} Use a calculator to find $f(0)$, $f(1)$, $f(2)$, $f(3)$ and $f(4)$, and write them in a sentence. Which of these years are inside the three years of data, and which are predictions?}{\vspace{12pt}\rule{\linewidth}{0.4pt}\par\vspace{12pt}\rule{\linewidth}{0.4pt}\par\vspace{12pt}\rule{\linewidth}{0.4pt}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): Rosa or Tyler (page 1)?}{%
+\small\textbf{Draft 1} (alone):\par\vspace{1pt}
+a) Evidence for Rosa (use your numbers from Steps 1--2): \hrulefill\par\vspace{9pt}
+b) Evidence for Tyler: \hrulefill\par\vspace{9pt}
+c) \textbf{My rule:} You can trust a model's prediction when \hrulefill\par\vspace{9pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+d) Using my rule, \blank[2.4cm] is right because \hrulefill\par\vspace{9pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{How far past its data can you trust a model? Can revenue really be $-422$? Would a different model that matches the first three years say the same thing?}):\par\vspace{9pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} A second analyst's model, $g(x)=x^5-6x^4-4x^3+53x^2-30x+50$, gives the same revenue as $f$ in years 0 to 3. Check $g(2)$ and $g(3)$. Then use your rule from (c).}{\vspace{6pt}\small
+\textit{Work:}\par\vspace*{0.35in}
+$g(2)=\blank[1.4cm]$,\quad $g(3)=\blank[1.4cm]$,\quad $g(4)=\blank[1.4cm]$,\quad $g(5)=\blank[1.4cm]$,\quad as $x\to\infty$, $g(x)\to\blank[1.4cm]$\par\vspace{12pt}
+Same future as $f$? \blank[2.2cm]\quad Does your rule still work? \hrulefill\par\vspace{8pt}
+\small\textbf{Draft 2} (revise your rule if you need to): \textbf{Claim:} \hrulefill\par\vspace{8pt}\textbf{Evidence:} \hrulefill\par\vspace{8pt}\textbf{Reasoning:} \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can find the leading term, the degree and the leading coefficient, and the end behavior. & 1 \quad 2 \quad 3 \\ \hline
+I can evaluate a polynomial to check what a model predicts. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when to trust a model and tested it with numbers. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

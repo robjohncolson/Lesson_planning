@@ -1,0 +1,474 @@
+% Algebra 2 Lesson 8-3 packet: Trigonometric Identities
+% (enVision A2 2024 TE, a2_8-3_TE.tex, printed pages 413A-420B)
+% 2026-11-18 overnight build for Topics 5-12 (one packet per lesson; plan: overnight_T5-12/plans/8-3.md).
+% The chain: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% TARGETS (Topic 8 Form A, orchestrator Ruling 5):
+%   Target question 5 (Form A item 5), Both, DOK 1: 1 - sin^2 theta: A, cos^2 theta. (B -cos^2, C tan^2, D cos.)
+%      Form B twin: tan/sec: D, sin theta. Taught by Example 2B (its last two lines are this item) and the
+%      Trigonometric Identities concept box.
+%   Target question 9 (Form A item 9), Precalculus, DOK 1: exact value of tan(-75 deg): C, -2 - sqrt3.
+%      (A 4/3 + sqrt3/3, B -2, D 4 + sqrt3.) Form B twin: tan(-15 deg): B, -2 + sqrt3. Taught by Example 4 (a sum
+%      of special angles), the Sum and Difference Formulas box (the tangent formula, printed only there),
+%      the odd identity tan(-x) = -tan x (Trigonometric Identities box, Example 2A), Try It 4a, Practice 2
+%      and the added "Clear a radical denominator" box.
+%   Target question 11 (Form A item 11), Precalculus, DOK 2, select all: sec(-theta) = sec theta so secant is even,
+%      and csc(-theta) = -csc theta so cosecant is odd: C and D. (A "sec odd", B "csc even" are false.)
+%      Form B twin: the same frame with cosine and tangent: C and D. Taught by Example 1A, Try It 1a, the
+%      concept box and the added box "Odd or even? Reciprocal functions" (the TE teaches the parity of sec and
+%      csc only in Practice 20-21), then Practice 3.
+%   Other Form A items mapped to 8-3 (protected numbers, not targets): 6, 7, 8. Form B items 5-9 and 11 protected too.
+% The Savvas Lesson Quiz items that feed them: item 1 (cos(-theta), cosine is even: C-shape, feeds target 11),
+%   item 2 (1 - cot^2 x sin^2 x: sin^2 x, feeds target 5) and item 4 (sin 15 deg: B, (sqrt6 - sqrt2)/4,
+%   feeds target 9). Items 3 (proof of the sine sum formula) and 5 (sound waves) are left off the form.
+% Kept: Example 1 Part A (target 11 -> quiz 1), Example 2 A and B (target 5 -> quiz 2; 2A also uses tan(-x) = -tan x),
+%   Example 4 (target 9 -> quiz 4), both TE concept boxes, and two added boxes (labeled added in their teacher notes).
+% Cut: Example 1 Part B and Try It 1b (no target or form item needs them), Example 3 and Try It 3 (proofs; quiz
+%   item 3 is left off; the sum formulas used later are in the concept box), Example 5 and Try It 5 (only the
+%   left-off quiz item 5 needs it).
+% Quiz form (a2_8-3_quiz_fast): items 1 (5 points), 2 (5) and 4 (10); no bonus. Practice 3 parallels quiz 1 and
+%   target 11; Practice 1 quiz 2 and target 5; Practice 2 target 9; Practice 4 quiz 4 (and rehearses target 9).
+% Added (not in the TE): the two boxes, the frames and check lines, every Practice item, the gloss lines.
+% Adapted Try Its (protected numbers): TE Try It 4a (tan 15 deg) and 4b (sin(-pi/12)) become tan 195 deg and
+%   sin(-7pi/12) because their angles/answers collide with Form B item 9 and quiz item 4.
+% MC slots: target 5 is A, target 9 is C, target 11 is C and D, quiz 4 is B. Practice 1 is keyed B, Practice 2 D,
+%   Practice 3 A and B, Practice 4 D. No Practice choice repeats a target or quiz choice word for word under the
+%   same letter.
+% The DOK 3 is Practice 25 (prove the tangent sum formula, DOK 3 under Example 3) on its own sheet
+% (a2_8-3_threereads_p25.pdf), with an added Lucia / Dev debate; see that file's header.
+% Dec 5 progressive-fade rebuild (teacher request, same rules as 2-3 / 2-4; page count kept at 8, no cuts):
+% Anchors: Example 1 (unit circle, odd function), the identities box, the reciprocal box, Example 2A (rewrite
+% steps; 2B's factor-out-(-1) and cofunction moves are new), the sum / difference box, Example 4 (exact value),
+% the radical-denominator box. Try It 1 loses its 'Draw the terminal sides' cue and its cos x / cos(-x) skeleton
+% (box + explain line); Try It 4 loses 'The angle as a sum or difference of special angles' lines. Try It 2 was
+% already open. Practice 1-4 lose their identity frames, special-angle frames and calculator checks (Answer + Why).
+% Every removed line is a \tnote (teacher PDF only) listing the steps to walk aloud.
+% Quoted sentences (teacher addition, not TE), language-goal words identity, odd, even, reciprocal, sum formula:
+%   1. A trigonometric identity is true for every value where both sides are defined.  (page 2, Example 1)
+%   2. Sine is an odd function: sin(-theta) = -sin theta; cosine is even: cos(-theta) = cos theta.  (page 2)
+%   3. The reciprocal of an odd function is odd; the reciprocal of an even function is even.  (page 3)
+%   4. To find an exact value, I write the angle as a sum or difference of special angles and use a sum
+%      formula.  (page 4, Example 4)
+% Pre-fade backup: school/backups/8-3_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.6in}
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill; curves under the grid labels
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!45}, minor grid style={gray!25},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top=false, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+\newcommand{\tred}{red!70!black}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the last-page closer.
+% Dec 5 (Topics 6-8): \enlargethispage lets the quoted line sit in the bottom margin, so it never pushes
+% content to a new page (the page count stays what it was before the fade).
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A trigonometric identity is true for every value where both sides are defined.'' ``Sine is an odd function: $\sin(-\theta)=-\sin\theta$; cosine is even: $\cos(-\theta)=\cos\theta$.'' ``The reciprocal of an odd function is odd; the reciprocal of an even function is even.'' ``To find an exact value, I write the angle as a sum or difference of special angles and use a sum formula.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\small\sayitbody}\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 8-3}{Trigonometric Identities}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you verify and apply relationships between trigonometric functions?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can use the odd-even, quotient, Pythagorean, and sum and difference identities to rewrite trigonometric expressions and find exact values.}{I can explain each step of a rewrite using the words \emph{identity}, \emph{odd}, \emph{even}, \emph{reciprocal} and \emph{sum formula}.\\[2pt]
+{\footnotesize \emph{trigonometric identity} = identidad trigonom\'etrica; \emph{unit circle} = c\'irculo unitario; \emph{terminal side} = lado terminal; \emph{odd / even function} = funci\'on impar / par; \emph{reciprocal} = rec\'iproco}}
+
+% R12 Opener: TE page 413B, Step 1 (Explore & Reason), verbatim: the stem and Parts A-C. The TE's whiteboard
+% photo is redrawn as two triangles (heights not printed: students compare them). Part C's grid is blank.
+\wspart{Explore}{Explore \& Reason}
+Two right triangles share the same base leg length.\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+\draw[thick] (0,0) -- (3,0) -- (3,{3*tan(30)}) -- cycle;
+\draw (2.72,0) -- (2.72,0.28) -- (3,0.28);
+\draw (0.85,0) arc (0:30:0.85);
+\node[pl, anchor=west] at (1.0,0.28) {$30^\circ$};
+\node[pl, anchor=north] at (1.5,-0.05) {$3$};
+\foreach \p in {(0,0),(3,0),(3,{3*tan(30)})} {\fill \p circle (0.06);}
+\node[font=\footnotesize] at (1.5,-0.7) {first triangle};
+\draw[thick] (5.5,0) -- (8.5,0) -- (8.5,{3*tan(60)}) -- cycle;
+\draw (8.22,0) -- (8.22,0.28) -- (8.5,0.28);
+\draw (6.35,0) arc (0:60:0.85);
+\node[pl, anchor=west] at (6.55,0.45) {$60^\circ$};
+\node[pl, anchor=north] at (7.0,-0.05) {$3$};
+\foreach \p in {(5.5,0),(8.5,0),(8.5,{3*tan(60)})} {\fill \p circle (0.06);}
+\node[font=\footnotesize] at (7.0,-0.7) {second triangle};
+\end{tikzpicture}
+\end{center}\par\vspace{2pt}
+\textbf{A.} Is the ratio between the base angles the same as the ratio between the vertical heights? Explain.\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\textbf{B.} How do the values of $\sin(2(30^\circ))$ and $2\sin30^\circ$ compare?\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{\footnotesize\textbf{TE answers.} A: No; the second angle is double the first, but the vertical height of the second triangle is more than double the height of the first. (The heights are $3\tan30^\circ=\sqrt3\approx1.73$ and $3\tan60^\circ=3\sqrt3\approx5.20$: exactly triple, so ``more than double'' is true but imprecise; the TE's wording is kept.) B: The value of $2\sin30^\circ$ ($=1$) is greater than that of $\sin(2(30^\circ))$ ($=\frac{\sqrt3}{2}\approx0.866$). Figure redrawn from the TE's whiteboard photo (right angle at the lower right, base angle at the lower left, base 3 in both; no heights printed). The labels ``first triangle'' and ``second triangle'' are added.
+\textbf{TE questions.} Before: What do you notice about the two triangles? (Both bases are 3; the labeled angle in the second is twice the first.) During: How are the steps to evaluate $\sin(2(30^\circ))$ different from those for $2\sin30^\circ$? (Double the angle and then take the sine of $60^\circ$; or take the sine of $30^\circ$ and then double it.) Early finishers: change both bases to 10: the heights are 5.77 and 17.32 (the second is more than double; exactly triple). After: How do the graphs of $y=\sin2x$ and $y=2\sin x$ compare to $y=\sin x$? ($\sin2x$ is compressed horizontally; $2\sin x$ is stretched vertically.) Habits of Mind (TE): are there functions with $f(2x)=2f(x)$ for all $x$? (Yes for $f(x)=x$ and $f(x)=|x|$; not for $f(x)=x^2$.)}
+
+\studentbreak
+
+\textbf{C.} \textit{Look for Relationships} Graph $y=\sin2x$ and $y=2\sin x$ on the same coordinate plane. How do the two graphs help explain your answer to part B?\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-2.15, xmax=2.15, ymin=-2.6, ymax=2.6, x=3.3cm, y=1.75cm,
+  xtick={-2,-1.5,...,2}, xticklabels={$-2\pi$,$-\frac{3\pi}{2}$,$-\pi$,$-\frac{\pi}{2}$,,$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+  ytick={-2,-1,0,1,2}, yticklabels={$-2$,$-1$,,$1$,$2$}, minor y tick num=1, minor x tick num=1]
+\node[pl, anchor=north east] at (axis cs:-0.02,-0.05) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, blue!70!black, domain=-2.1:2.1, samples=300] {2*sin(180*x)};
+\addplot[very thick, \tred, domain=-2.1:2.1, samples=300] {sin(360*x)};
+\node[pl, text=blue!70!black, anchor=south] at (axis cs:0.5,2.1) {$y=2\sin x$};
+\node[pl, text=\tred, anchor=north west] at (axis cs:0.27,-1.2) {$y=\sin2x$};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{center}\par\vspace{10pt}
+\rule{\linewidth}{0.4pt}\par\vspace{22pt}
+\rule{\linewidth}{0.4pt}\par\vspace{22pt}
+\rule{\linewidth}{0.4pt}\par\vspace{22pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{\footnotesize\textbf{TE answer (C).} See the sample graph: $y=2\sin x$ (blue, amplitude 2, period $2\pi$) and $y=\sin2x$ (red, amplitude 1, period $\pi$) on one grid; between $0$ and $\frac\pi2$ the graph of $2\sin x$ is above $\sin2x$, so $2\sin x$ is greater than $\sin2x$ (TE After: multiplying the sine by 2 stretches the graph vertically; multiplying $x$ by 2 compresses it horizontally). The grid is blank for students; the TE's sample used numeric $x$ ticks ($-6$, $-3$, $3$, $6$); $\pi$ labels are used here (house rule for trigonometry) and the window is $-2\pi$ to $2\pi$. Both curves print only in this copy.}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: both bases are 3; the second angle is double the first but the second triangle is much taller; $\sin2x$ repeats twice as fast; the two graphs cross at every multiple of $\pi$ ($0$, $\pm\pi$, $\pm2\pi$ in the window); $2\sin x$ gets as high as 2. Wonder: is $\sin(2x)$ ever equal to $2\sin x$? Is there a rule that connects $\sin2x$ to $\sin x$? Why do some formulas work for any angle? What other equations are always true?
+\textbf{Bridge.} Today's identities are equations like these that are true for every angle (for which both sides are defined); the warm-up shows that $\sin2x=2\sin x$ is not one of them.}
+
+\studentbreak
+
+\wspart{Example 1}{Use the Unit Circle to Verify Trigonometric Identities}
+\textbf{A.} What does the relationship between $\sin(-\theta)$ and $-\sin\theta$ tell you about $f(x)=\sin x$?\par\vspace{4pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=2.15]
+\draw[gray!35, thin, step=0.25] (-1.25,-1.25) grid (1.25,1.25);
+\draw[thick, <->] (-1.3,0) -- (1.3,0) node[pl, anchor=west] {$x$};
+\draw[thick, <->] (0,-1.3) -- (0,1.3) node[pl, anchor=south] {$y$};
+\draw[thick] (0,0) circle (1);
+\draw[thick, blue!70!black] (0,0) -- (40:1);
+\draw[thick, \tred!60!black] (0,0) -- (-40:1);
+\fill[blue!70!black] (40:1) circle (0.03);
+\fill[\tred!60!black] (-40:1) circle (0.03);
+\draw[->, blue!70!black] (0.3,0) arc (0:40:0.3);
+\draw[->, \tred!60!black] (0.42,0) arc (0:-40:0.42);
+\node[pl, text=blue!70!black] at (22:0.5) {$\theta$};
+\node[pl, text=\tred!60!black] at (-22:0.62) {$-\theta$};
+\node[pl, anchor=south west] at (40:1.03) {$(a,b)$};
+\node[pl, anchor=north east] at (-0.02,-0.02) {$O$};
+\node[pl, anchor=north west] at (1,0) {$1$};
+\node[pl, anchor=south east] at (-1,0) {$-1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\raggedright
+\textbf{1.} If the terminal side of $\theta$ intersects the circle at $(a,b)$, the terminal side of $-\theta$ intersects the circle at (\ans{0.8cm}{$a$}, \ans{0.8cm}{$-b$}).\par\vspace{12pt}
+\textbf{2.} Since this is the unit circle, $\sin\theta=\ans{0.8cm}{$b$}$ and $\sin(-\theta)=\ans{0.8cm}{$-b$}$.\par\vspace{12pt}
+\textbf{3.} Therefore $\sin(-\theta)=\ans{1.8cm}{$-\sin\theta$}$.\par\vspace{12pt}
+\textbf{4.} Since $f(-x)=\ans{1.4cm}{$-f(x)$}$, the function $f(x)=\sin x$ is an \ans{1.2cm}{odd} function.
+\end{minipage}\par\vspace{8pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+The equation you wrote in step 3 is a \textbf{trigonometric identity}: a trigonometric equation that is true for all values of the variable for which both sides of the equation are defined.\ \ {\footnotesize (\emph{identidad trigonom\'etrica})}}}\par\vspace{10pt}
+
+\tnote{TE answer (A): $\sin(-\theta)=-\sin\theta$; $f(x)=\sin x$ is an odd function ($f(-x)=-f(x)$). TE callout: the point $(a,b)$ may represent any point on the unit circle, so the justification holds for any angle $\theta$. TE questions: Why does the relationship hold for any $\theta$? (The sine function is odd, and for any odd function $f(-x)=-f(x)$.) Why only the $y$-coordinate? (On the unit circle the radius is 1, so $\sin$ of the angle is the $y$-coordinate.) TE Reason: think about how transformations of the graph of $y=\sin x$ show $\sin(-x)=-\sin x$ (a reflection in the $y$-axis equals a reflection in the $x$-axis). TE ELL: odd = strange or unpaired; verify = prove true. Figure redrawn from the TE (setup only; the point $(a,-b)$ is not labeled, students write it). The numbered sentences are the TE's text split into blanks. TE Part B (cos$(\theta+\pi)$, $\cos(2\pi-\theta)$) and Try It 1b are cut (no target needs them).}
+
+\wspart{Try It 1}{Verify the cosine function is even}
+\textbf{a.} Verify the cosine function is an even function, which means that for $f(x)=\cos x$, $f(-x)=f(x)$.\par\vspace{4pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=2.15]
+\draw[gray!35, thin, step=0.25] (-1.25,-1.25) grid (1.25,1.25);
+\draw[thick, <->] (-1.3,0) -- (1.3,0) node[pl, anchor=west] {$x$};
+\draw[thick, <->] (0,-1.3) -- (0,1.3) node[pl, anchor=south] {$y$};
+\draw[thick] (0,0) circle (1);
+\node[pl, anchor=north east] at (-0.02,-0.02) {$O$};
+\node[pl, anchor=north west] at (1,0) {$1$};
+\node[pl, anchor=south east] at (-1,0) {$-1$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\raggedright
+\workbox{\linewidth}{4.0in}\par\vspace{8pt}
+Explain: \hrulefill\par
+\end{minipage}
+
+\tnote{TE answer (a): graph the terminal sides representing $x$ and $-x$ on the unit circle. If the terminal side of $x$ meets the circle at $(a,b)$, the terminal side of $-x$ meets it at $(a,-b)$. On the unit circle $\cos x=a$ and $\cos(-x)=a$, so $\cos x=\cos(-x)$ and cosine is an even function. TE Elicit Evidence: compare the $x$-coordinates of the points where the terminal sides meet the circle. TE Habits of Mind: the graph of cosine is symmetric over the $y$-axis. Kept as printed (G6 judgment): quiz item 1 asks this same fact ($\cos(-\theta)=\cos\theta$; cosine is even) and the Trigonometric Identities box below prints $\cos(-x)=\cos x$; the Try It has no numbers and is the only unit-circle check of cosine, which the added box uses. The blank grid, the two blanks and the work box are added; the blank circle is for the student's sketch.}
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: the cue 'Draw the terminal sides of $x$ and $-x$ and label the points' and the $\cos x=\_\_$, $\cos(-x)=\_\_$ skeleton).} Same steps as Example 1A: $x$ meets the circle at $(a,b)$, $-x$ at $(a,-b)$; $\cos x=a=\cos(-x)$, so $f(-x)=f(x)$: even.}
+
+\vfill\pagequote{A trigonometric identity is true for every value where both sides are defined.'' \quad ``Sine is an odd function: $\sin(-\theta)=-\sin\theta$; cosine is even: $\cos(-\theta)=\cos\theta$.}
+\studentbreak
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Trigonometric Identities}\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}p{0.46\textwidth}p{0.46\textwidth}@{}}
+\textbf{Quotient Identity} & \textbf{Pythagorean Identity} \\
+$\tan x=\dfrac{\sin x}{\cos x}$ & $\sin^2x+\cos^2x=1$ \\[6pt]
+\textbf{Cofunction Identities} & \textbf{Odd-Even Identities} \\
+$\sin\!\left(\frac\pi2-x\right)=\cos x$ & $\sin(-x)=-\sin x$ \\
+$\cos\!\left(\frac\pi2-x\right)=\sin x$ & $\cos(-x)=\cos x$ \\
+$\tan\!\left(\frac\pi2-x\right)=\cot x$ & $\tan(-x)=-\tan x$ \\
+\end{tabular}}}\par
+
+\tnote{TE concept box, printed in full. Overlaps flagged: it prints $\cos(-x)=\cos x$ (quiz item 1's answer; Form B item 11's true statements about cosine and tangent) and $\sin^2x+\cos^2x=1$ (the identity behind Target question 5). Target 5, 9 and 11 all use this box: Pythagorean (5), $\tan(-x)=-\tan x$ (9), odd-even (11).}
+
+\vspace{6pt}
+% Added (not in the TE): the parity of secant and cosecant, which Target question 11 asks and which the TE teaches only in Practice 20-21.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Odd or even? Reciprocal functions.}\par\vspace{4pt}
+Recall (Lesson 7-2): $\csc\theta=\dfrac{1}{\sin\theta}$, \ $\sec\theta=\dfrac{1}{\cos\theta}$, \ $\cot\theta=\dfrac{1}{\tan\theta}$. \ {\footnotesize (\emph{reciprocal} = \emph{rec\'iproco})}\par\vspace{8pt}
+$x^3$ is odd: \ $\dfrac{1}{(-x)^3}=\dfrac{1}{\ans{1.6cm}{$-x^3$}}=\dfrac{\nans{1.4cm}{$-1$}}{\ans{1.4cm}{$x^3$}}$, \ so $\dfrac{1}{x^3}$ is \ans{1.2cm}{odd}.\par\vspace{8pt}
+$x^4$ is even: \ $\dfrac{1}{(-x)^4}=\dfrac{1}{\ans{1.6cm}{$x^4$}}=\dfrac{\nans{1.4cm}{$1$}}{\ans{1.4cm}{$x^4$}}$, \ so $\dfrac{1}{x^4}$ is \ans{1.2cm}{even}.\par\vspace{8pt}
+The reciprocal of an odd function is \ans{1.2cm}{odd}; \ the reciprocal of an even function is \ans{1.2cm}{even}.}}\par
+
+\tnote{Added, not in the TE. The method is the TE's own Practice 20 and 21 (the reciprocal of an odd function is odd, of an even function even). Changed in the value check (Ruling 17): the first build worked $\csc(-\theta)=-\csc\theta$ (odd) and $\sec(-\theta)=\sec\theta$ (even), which are Form A item 11's keyed choices C and D, so the box now shows the rule on $\frac1{x^3}$ and $\frac1{x^4}$ and students apply it to cosecant and secant on Target question 11 (sine odd, cosine even: Example 1A, Try It 1a, the identities box). TE Practice 21's prompt compares $\sec(-\theta)$ with $-\sec\theta$ while its key shows secant is even (the transcriber's note). The blanks are the work; the final sentences are blanks too. Practice 3 uses the same method for cotangent.}
+
+\vspace{6pt}
+\wspart{Example 2}{Use Identities to Rewrite Expressions}
+\textbf{A.} What is an equivalent form of $[\tan(-x)](\cos x)$?\par\vspace{6pt}
+\textbf{1.} Quotient Identity: \ $[\tan(-x)](\cos x)=\dfrac{\nans{1.8cm}{$\sin(-x)$}}{\ans{1.8cm}{$\cos(-x)$}}\cdot\cos x$\par\vspace{6pt}
+\textbf{2.} Odd-Even Identities: \ $=\dfrac{\nans{1.8cm}{$-\sin x$}}{\ans{1.8cm}{$\cos x$}}\cdot\cos x$\par\vspace{6pt}
+\textbf{3.} Simplify: \ $=\ans{2.4cm}{$-\sin x$}$\par\vspace{6pt}
+
+\tnote{TE answer (A): $[\tan(-x)](\cos x)=-\sin x$. TE callout (Common Error): be careful not to replace $\tan(-x)$ with $\frac{\sin x}{\cos x}$; when replacing an expression with an equivalent one, use the same angle expression in the substitution. TE questions: Why does the denominator change from $\cos(-x)$ to $\cos x$? (The Odd-Even Identities state $\cos(-x)=\cos x$.) Overlap: this step uses $\tan(-x)=-\tan x$ (Form B item 11's fact) and the quotient identity (the first move of quiz item 2); it is the TE's Example, kept as printed. The numbered step labels are added frames.}
+
+\textbf{B.} What is an equivalent form of $1-\sin x\cos\!\left(x-\frac\pi2\right)$?\par\vspace{4pt}
+$1-\sin x\cos\!\left(x-\frac\pi2\right)$\par\vspace{-4pt}
+{\renewcommand{\arraystretch}{1.85}\begin{tabular}{@{}l@{\ \ }p{6.8cm}@{}}
+$=\ans{6.4cm}{$1-\sin x\cos\!\left[-\left(\frac\pi2-x\right)\right]$}$ & Factor out $-1$. \\
+$=\ans{6.4cm}{$1-\sin x\cos\!\left(\frac\pi2-x\right)$}$ & Apply the Odd-Even Identity. \\
+$=\ans{6.4cm}{$1-\sin x\cdot\sin x$}$ & Apply a Cofunction Identity. \\
+$=\ans{6.4cm}{$1-\sin^2x$}$ & Simplify. \\
+$=\ans{6.4cm}{$\cos^2x$}$ & Apply the Pythagorean Identity. \\
+\end{tabular}}\par\vspace{4pt}
+{\footnotesize\itshape Is there only one simplified form of the expression? Explain.}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer (B): an equivalent form is $\cos^2x$. The reasons column is the TE's; the expressions are blanks. TE question: Is there only one simplified form? (No: you could stop at $1-\sin^2x$ without applying the Pythagorean Identity.) This Example's last two lines are \textbf{Target question 5} (Form A item 5: $1-\sin^2\theta$ is $\cos^2\theta$, key A; the slips are B, a sign error, and D, dropping the square: $1-\cos^2\theta$ is $\sin^2\theta$, not $\sin\theta$, the TE's Common Error for Do You Know How 9). Quiz item 2 ($1-(\cot^2x)(\sin^2x)$: $\sin^2x$) uses 2A's quotient move and then this Pythagorean move; its choice $\cos^2x$ is the ``stopped one step early'' slip. TE Example 2 is kept as printed.}
+
+\pagequote{The reciprocal of an odd function is odd; the reciprocal of an even function is even.}
+\studentbreak
+
+\wspart{Try It 2}{Find an equivalent form of each expression}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $\tan\!\left(x-\dfrac\pi2\right)$\par\vspace{8pt}
+\workbox{\linewidth}{2.15in}\par\vspace{6pt}
+Equivalent form: \ans{2.2cm}{$-\cot x$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $\sin(-x)\tan(-x)+\cos x$\par\vspace{8pt}
+\workbox{\linewidth}{2.15in}\par\vspace{6pt}
+Equivalent form: \ans{2.2cm}{$\sec x$}
+\end{minipage}
+
+\tnote{TE answers: a. $-\cot x$ ($\tan(x-\frac\pi2)=\frac{\sin(x-\pi/2)}{\cos(x-\pi/2)}=\frac{-\cos x}{\sin x}$). b. $\sec x$ ($\sin(-x)\tan(-x)=(-\sin x)(-\tan x)=\frac{\sin^2x}{\cos x}$, and $\frac{\sin^2x+\cos^2x}{\cos x}=\sec x$). TE Common Error (2a): students rewrite the expression as $\tan x-\tan\frac\pi2$; have them write the tangent as the quotient of sine and cosine, then choose the cofunction identity that makes sense. TE Elicit Evidence: look for parts of the expression equal to a known identity; rewrite; continue. The work boxes are added. No numbers collide with a protected item (the Pythagorean step in 2b is the same move as Target question 5, with a different expression).}
+
+\vspace{8pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Sum and Difference Formulas}\par\vspace{4pt}
+\renewcommand{\arraystretch}{1.55}
+\begin{tabular}{@{}p{0.47\textwidth}p{0.47\textwidth}@{}}
+\textbf{Sum Formulas} & \textbf{Difference Formulas} \\
+$\sin(\alpha+\beta)=\sin\alpha\cos\beta+\cos\alpha\sin\beta$ & $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\cos\alpha\sin\beta$ \\
+$\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ & $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$ \\
+$\tan(\alpha+\beta)=\dfrac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$ & $\tan(\alpha-\beta)=\dfrac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$ \\
+\end{tabular}}}\par
+
+\tnote{TE concept box, printed in full and placed here (Example 3, which proves these formulas, is cut). The tangent formulas are printed ONLY in this box; Target question 9 needs them (Try It 4a and Practice 2 use them). Watch the signs: the sum formula for tangent has $1-\tan\alpha\tan\beta$ in the denominator, the difference formula $1+\tan\alpha\tan\beta$ (TE Reteach 2, Dwayne's error).}
+
+\wspart{Example 4}{Use a Sum or Difference Formula to Find a Value}
+What is the exact value of $\sin75^\circ$?\par\vspace{4pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=2.15]
+\draw[gray!35, thin, step=0.25] (-1.25,-1.25) grid (1.25,1.25);
+\draw[thick, <->] (-1.3,0) -- (1.3,0) node[pl, anchor=west] {$x$};
+\draw[thick, <->] (0,-1.3) -- (0,1.3) node[pl, anchor=south] {$y$};
+\draw[thick] (0,0) circle (1);
+\draw[thick, dashed, \tred!60!black] (0,0) -- (30:1);
+\draw[thick, blue!70!black] (0,0) -- (75:1);
+\fill[\tred!60!black] (30:1) circle (0.03);
+\fill[blue!70!black] (75:1) circle (0.03);
+\draw[->, \tred!60!black] (0.3,0) arc (0:30:0.3);
+\draw[->, blue!70!black] (30:0.55) arc (30:75:0.55);
+\node[pl, anchor=south west] at (75:1.03) {$75^\circ$};
+\node[pl, anchor=north east] at (-0.02,-0.02) {$O$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}\raggedright
+Although $75^\circ$ is not a familiar angle, it can be written as the sum of two special angle measures.\par\vspace{10pt}
+\textbf{1.} $75^\circ=\ans{1.3cm}{$30^\circ$}+\ans{1.3cm}{$45^\circ$}$\par\vspace{12pt}
+\textbf{2.} Use the sum formula for sine.\par\vspace{2pt}
+$\sin75^\circ=\ans{6.4cm}{$\sin30^\circ\cos45^\circ+\cos30^\circ\sin45^\circ$}$\par\vspace{12pt}
+\textbf{3.} Substitute the special-angle values.\par\vspace{2pt}
+$=\ans{6.4cm}{$\frac12\!\left(\frac{\sqrt2}{2}\right)+\frac{\sqrt3}{2}\!\left(\frac{\sqrt2}{2}\right)$}$\par\vspace{12pt}
+\textbf{4.} Simplify.\ \ $=\dfrac{\nans{2.4cm}{$\sqrt2+\sqrt6$}}{\ans{1cm}{$4$}}$
+\end{minipage}\par\vspace{10pt}
+\textbf{Check:} Find $\sin75^\circ$ on your calculator and compare it with the decimal value of your exact answer. Both are about \ans{1.8cm}{$0.9659$}.\par\vspace{4pt}
+{\footnotesize\itshape Study Tip: there is often more than one way to write an angle as a sum or difference of special angles. For a tangent, use the tangent formula in the box above, or divide the sine value by the cosine value.}
+
+\tnote{TE answer: $\sin75^\circ=\frac{\sqrt2+\sqrt6}{4}$ (check: both about 0.9659). TE callout: although $75^\circ$ is not familiar, it is a sum of two special angles; TE Study Tip: there is often more than one way to rewrite an angle as a sum or difference of common reference angles. TE question: How do you decide which angles to use? (All combinations of sums and differences of special angles such as $30^\circ$, $45^\circ$, $60^\circ$.) The figure follows the TE's (a $30^\circ$ arc and a further $45^\circ$ arc to the $75^\circ$ terminal side) but prints no arc values: students write them in step 1. The numbered steps and the tangent sentence of the Study Tip are added; the Check sentence says ``your exact value'' where the TE prints $\frac{\sqrt2+\sqrt6}{4}$ (step 4's answer). Overlap flagged: the answer $\frac{\sqrt2+\sqrt6}{4}$ is quiz item 4's choice A (it is $\sin75^\circ=\cos15^\circ$, the sum-formula slip for $\sin15^\circ$). Teacher-only extension (not printed): TE Additional Example 4 works $\sin(-75^\circ)=\sin(-30^\circ-45^\circ)=-\frac12\cdot\frac{\sqrt2}{2}-\frac{\sqrt3}{2}\cdot\frac{\sqrt2}{2}$, the same angle as Target question 9; with $\cos75^\circ$ it gives $\tan(-75^\circ)=-2-\sqrt3$ by the quotient identity. The TE prints its final answer as $-\frac{\sqrt2-\sqrt6}{4}$ (about $+0.259$): a sign misprint; the computed value is $\frac{-\sqrt2-\sqrt6}{4}\approx-0.966$. TE Extend (sec and csc of $15^\circ$, $75^\circ$) is not used.}
+
+\pagequote{To find an exact value, I write the angle as a sum or difference of special angles and use a sum formula.}
+\studentbreak
+
+% Added (not in the TE): clearing a radical denominator, the last step of Target question 9 (5-2 defines the conjugate but cut Example 6, so this box is the first teaching).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Clear a radical denominator.} \ A tangent formula often ends in a fraction with small fractions inside it. First multiply the top and the bottom by the common denominator of the small fractions. If a radical is left in the denominator, multiply the top and the bottom by the \textbf{conjugate} of the denominator (Lesson 5-2). \ {\footnotesize (\emph{conjugado})}\par\vspace{8pt}
+Try it: \ $\dfrac{2+\sqrt3}{2-\sqrt3}\cdot\dfrac{2+\sqrt3}{2+\sqrt3}=\dfrac{\nans{2.2cm}{$7+4\sqrt3$}}{\ans{1cm}{$1$}}=\ans{2.2cm}{$7+4\sqrt3$}$}}\par
+
+\tnote{Added, not in the TE. Prerequisite bridge for Target question 9 (Try It 4a and Practice 2 end in this step). Lesson 5-2 cut Example 6, so this box is the first binomial denominator students clear: work one more at the board. The model fraction $\frac{2+\sqrt3}{2-\sqrt3}$ is deliberately not a value from Try It 4a, Practice 2 or any protected item, so the box gives away no answer. $(2+\sqrt3)^2=7+4\sqrt3$ and $(2-\sqrt3)(2+\sqrt3)=1$ (checked). The method sentence is true for every target and quiz item: Target 9 ($\frac{1+\sqrt3/3}{1-\sqrt3/3}$, multiply by 3, then the conjugate) and quiz item 4 (no denominator to clear).}
+
+\vspace{6pt}
+\wspart{Try It 4}{What is the exact value of each expression?}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{a.} $\tan195^\circ$\par\vspace{8pt}
+\workbox{\linewidth}{6.9in}\par\vspace{6pt}
+Answer: \ans{3cm}{$2-\sqrt3$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{b.} $\sin\!\left(-\dfrac{7\pi}{12}\right)$\par\vspace{8pt}
+\workbox{\linewidth}{6.9in}\par\vspace{6pt}
+Answer: $\dfrac{\nans{2.4cm}{$-\sqrt6-\sqrt2$}}{\ans{1cm}{$4$}}$
+\end{minipage}
+
+\tnote{\textbf{Adapted from the TE's Try It 4a and 4b} (G6): the TE's $\tan15^\circ$ and $\sin\!\left(-\frac{\pi}{12}\right)$ share their angles with Form B item 9 ($\tan(-15^\circ)$) and quiz item 4 ($\sin15^\circ$; $\sin(-\frac\pi{12})$ has the quiz's choice C, $\frac{\sqrt2-\sqrt6}{4}$, as its answer). TE answers to the printed versions: a. $2-\sqrt3$; b. $\frac{\sqrt2-\sqrt6}{4}$. Printed here: a. $\tan195^\circ=2-\sqrt3$ ($195^\circ=150^\circ+45^\circ$: $\frac{-\sqrt3/3+1}{1+\sqrt3/3}=\frac{3-\sqrt3}{3+\sqrt3}=2-\sqrt3$; or $225^\circ-30^\circ$; calculator 0.268, a good check). The TE's printed answer value is kept; the angle changed (tangent has period $180^\circ$). b. $\sin\!\left(-\frac{7\pi}{12}\right)=-\left(\sin\frac\pi3\cos\frac\pi4+\cos\frac\pi3\sin\frac\pi4\right)=\frac{-\sqrt6-\sqrt2}{4}\approx-0.966$ ($-\frac{7\pi}{12}=-105^\circ$ is not a protected angle; the TE's Additional Example 4 uses $-75^\circ$, avoided because it is Target question 9's angle). TE Elicit Evidence: find two special angles, add or subtract, apply a formula. The ``Angle as...'' frames and work boxes are added. Answer b has the radical form of quiz item 4's choices (but is the negative of choice A, so it is not a quiz choice); students may check both with a calculator.}
+\tnote{\textbf{Try It 4, steps to walk aloud (removed from the student copy: the 'angle as a sum or difference of special angles' lines).} a. $195^\circ=150^\circ+45^\circ$ (or $225^\circ-30^\circ$); tangent sum formula, then clear the radical (box above): $2-\sqrt3$. b. $-\frac{7\pi}{12}=-\frac\pi3-\frac\pi4$: $\frac{-\sqrt6-\sqrt2}{4}$.}
+
+\studentbreak
+
+\wspart{Practice}{Get ready for the quiz and the test}
+\textbf{1. Simplify.} What is a simplified form of \ $\dfrac{1-\cos^2\theta}{\cos^2\theta}$ ?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $\sec^2\theta$ & \textbf{B.} $\tan^2\theta$ & \textbf{C.} $\tan\theta$ & \textbf{D.} $-\tan^2\theta$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Answer: \ans{0.8cm}{B} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.6in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 5, $1-\sin^2\theta$: A; and quiz item 2, $1-(\cot^2x)(\sin^2x)$: $\sin^2x$). Answer \textbf{B}: $1-\cos^2\theta=\sin^2\theta$ (Pythagorean Identity, Target 5's move), then $\frac{\sin^2\theta}{\cos^2\theta}=\tan^2\theta$ (Quotient Identity, quiz item 2's move). Check at $\theta=60^\circ$: the expression is $\frac{1-1/4}{1/4}=3$; A gives 4, B 3, C $\sqrt3\approx1.73$, D $-3$. Slips: A splits the fraction as $\frac{1}{\cos^2\theta}-\frac{\cos^2\theta}{\cos^2\theta}$ and drops the $-1$ (the correct $\sec^2\theta-1$ is never printed); C drops the exponents, writing $\sin\theta$ for $1-\cos^2\theta$ and $\cos\theta$ for $\cos^2\theta$, so $\frac{\sin\theta}{\cos\theta}=\tan\theta$ (the first half is the TE's Common Error for Do You Know How 9 and Target 5's D slip); D writes $1-\cos^2\theta=-\sin^2\theta$ (Target 5's B slip). The answer avoids Target 5's slot A and quiz 2's first choice; no choice repeats a Target 5 choice under the same letter (Target 5: A $\cos^2\theta$, B $-\cos^2\theta$, C $\tan^2\theta$, D $\cos\theta$). Numbers checked: not Form A item 5 or 6, Form B items 5 or 6, or quiz item 2's.}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the identity frames and the $60^\circ$ check).} $1-\cos^2\theta=\sin^2\theta$; $\frac{\sin^2\theta}{\cos^2\theta}=\tan^2\theta$: B (at $60^\circ$ both are 3).}
+
+\vfill
+\textbf{2. Exact value.} What is the exact value of \ $\tan(-345^\circ)$ ?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $-2+\sqrt3$ & \textbf{B.} $-1$ & \textbf{C.} $\dfrac{2-\sqrt3}{2}$ & \textbf{D.} $2-\sqrt3$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Answer: \ans{0.8cm}{D} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.4in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 9, $\tan(-75^\circ)$: C, $-2-\sqrt3$). Answer \textbf{D}: $\tan(-345^\circ)=-\tan345^\circ=-\tan(300^\circ+45^\circ)=-\frac{-\sqrt3+1}{1-(-\sqrt3)(1)}=-\frac{1-\sqrt3}{1+\sqrt3}=\frac{\sqrt3-1}{\sqrt3+1}=\frac{4-2\sqrt3}{2}=2-\sqrt3$ (also $-\tan(315^\circ+30^\circ)$, or add $360^\circ$ and use $\tan15^\circ$). Slips: A drops the odd sign ($\tan345^\circ=-2+\sqrt3$); B uses $1+\tan\alpha\tan\beta$ in the denominator of the sum formula ($\frac{1-\sqrt3}{1-\sqrt3}=1$, then negated; Reteach's Dwayne error); C multiplies by the conjugate but takes the denominator $(\sqrt3+1)(\sqrt3-1)$ as 4 instead of 2. Calculator check: A $-0.268$, B $-1$, C $0.134$, D $0.268$. Why $-345^\circ$ (Ruling 5 plus the plan's K4): every exact tangent at an angle with reference angle $15^\circ$ or $75^\circ$ is one of $2-\sqrt3$, $2+\sqrt3$, $-2-\sqrt3$, $-2+\sqrt3$, and three of them are protected answers (Target 9, Form B items 8 and 9); $2-\sqrt3$ is the only free one, at $195^\circ$ (Try It 4a), $-165^\circ$, $-345^\circ$. The answer avoids Target 9's slot C; no choice repeats a Target 9 or Form B 9 choice under the same letter. Numbers checked: not Form A item 7 ($\tan135^\circ$), item 9 ($\tan(-75^\circ)$) or Form B items 8, 9.}
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the odd-identity and special-angle frames and the calculator check).} $\tan(-345^\circ)=-\tan345^\circ$, $345^\circ=300^\circ+45^\circ$; value $\approx0.268$: D.}
+
+\studentbreak
+
+\textbf{3. Select all.} Which statements are true? Select all that apply.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.4}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\textbf{A.} $\cot(-\theta)=-\cot\theta$, so $\cot\theta$ is an odd function. & \textbf{B.} $\sin(-\theta)=-\sin\theta$, so $\sin\theta$ is an odd function. \\
+\textbf{C.} $\cot(-\theta)=\cot\theta$, so $\cot\theta$ is an even function. & \textbf{D.} $\sin(-\theta)=-\sin\theta$, so $\sin\theta$ is an even function. \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+The true statements are: \ans{2.6cm}{A and B}\par\vspace{6pt}Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.1in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 11, $\sec$ and $\csc$: C and D; and quiz item 1, $\cos$: even). Answer \textbf{A and B} (disjoint from Target 11's keyed C and D): $\cot(-\theta)=\frac{1}{\tan(-\theta)}=\frac{1}{-\tan\theta}=-\cot\theta$ (the added box's rule; TE Practice 22's method), so cotangent is odd; sine is odd (Example 1A). Slips: C reads cotangent as $\frac{\cos}{\sin}$ and looks at the numerator only (cosine is even); D has the right identity and the wrong word (Target 11's B and Form B 11's B slip). Only sine and cotangent are free: secant and cosecant (Target 11) and cosine and tangent (Form B 11) are protected statements. No choice repeats a Target 11 or Form B 11 choice under the same letter. The frame has one long blank for the lettered answers (no hint of how many).}
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the $\cot(-\theta)$ skeleton).} $\cot(-\theta)=\frac{1}{\tan(-\theta)}=\frac{1}{-\tan\theta}=-\cot\theta$ (reciprocal of odd is odd): A and B.}
+
+\vfill
+\textbf{4. Exact value.} What is the exact value of \ $\cos105^\circ$ ?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $\dfrac{\sqrt6-\sqrt2}{4}$ & \textbf{B.} $\dfrac{\sqrt2+\sqrt6}{4}$ & \textbf{C.} $\dfrac{1+\sqrt2}{2}$ & \textbf{D.} $\dfrac{\sqrt2-\sqrt6}{4}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Answer: \ans{0.8cm}{D} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.3in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 4, $\sin15^\circ$: B, $\frac{\sqrt6-\sqrt2}{4}$; and rehearses Target question 9's special-angle sum). Answer \textbf{D}: $\cos105^\circ=\cos(60^\circ+45^\circ)=\cos60^\circ\cos45^\circ-\sin60^\circ\sin45^\circ=\frac{\sqrt2}{4}-\frac{\sqrt6}{4}=\frac{\sqrt2-\sqrt6}{4}\approx-0.259$. Slips: A swaps the $30^\circ$-$60^\circ$-$90^\circ$ legs ($\cos60^\circ=\frac{\sqrt3}{2}$, $\sin60^\circ=\frac12$); B uses a plus sign in the cosine sum formula (TE Practice 15's error); C ``distributes'' the cosine, $\cos60^\circ+\cos45^\circ$. Calculator check: A $0.259$, B $0.966$, C $1.207$, D $-0.259$. The answer avoids quiz item 4's slot B; no choice repeats a quiz 4 choice under the same letter (quiz 4: A $\frac{\sqrt6+\sqrt2}{4}$, B $\frac{\sqrt6-\sqrt2}{4}$, C $\frac{\sqrt2-\sqrt6}{4}$, D $\frac{\sqrt2}{2}$). Overlap flagged: the value $\frac{\sqrt2-\sqrt6}{4}$ is quiz item 4's choice C (every sine or cosine of a $15^\circ$-family angle is one of $\pm\frac{\sqrt6\pm\sqrt2}{4}$, and all four are already used here: quiz item 4's choices A to C and Try It 4b, so no other angle avoids the overlap), under a different letter; its value is the negative of quiz item 4's key because $\cos105^\circ=-\sin15^\circ$; $\cos105^\circ$ is the TE's Do You Know How 11 (not used in the packet).}
+\tnote{\textbf{Practice 4, steps to walk aloud (removed from the student copy: the special-angle frame and the calculator check).} $105^\circ=60^\circ+45^\circ$; $\cos60\cos45-\sin60\sin45=\frac{\sqrt2-\sqrt6}{4}\approx-0.259$: D.}
+
+\vfill\noindent\textbf{Problem 25: Three Reads.} This lesson's Three Reads problem, proving the tangent sum formula, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c Y l c Y@{}}
+\texttt{YBJ} & $\bigstar$ & Symmetry and periodicity of trigonometric functions & \texttt{89X} & & Complementary angle identities \\
+\texttt{F8F} & $\bigstar$ & Find trigonometric ratios using multiple identities & \texttt{FX7} & & Simplify radical expressions using conjugates \\
+\texttt{A2Y} & $\bigstar$ & Trigonometric sum and difference identities & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{YBJ $\bigstar$}{Symmetry and periodicity of trigonometric functions}{see the IXL teacher note}
+\ixlrow{89X}{Complementary angle identities}{see the IXL teacher note}
+\ixlrow{F8F $\bigstar$}{Find trigonometric ratios using multiple identities}{see the IXL teacher note}
+\ixlrow{FX7}{Simplify radical expressions using conjugates}{see the IXL teacher note}
+\ixlrow{A2Y $\bigstar$}{Trigonometric sum and difference identities}{see the IXL teacher note}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: YBJ quiz item 1 and Target question 11 (Example 1A, Try It 1a, the added ``Odd or even?'' box, Practice 3; judged from the skill's name); F8F quiz item 2 and Target question 5 (Example 2, Try It 2, Practice 1); A2Y quiz item 4 and Target question 9 (Example 4, Try It 4, Practice 2 and 4); 89X (unstarred) the cofunction step of Example 2B and Try It 2a; FX7 (unstarred) the conjugate step in the added box, Try It 4a and Practice 2. The three stars are the short-form quiz's IXL replacement. No IXL skill simplifies symbolic identity expressions (Example 2's exact skill); F8F and XJJ practice the identities on numerical ratios, F8F being the closer fit. Codes and names checked in data/ixl-algebra2-skills.json (MM.2, MM.4, MM.5, MM.1, R.11).}
+
+% Teacher appendix: the quiz and Topic 8 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 8-3 short-form quiz (a2\_8-3\_quiz\_fast, Nov 18 rebuild) grades Savvas items 1 (5 points), 2 (5) and 4 (10); no bonus; items 3 and 5 are left off. Item 1, $\cos(-\theta)=$ [$\cos\theta$], $f(x)=\cos x$ is [even]: two drop-downs (Example 1A, Try It 1a, the concept box, Practice 3; IXL YBJ; feeds Target 11). Item 2, a simplified form of $1-(\cot^2x)(\sin^2x)$: $\sin^2x$ (Example 2 A and B, Try It 2, Practice 1; IXL F8F; feeds Target 5). Item 4, the exact value of $\sin15^\circ$: B, $\frac{\sqrt6-\sqrt2}{4}$ (Example 4, Try It 4, Practice 4; IXL A2Y; feeds Target 9). Left off the form: item 3 (complete the proof of the sine sum formula: Cosine; Cofunction; Example 3 is cut) and item 5 (sound waves $\sin(440\pi x)$ with $\sin[440\pi(x+\frac1{220})]$: D, $2\sin(440\pi x)$; Example 5 is cut). IXL replacement on the quiz: YBJ, F8F and A2Y.}
+\topictarget{8}{Target question 5 (Topic 8 Form A item 5): a simplified form of $1-\sin^2\theta$: A, $\cos^2\theta$ (Example 2B, the Trigonometric Identities box, Practice 1; IXL F8F). Target question 9 (Form A item 9): the exact value of $\tan(-75^\circ)$: C, $-2-\sqrt3$ (Example 4, the Sum and Difference Formulas box, Example 2A and the box for $\tan(-x)=-\tan x$, the radical-denominator box, Try It 4a, Practice 2 and 4; IXL A2Y and FX7). Target question 11 (Form A item 11), select all: $\sec(-\theta)=\sec\theta$ so secant is even, and $\csc(-\theta)=-\csc\theta$ so cosecant is odd: C and D (Example 1A, Try It 1a, the concept box, the added box ``Odd or even? Reciprocal functions'', Practice 3; IXL YBJ). Not targets, but taught here by kept Examples: Form A item 6, the simplified form of $\frac{\cot\theta\sin\theta}{\cos\theta}$: D, 1 (Example 2A's quotient move with the Trigonometric Identities box; $\cot\theta=\frac{1}{\tan\theta}$ is in the added ``Odd or even?'' box's recall line); item 7, $\tan135^\circ$: A, $-1$ (Example 4's method with the tangent formula of the Sum and Difference Formulas box, $135^\circ=180^\circ-45^\circ$; adapted Try It 4a; Lesson 7-2 reference angles also work); item 8, $\sin(\pi+\frac\pi4)$: B, $-\frac{\sqrt2}{2}$ (Example 4's sine sum formula; adapted Try It 4b; the shortcut $\sin(x+\pi)=-\sin x$ is TE Try It 1b, cut and not needed). Form B item 6's printed key, D, is wrong: $\frac{\cot\theta}{\csc\theta}=\cos\theta$, choice A.}
+
+\end{document}

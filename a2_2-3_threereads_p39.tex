@@ -1,0 +1,137 @@
+% Algebra 2 Lesson 2-3: Practice & Problem Solving item 39 (the snorkeler) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_2-3_TE.tex), Practice 39, DOK 3 in the item analysis, filed under
+% Example 6 (write a quadratic from its zeros and a point; the fast 2-3 packet cut Example 6, but the
+% move is Examples 3 and 4's factored form, h = a(x - p)(x - q), plus one point to find a).
+% Nov 17 2026: replaces Problem 41 (the drone; a2_2-3_threereads_p41.* kept, unused) after the 2-1
+% co-teach in G with Ms. Bonnevie: a Three Reads works on ONE question, and it must end in a claim.
+% The TE question ("Write an equation that models the diver's position with respect to time") becomes
+% step 1-2 on the work page; the one question on page 1 is a claim added here (not in the TE): the
+% snorkeler says she went more than 12 ft deep. Answer: no, about 10.2 ft (y = (11/27)(x - 1)(x - 11),
+% lowest at x = 6, y = -275/27).
+% Picture redrawn from the TE illustration (snorkeler entering at 1 s, 0 ft, reaching the shell, back up
+% at 11 s, 0 ft; x-axis on the water surface). No depth scale is drawn.
+% Nov 18 2026 (Robert's DOK 3 rule; model a2_2-2_threereads_p11.tex): the old Step 3 (the deepest point)
+% answered the claim, so it was DOK 2. The claim is now the Mateo-vs-Priya debate: Mateo says she is right
+% (a steady 11/3 ft each second for 5 s is over 18 ft), Priya says she is wrong (she slows down near the
+% bottom). Steps 1-2 build the model; the new Step 3 compares her drop in seconds 2 and 3 with a steady
+% 11/3 ft (evidence for both sides, no verdict). Decide box (a)-(e), then Test your rule: same first
+% second, up at 13 s instead of 11 s (a = 1/3, lowest point exactly -12 ft: two more seconds add only
+% 49/27 ft, and still not "more than 12"). The dashed dive path was taken off the picture (the TE
+% illustration shows no path) so the picture does not decide the debate. The Mateo/Priya lines, Step 3
+% and the test are added, not from the TE.
+% Nov 18 layout (Grok's 2-2 audit): only the debate question is bold on page 1; Steps 1-2 share a box;
+% Step 3 and the test have one-line fill-in frames.
+% Dec 4 2026 (progressive fade, teacher): the work page no longer repeats math scaffolds already used
+% in the 2-3 packet examples (set y=0 / surface zeros, the factored-form skeleton y=a(x-__)(x-__),
+% product-sum or Zero Product blanks) or printed recipes for finding a and the vertex. Evidence
+% prompts ask what students did and why, with open work space and final-claim lines. Removed hints
+% (including "a parabola's lowest point is halfway between its zeros," from TE Practice 45, not the
+% 2-3 examples) are in the teacher key only. Page 1 house layout and the First/Second/Third Read
+% sentence starters are unchanged (those are language scaffolds for the reading routine).
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.4in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 2-3, Problem 39: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 3 and 4: factored form and zeros. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can argue how deep the dive went using the words \emph{zeros}, \emph{factored form}, \emph{vertex}, \emph{lowest point} and \emph{model}.}\par}
+\begin{center}
+\begin{tikzpicture}[x=0.62cm, y=0.26cm, font=\footnotesize]
+  % water and sea floor
+  \fill[cyan!12] (-1,0) rectangle (13,-13.5);
+  \draw[cyan!60!blue, thick, decorate] (-1,0) -- (13,0);
+  \fill[brown!25] plot[smooth] coordinates {(-1,-13.5) (-1,-12.6) (2,-12.9) (4,-12.2) (6,-12.8) (8,-12.1) (10,-12.9) (13,-12.4) (13,-13.5)};
+  % coral and weed
+  \foreach \cx in {3.2, 9.1} {\draw[red!60!orange, thick] (\cx,-12.5) -- (\cx,-10.8) (\cx,-11.6) -- (\cx-0.4,-10.9) (\cx,-11.9) -- (\cx+0.4,-11.1);}
+  \foreach \cx in {0.5, 11.8} \draw[green!50!black, thick] plot[smooth] coordinates {(\cx,-12.7) (\cx+0.2,-11.5) (\cx-0.1,-10.4) (\cx+0.15,-9.6)};
+  % shell
+  \fill[orange!70] (6,-11.4) ellipse (0.35 and 0.55); \draw (6,-11.4) ellipse (0.35 and 0.55);
+  % axes on the water surface
+  \draw[<->, thick] (-1,0) -- (13,0) node[right] {$x$ (s)};
+  \draw[thick] (0,2.5) -- (0,-13.5) node[below] {$y$ (ft), negative = below the surface};
+  \node[above left] at (0,0) {$0$};
+  % snorkelers at the two surface points (no path drawn: the TE picture shows none)
+  \foreach \sx in {1, 11} {\fill[black] (\sx,0.9) circle (0.22); \draw[very thick] (\sx-0.5,0.5) -- (\sx+0.5,0.5);}
+  \node[above, fill=white, inner sep=1pt] at (1,1.4) {1 sec, 0 ft};
+  \node[above, fill=white, inner sep=1pt] at (11,1.4) {11 sec, 0 ft};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+A snorkeler dives for a shell on a reef. After entering the water, the diver descends $\dfrac{11}{3}$\,ft in one second. Write an equation that models the diver's position over time.\par\vspace{4pt}
+The diagram shows she enters the water at 1 second and comes back up at 11 seconds.\par\vspace{2pt}
+{\footnotesize\itshape descends = goes down; the diver = the snorkeler.}\par\vspace{6pt}
+Back on the boat, she says, ``I went more than 12 feet deep to get that shell.''\par\vspace{6pt}
+Mateo says: ``She's right. She went down 11/3\,ft in her first second, and she kept going down until 6 seconds. 5 seconds of that is over 18\,ft.''\par\vspace{4pt}
+Priya says: ``She's wrong. She slows down near the bottom, so every second after the first adds less than 11/3\,ft.''\par\vspace{6pt}
+\textbf{Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\clearpage
+% ======================================================== page 2: evidence and the claim
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{1pt}#2}}\par\vspace{2pt}}
+{\Large\bfseries Problem 39: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape $x$ = seconds, $y$ = feet ($0$ = surface, below is negative).}\par
+\vspace{2pt}
+
+\partbox{\small\textbf{Collect your evidence.} Write an equation that models the diver's position over time. Show your work, and write a sentence explaining what each part of your equation means.}{%
+\textit{Work:}\par\vspace*{0.58in}
+\small My equation: \blank[6.5cm]\par\vspace{2pt}
+\textit{What each part means:} \hrulefill\par\vspace{5pt}}
+
+\partbox{\small\textbf{How is she moving?} Use your equation to compare how far she drops in her 2nd second under water with her 3rd, and with a steady $11/3$\,ft each second (Mateo's path). Write the numbers you used and a sentence explaining what they show.}{%
+\textit{Work:}\par\vspace*{0.42in}
+\textit{What the numbers show:} \hrulefill\par\vspace{5pt}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): Mateo or Priya (page 1)? \ \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Mateo (use your numbers from the work above): \hrulefill\par\vspace{7pt}
+b) Evidence for Priya: \hrulefill\par\vspace{7pt}
+c) \textbf{My rule:} A dive like this goes more than 12\,ft deep when \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, the snorkeler is \blank[2.4cm] because \hrulefill\par\vspace{7pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{How does she move? What if the dive lasted longer? Is ``slows down'' enough?}): \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Same first second ($11/3$\,ft down at 2 s), but this time she stays under longer and comes back up at 13 s. How much deeper did two extra seconds take her? Is she more than 12\,ft deep now? Does your rule from (c) still work? Show your work, and write a sentence explaining.}{\textit{Work:}\par\vspace*{0.32in}
+More than 12\,ft? Did the answer change? \blank[3.5cm]\quad Does your rule still work? \hrulefill\par\vspace{5pt}
+\small\textbf{Draft 2} (revise your rule if you need to): \textbf{Claim:} \hrulefill\par\vspace{7pt}\textbf{Evidence:} \hrulefill\par\vspace{7pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can write a quadratic function from its zeros and one more point. & 1 \quad 2 \quad 3 \\ \hline
+I can find the lowest point from the zeros. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for ``more than 12 ft deep'' and tested it with numbers. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

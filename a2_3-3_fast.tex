@@ -1,137 +1,356 @@
-% Algebra 2 Lesson 3-3 fast-track packet: Polynomial Identities (enVision A2, Example 5 only; brief lesson)
-% Quiz items 4 and 5 (Pascal's Triangle / Binomial Theorem) and Topic 3 assessment item 3 ((x-2)^6) are Example 5.
-% DOK 3: Practice & Problem Solving 22, (x+i)^4, used as the exit question.
+% Algebra 2 Lesson 3-3 packet: Polynomial Identities
+% (enVision A2 2024 TE, a2_3-3_TE.tex)
+% 2026-11-17 rebuild (teacher request) in the 2-2 to 2-7 / 3-1 format; the Oct 30 packet (Example 5 only) is
+% in _backup_pre_topic34_rebuild\a2_3-3_fast.tex. The teacher quiz is Robert's Oct 31 short form
+% (a2_3-3_quiz_fast.tex, revised Nov 18 with Robert's approval): it grades Savvas items 3 (1 - 125n^3:
+% Part A A, E; Part B B, Difference of cubes; 10 points), 4 ((x + 2)^8: C; 5 points) and 5 ((a + 4)^5: 20,
+% 160, 640, 1280, 1024; 5 points); item 2 ((5 - 4x^3)(5 + 4x^3): D; Difference of squares: A) is a bonus of
+% up to 5 points; only item 1 (proof reasons) is left off. Its IXL replacement is SmartScore 70 on A7M, NEU
+% and NJV. The packet also works back from the district Topic 3 form
+% (C:\Users\rober\Downloads\topic3Assess.pdf; a2_topics3-4_district_map.md):
+%   Q3 (Savvas Topic item 3): use the Binomial Theorem to expand (x - 2)^6; A x^6-2x^5+4x^4-8x^3+16x^2-32x+64,
+%      B x^6-12x^5+24x^4-36x^3+48x^2-60x+12, C x^6-12x^5+60x^4-160x^3+240x^2-192x+64,
+%      D x^6-32x^5+16x^4-8x^3+4x^2-2x+64; key C. Example 5 (Row n of Pascal's Triangle, b negative).
+%   Q7 (Savvas Topic item 8): use polynomial identities to factor 64 + 27a^3, select all factors; A (4-3a),
+%      B (4+3a), C (16+12a+9a^2), D (16-12a+9a^2), E (16-12a+3a^2); key B, D. Example 3 (C and D: the cube
+%      identities) and the Sum of Cubes line of the identities box (g^3 + 64h^3, the TE concept box).
+% The Savvas Lesson Quiz items that feed them: item 3 (factor 1 - 125n^3, select all: A (1-5n), E
+% (1+5n+25n^2); Part B, Difference of Cubes) feeds Q7; item 4 (expand (x + 2)^8: C) and item 5 (fill the
+% coefficients of (a + 4)^5: 20, 160, 640, 1280, 1024) feed Q3. Item 1 (reasons in the proof of
+% x^3 - y^6 = (x - y^2)(x^2 + xy^2 + y^4): Distributive, Multiply, -1, like terms) is Example 1, cut; item 2
+% ((5 - 4x^3)(5 + 4x^3) = 25 - 16x^6: D; Difference of Squares: A) is Example 2, cut (the identities box
+% names the identity, Example 3A uses it the other way).
+% Kept: Example 3 (factor with the identities; parts C and D are the cube identities of Q7 and quiz item 3)
+% and Example 5 (Binomial Theorem with a negative b and with b a number: Q3, quiz items 4 and 5).
+% The item map's why (data/a2-topic-assessments.json, topics["3"].lessons["3-3"]) kept Example 5 only and
+% named Example 3 "the first addition"; the district kept item 8 as its Q7, so Example 3 is added.
+% Cut: Example 1 (prove the Sum of Cubes identity: owns no district Q; quiz item 1 only), Example 2
+% (multiply with identities: owns no district Q; quiz item 2 only) and Example 4 (build (x + y)^n from
+% (x + y)^(n-1): owns no district Q; its Pascal's Triangle is the Explore and Example 5's Step 2).
+% Teacher rules (Nov 16-17): examples NOT worked in the student copy (\ans); essential question in the
+% goals box; room to write; 4 pages; IXL last; quiz and test boxes in a teacher appendix; no Practice item
+% reuses a quiz or district item's numbers ((x-2)^6, (x+2)^8, (a+4)^5, 64+27a^3, 1-125n^3), and an MC answer
+% never sits in a district or quiz item's slots (Q3 and quiz item 4: C, so Practice 1's answer is B;
+% Q7: B, D and quiz item 3: A, E, so Practice 2 has six choices with the answers at C and F).
+% The DOK 3 is Practice 66 (the shipping boxes) on its own sheet (a2_3-3_threereads_p66.pdf): the parts
+% a-d become steps and one claim is added ("3 units longer, so 27 more cubic units"); the wrong method
+% (s + 3)^3 = s^3 + 27 says yes, the Binomial Theorem says no (9s^2 + 27s + 27 more).
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchor: the identities box (Sum of Cubes example: name a and b, substitute), Example 3A (write each term as a square, name the identity, factor) and Example 5A (Steps 1-4).
+% Example 3C's 'x^3 = (x)^3 and 216 = (_)^3' and 'Identity: _' rows (3A's moves, for cubes as in the box)
+% become one cue line with open space (red work in the teacher copy); its factored line stays. Example 3D
+% loses 'Identity: _' (its new move, the numerical simplify, stays). Example 5B loses the 'Row 5: _ a = _ b = _'
+% line (5A's Steps 2-3; cue line + red work); the substitute line (powers of a power, new) and the result stay.
+% Try It 5 loses 'Use your Rows 6 and 7 from page 1' and the Row / a / b frames (work box + answer line).
+% Practice 1 loses 'Row 5: _ a = _ b = _' and Practice 2 'Identity: _ a = _ b = _' (choices kept); Practice 3
+% is unchanged (its parts are the item's own).
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): pages 1--3 end with that page's sentence(s) in quotes, no
+% label; page 4 ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. Each number in Pascal's Triangle is the sum of the two numbers above it.  (page 1, Explore)
+%   2. An identity is true for every value of the variable.  (page 2, identities box)
+%   3. I write each term as a perfect square or a perfect cube, then use the identity.  (page 2, Example 3 / Try It 3)
+%   4. Row n of Pascal's Triangle gives the coefficients of (a+b)^n, and the expansion has n+1 terms.  (page 3, Example 5)
+% Pre-fade backup: school/backups/3-3_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``Each number in Pascal's Triangle is the sum of the two numbers above it.''
+``An identity is true for every value of the variable.''
+``I write each term as a perfect square or a perfect cube, then use the identity.''
+``Row $n$ of Pascal's Triangle gives the coefficients of $(a+b)^n$, and the expansion has $n+1$ terms.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 3-3}{Polynomial Identities}
-\goals{I can use Pascal's Triangle and the Binomial Theorem to expand a power of a binomial.}{I can explain how I expanded a binomial using the words row, coefficient, exponent, and term.}
 
-\quiztarget{(1) Name the reason for each step of an identity proof (full Savvas quiz only). (2) Bonus: multiply \mbox{$(5-4x^3)(5+4x^3)$} and name the identity (reference box, page 3). (3) Factor \mbox{$1-125n^3$} (full Savvas quiz only). (4) Expand \mbox{$(x+2)^8$}: Row 8 with $a=x$, $b=2$, like Example 5A. (5) Fill in the coefficients of \mbox{$(a+4)^5$}: Row 5 times the powers of 4, like Example 5B.}
-\topictarget{3}{Question 3 asks you to expand \mbox{$(x-2)^6$} with the Binomial Theorem, and Question 13 asks which terms appear in \mbox{$(2a+2b)^5$} (Example 5). Question 8 (factor \mbox{$64+27a^3$}) comes from Example 3, which this packet skips.}
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). Goals rewritten Nov 17.
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you use polynomial identities to rewrite expressions efficiently?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can use polynomial identities to factor a sum or difference of cubes or squares, and use Pascal's Triangle and the Binomial Theorem to expand a power of a binomial.}{I can explain how I factored or expanded an expression using the words \emph{identity}, \emph{perfect cube}, \emph{Pascal's Triangle}, \emph{row}, \emph{coefficient} and \emph{term}.}
 
-\wspart{Pascal's Triangle}{Add the two numbers diagonally above}
-% TE Example 4 paragraph and the Example 5 diagram (rows 0-5, Row 4 red); rows 6-8 are Explore & Reason part A.
-\begin{minipage}[c]{0.48\textwidth}
-\begin{tikzpicture}[x=0.74cm, y=0.44cm, every node/.style={font=\small}]
-\foreach \r/\vals in {0/{1}, 1/{1,1}, 2/{1,2,1}, 3/{1,3,3,1}, 5/{1,5,10,10,5,1}} {
-  \node[anchor=east, font=\scriptsize] at (-4.6,-\r) {Row \r};
+% R12 Opener: TE page 134B, Step 1 Explore (Explore & Reason), verbatim: the stem and Parts A, B, C. The TE
+% shows Rows 0-5 with arrows from each pair to its sum; rows 6-8 are Part A's answer, so the student copy
+% gets blank lines there and the teacher copy prints them in red. Notice / Wonder follows.
+\wspart{Explore}{Explore \& Reason}
+Look at the following triangle. Each number is the sum of the two numbers diagonally above. If there is not a second number, think of it as 0.
+
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.86cm, y=0.74cm, every node/.style={font=\small}]
+\foreach \r/\vals in {0/{1}, 1/{1,1}, 2/{1,2,1}, 3/{1,3,3,1}, 4/{1,4,6,4,1}, 5/{1,5,10,10,5,1}} {
+  \node[anchor=east, font=\scriptsize] at (-4.8,-\r) {Row \r};
   \foreach \v [count=\k from 0] in \vals { \node at (\k-\r/2,-\r) {\v}; }
 }
-\node[anchor=east, font=\scriptsize] at (-4.6,-4) {Row 4};
-\foreach \v [count=\k from 0] in {1,4,6,4,1} { \node[red, font=\small\bfseries] at (\k-2,-4) {\v}; }
-\foreach \r in {6,7,8} {
-  \node[anchor=east, font=\scriptsize] at (-4.6,-\r) {Row \r};
-  \pgfmathtruncatemacro{\last}{\r}
-  \foreach \k in {0,...,\last} { \draw[gray] (\k-\r/2-0.38,-\r-0.28) -- (\k-\r/2+0.38,-\r-0.28); }
+\foreach \r/\vals in {6/{1,6,15,20,15,6,1}, 7/{1,7,21,35,35,21,7,1}, 8/{1,8,28,56,70,56,28,8,1}} {
+  \node[anchor=east, font=\scriptsize] at (-4.8,-\r) {Row \r};
+  \foreach \v [count=\k from 0] in \vals {
+    \draw[gray] (\k-\r/2-0.32,-\r-0.3) -- (\k-\r/2+0.32,-\r-0.3);
+    \teacheronly{\node[red!70!black, font=\small\bfseries] at (\k-\r/2,-\r) {\v};}
+  }
 }
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[c]{0.50\textwidth}
-\small\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
-Fill in Rows 6, 7 and 8. If there is no second number above, think of it as 0, so every row starts and ends with 1.
-
-\textbf{Binomial Theorem.} For every positive integer $n$,
-\[(a+b)^n=C_0a^n+C_1a^{n-1}b+\cdots+C_nb^n\]
-The coefficients $C_0,\dots,C_n$ are the numbers in \textbf{Row $n$}. The powers of $a$ go down, the powers of $b$ go up, and the exponents in each \textbf{term} add to $n$.
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\textbf{A.} Write the numbers in the next three rows.\par\vspace{4pt}
+{\footnotesize\itshape Write Rows 6, 7 and 8 on the lines under the triangle.}\par\vspace{10pt}
+\textbf{B.} \textit{Look for Relationships} What other patterns do you see?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
 \end{minipage}
 
-\vspace{-5pt}
-\wspart{Example 5}{Apply the Binomial Theorem}
-Use the Binomial Theorem to expand the expressions.
-\vspace{-4pt}
+\vspace{6pt}
+\textbf{C.} Find the sum of the numbers in each row of the triangle. Write a formula for the sum of the numbers in the $n$th row.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.5}\small
+\begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Row & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline
+Sum & \ans{1.0cm}{1} & \ans{1.0cm}{2} & \ans{1.0cm}{4} & \ans{1.0cm}{8} & \ans{1.0cm}{16} & \ans{1.0cm}{32} & \ans{1.0cm}{64} & \ans{1.0cm}{128} & \ans{1.0cm}{256} \\ \hline
+\end{tabular}} \quad Row $n$ sum $=\ans{1.1cm}{$2^n$}$
 
+\vfill
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{12pt}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: every row starts and ends with 1; each row has one more number than the row above; the rows read the same forward and backward; the second number is the row number; the sums double. Wonder: why do the sums double? Is there a shortcut to a number deep in the triangle? What is the triangle for?
+\textbf{TE questions.} Before: What do you notice about the triangle? (There's one more number in each row than in the row above it.) During: Compare the rows of the triangle. What similarities and differences can you find? (The first and last number of a row is always 1; for every other row the center number is repeated.) How does the sum of the numbers in one row compare to that of the row above it? (It is double.) Early finishers: look at the sums of the numbers in the diagonals of rows 0 through 8, then write out row 9. What do you notice? (The diagonal sums are the next row's numbers with an additional 1 at the end; always true.) After: How could you determine the first two numbers of a row? (Let the first row be row 0: the first number is 1 and the second is the row number.) How do you know the last two numbers of a row? (The rows are symmetric.) Habits of Mind: a triangle that starts with 2 instead of 1 has every value doubled.
+\textbf{Answers.} A: $1\ 6\ 15\ 20\ 15\ 6\ 1$; $1\ 7\ 21\ 35\ 35\ 21\ 7\ 1$; $1\ 8\ 28\ 56\ 70\ 56\ 28\ 8\ 1$. B (TE): the numbers one from the left go up by 1 in each row (the row number). C: $1, 2, 4, 8, 16, 32, 64, 128, 256$; $2^n$.
+\textbf{Bridge.} Example 5 uses Row $n$ as the coefficients of $(a+b)^n$; district Q3 is $(x-2)^6$, Row 6.}
+
+\pagequote{Each number in Pascal's Triangle is the sum of the two numbers above it.}
+\studentbreak
+
+% Identities box: the TE concept box (page 134). The four identities print; the Sum of Cubes worked example
+% (g^3 + 64h^3) gets blanks because it is district Q7's shape (a sum of cubes with a number and a variable).
+\wspart{Identities}{Polynomial Identities}
+An equation with two polynomial expressions is an \textbf{identity} if you can use math operations to turn one side into the other side (so both sides are equal for every value of the variable).\par\vspace{2pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\begin{tabular}{@{}l@{\qquad}l@{}}
+\textbf{Difference of Squares:} $a^2-b^2=(a+b)(a-b)$ & \textbf{Square of a Sum:} $(a+b)^2=a^2+2ab+b^2$ \\[2pt]
+\textbf{Difference of Cubes:} $a^3-b^3=(a-b)(a^2+ab+b^2)$ & \textbf{Sum of Cubes:} $a^3+b^3=(a+b)(a^2-ab+b^2)$
+\end{tabular}\par\vspace{4pt}
+\textbf{Sum of Cubes, example:} $g^3+64h^3$. \ Substitute $g$ for $a$ and \ans{1.1cm}{$4h$} for $b$.\par\vspace{6pt}
+$g^3+64h^3=(\ans{1.6cm}{$g+4h$})\bigl[\ans{4.2cm}{$g^2-(g)(4h)+(4h)^2$}\bigr]=(\ans{1.6cm}{$g+4h$})(\ans{3.2cm}{$g^2-4gh+16h^2$})$\par\vspace{3pt}
+{\footnotesize Cubes: the binomial keeps the sign; the middle term of the trinomial has the \emph{opposite} sign and is $ab$, not $2ab$.}}}
+
+\tnote{TE concept box: $25x^2-36y^2=(5x+6y)(5x-6y)$; $(3x+4y)^2=9x^2+24xy+16y^2$; $8m^3-27=(2m-3)(4m^2+6m+9)$; $g^3+64h^3=(g+4h)(g^2-4gh+16h^2)$. TE questions: How is a difference of squares similar to and different from a difference of cubes? (Both have two terms raised to a power; the difference of squares factors as a binomial times a binomial, the difference of cubes as a binomial times a trinomial.) How can knowing these identities help when factoring? (If you recognize the form, factor with the identity.) The sign line under the box is not in the TE; it is the TE Common Error of Example 3C (``the middle term is $ab$, not $2ab$'') plus district Q7's sign distractors (A $4-3a$, C $16+12a+9a^2$, E $16-12a+3a^2$).}
+
+\wspart{Example 3}{Use Polynomial Identities to Factor and Simplify}
+How can you use polynomial identities to factor polynomials and simplify numerical expressions?\par\vspace{2pt}
 \begin{minipage}[t]{0.49\textwidth}
-\textbf{A.} Find $(x-3)^4$.
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0pt]
-\item The exponent is 4, so $n=4$:\\ $C_0a^4+C_1a^3b+C_2a^2b^2+C_3ab^3+C_4b^4$
-\item Row 4 (red) gives the coefficients:\\ $a^4+4a^3b+6a^2b^2+4ab^3+b^4$
-\item Identify $a$ and $b$: $a=x$ and $b=-3$ (subtracting, so use the opposite of 3).
-\item Substitute, then simplify:\\
-$x^4+4x^3(-3)+6x^2(-3)^2+4x(-3)^3+(-3)^4$\\
-$=x^4+4x^3(-3)+6x^2(9)+4x(-27)+81$\\
-$=x^4-12x^3+54x^2-108x+81$
-\end{enumerate}
+\vspace{0pt}
+\textbf{A.} $9m^4-25n^6$\par\vspace{5pt}
+$9m^4=(\ans{1.2cm}{$3m^2$})^2$ \ and \ $25n^6=(\ans{1.2cm}{$5n^3$})^2$\par\vspace{5pt}
+Identity: \ans{3.6cm}{Difference of Squares}\par\vspace{5pt}
+$9m^4-25n^6=\ans{4.2cm}{$(3m^2+5n^3)(3m^2-5n^3)$}$\par\vspace{12pt}
+\textbf{B.} $16g^8+49$ \ {\footnotesize (factor over the complex numbers)}\par\vspace{5pt}
+$16g^8+49=(4g^4)^2+(7)^2$\par\vspace{3pt}
+$\phantom{16g^8+49}=(4g^4)^2-i^2\cdot(7)^2$ \ {\footnotesize\itshape (substitute $1=-i^2$)}\par\vspace{5pt}
+$\phantom{16g^8+49}=(4g^4)^2-(\ans{1cm}{$7i$})^2$\par\vspace{5pt}
+$\phantom{16g^8+49}=\ans{4.2cm}{$(4g^4+7i)(4g^4-7i)$}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{B.} Find $(s^2+3)^5$.
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0pt]
-\item Row 5: $1,5,10,10,5,1$, so\\ $(a+b)^5=a^5+5a^4b+10a^3b^2+10a^2b^3+5ab^4+b^5$
-\item $a=s^2$ and $b=3$.
-\item Substitute:\\
-$(s^2)^5+5(s^2)^4(3)+10(s^2)^3(3)^2$\\
-$\;+10(s^2)^2(3)^3+5(s^2)(3)^4+(3)^5$
-\item Simplify (multiply exponents of $s$; $3^2,\dots,3^5$ are $9,27,81,243$):\\
-$=s^{10}+15s^8+90s^6+270s^4+405s^2+243$
-\end{enumerate}
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{C.} $x^3-216$\par\vspace{5pt}
+Write each term as a cube; name the identity (\emph{as in 3A}):\par\vspace{18pt}
+\teacheronly{\vspace{-16pt}\textcolor{red!70!black}{$x^3=(x)^3$, $216=(6)^3$; Difference of Cubes}\par\vspace{2pt}}
+$x^3-216=(\ans{1.4cm}{$x-6$})(\ans{2.6cm}{$x^2+6x+36$})$\par\vspace{12pt}
+\textbf{D.} $11^3+5^3$\par\vspace{5pt}
+$11^3+5^3=(11+5)\bigl(\ans{3.2cm}{$11^2-11(5)+5^2$}\bigr)$\par\vspace{5pt}
+$\phantom{11^3+5^3}=16\,(\ans{1.4cm}{$121-55+25$})$\par\vspace{5pt}
+$\phantom{11^3+5^3}=16\,(\ans{1cm}{$91$})=\ans{1.6cm}{$1{,}456$}$
 \end{minipage}
 
-{\small\textbf{Check:} $(a+b)^n$ has $n+1$ terms (5 in A, 6 in B). Signs alternate in A: odd powers of $-3$ are negative.}
+\tnote{\textbf{Examples 3C and 3D, steps to walk aloud (removed from the student copy: 3C's `$x^3=(x)^3$ and $216=(\underline{\ \ })^3$' and `Identity: \underline{\ \ }' rows; 3D's `Identity: \underline{\ \ }' row).} 3C: 1. $x^3=(x)^3$ and $216=6^3$. 2. A difference of two cubes: Difference of Cubes, $a=x$, $b=6$. 3. $(a-b)(a^2+ab+b^2)$: $(x-6)(x^2+6x+36)$. 3D: 1. Two cubes added: Sum of Cubes, $a=11$, $b=5$. 2. Substitute, then simplify.}
+\tnote{TE answers: A. $(3m^2+5n^3)(3m^2-5n^3)$. B. $(4g^4+7i)(4g^4-7i)$. C. $(x-6)(x^2+6x+36)$. D. $1{,}456$. TE Common Error (C): the second factor is almost a Square of a Sum; the middle term of the Difference of Cubes Identity is the product $ab$, not $2ab$ ($x^2+12x+36$ is wrong). TE questions: What does it mean for a term to be a perfect square? (The square root of the coefficient is an integer and the exponent is divisible by 2.) How can you tell if a variable raised to a power is a perfect cube? (The power is divisible by 3.) D: Why can you use the Sum of Cubes Identity when 11 and 5 are not divisible by 3? (11 and 5 take the place of the variables; the exponents must be divisible by 3.) How do you choose the identity? (Perfect squares or cubes; exponents divisible by 2 or 3.) District Q7 is the Sum of Cubes with a variable ($64+27a^3=(4+3a)(16-12a+9a^2)$: B, D); quiz item 3 is C's Difference of Cubes ($1-125n^3$: A, E).}
 
-\textbf{Say it:} To expand $(x-3)^4$ I used Row \blank[1cm] because the exponent is \blank[1cm]. The coefficients are \blank[3.5cm]. In each term the exponent of $x$ goes \blank[2cm] and the exponents add to \blank[1cm].
-\lines[1]
+\wspart{Try It 3}{Factor or simplify}
+Use polynomial identities to factor each polynomial or to simplify an expression.\par\vspace{2pt}
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{a.} $m^8-9n^{10}$\par\vspace{1pt}
+\workbox{\linewidth}{0.95in}\par\vspace{6pt}
+\textbf{c.} $27x^9-343y^6$\par\vspace{1pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{b.} $25+4b^4$\par\vspace{1pt}
+\workbox{\linewidth}{0.95in}\par\vspace{6pt}
+\textbf{d.} $12^3+2^3$\par\vspace{1pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}
 
-\newpage
-\wspart{Try It 5}{Use the Binomial Theorem to expand each expression}
-% Try It 5 prompt is the TE sentence verbatim (the heading); the hint is ours.
-Hint: Use your Rows 6 and 7. Write the pattern with $a$ and $b$ first, then substitute.
+\tnote{TE answers: a. $(m^4+3n^5)(m^4-3n^5)$. b. $(5+2b^2i)(5-2b^2i)$. c. $(3x^3-7y^2)(9x^6+21x^3y^2+49y^4)$ ($a=3x^3$, $b=7y^2$). d. $(12+2)(144-24+4)=14(124)=1{,}736$. Watch c: $343=7^3$ and $y^6=(y^2)^3$; the middle term is $ab=21x^3y^2$, not $2ab=42x^3y^2$.}
 
-\textbf{a.} $(x-1)^7$
+\pagequote{An identity is true for every value of the variable. I write each term as a perfect square or a perfect cube, then use the identity.}
+\studentbreak
 
-Row 7: \blank[7cm] \qquad $a=\blank[1.5cm]$ \quad $b=\blank[1.5cm]$
-\lines[5]
+\wspart{Example 5}{Apply the Binomial Theorem}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Binomial Theorem.} For every positive integer $n$,\\[3pt]
+\centerline{$(a+b)^n=C_0a^n+C_1a^{n-1}b+C_2a^{n-2}b^2+\cdots+C_{n-1}ab^{n-1}+C_nb^n$.}\\[1pt]
+The coefficients $C_0,C_1,C_2,\dots,C_{n-1},C_n$ are the numbers in \textbf{Row $n$} of Pascal's Triangle. The powers of $a$ are decreasing while the powers of $b$ are increasing, and the sum of the powers of $a$ and $b$ in each term is always $n$.}}\par\vspace{2pt}
+Use the Binomial Theorem to expand the expressions.\par\vspace{2pt}
+
+\textbf{A.} Find $(x-3)^4$.\par\vspace{4pt}
+\textbf{Step 1} Write the expansion when $n=4$: \ $C_0a^4+C_1a^3b+C_2a^2b^2+C_3ab^3+C_4b^4$\par\vspace{6pt}
+\textbf{Step 2} Use Row 4 of Pascal's Triangle for the coefficients: \ $a^4+\ans{0.7cm}{4}a^3b+\ans{0.7cm}{6}a^2b^2+\ans{0.7cm}{4}ab^3+b^4$\par\vspace{6pt}
+\textbf{Step 3} Identify $a$ and $b$: \ $a=\ans{1cm}{$x$}$ \ and \ $b=\ans{1cm}{$-3$}$ \ {\footnotesize\itshape (when subtracting, make $b$ negative)}\par\vspace{6pt}
+\textbf{Step 4} Substitute, then simplify.\par\vspace{6pt}
+\ans{\linewidth}{$x^4+4x^3(-3)+6x^2(-3)^2+4x(-3)^3+(-3)^4$}\par\vspace{12pt}
+$=\ans{0.97\linewidth}{$x^4-12x^3+54x^2-108x+81$}$\par\vspace{10pt}
+
+\textbf{B.} Find $(s^2+3)^5$.\par\vspace{4pt}
+Row 5, then $a$ and $b$ (\emph{as in Steps 2--3 of 5A}):\par\vspace{14pt}
+\teacheronly{\vspace{-12pt}\textcolor{red!70!black}{Row 5: $1, 5, 10, 10, 5, 1$; \ $a=s^2$, $b=3$}\par\vspace{2pt}}
+Substitute: \ans{0.86\linewidth}{$(s^2)^5+5(s^2)^4(3)+10(s^2)^3(3)^2+10(s^2)^2(3)^3+5(s^2)(3)^4+(3)^5$}\par\vspace{12pt}
+$=\ans{0.97\linewidth}{$s^{10}+15s^8+90s^6+270s^4+405s^2+243$}$\par\vspace{4pt}
+{\footnotesize\itshape Check: $(a+b)^n$ has $n+1$ terms. \ Powers of a power: $(s^2)^4=s^8$.}
+
+\tnote{\textbf{Example 5B, steps to walk aloud (removed from the student copy: the `Row 5: \underline{\ \ } $a=\underline{\ \ }$ and $b=\underline{\ \ }$' line).} 1. Row 5 of Pascal's Triangle: $1, 5, 10, 10, 5, 1$. 2. $a=s^2$, $b=3$. 3. Substitute as in Step 4 of 5A.}
+\tnote{TE answers: A. $x^4-12x^3+54x^2-108x+81$ (terms $1, -12, 54, -108, 81$: the odd powers of $-3$ are negative, so the signs alternate). B. $s^{10}+15s^8+90s^6+270s^4+405s^2+243$. TE Common Error (A): the base in the Binomial Theorem is $(a+b)$; if the terms are subtracted, use the opposite of $b$. TE questions: Why is it important to use Pascal's Triangle when applying the Binomial Theorem? (It gives the coefficients.) B: What is a common mistake when the binomial has exponents inside the parentheses? (Forgetting to multiply the exponents.) Habits of Mind: for what binomial is the expansion $243x^5-405x^4y^2+270x^3y^4-90x^2y^6+15xy^8-y^{10}$? ($(3x-y^2)^5$.) District Q3 is A's move with Row 6: $(x-2)^6$, key C; its distractors drop the Pascal coefficients (A, the powers of 2 alone) or garble them (B, D). Quiz items 4 ($(x+2)^8$: C) and 5 ($(a+4)^5$: 20, 160, 640, 1280, 1024) are A's move with a positive $b$.}
+
+\wspart{Try It 5}{Expand}
+Use the Binomial Theorem to expand each expression.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{a.} $(x-1)^7$\par\vspace{3pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}
+\textbf{b.} $(2c+d)^6$\par\vspace{3pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}\par\vspace{6pt}
+Answer: \ a. \blank[7.4cm] \quad b. \blank[7.4cm]
+
+\tnote{TE answers: a. $x^7-7x^6+21x^5-35x^4+35x^3-21x^2+7x-1$ (Row 7; $a=x$, $b=-1$: the signs alternate and every power of $-1$ is $\pm1$). b. $64c^6+192c^5d+240c^4d^2+160c^3d^3+60c^2d^4+12cd^5+d^6$ (Row 6; $a=2c$, $b=d$). Watch b: $(2c)^6=64c^6$, not $2c^6$ (Do You Understand 6, Dakota's error, is the same slip). The Row / $a$ / $b$ lines are added scaffolds, not in the TE.}
+
+\tnote{\textbf{Try It 5, steps to walk aloud (removed from the student copy: `Use your Rows 6 and 7 from page 1' and the Row \underline{\ \ }, $a=\underline{\ \ }$, $b=\underline{\ \ }$ lines).} 1. Write Row 7 (a) or Row 6 (b) from page 1. 2. Name $a$ and $b$ (a: $a=x$, $b=-1$; b: $a=2c$, $b=d$). 3. Substitute and simplify, as in 5A; $(2c)^6=64c^6$.}
+
+\pagequote{Row $n$ of Pascal's Triangle gives the coefficients of $(a+b)^n$, and the expansion has $n+1$ terms.}
+\studentbreak
+
+% Practice (R5): parallels of district Q3 (with quiz item 4), district Q7 (with quiz item 3), and the TE
+% Common Error of Example 3C, with new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Expand.} Use the Binomial Theorem to expand $(x-3)^5$. Which is correct?\par\vspace{3pt}
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+{\renewcommand{\arraystretch}{1.45}\begin{tabular}{@{}l@{}}
+\textbf{A.} $x^5-3x^4+9x^3-27x^2+81x-243$ \\
+\textbf{B.} $x^5-15x^4+90x^3-270x^2+405x-243$ \\
+\textbf{C.} $x^5-15x^4+30x^3-30x^2+15x-3$ \\
+\textbf{D.} $x^5+15x^4+90x^3+270x^2+405x+243$ \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}
+
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the `Row 5: \underline{\ \ } $a=\underline{\ \ }$ $b=\underline{\ \ }$' frame).} 1. Row 5: $1,5,10,10,5,1$. 2. $a=x$, $b=-3$. 3. The signs alternate: B.}
+\tnote{Not a TE item (it parallels district Q3, $(x-2)^6$, and quiz item 4, $(x+2)^8$, both key C). Answer \textbf{B}: Row 5 is $1, 5, 10, 10, 5, 1$; $a=x$, $b=-3$; the terms are $1$, $5(-3)=-15$, $10(9)=90$, $10(-27)=-270$, $5(81)=405$, $(-3)^5=-243$. Distractors: A uses the powers of $-3$ without the Pascal coefficients (district Q3's A is the same slip); C multiplies the coefficients by 3 instead of by the powers of 3 (and drops the last term's power); D drops the signs (that is $(x+3)^5$). The answer is not in slot C. Example 5B's numbers ($15, 90, 270, 405, 243$) reappear here with alternating signs, on purpose: same row, same $|b|$, new sign.}
 
 \vspace{6pt}
-\textbf{b.} $(2c+d)^6$
+\textbf{2. Select all.} Use polynomial identities to factor $8+343y^3$. Select \textbf{all} the factors.\par\vspace{3pt}
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+{\renewcommand{\arraystretch}{1.45}\begin{tabular}{@{}l@{\qquad}l@{}}
+\textbf{A.} $2-7y$ & \textbf{B.} $4+14y+49y^2$ \\
+\textbf{C.} $2+7y$ & \textbf{D.} $4-28y+49y^2$ \\
+\textbf{E.} $4-14y+7y^2$ & \textbf{F.} $4-14y+49y^2$ \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{1.6in}
+\end{minipage}
 
-Row 6: \blank[7cm] \qquad $a=\blank[1.5cm]$ \quad $b=\blank[1.5cm]$
-\lines[6]
-
-\vspace{4pt}
-\textbf{Say it:} In part b, why is the first term not $2c^6$? Use the words \emph{coefficient} and \emph{exponent}.
-\lines[2]
-
-\newpage
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
-
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{A7M $\bigstar$}{Pascal's triangle and the Binomial Theorem}{Quiz 4 and 5: pick the row, write the coefficients}
-\ixlrow{NEU $\bigstar$}{Binomial Theorem II}{Quiz 4 and 5: substitute $a$ and $b$ (a number, maybe negative), simplify each term}
-\ixlrow{G7Y}{Pascal's triangle}{Optional warm-up: build Rows 6--8 (A7M covers the rows the quiz needs)}
-\ixlrow{NJV}{Factor sums and differences of cubes}{Optional: Quiz 3 (full Savvas quiz only), Topic 3 test}
-\ixlrow{8GN}{Multiply polynomials}{Warm-up from 3-2 for Bonus Quiz 2}
-\bottomrule
-\end{tabularx}
-
-\vspace{4pt}
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the `Identity: \underline{\ \ } $a=\underline{\ \ }$ $b=\underline{\ \ }$' frame).} 1. $8=2^3$, $343y^3=(7y)^3$: Sum of Cubes. 2. $(2+7y)(4-14y+49y^2)$: C and F.}
+\tnote{Not a TE item (it parallels district Q7, $64+27a^3$: B, D, and quiz item 3, $1-125n^3$: A, E; new numbers, so neither 125 nor 5 and 25 reappear). Sum of Cubes with $a=2$, $b=7y$: $8+343y^3=(2+7y)(4-14y+49y^2)$, so \textbf{C and F}. Distractors, modeled on Q7's: A has the wrong binomial sign (Difference of Cubes pattern); B has the wrong middle sign; D uses $2ab=28y$ (the TE Common Error, a Square of a Difference); E does not square the 7 ($7y^2$ instead of $49y^2$). Six choices so the answers avoid both Q7's slots (B, D) and quiz item 3's (A, E). Check: at $y=1$, $8+343=351=9\cdot39$, and $(2+7)(4-14+49)=9\cdot39$. ($343=7^3$ also appears in Try It 3c, a TE item.)}
 
 \vspace{6pt}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small
-\textbf{Reference: the polynomial identities} (Concept Summary)\\[2pt]
-\begin{tabular}{@{}ll@{}}
-Difference of Squares: $a^2-b^2=(a+b)(a-b)$ & Square of a Sum: $(a+b)^2=a^2+2ab+b^2$ \\
-Difference of Cubes: $a^3-b^3=(a-b)(a^2+ab+b^2)$ & Sum of Cubes: $a^3+b^3=(a+b)(a^2-ab+b^2)$
-\end{tabular}}}
+\textbf{3. Find the error.} Jordan factored $27x^3-8$ as $(3x-2)(9x^2+12x+4)$.\par\vspace{3pt}
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+\textbf{a.} Multiply Jordan's factors. Do you get $27x^3-8$?\par\vspace{4pt}
+\workbox{\linewidth}{1.45in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}
+\vspace{0pt}
+\textbf{b.} What did Jordan do wrong? Write the correct factors.\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+$27x^3-8=\blank[3.4cm]$
+\end{minipage}
 
-\wspart{Exit question}{Expand $(x+i)^4$ and justify your work}
-% TE Practice & Problem Solving 22 (Example 5, DOK 3, Higher Order Thinking).
-Use Pascal's Triangle and the Binomial Theorem to expand $(x+i)^4$. Justify your work.
+\tnote{Not a TE item (it models the TE Common Error of Example 3C). a. $(3x-2)(9x^2+12x+4)=27x^3+18x^2-12x-8$, not $27x^3-8$ (the middle terms do not cancel). b. Jordan used $2ab=12x$ as the middle term (that trinomial is $(3x+2)^2$, a Square of a Sum); the Difference of Cubes middle term is $ab=6x$: $27x^3-8=(3x-2)(9x^2+6x+4)$. Quick check at $x=1$: $27-8=19$, Jordan's factors give $1\cdot25=25$, the correct ones $1\cdot19$. Multiplying back is the check that defeats the shortcut: the wrong factors look right until they are multiplied.}
 
-Row 4: \blank[3.2cm] \quad $a=\blank[1.2cm]$ \quad $b=\blank[1.2cm]$ \quad $i^2=\blank[0.9cm]$ \ $i^3=\blank[0.9cm]$ \ $i^4=\blank[0.9cm]$
-\lines[4]
+\vspace{4pt}\noindent\textbf{Problem 66: Three Reads.} This lesson's Three Reads problem, the shipping boxes, is on its own sheet.
 
-\textbf{Before the quiz, finish these sentences.}
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{A7M} & $\bigstar$ & Pascal's triangle and the Binomial Theorem & \texttt{G7Y} & & Pascal's triangle \\
+\texttt{NEU} & $\bigstar$ & Binomial Theorem II & \texttt{8GN} & & Multiply polynomials \\
+\texttt{NJV} & $\bigstar$ & Factor sums and differences of cubes & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{A7M $\bigstar$}{Pascal's triangle and the Binomial Theorem}{district Q3 and quiz items 4 and 5 (Explore rows, Example 5 Step 2, Try It 5, Practice 1)}
+\ixlrow{G7Y}{Pascal's triangle}{the Explore}
+\ixlrow{NEU $\bigstar$}{Binomial Theorem II}{district Q3 and quiz items 4 and 5 (Example 5A with a negative $b$, Practice 1)}
+\ixlrow{8GN}{Multiply polynomials}{multiplying back to check (Practice 3)}
+\ixlrow{NJV $\bigstar$}{Factor sums and differences of cubes}{district Q7 and quiz item 3 (identities box, Example 3C--D, Try It 3c--d, Practice 2 and 3)}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
 
-To expand $(a+b)^8$ I use Row \blank[1cm] of Pascal's Triangle, and the expansion has \blank[1cm] terms.
+\tnote{Feeds: A7M district Q3 and quiz items 4 and 5 (Explore rows, Example 5 Step 2, Try It 5, Practice 1); NEU district Q3 and quiz items 4 and 5 (Example 5A with a negative $b$, Practice 1); NJV district Q7 and quiz item 3 (identities box, Example 3C--D, Try It 3c--d, Practice 2 and 3); G7Y (unstarred) the Explore; 8GN (unstarred, assigned in 3-2) multiplying back to check (Practice 3). NJV is starred since Nov 18: quiz item 3 is now graded on the short form, whose IXL replacement is A7M, NEU and NJV.}
 
-Each \blank[2.5cm] in the expansion comes from the row; the \blank[2.5cm] of $a$ goes down by 1 in each \blank[2cm].
-
-When the binomial is $(x-3)$, I use $b=\blank[1.5cm]$, so the signs of the terms \blank[3cm].
+% Teacher appendix: the quiz and Topic 3 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 3-3 short-form quiz (a2\_3-3\_quiz\_fast, revised Nov 18) grades three Savvas items: item 3 (10 points), Part A, factor $1-125n^3$, select all: A ($1-5n$) and E ($1+5n+25n^2$); Part B: B, Difference of cubes (Example 3C, Try It 3c, Practice 2 and 3; district Q7); item 4 (5 points), expand $(x+2)^8$ with Pascal's Triangle: C, $x^8+16x^7+112x^6+448x^5+1120x^4+1792x^3+1792x^2+1024x+256$ (Example 5, Try It 5, Practice 1; district Q3); item 5 (5 points), fill in the coefficients of $(a+4)^5$: 20, 160, 640, 1280, 1024 (Example 5B; district Q3). Bonus (up to 5 points): item 2, Part A $(5-4x^3)(5+4x^3)=25-16x^6$: D; Part B: A, Difference of squares (Example 2, cut; the identities box names the identity). Left off the form: item 1 only, the reasons in the proof of $x^3-y^6=(x-y^2)(x^2+xy^2+y^4)$: Distributive; Multiply; $-1$; like terms (Example 1, cut). IXL replacement on the quiz: SmartScore 70 on A7M, NEU and NJV.}
+\topictarget{3}{Question 3 on the district test (Savvas 3): use the Binomial Theorem to expand $(x-2)^6$: C, $x^6-12x^5+60x^4-160x^3+240x^2-192x+64$ (Row 6 times the powers of $-2$: $1, -12, 60, -160, 240, -192, 64$) (Example 5, Try It 5b's Row 6, Practice 1). Question 7 (Savvas 8): use polynomial identities to factor $64+27a^3$, select all: B ($4+3a$) and D ($16-12a+9a^2$), the Sum of Cubes with $a=4$, $b=3a$ (identities box, Example 3C--D, Practice 2). Savvas item 13 ($(2a+2b)^5$ terms) is not on the district form.}
 
 \end{document}

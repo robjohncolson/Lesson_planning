@@ -1,0 +1,458 @@
+% Algebra 2 Lesson 12-3 packet: Permutations and Combinations
+% (enVision A2 2024 TE, a2_12-3_TE.tex, printed pages 601A-607B)
+% 2026-11-18 overnight build (Topics 5-12). Plan: overnight_T5-12/plans/12-3.md. No old packet or quiz exists for 12-3.
+% CHAIN: target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet.
+% TARGET QUESTION (Topic 12 Assessment, Form A; the orchestrator's ruling, decisions/orch_09_targets_T12.md):
+%   Target question 9 (Topic 12 Form A item 9; Precalculus; DOK 2; skill DP15). Part A: 12 gymnasts awarded first, second
+%      and third place; drop-down permutation / combination; "There are [ ] possible arrangements": permutation; 1320
+%      (12P3 = 12 * 11 * 10). Part B: 3 teachers out of 12 selected for a committee, same frame: combination; 220
+%      (12C3 = 1320 / 3!). Slots: Part A option 1 (permutation), Part B option 2 (combination). The target says
+%      "arrangements" for the committee too; the word does not mean "order matters". Form B twin (protected): 5
+%      bottles out of a crate of 10 (combination; 252) and 14 science fair participants for first to fourth place
+%      (permutation; 24,024).
+% FEEDING SAVVAS LESSON QUIZ ITEMS (a2_12-3_quiz_fast): item 1 (chef, 5 apples from 24: B, 42,504) 5 points, feeds
+%   Part B (Example 3, Try It 3, Practice 2); item 3 (6 books left to right; 4 of 8 goldfish; 3 of 25 class
+%   representatives: permutation 720; combination 70; combination 2300) 10 points, the target's own frame, feeds both
+%   parts (Examples 2 and 3, Try Its 2 and 3, the added box, Practice 1); item 5 (Serena, 10 songs, plays 2: 2.2% and
+%   1.1%) 5 points, the order-matters decision inside a probability (Example 4, Practice 3). Item 4 (7 marbles, pull 4,
+%   P(green, blue, red, yellow): 0.03) is the 5-point bonus (Example 4, Try It 4, Practice 3 row 1). LEFT OFF: item 2
+%   (balls 1 to 18, choose 5: A, 0.0001): its whole computation is 1 / 18C5 = 1 / 8,568, and 18C5 = 8,568 is Example 4
+%   Step 1 (the TE's own Example, kept as printed), so the item would test recall of the Example.
+% EXAMPLES KEPT (all four): Example 2 (nPr: target Part A, quiz item 3a); Example 3 (nCr: target Part B, quiz items 1,
+%   3b, 3c); Example 1 (the Fundamental Counting Principle, stated only there, which Example 2 Method 1 and Example 4
+%   Step 2 use by name); Example 4 (graded quiz item 5, bonus item 4, and the product of combinations that Lesson 12-4
+%   needs). CUT: none (the TE lesson has four Examples).
+% ADDED (not in the TE): the box "Computing nPr and nCr" after Example 3 (Ruling 9: how students compute nCr; Lesson
+%   12-4's binomial formula needs it); Try It 2b, Try It 3 and Try It 4 are ADAPTED (collisions below); the "Check" lines;
+%   the frames; Practice 1 to 3 (all new).
+% ADAPTED TRY ITS (gate G6): TE Try It 2b (5 of the 10 most popular songs, 10P5 = 30,240) shares its data (10 things,
+%   5 chosen) with Form B item 9 Part A (10C5 = 252), and 30,240 (10P5) is the count a student gets by treating that item as a permutation: now 5 of the 11
+%   songs, 11P5 = 55,440. TE Try It 3 (5 of 10 activities, 252) IS Form B item 9 Part A's count: now 4 of 10, 210. TE
+%   Try It 4 (5 students, 12C5 / 18C5) has quiz item 2's 18C5 = 8,568 as its denominator: now 6 students, 12C6 / 18C6 =
+%   924 / 18,564. TE Examples stay as printed; overlaps (Example 3's 10P3 = 720 and quiz item 3a's 6! = 720; Example 3's
+%   10 activities and Form B item 9's crate of 10; Example 4's 18C5 and quiz item 2) are flagged in the teacher notes.
+% PROTECTED NUMBERS (no Try It or Practice reuses them; goals, glosses and Check lines checked too): every Lesson Quiz
+%   item (24C5; 18C5; 6!, 8C4, 25C3; 7C4; 10C2 and 10P2); Form A and B item 9 (12P3, 12C3, 10C5, 14P4); Form A and B
+%   item 10 (12 yellow and 8 blue, 14 red and 8 green; 15, 13,860, 35, 56,056), mapped to 12-4.
+% MC SLOTS: target 9 is a drop-down (no letter; Part A option 1, Part B option 2); quiz item 1 is B; item 2 is A.
+%   Practice 2 is keyed C. Practice 1 marks combination, permutation, permutation (target 9: permutation, combination;
+%   quiz item 3: permutation, combination, combination, so no row matches its counterpart). Practice 3's columns are
+%   0.2% / 16.7% / 1.2% / 33.3% (quiz item 5's are 45% / 2.2% / 1.1% / 90%). No choice repeats a quiz choice under the
+%   same letter.
+% IXL: UAB and SVX starred (the quiz's IXL replacement); ZUV unstarred.
+% DOK 3: Practice 30 (Imani's wallet; Savvas files it under Example 4) is on its own sheet,
+%   a2_12-3_threereads_p30.pdf.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1 (tree and
+% counting principle), Example 2A (factorial), Example 2B Method 2 (divide by (n-r)!), Example 3
+% (divide by r!) and Example 4 (counting for probability). Example 2B's Method 1 repeats the
+% counting-principle frame and keeps only its answer. Try It 4 loses its count frames; Practice
+% frames and checks move to walk-aloud notes.
+% Language-goal words: permutation, combination, factorial, order matters.
+% Key sentences (teacher addition, not TE):
+%   1. If there are $m$ ways to make one choice and $n$ ways to make another, there are $mn$ ways to make both.
+%   2. In a permutation, order matters.
+%   3. In a combination, order does not matter, so I divide by $r!$.
+%   4. Probability is the number of favorable outcomes over the total number of outcomes.
+% Pre-fade backup: school/backups/12-3_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% permutation / combination choice: \pcP when permutation is right, \pcC when combination is right (the teacher copy marks it)
+\ifdefined\teachernotes
+\newcommand{\pcP}{\textcolor{red!70!black}{$\otimes$}\,permutation\quad$\bigcirc$\,combination}
+\newcommand{\pcC}{$\bigcirc$\,permutation\quad\textcolor{red!70!black}{$\otimes$}\,combination}
+\newcommand{\xm}{\textcolor{red!70!black}{\textbf{X}}}
+\else
+\newcommand{\pcP}{$\bigcirc$\,permutation\quad$\bigcirc$\,combination}
+\newcommand{\pcC}{$\bigcirc$\,permutation\quad$\bigcirc$\,combination}
+\newcommand{\xm}{}
+\fi
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``If there are $m$ ways to make one choice and $n$ ways to make another, there are $mn$ ways to make both.''
+``In a permutation, order matters.''
+``In a combination, order does not matter, so I divide by $r!$.''
+``Probability is the number of favorable outcomes over the total number of outcomes.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 12-3}{Permutations and Combinations}
+
+% Essential question: verbatim from the TE (lesson overview). Goals: no target, quiz or Form B number or sentence appears here.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How are permutations and combinations useful when finding probabilities?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can decide whether the order of the choices matters, count outcomes with the Fundamental Counting Principle, permutations and combinations, and use those counts to find a probability.}{I can explain my choice using the words \emph{permutation}, \emph{combination}, \emph{factorial}, \emph{Fundamental Counting Principle} and ``order matters'' or ``order does not matter.'' \emph{Frame:} ``I chose a \underline{\hspace{2.4cm}} because order \underline{\hspace{1.8cm}} matter in this problem.'' \emph{En espa\~nol:} permutaci\'on, combinaci\'on, factorial, Principio Fundamental de Conteo.}
+
+% R12 Opener: TE page 601B, Step 1 (Explore \& Reason), verbatim: the stem, the table and Parts A to C.
+\wspart{Explore}{Explore \& Reason}
+Holly, Tia, Kenji, and Nate are eligible to be officers of the Honor Society. Two of the four students will be chosen at random as president and vice-president. The table summarizes the possible outcomes.\par\vspace{1pt}
+{\footnotesize\itshape eligible = allowed to be chosen (\emph{elegible}); officer = a leader with a job in a club; at random = by chance (\emph{al azar}); outcome = one possible result (\emph{resultado}).}\par\vspace{4pt}
+\begin{center}
+\textbf{Honor Society Officers}\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|c|c|c|c|}\hline
+ & \multicolumn{4}{c|}{\textbf{Vice-President}} \\ \hline
+\textbf{President} & Holly & Tia & Kenji & Nate \\ \hline
+Holly & -- & HT & HK & HN \\ \hline
+Tia & TH & -- & TK & TN \\ \hline
+Kenji & KH & KT & -- & KN \\ \hline
+Nate & NH & NT & NK & -- \\ \hline
+\end{tabular}
+\end{center}\par\vspace{2pt}
+\textbf{A.} Holly wants to be an officer with her best friend Tia. How many outcomes make up this event? \ \ans{1.6cm}{2}\par\vspace{8pt}
+\textbf{B.} How many outcomes show Holly as president and Tia as vice-president? \ \ans{1.6cm}{1}\par\vspace{8pt}
+\textbf{C.} \textit{Generalize} How many outcomes have only one of them as an officer? \ \ans{1.6cm}{8} \ Explain.\par\vspace{20pt}
+\rule{\linewidth}{0.4pt}\par\vspace{20pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{20pt}
+\hrulefill\par\vspace{20pt}
+\hrulefill\par\vspace{20pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{20pt}
+\hrulefill\par\vspace{20pt}
+\hrulefill\par\vspace{20pt}
+\hrulefill
+\end{minipage}\par
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: HT and TH are both in the table; the diagonal is empty; each student appears once as president and once as vice-president in the other three rows; there are 12 cells with letters. Wonder: why is the diagonal empty (a student cannot hold both jobs)? Is HT the same outcome as TH? What if there were five students? Would the table work for a committee with no jobs?
+\textbf{TE answers.} A: 2 (HT and TH). B: 1 (HT). C: 8 (HK, HN, TK, TN, KH, KT, NH, NT). The ``Explain'' line expects that list, or ``I looked at the table: 8 outcomes have Holly or Tia but not both.''
+\textbf{TE questions.} Before: in the table, what is the difference between HT and TH? (HT is Holly president and Tia vice-president; TH is Tia president and Holly vice-president.) During: what are the outcomes in the event ``Holly and Tia are officers''? (TH and HT.) Early finishers: with 5 students, including Holly and Tia, how many outcomes have either Holly or Tia as an officer but not both? (12.) After: if no one has been chosen yet, how many choices are there for president? (4.) After a president, how many for vice-president? (3.) How many president-and-vice-president pairs, and how is that related to the previous two answers? (12; their product, $4\times3$.) Habits of Mind: how could you use the table to find the probability that both Holly and Tia are officers? ($\frac{2}{12}=\frac{1}{6}$.)
+\textbf{Bridge.} After Part C the class has seen that the order of the two names matters in this table: HT and TH are different outcomes. Example 1 turns the 4 by 3 count into a rule. The gloss line is added (not in the TE).}
+
+\studentbreak
+
+\wspart{Example 1}{Use the Fundamental Counting Principle}
+\pagequote{If there are $m$ ways to make one choice and $n$ ways to make another, there are $mn$ ways to make both.}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering\textbf{MANUEL'S PIZZERIA}\par\vspace{3pt}
+\raggedright\textbf{Choose a Size:} large, medium\par\vspace{2pt}
+\textbf{Choose a Crust:} deep dish or thin\par\vspace{2pt}
+\textbf{Choose One Topping:} sausage, pepperoni, cheese}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+Manuel wants to advertise how many different one-topping pizzas his shop offers. How many different one-topping pizzas can customers order at Manuel's Pizzeria?\par\vspace{4pt}
+{\footnotesize\itshape crust = the bread base of a pizza (\emph{masa}); topping = food put on top (\emph{ingrediente}).}\par\vspace{4pt}
+Make a tree diagram to find the number of pizzas. Each path from the top to the bottom represents a pizza.
+\end{minipage}\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small},nd/.style={draw,circle,inner sep=0pt,minimum size=0.62cm}]
+\path (0,0.3) rectangle (16.8,-5.1);
+\node[draw,rounded corners=2pt,inner sep=3pt] (S) at (9.6,0) {Start};
+\node[nd] (L) at (6.0,-1.2) {L};
+\node[nd] (M) at (13.2,-1.2) {M};
+\node[nd] (D1) at (4.2,-2.4) {D};
+\node[nd] (T1) at (7.8,-2.4) {T};
+\node[nd] (D2) at (11.4,-2.4) {D};
+\node[nd] (T2) at (15.0,-2.4) {T};
+\draw[thick] (S)--(L); \draw[thick] (S)--(M);
+\draw[thick] (L)--(D1); \draw[thick] (L)--(T1); \draw[thick] (M)--(D2); \draw[thick] (M)--(T2);
+\node[anchor=west,font=\small\bfseries] at (0,-1.2) {Size};
+\node[anchor=west,font=\small\bfseries] at (0,-2.4) {Crust};
+\node[anchor=west,font=\small\bfseries] at (0,-4.6) {Topping};
+\teacheronly{\foreach \cx in {4.2,7.8,11.4,15.0}{\foreach \dx/\lab in {-1.2/S,0/P,1.2/C}{\draw[red!70!black] (\cx,-2.7)--(\cx+\dx,-4.35); \node[red!70!black] at (\cx+\dx,-4.6) {\lab};}}}
+\end{tikzpicture}
+\end{center}\par\vspace{-2pt}
+{\footnotesize L = large, M = medium; D = deep dish, T = thin; S = sausage, P = pepperoni, C = cheese. Draw the toppings under each crust.}\par\vspace{8pt}
+(sizes $\times$ crusts $\times$ toppings = number of pizzas) \qquad $(\ans{0.9cm}{2})\times(\ans{0.9cm}{2})\times(\ans{0.9cm}{3})=\ans{1.2cm}{12}$\par\vspace{8pt}
+Count the paths in your tree: \ans{1.2cm}{12}. Does it match the product? \ans{1.6cm}{yes}\par\vspace{8pt}
+This example illustrates the \textbf{Fundamental Counting Principle.} If there are $m$ ways to make the first selection and $n$ ways to make the second selection, then there are $m\times n$ ways to make the two selections. If there are $p$ ways to make a third selection, then there are $m\times n\times p$ ways to make all three selections, and so on.
+
+\tnote{TE answer: 12 different pizzas ($2\times2\times3=12$). TE questions: before the toppings are applied, how many different pizzas are possible, and why can you multiply this number by 3? (4; each of the 4 types of pizza can get one of 3 toppings.) If the pizzeria served only medium pizzas, how could you use the tree to find the number of pizzas? (Follow the right side of the tree from the M to the bottom row: 6 variations.) COMMON ERROR (TE): when you compare a tree diagram to the Fundamental Counting Principle, count the total number of paths from the beginning to the end of the tree, not the number of branches in each section. The TE's photo of the menu is redrawn as a boxed list; the TE tree has the sizes, crusts and toppings in three colors, here the levels are labeled Size, Crust and Topping and the letters are explained under the tree. In the student copy the tree stops after the crusts (the student draws the 12 paths); the teacher copy shows the third level in red. The ``Count the paths'' line and the legend are added. The TE's callout sentence ``There are 12 different pizzas'' is not printed (it answers the blanks). Habits of Mind (use with Examples 1 and 2): explain how the Fundamental Counting Principle finds the number of ways to arrange 5 different-colored beads on a string. (5 ways for the first, 4 for the second, and so on: $5\times4\times3\times2\times1=5!$.) No protected numbers.}
+
+\wspart{Try It 1}{Option packages}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+The car that Ms. Garcia is buying comes with a choice of 3 trim lines (standard, sport, or luxury), 2 types of transmission (automatic or manual), and 8 colors. How many different option packages does Ms. Garcia have to choose from? Explain.\par\vspace{4pt}
+{\footnotesize\itshape trim line = a level of features on a car; transmission = the part of a car that changes gears (\emph{transmisi\'on}).}\par\vspace{8pt}
+Option packages: \ans{1.6cm}{48}\par\vspace{10pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.05in}
+\end{minipage}
+
+\tnote{TE answer: 48; by the Fundamental Counting Principle, multiply the number of choices at each stage: $3\times2\times8=48$. Kept as printed; no protected numbers (the gloss line is added).}
+
+\studentbreak
+
+\wspart{Example 2}{Find the Number of Permutations}
+\pagequote{In a permutation, order matters.}
+\textbf{A.} Gabriela is making a playlist with her 3 favorite songs. How many possible orders are there for the songs?\par\vspace{2pt}
+{\footnotesize\itshape playlist = a list of songs to play in order (\emph{lista de reproducci\'on}); order = the way things are arranged one after another (\emph{orden}).}\par\vspace{6pt}
+\textbf{Method 1} \ Use an organized list. Let A, B, and C represent the 3 songs. List every possible order.\par\vspace{6pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{cccccc}
+\ans{1.6cm}{ABC} & \ans{1.6cm}{ACB} & \ans{1.6cm}{BAC} & \ans{1.6cm}{BCA} & \ans{1.6cm}{CAB} & \ans{1.6cm}{CBA}
+\end{tabular}
+\end{center}\par\vspace{2pt}
+There are \ans{1.2cm}{6} different possible orders for the songs.\par\vspace{12pt}
+\textbf{Method 2} \ Use the Fundamental Counting Principle. Write the number of choices for the first song, the second song and the third song.\par\vspace{6pt}
+\hspace{1.2cm}$(\ans{0.9cm}{3})\cdot(\ans{0.9cm}{2})\cdot(\ans{0.9cm}{1})$\par\vspace{10pt}
+The \textbf{factorial} of a positive integer $n$ is the product of all positive integers less than or equal to $n$. It is written $n!$ and is read as ``$n$ factorial.'' \ $n!=n\cdot(n-1)\cdot(n-2)\cdot\ldots\cdot2\cdot1$\par\vspace{8pt}
+The number of different possible orders for the songs is \ $\ans{0.9cm}{3}!=\ans{1.0cm}{6}$\par\vspace{10pt}
+\textit{Reason.} How many ways are there to make a playlist with 0 songs? \ans{1.2cm}{1} \quad By definition, $0!$ equals \ans{1.0cm}{1}.
+
+\tnote{TE answers: A. 6 different possible orders (Method 1 list ABC, ACB, BAC, BCA, CAB, CBA; Method 2 $3\cdot2\cdot1=3!=6$). TE questions (Example 2): what is another expression equal to $\frac{8\cdot7\cdot6\cdot5\cdot4\cdot3\cdot2\cdot1}{3\cdot2\cdot1}$ and why? ($\frac{8!}{3!}$ or $8\cdot7\cdot6\cdot5\cdot4$: the 3s, 2s and 1s reduce to factors of 1.) In Part B Method 2, why is $\frac{8!}{3!}$ the answer? (There are $8!$ arrangements of all 8 songs, but that total counts arrangements that differ only in the order of the last 3 songs, which are not in the playlist; divide by $3!$, the number of arrangements of those 3.) The TE's sentence under Method 2, ``There are 3 choices for the first song, 2 choices for the second song, and 1 choice for the third song,'' is not printed in the student copy (it states the blanks' answers); the student writes the three choice counts. The TE's sentence ``By definition, $0!$ equals 1'' is printed as a blank after the TE's REASON question (it would answer the blank above it): the TE answer to REASON is 1 (the empty playlist), which is why $0!=1$. The definition of factorial is the TE's, in plain type. Overlap flagged (TE Example kept as printed): Part B's 8 songs share the base 8 with quiz item 3b (4 goldfish from 8, a combination of a different count); Part A's $3!=6$ is a different number from quiz item 3a's $6!=720$. Nothing else is shared with the quiz or with Form A and B item 9 (the Form A permutation is 12 gymnasts, three places).}
+
+\vspace{6pt}
+\textbf{B.} Gabriela wants to make another playlist using 5 of the 8 songs from her favorite artist's latest album. How many playlists are possible?\par\vspace{6pt}
+\textbf{Method 1} \ Use the Fundamental Counting Principle. \ Number of playlists: \ans{1.8cm}{6,720}
+
+\tnote{TE answer: 6,720 possible playlists with 5 of the 8 songs ($8\cdot7\cdot6\cdot5\cdot4=6{,}720$). The TE's sentence ``There are 8 choices for the first song, 7 choices for the second song, and so on'' is turned into the question above (it prints the first two blanks). Target question 9, Part A (12 gymnasts, three places: $12\cdot11\cdot10=1{,}320$) is this same product with three factors.}
+\tnote{\textbf{Example 2B, Method 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): choices for each of the five songs: $8\cdot7\cdot6\cdot5\cdot4=6{,}720$.}
+
+\vspace{6pt}
+\textbf{Method 2} \ Use factorials. To count the number of ways to order 5 songs from A, B, C, D, E, F, G, and H, consider the list ABCDE. The diagram shows all the possible ways that sequence appears among the $8!$ ways to list all songs.\par\vspace{6pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{ll}
+\textbf{ABCDE}FGH \qquad & \textbf{ABCDE}FHG \\
+\textbf{ABCDE}GFH & \textbf{ABCDE}GHF \\
+\textbf{ABCDE}HFG & \textbf{ABCDE}HGF \\
+\end{tabular}
+\end{center}\par\vspace{4pt}
+For any 5-song order, there are $(8-5)!=\ans{1.0cm}{3!}=\ans{0.9cm}{6}$ ways that same order appears at the start of all $8!$ full playlists. So divide $8!$ by that number to find the number of 5-song playlists.\par\vspace{10pt}
+\hspace{1.2cm}$\dfrac{8!}{\ans{1.0cm}{3!}}=\dfrac{\nans{4.2cm}{$8\cdot7\cdot6\cdot5\cdot4\cdot3\cdot2\cdot1$}}{\ans{2.0cm}{$3\cdot2\cdot1$}}=\ans{1.8cm}{6,720}$\par\vspace{6pt}
+Do the two methods agree? \ans{1.6cm}{yes}
+
+\tnote{TE answer: 6,720 possible playlists with 5 of the 8 songs. The TE colors ABCDE blue and the other three letters red in each entry; here ABCDE is bold (red is the answer color in the teacher copy). The last two blanks (``Do the two methods agree?'') are added. TE questions are in the note above Method 1. The step ``divide $8!$ by that number'' is the idea behind the Permutations box ($_nP_r=\frac{n!}{(n-r)!}$), printed after Try It 2.}
+
+\needspace{10\baselineskip}\wspart{Try It 2}{How many possibilities are there for each playlist?}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} Gabriela's 4 favorite songs\par\vspace{8pt}
+\workbox{\linewidth}{1.25in}\par\vspace{6pt}
+Possibilities: \ans{1.6cm}{24}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} 5 of the 11 most popular songs\par\vspace{8pt}
+\workbox{\linewidth}{1.25in}\par\vspace{6pt}
+Possibilities: \ans{2.0cm}{55,440}
+\end{minipage}
+
+\tnote{TE answers: a. 24 ($4!$). b. TE prints 30,240 for ``5 of the 10 most popular songs'' ($_{10}P_5$). ADAPTED to 5 of the 11 (answer 55,440 = $11\cdot10\cdot9\cdot8\cdot7$) because 10 things taken 5 at a time is the data of Form B item 9 Part A (5 bottles from a crate of 10, which is a combination, 252), and 30,240 ($_{10}P_5$) is the count a student gets by wrongly keeping the order in that item. TE Try It 2 is otherwise kept as printed; 2a shares no data with a protected item.}
+
+\vspace{8pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Permutations.} A \textbf{permutation} is an arrangement of objects in a specific order.\par\vspace{3pt}
+The number of permutations of $r$ objects taken from a set of $n$ objects is\par\vspace{3pt}
+\centerline{${}_nP_r=\dfrac{n!}{(n-r)!}$ \ for $0\leq r\leq n$.}}}\par
+
+\tnote{Concept box: TE page 603 (the TE's box, printed in plain type with no blanks: the formula would answer any blank). The students produced this formula in Example 2 Part B Method 2.}
+
+\needspace{14\baselineskip}
+\wspart{Example 3}{Find the Number of Combinations}
+\pagequote{In a combination, order does not matter, so I divide by $r!$.}
+Aaliyah is planning to be a counselor at a summer day camp. She will be supervising 3 activities during the first week of camp. How many different combinations of 3 activities are possible?\par\vspace{2pt}
+{\footnotesize\itshape counselor = an adult who looks after campers (\emph{consejero}); supervise = be in charge of (\emph{supervisar}); combination = a group chosen with no special order (\emph{combinaci\'on}).}\par\vspace{4pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{SUMMER CAMP ACTIVITIES:} \ Pottery \ $\cdot$ \ Fabric Arts \ $\cdot$ \ Canoeing \ $\cdot$ \ Swimming \ $\cdot$ \ Cooking \ $\cdot$ \ Hiking \ $\cdot$ \ Rock-climbing \ $\cdot$ \ Volleyball \ $\cdot$ \ Painting \ $\cdot$ \ Robotics}}\par\vspace{8pt}
+Use the formula to write an expression for the number of permutations of 3 objects chosen from a group of 10.\par\vspace{6pt}
+\hspace{1.2cm}${}_{10}P_3=\dfrac{10!}{(10-3)!}=\ans{1.4cm}{720}$\par\vspace{8pt}
+In this situation, the order of the 3 chosen activities does not matter, so you must adjust the formula. A \textbf{combination} is a set of objects with no specific order.\par\vspace{4pt}
+\begin{center}
+\fbox{\begin{tabular}{@{}c@{}}\small Permutations of the same 3 activities\\[2pt]
+\begin{tabular}{ccc}ABC & ACB & BAC\\BCA & CAB & CBA\end{tabular}\end{tabular}}
+\ $\Longrightarrow$ \
+\fbox{\begin{tabular}{@{}c@{}}\small A group, with no order\\[2pt](A, B, C)\end{tabular}}
+\end{center}\par\vspace{4pt}
+A group of 3 items can be arranged in \ans{1.0cm}{6} ways, so you must divide the number of permutations, ${}_{10}P_3$, by the number of arrangements of each group of 3 items.\par\vspace{6pt}
+${}_nC_r$ is the number of combinations of $r$ items from a set of $n$ items. \ (Calculators often write $P(n,r)$ and $C(n,r)$.)\par\vspace{8pt}
+\hspace{1.2cm}${}_{10}C_3=\dfrac{{}_{10}P_3}{\ans{0.9cm}{3!}}=\dfrac{10!}{\ans{0.9cm}{3!}\,(10-3)!}=\dfrac{\nans{1.4cm}{720}}{\ans{1.0cm}{6}}=\ans{1.4cm}{120}$
+
+\tnote{TE answer: 120 different combinations of activities Aaliyah could be supervising. TE questions: explain why the answer is not $_{10}P_3$, which is 720. (She is selecting a group of activities, so the order does not matter.) Why divide $_{10}P_3$ by $3!$? (There are 720 arrangements of 10 things taken 3 at a time; each group of 3 can be arranged in $3!$ ways, so divide to remove the duplicates.) Why is $\frac{_{10}P_3}{3!}=\frac{10!}{3!(10-3)!}$? ($\frac{10!/(10-3)!}{3!}=\frac{10!}{3!(10-3)!}$.) The TE's diagram (heading ``$3!$ Permutations'' over the six orders, an arrow to one box ``(A, B, C), 1 Combination'') is redrawn in both copies; its headings are reworded so that the printed ``$3!$'' does not answer the blanks. The TE's sentence ending ``by the number of arrangements of each group of 3 items, $3!$'' drops the $3!$ (blank). The TE's final sentence (``There are 120 different combinations...'') is not printed. USE APPROPRIATE TOOLS (TE): most scientific and graphing calculators calculate $_nP_r$ and $_nC_r$ and often write $P(n,r)$ and $C(n,r)$; the added box below follows it up. The notation sentence is the TE's. The TE prints ``the the'' before ``number of permutations''; one ``the'' is printed here. Overlaps flagged (TE Example kept as printed): $_{10}P_3=720$ has the same value as quiz item 3a ($6!=720$) but a different problem; the 10 activities share the 10 of Form B item 9 Part A ($_{10}C_5=252$), a different count.}
+
+\vspace{6pt}
+% Added (not a TE example): how students compute nPr and nCr (Ruling 9; Lesson 12-4's binomial formula needs nCr).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Computing nPr and nCr.} \ The method is always the same: nPr first, then divide by $r!$ for nCr.\par\vspace{3pt}
+\textbf{By hand} (quick when $r$ is small): nPr is the first $r$ factors of $n!$, counting down from $n$; nCr is that product divided by $r!$. Cancel before you multiply. \ Example: ${}_9P_2=9\cdot8=72$ and ${}_9C_2=\dfrac{9\cdot8}{2\cdot1}=36$.\par\vspace{3pt}
+\textbf{Calculator} (quick when $r$ is large): \textbf{TI-84:} type $n$, press MATH, arrow right to PRB, choose 2:nPr or 3:nCr, type $r$, press ENTER. \textbf{Desmos:} type nPr($n$, $r$) or nCr($n$, $r$).\par\vspace{3pt}
+\textbf{Checks:} nCr $\times\ r!$ = nPr, and ${}_nC_r={}_nC_{n-r}$ (choosing the $r$ things to take is the same as choosing the $n-r$ things to leave out; for example ${}_9C_2$ and ${}_9C_7$ are equal).\par\vspace{4pt}
+Use your calculator to check Example 3: \ $10$ nPr $3=\ans{1.4cm}{720}$ \quad and \quad $10$ nCr $3=\ans{1.4cm}{120}$}}\par
+
+\tnote{Added, not in the TE (Ruling 9: say how students compute nCr; the binomial formula of Lesson 12-4 needs it, and the 12-4 packet should reuse this wording). TI-84 menu: MATH, PRB, 2:nPr, 3:nCr (4:! is the factorial key). Desmos has nPr($n$, $r$) and nCr($n$, $r$). The by-hand example, $_9C_2=36$ and $_9C_7=36$, is the TE's Additional Example 3 (A and B; the TE solution for B prints a subscript 2 where it means 7), so no protected number is printed. The ``hand if $r$ is small, calculator if $r$ is large'' advice is a convenience, not a rule: it holds for every quiz item and the target (target 9: 12P3 and 12C3 by hand; quiz item 1, 24C5, on a calculator; quiz item 3c, 25C3, either way). ROBERT: tell us if your students use a different calculator.}
+
+\needspace{9\baselineskip}
+\wspart{Try It 3}{Choose the activities}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+How many ways can a camper choose 4 activities from the 10 available activities at the summer camp?\par\vspace{10pt}
+Answer: \ans{1.6cm}{210}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}
+
+\tnote{TE prints ``5 activities'' (answer 252, $_{10}P_5\div5!$). ADAPTED to 4 activities, $_{10}C_4=210$, because 5 of 10 is exactly Form B item 9 Part A (5 bottles from a crate of 10, combination, 252). Answer 210 ($10\cdot9\cdot8\cdot7\div24$). The slip is 5,040 ($_{10}P_4$, not divided by $4!$); this is the TE's COMMON ERROR note (a student who gets the permutation count did not ask whether order makes a difference; remind students to ask every time, and if it does not, divide by the number of permutations of the chosen items), rewritten for 4 activities. TE Elicit Evidence: what strategy could you use? (Find $_{10}P_4$ and divide it by $4!$.)}
+
+\vspace{6pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Combinations.} A \textbf{combination} is a set of objects with no specific order.\par\vspace{3pt}
+The number of combinations of $r$ objects taken from a set of $n$ objects is\par\vspace{3pt}
+\centerline{${}_nC_r=\dfrac{n!}{r!\,(n-r)!}$ \ for $0\leq r\leq n$.}}}\par
+
+\tnote{Concept box: TE page 604 (the TE's box, printed in plain type with no blanks). TE ELL (use with Example 3), as an oral check: you want to select 3 pencils from a box of 12; does order matter? (No; each set of pencils is a combination.) You want all the possibilities for the first 3 of 6 classes in your schedule; does order matter? (Yes; each possibility is a permutation.) Speaking: have students read the formula aloud (the denominator is a product, not ``divide then multiply'').}
+
+\needspace{16\baselineskip}
+\wspart{Example 4}{Use Permutations and Combinations to Find Probabilities}
+\pagequote{Probability is the number of favorable outcomes over the total number of outcomes.}
+A teacher chooses 5 students at random from the names shown to work together on a group project. What is the probability that the 5 students' names begin with a consonant?\par\vspace{2pt}
+{\footnotesize\itshape consonant = a letter that is not a, e, i, o or u (\emph{consonante}); vowel = a, e, i, o or u (\emph{vocal}); at random = by chance (\emph{al azar}).}\par\vspace{4pt}
+\begin{center}
+\fbox{\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{\ }l@{\qquad}l@{\qquad}l@{\ }}
+Mohamed & Monisha & Alicia \\ Carla & Ella & Joshua \\ Jacinta & Leo & Olivia \\
+Juan & Simon & Adam \\ Marta & Felix & Renaldo \\ Terrence & LaTanya & Arthur
+\end{tabular}}
+\end{center}\par\vspace{4pt}
+\textbf{Formulate.} Determine if the problem is about permutations or combinations. \ \ans{3.0cm}{combinations}\par\vspace{4pt}
+Why? \ans{14cm}{the order in which the students are chosen does not matter}\par\vspace{8pt}
+\textbf{Compute.} \textbf{Step 1} \ Find the total number of possible outcomes.\par\vspace{6pt}
+\hspace{1.2cm}$C(\ans{0.8cm}{18},\ \ans{0.8cm}{5})=\ans{1.6cm}{8,568}$ \quad {\footnotesize ($C(n,r)$ is another way to write ${}_nC_r$.)}\par\vspace{8pt}
+\textbf{Step 2} \ Find the number of outcomes in which all the names begin with a consonant and none of the names begin with a vowel.\par\vspace{6pt}
+Names that begin with a consonant: \ans{1.0cm}{13} \qquad Names that begin with a vowel: \ans{1.0cm}{5}\par\vspace{8pt}
+Ways to choose the students from the consonant names: \ $C(\ans{0.8cm}{13},\ \ans{0.8cm}{5})=\ans{1.6cm}{1,287}$\par\vspace{8pt}
+Ways to choose the students from the vowel names: \ $C(\ans{0.8cm}{5},\ \ans{0.8cm}{0})=\ans{1.0cm}{1}$\par\vspace{8pt}
+Use the Fundamental Counting Principle. Multiply the number of possible outcomes for the two groups of names: \ $\ans{1.6cm}{1,287}\cdot\ans{1.0cm}{1}=\ans{1.6cm}{1,287}$\par\vspace{8pt}
+\textbf{Step 3} \ Find the probability.\par\vspace{4pt}
+\hspace{0.6cm}$P(\text{all consonants})=\dfrac{\text{number of outcomes with all consonants}}{\text{total number of possible outcomes}}=\dfrac{\nans{1.6cm}{1,287}}{\ans{1.6cm}{8,568}}\approx\ans{1.4cm}{0.15}$\par\vspace{8pt}
+\textbf{Interpret.} The probability that all 5 names begin with a consonant is about \ans{1.2cm}{0.15}, or about \ans{1.0cm}{15}\%.
+
+\tnote{TE answer: about 0.15, or 15\% ($\frac{1{,}287}{8{,}568}\approx0.1502$). TE question: why is the number of outcomes in which all the names begin with a consonant and none with a vowel 1,287? (There are $_{13}C_5$ ways, 1,287, to choose 5 of the 13 names and 1 way to choose 0 of the 5 names; $1{,}287\times1=1{,}287$.) The TE's formulas ($_{18}C_5=\frac{18!}{5!(18-5)!}$, and so on) are replaced by blanks for $n$, $r$ and the count, written $C(n,r)$ so the blanks sit on the baseline (calculator, see the box after Example 3); the TE's sentences ``Since the order ... does not matter, use combinations...'' and ``There are 8,568 ways the teacher could choose 5 students'' / ``There are 1,287 outcomes...'' are turned into blanks (they answer the blanks). The TE's margin notes ``Choose 5 out of 13 names'' and ``Choose 0 out of 5 names'' are not printed (they give $n$ and $r$). The count of consonant and vowel names (13 and 5) comes from reading the list: names that begin with a vowel are Alicia, Ella, Olivia, Adam and Arthur. The Fundamental Counting Principle step is the product of combinations that Lesson 12-4 needs. RtI (TE, use with Example 4): conditional-probability check, $\frac{13}{18}\cdot\frac{12}{17}\cdot\frac{11}{16}\cdot\frac{10}{15}\cdot\frac{9}{14}\approx0.15$. Extend (TE): 10 students numbered 1 to 10, three chosen, all numbers greater than 4: $\frac{6}{10}\cdot\frac{5}{9}\cdot\frac{4}{8}=\frac{1}{6}$, or $\frac{_6C_3}{_{10}C_3}=\frac{20}{120}$. Habits of Mind (TE, Examples 3 and 4): the relationship between $_{10}P_5$ and $_{10}C_5$ ($_{10}C_5$ has the extra factor $5!$ in the denominator; if you pose it aloud, use $_{10}P_3$ and $_{10}C_3$ from Example 3 instead, because $_{10}C_5=252$ is Form B item 9 Part A's count); permutations are not always more than combinations (equal when $r$ is 0 or 1). Overlap flagged (TE Example kept as printed): Step 1's $_{18}C_5=8{,}568$ is the whole count of quiz item 2 (balls 1 to 18, choose 5), which is left off the form for that reason.}
+
+\needspace{12\baselineskip}
+\wspart{Try It 4}{Names that end with a vowel}
+Suppose the teacher chooses 6 students instead of 5 from the same 18 names. What is the probability that all 6 students' names end with a vowel? Give the probability as a percent, rounded to the nearest tenth.\par\vspace{6pt}
+$P\approx\ans{1.4cm}{5.0}\%$\par\vspace{8pt}
+\workbox{\textwidth}{3.8in}
+
+\tnote{TE Try It 4: 5 students, whose names end with a vowel: $\frac{_{12}C_5}{_{18}C_5}=\frac{792}{8{,}568}\approx9.24\%$. ADAPTED to 6 students because the TE's denominator, $_{18}C_5=8{,}568$, is the whole count of quiz item 2 (protected, left off the form). Answer: 12 names end with a vowel (Monisha, Alicia, Carla, Ella, Joshua, Jacinta, Leo, Olivia, Marta, Renaldo, Terrence, LaTanya); $_{12}C_6=924$; $_{18}C_6=18{,}564$; $\frac{924}{18{,}564}=\frac{11}{221}\approx0.0498$, so about 5.0\%. Conditional check: $\frac{12}{18}\cdot\frac{11}{17}\cdot\frac{10}{16}\cdot\frac{9}{15}\cdot\frac{8}{14}\cdot\frac{7}{13}=\frac{11}{221}$. Slips: 10.8\% ($_{12}C_6\div{}_{18}C_5$, the old denominator); 33.3\% ($\frac{6}{18}$). Not 3 or 4 students: $_{12}C_3=220$ is target 9 Part B and $_{12}C_4=495$ is a number of Form A item 10. Overlap flagged: Form A item 10 (12 yellow and 8 blue stars, 6 selected) also has 12 of one kind and 6 chosen, but a different total (20) and event (exactly 4 yellow); its counts, $_6C_4=15$ and $_{12}C_4\cdot{}_8C_2=13{,}860$, appear nowhere here. The frame lines and the sentence ``Give the probability as a percent, rounded to the nearest tenth'' are added (the TE gives its answer to the hundredth of a percent, 9.24\%).}
+\tnote{\textbf{Try It 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): names that end with a vowel: 12; total ways ${}_{18}C_6=18{,}564$; ways from the vowel names ${}_{12}C_6=924$; then divide, as in Example 4.}
+
+\needspace{16\baselineskip}
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1.} Identify each situation as a permutation or a combination. Then find the number of possible outcomes.\par\vspace{2pt}
+{\footnotesize\itshape swimmers = people who swim (\emph{nadadores}); bakers = people who bake bread (\emph{panaderos}); trophies = prizes (\emph{trofeos}); shelf = a board on a wall for things (\emph{estante}).}\par\vspace{4pt}
+\textbf{a.} A coach chooses 4 of her 13 swimmers to ride in the first van.\par\vspace{2pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+This is a \ \pcC\par\vspace{10pt}
+There are \ans{2.2cm}{715} possible outcomes.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}\par\vspace{8pt}
+\needspace{7\baselineskip}\textbf{b.} In how many ways can 15 bakers in a contest be awarded first, second, and third place?\par\vspace{2pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+This is a \ \pcP\par\vspace{10pt}
+There are \ans{2.2cm}{2,730} possible outcomes.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}\par\vspace{8pt}
+\needspace{7\baselineskip}\textbf{c.} 7 trophies are lined up from left to right on a shelf.\par\vspace{2pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+This is a \ \pcP\par\vspace{10pt}
+There are \ans{2.2cm}{5,040} possible outcomes.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 9, Parts A and B, and quiz item 3: the same frame, three situations; the TE's Practice 22 to 27 and Do You Know How 7 to 11 are the same kind of item and are not printed). Answers: \textbf{a.} combination, 715 ($_{13}C_4=\frac{13\cdot12\cdot11\cdot10}{24}$); slip 17,160 ($_{13}P_4$). \textbf{b.} permutation, 2,730 ($15\cdot14\cdot13$); slip 455 ($_{15}C_3$, order ignored). \textbf{c.} permutation, 5,040 ($7!$, all seven in a row); slips 7 (counting objects) or 1 (all seven are chosen, so ``one combination''). The marked box is the option in the teacher copy. Pattern: combination, permutation, permutation; target 9 is permutation (Part A), combination (Part B) and quiz item 3 is permutation, combination, combination, so no row matches its counterpart. The frame says ``outcomes'' (added wording): the target and quiz item 3 print ``arrangements'' for combinations too, and students should decide from the situation (does swapping two choices make a different result?), not from the word. The Check line is added: the swap test holds for every quiz item and the target (6 books: swap two, different; 4 goldfish: same; 25 class representatives chosen: same set; 12 gymnasts in places: different; 3 of 12 teachers: same). Numbers checked: none of the protected pairs (24 and 5; 18 and 5; 6, 8 and 4, 25 and 3; 7 and 4; 10 and 2; 12 and 3; 10 and 5; 14 and 4); the 7 in part c shares only the base 7 with quiz item 4, a different count.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): swap two of the things chosen; if that gives a different outcome, order matters. Remember nCr $\times\ r!$ = nPr.}
+
+\needspace{14\baselineskip}
+\textbf{2.} A florist randomly chooses 6 roses from a bucket of 21 roses. In how many ways can the florist make the selection?\par\vspace{2pt}
+{\footnotesize\itshape florist = a person who sells flowers (\emph{florista}); rose = \emph{rosa}; bucket = a container (\emph{cubeta}).}\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} 5,005 & \textbf{B.} 39,070,080 & \textbf{C.} 54,264 & \textbf{D.} 6,511,680 \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+Choice \ans{0.6cm}{C} matches.\par\vspace{6pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.4in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 1, 5 of 24 apples: B, 42,504, and target question 9 Part B). Answer \textbf{C}: $_{21}C_6=\frac{21\cdot20\cdot19\cdot18\cdot17\cdot16}{6!}=54{,}264$. Distractors: A 5,005 is $_{15}C_6$ (used $21-6=15$ as $n$; the slip behind quiz item 1's choice A); B 39,070,080 is $_{21}P_6$ (order counted; the slip behind quiz item 1's choice C); D 6,511,680 is $_{21}P_6\div6$ (divided by 6, not $6!$). Check line (the general fact nCr $\times\ r!$ = nPr, with no number printed so it does not show the product): $54{,}264\times720=39{,}070{,}080$, which is $_{21}P_6$; it holds for any combination count, so it is true for quiz item 1 too. Slot: the answer is C; quiz item 1's is B. Quiz item 1's choices are A 11,628, B 42,504, C 5,100,480, D 1,395,360, so no choice repeats under the same letter. ``Does order matter?'' and the Check line are added.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): order does not matter; your answer times $6!$ should equal the number of ways to pick 6 roses in order.}
+
+\needspace{20\baselineskip}
+\textbf{3.} Dario has a playlist of 9 songs. The player plays 3 different songs at random. What is the approximate probability in each case? Mark one box in each row.\par\vspace{2pt}
+{\footnotesize\itshape playlist = a list of songs (\emph{lista de reproducci\'on}); favorite = the one you like best (\emph{favorito}).}\par\vspace{4pt}
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{|p{8.2cm}|c|c|c|c|}\hline
+ & \rule{0pt}{14pt}0.2\% & 16.7\% & 1.2\% & 33.3\% \\ \hline
+\rule{0pt}{1.0cm}He hears his 3 favorite songs, in any order. & & & \xm & \\ \hline
+\rule{0pt}{1.0cm}He hears his favorite song first, his second-favorite second and his third-favorite third. & \xm & & & \\ \hline
+\end{tabular}
+\end{center}\par\vspace{6pt}
+\workbox{\textwidth}{3.9in}
+
+\tnote{Not a TE item (it parallels quiz item 5, Serena's 10 songs, 2 played: row 1 2.2\% in the second column, row 2 1.1\% in the third; and it rehearses bonus item 4's $\frac{1}{{}_nC_r}$). Answers: row 1 \textbf{answer 1.2\%}, third column: $\frac{1}{{}_9C_3}=\frac{1}{84}\approx0.0119$; row 2 \textbf{answer 0.2\%}, first column: $\frac{1}{{}_9P_3}=\frac{1}{504}\approx0.00198$ (brute force over all 504 ordered plays: 6 plays use his three favorites, 1 is in order). Slips: 33.3\% is $\frac{3}{9}$ (favorites over songs); 16.7\% is $\frac{1}{3!}$ (the chance the three favorites come in the right order, forgetting to multiply by $\frac{1}{84}$); swapping the rows gives 0.2\% and 1.2\% in the wrong rows. Quiz item 5 is row 1 column 2, row 2 column 3; here row 1 is column 3 and row 2 is column 1, and no column value repeats a quiz item 5 value (45\%, 2.2\%, 1.1\%, 90\%). Ratio check: $84\cdot6=504$. The words ``in any order'' in row 1 are added (the Savvas row says ``her 2 favorite songs''), to make the combination reading explicit. The two count lines and the Check line are added; the Check line is the general fact (order matters: $r!$ times fewer favorable-over-total); it holds for quiz item 5 (2.2\% against 1.1\%, a factor of $2!$).}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): row 1 divides by ${}_9C_3=84$; row 2 divides by ${}_9P_3=504$. The same event in one fixed order is $r!$ times less likely than in any order.}
+
+\vfill\noindent\textbf{Problem 30: Three Reads.} This lesson's Three Reads problem, Imani's wallet, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\texttt{UAB} & $\bigstar$ & Combinations and permutations \\
+\texttt{SVX} & $\bigstar$ & Find probabilities using combinations and permutations \\
+\texttt{ZUV} & & Counting principle \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{UAB $\bigstar$}{Combinations and permutations}{See the Feeds note below.}
+\ixlrow{SVX $\bigstar$}{Find probabilities using combinations and permutations}{See the Feeds note below.}
+\ixlrow{ZUV}{Counting principle}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: UAB target question 9, quiz items 1 and 3 (Examples 2 and 3, Try Its 2 and 3, the box, Practice 1 and 2); SVX quiz items 4 and 5, the Example 4 probabilities, Try It 4, Practice 3 and the Three Reads problem 30; ZUV (unstarred) Example 1, Try It 1 and the Fundamental Counting Principle in Example 2 Method 1 and Example 4 Step 2. The two stars are the short-form quiz's IXL replacement. Codes and names copied from data/ixl-algebra2-skills.json (PP.3, PP.4, PP.2).}
+
+% Teacher appendix: the quiz and Topic 12 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 12-3 short-form quiz (a2\_12-3\_quiz\_fast) grades Savvas items 1, 3 and 5 (5, 10 and 5 points) and item 4 is the 5-point bonus; item 2 is left off. Item 1, a chef chooses 5 apples from a case of 24: B, 42,504 (A 11,628 is $_{19}C_5$, C 5,100,480 is $_{24}P_5$, D 1,395,360 is $_{19}P_5$) (Example 3, Try It 3, Practice 2, IXL UAB; feeds target question 9 Part B). Item 3, identify each situation and find the number of possible arrangements: 6 books left to right, permutation, 720; 4 goldfish from 8, combination, 70; 3 class representatives from 25 students, combination, 2300 (Examples 2 and 3, Try Its 2 and 3, the added box, Practice 1, IXL UAB; feeds target question 9, both parts; slips $_8P_4=1{,}680$ and $_{25}P_3=13{,}800$). Item 5, Serena's 10 songs, 2 played: 2.2\% for her 2 favorite songs ($\frac{1}{_{10}C_2}$) and 1.1\% for favorite first and next-favorite second ($\frac{1}{_{10}P_2}$) (Example 4, Practice 3, IXL SVX). Bonus (5 points): item 4, a bag of 7 marbles, a child pulls 4, P(green, blue, red and yellow) to the nearest hundredth: 0.03 ($\frac{1}{_7C_4}=\frac{1}{35}\approx0.029$; slip $\frac{1}{_7P_4}$ rounds to 0.00) (Example 4, Try It 4, Practice 3 row 1; Savvas lists skill A78 for this item, DP15 for the others). Left off the form: item 2, balls numbered 1 to 18, choose 5 numbers: A, 0.0001 ($\frac{1}{_{18}C_5}=\frac{1}{8{,}568}$; B is $\frac{1}{18}$, D is $\frac{5}{18}$; choice C, 0.078, matches no counting slip), left off because $_{18}C_5=8{,}568$ is Example 4 Step 1, so the item would test recall of the Example. Its Example is Example 4. IXL replacement on the quiz: UAB and SVX.}
+\topictarget{12}{Target question 9 (Form A item 9): Part A, 12 gymnasts awarded first, second and third place: permutation, 1320 ($_{12}P_3=12\cdot11\cdot10$) (Example 2 and its Method 1, Try It 2, Practice 1b and 1c, IXL UAB and ZUV). Part B, 3 teachers out of 12 selected for a committee: combination, 220 ($_{12}C_3=\frac{1320}{3!}$) (Example 3, the added box, Try It 3, Practice 1a and 2, IXL UAB). Both parts print ``There are [ ] possible arrangements,'' also for the committee. Form B twin: 5 of the 10 bottles in a crate (combination, 252) and 14 science fair participants for first to fourth place (permutation, 24,024). Item 10 (mapped to Lesson 12-4) is not a target here; its numbers (12 yellow and 8 blue stars, 6 selected; Form B 14 red and 8 green circles, 7 selected) are protected.}
+
+\end{document}

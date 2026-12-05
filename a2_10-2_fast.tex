@@ -1,0 +1,399 @@
+% Algebra 2 Lesson 10-2 packet: Matrix Multiplication
+% (enVision A2 2024 TE, a2_10-2_TE.tex, printed pages 491A-497B)
+% 2026-11-18 overnight build (Topics 5-12). Plan: overnight_T5-12/plans/10-2.md. No old packet or quiz existed.
+% THE CHAIN. Target questions (Topic 10 Form A, Precalculus) -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+%   Target 1 (Topic 10 Form A item 1): X, Y, Z are all 2 x 2. Which statements are true? Select all.
+%      A (XY)Z = X(YZ)  B (XY)Z = (YX)Z  C XX + XZ = X(X + Z)  D Z(X + Y) = ZX + ZY. Key A, C, D (slots A, C, D).
+%      (Form B twin: R, S, T are 3 x 3; key B, D.) Needs Example 2 (Part A: AB != BA; Part B: A(A + B) = AA + AB, which is
+%      choice C with other letters) and Try It 2 (a: (AB)C = A(BC), choice A; b: (A + B)C = AC + BC, the right-distributive
+%      form; choice D is the left form). Try It 2a is the only place the lesson shows the associative property.
+%   Target 8 (Topic 10 Form A item 8): X = [[3, 7], [-2, 6]], Y = [[-5, 1], [-4, 2]]. Part A: X - Y = [[8, 6], [2, 4]];
+%      Part B: XY = [[-43, 17], [-14, 10]] (fill-in, no slot). Part A is 10-1 Example 3 (subtract corresponding entries): the
+%      packet opens with one reminder line (not in the TE). Part B needs Example 1 (the row-by-column rule and the
+%      dimension rule) and Example 2 Part A (the first 2 x 2 product written out entry by entry).
+% Lesson Quiz items that feed them (keys): item 4 (A, B, C 2 x 2; select all: B, D, E) feeds target 1; item 2
+%   (XY for X = [[-2, 2], [1, -3]], Y = [[4, -1], [-3, 2]]; printed key [[-14, 6], [12, -7]], computed [[-14, 6], [13, -7]]:
+%   suspected Savvas key error) and item 1 (weighted grades, F = WG: B, [71 74]) feed target 8 Part B; item 3 (4 x 4
+%   identity: A) feeds no target directly (bonus); item 5 (reflection matrix) is left off the form.
+% Examples kept: 1 (target 8 Part B, quiz 1, quiz 2), 2 with Try It 2 (targets 1 and 8, quiz 2 and 4), 3 (quiz 3, the bonus;
+%   and the identity matrix, which 10-4's inverse, A A^-1 = I, needs: the orchestrator's Ruling 10 keeps it). All three TE Examples.
+% Examples cut: none. Additional Example 3 / Do You Know How 8 / Practice 12 and 17 (transformation matrices) stay out: no
+%   Example here teaches them and quiz item 5 is left off (10-3 Example 6 teaches item 5's matrix since Ruling 18, Nov 19).
+% Added (not in the TE): the 10-1 reminder line; the glosses under the warm-up; Try It 1's rewrite frames and its GW check;
+%   Example 2 Part B's corrected dimension sentence (TE prints rows and columns reversed); Practice 1-4 (all new).
+% MC slots: quiz 1 = B, quiz 3 = A, quiz 4 (select all) = B, D, E; target 1 = A, C, D. Practice 1 is keyed C (not B);
+%   Practice 4 is keyed D (not A). Practice 3 (parallel of target 1 and quiz 4) is a select-all list numbered i-vi, not lettered:
+%   with six choices every letter but F is a slot of target 1 or quiz 4, so letters would break gate G7 (the plan's B, F key
+%   shared B with quiz 4; plan K3 fallback, adopted here).
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box; room to
+%   write; IXL last; quiz and target boxes in a teacher appendix; no Try It or Practice item reuses a quiz, target or
+%   Form B item's numbers (checked against quiz items 1-5, Form A items 1 and 8 and Form B items 1 and 8). TE Try Its 1, 2 and 3
+%   are kept as printed: none collides. The DOK 3 is Practice 23 (Kailani's candle profits, DOK 3 under Example 1) on its own sheet
+%   (a2_10-2_threereads_p23.pdf), with an added debate about which candle type matters most.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1 (row-by-
+% column products, dimensions), Example 2 (expanded products, commutative and distributive tests) and
+% Example 3 (identity). Example 3 drops the row-sum frame (Examples 1-2 modeled it). Try Its 1-2 lose
+% their skeletons and product frames. Practice frames and check cues move to walk-aloud notes.
+% Language-goal words: matrix, product, row, column, dimensions, commutative, identity.
+% Key sentences (teacher addition, not TE):
+%   1. To multiply matrices, I multiply each row of the first by each column of the second.
+%   2. The columns of the first matrix must match the rows of the second.
+%   3. Matrix multiplication is not commutative: $AB$ and $BA$ can be different.
+%   4. The identity matrix leaves a matrix unchanged: $AI=IA=A$.
+% Pre-fade backup: school/backups/10-2_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Matrix blanks (math mode). \cell = one entry blank, \ecell = an entry-sum blank (small type), \mtwo/\mtwoe = 2 x 2
+% grid, \mthree + \rthree/\rthreee = 3 x 3 grid, \mrowtwo = 1 x 2 row.
+\newcommand{\cell}[2][1.0cm]{\ans{#1}{$#2$}}
+\newcommand{\ecell}[2][3.3cm]{\ans{#1}{\footnotesize$#2$}}
+\newcommand{\mtwo}[5][1.0cm]{\left[{\renewcommand{\arraystretch}{1.55}\begin{array}{@{}cc@{}}\cell[#1]{#2}&\cell[#1]{#3}\\\cell[#1]{#4}&\cell[#1]{#5}\end{array}}\right]}
+\newcommand{\mtwoe}[5][3.3cm]{\left[{\renewcommand{\arraystretch}{1.55}\begin{array}{@{}cc@{}}\ecell[#1]{#2}&\ecell[#1]{#3}\\\ecell[#1]{#4}&\ecell[#1]{#5}\end{array}}\right]}
+\newcommand{\rthree}[3]{\cell{#1}&\cell{#2}&\cell{#3}}
+\newcommand{\rthreee}[3]{\ecell{#1}&\ecell{#2}&\ecell{#3}}
+\newcommand{\mthree}[3]{\left[{\renewcommand{\arraystretch}{1.55}\begin{array}{@{}ccc@{}}#1\\#2\\#3\end{array}}\right]}
+\newcommand{\mrowtwo}[3][1.3cm]{\left[\cell[#1]{#2}\ \ \cell[#1]{#3}\right]}
+% labeled matrix helpers (printed matrices with row / column labels)
+\newcommand{\lbl}[1]{\makebox[1.15cm]{\scriptsize\itshape #1}}
+\newcommand{\val}[1]{\makebox[1.15cm]{$#1$}}
+\newcommand{\sval}[1]{\makebox[1.05cm]{$#1$}}
+\newcommand{\slbl}[1]{\makebox[1.05cm]{\scriptsize\itshape #1}}
+% one 2 x 3 store matrix for the warm-up: \storemat{title}{six entries}
+% \tighton: inside a group, halves every \vspace (used to fit an Example on one page)
+\newcommand{\tighton}{\let\oldvspace\vspace\renewcommand{\vspace}[1]{\oldvspace{\dimexpr##1/2\relax}}\renewcommand{\arraystretch}{1.05}}
+\newcommand{\sbody}[6]{$\left[\begin{array}{@{}ccc@{}}\sval{\$#1}&\sval{\$#2}&\sval{\$#3}\\ \sval{\$#4}&\sval{\$#5}&\sval{\$#6}\end{array}\right]$}
+\newcommand{\shead}{\hspace{0.1cm}\slbl{phone}\slbl{tablet}\slbl{computer}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``To multiply matrices, I multiply each row of the first by each column of the second.''
+``The columns of the first matrix must match the rows of the second.''
+``Matrix multiplication is not commutative: $AB$ and $BA$ can be different.''
+``The identity matrix leaves a matrix unchanged: $AI=IA=A$.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 10-2}{Matrix Multiplication}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1).
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} What does it mean to multiply a matrix by another matrix?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can multiply two matrices (an entry of the product comes from a row of the first matrix and a column of the second), tell when a product does not exist, and decide which familiar properties of multiplication still work for matrices.}{I can explain a product using the words \emph{row}, \emph{column}, \emph{dimensions}, \emph{product}, \emph{square matrix}, \emph{identity matrix}, \emph{commutative}, \emph{associative} and \emph{distributive}. Frame: ``The product $AB$ exists because the number of \ans{1.9cm}{columns} in $A$ equals the number of \ans{1.4cm}{rows} in $B$.''}
+
+\vspace{2pt}
+{\small\textbf{Reminder from 10-1.} To subtract matrices that have the same dimensions, subtract the matching entries: each entry of $A-B$ is the entry of $A$ minus the entry in the same position of $B$.}
+
+\tnote{\footnotesize\textbf{Reminder line: added, not in the 10-2 TE.} It supports Topic 10 Form A item 8 Part A (X $-$ Y), which is 10-1 Example 3; Practice 2 Part A rehearses it. If 10-1 was skipped or rushed, teach 10-1 Example 3 first. The language-goal frame uses the words the TE's dimension rule uses (Example 1 callout). Spanish: matriz identidad, matriz cuadrada (TE); conmutativa, asociativa and distributiva are cognates (added).}
+
+% R12 Opener: TE page 491B, Step 1 (Explore \& Reason), verbatim: stem, three matrices, Parts A and B.
+\wspart{Explore}{Explore \& Reason}
+Two stores, Quick Repair and TechRite, buy and sell pre-owned phones, tablets, and computers. The matrices represent their average revenue, purchase costs, and repair expenses for each item:\par\vspace{2pt}
+{\footnotesize\itshape pre-owned = used (usado); revenue = money a business takes in (ingresos); expenses = money spent (gastos)}\par\vspace{4pt}
+\begin{center}
+\begin{tabular}{@{}r@{\hspace{3pt}}c@{\hspace{0.7cm}}c@{\hspace{0.7cm}}c@{}}
+ & {\footnotesize\bfseries Average revenue} & {\footnotesize\bfseries Purchase costs} & {\footnotesize\bfseries Repair expenses}\\
+ & \shead & \shead & \shead\\[-3pt]
+$\begin{array}{r}\text{\scriptsize Quick Repair}\\ \text{\scriptsize TechRite}\end{array}$ & \sbody{150}{100}{400}{200}{250}{500} & \sbody{100}{50}{200}{125}{75}{300} & \sbody{25}{20}{50}{10}{50}{50}
+\end{tabular}
+\end{center}\par\vspace{2pt}
+\textbf{A.} Does it make sense to add or subtract any two of the three matrices? Explain.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{B.} \textit{Make Sense and Persevere} Quick Repair and TechRite both need to estimate their total purchase and repair costs. They each predict that they will need to purchase 100 phones, 100 tablets, and 100 computers, and that they will need to repair 50\% of them. Explain what you would do to find the total costs.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vspace{4pt}
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: TechRite's revenue and purchase costs are higher than Quick Repair's, but its repair costs for phones are lower; computers cost much more than phones and tablets; every matrix has 2 rows (stores) and 3 columns (items). Wonder: which store makes more profit on each item? Can you multiply two of these matrices? What does ``50\% of them'' do to the repair numbers?
+\textbf{TE answers.} A: Yes; the sum of the purchase costs and repair expenses matrices would find the total cost of purchasing and repairing a device. B: Multiply the purchase costs matrix by a scalar of 100 since each store is buying 100 of each item. This would give the total purchase costs. Then multiply the repair expenses matrix by a scalar of 50 since they predict they will need to repair 50 of each item, which would give the total repair costs. Finally, I would add the two resulting matrices to find the total costs.
+\textbf{TE questions.} Before: What do you notice about the matrices? (Samples: the costs for TechRite are generally higher than for Quick Repair; the costs for computers are much higher than for phones and tablets.) During: Is it possible to find the average profit for each item? (Yes: add the purchase costs and repair expenses matrices, then subtract that matrix from the revenue matrix.) Early finishers: add a third company (the matrices become $3\times3$; the first two rows do not change). After: How is finding the repair cost different from finding the purchase cost? (50 of each item are repaired, so multiply each repair cost by 50, not 100.) Habits of Mind: which store makes more profit on a repaired phone? (TechRite: \$200 $-$ \$125 $-$ \$10 = \$65, against \$150 $-$ \$100 $-$ \$25 = \$25.) The TE heading is misprinted ``EPLORE'' (teacher text only). The TE shows a picture of a phone, tablet and computer above the columns; the redraw uses words. The three-line gloss under the stem is added (not in the TE).}
+
+\studentbreak
+
+\wspart{Example 1}{Understand Matrix Multiplication}
+\pagequote{To multiply matrices, I multiply each row of the first by each column of the second. The columns of the first matrix must match the rows of the second.}
+A teacher assigns final grades based on a weighted system. Students are graded on unit assessments, a semester project, and the final exam, each with a different weight. The matrices given below represent the weights for each kind of work and the grades for two students, Oscar and Reagan.\par\vspace{4pt}
+\begin{center}
+\begin{tabular}{@{}r@{}l@{}}
+\hspace{0.2cm} & \hspace{0.3cm}\lbl{unit}\lbl{project}\lbl{final}\\[-2pt]
+$W=$ & $\left[\begin{array}{@{}ccc@{}}\val{0.50}&\val{0.30}&\val{0.20}\end{array}\right]$
+\end{tabular}
+\hspace{1.6cm}
+\begin{tabular}{@{}r@{}l@{}}
+ & \hspace{0.3cm}\lbl{Oscar}\lbl{Reagan}\\[-2pt]
+$G=$ & $\left[\begin{array}{@{}cc@{}}\val{90}&\val{80}\\\val{95}&\val{70}\\\val{75}&\val{85}\end{array}\right]\begin{array}{l}\text{\scriptsize\itshape unit}\\\text{\scriptsize\itshape project}\\\text{\scriptsize\itshape final}\end{array}$
+\end{tabular}
+\end{center}\par\vspace{2pt}
+\begingroup\tighton
+What is the final grade for each student? \ The final grade is the weighted sum of the three scores.\par\vspace{2pt}
+Final grade $=0.5(\text{unit grade})+0.3(\text{project grade})+0.2(\text{final exam grade})$\par\vspace{2pt}
+This equation shows that computing the final grade for each student is like multiplying the elements of row 1 of $W$ (weights) by the corresponding elements of each student's column and finding the sum of the products. This method is similar to multiplying two matrices.\par\vspace{8pt}
+\textbf{1. Oscar's final grade.} Weight matrix $\cdot$ grade matrix (a $\ans{0.6cm}{$1$}\times\ans{0.6cm}{$3$}$ matrix times a $\ans{0.6cm}{$3$}\times\ans{0.6cm}{$1$}$ matrix, then add).\par\vspace{4pt}
+$\begin{bmatrix}0.50&0.30&0.20\end{bmatrix}\begin{bmatrix}90\\95\\75\end{bmatrix}=0.50(\ans{1.0cm}{$90$})+0.30(\ans{1.0cm}{$95$})+0.20(\ans{1.0cm}{$75$})=\ans{1.4cm}{$88.5$}$\par\vspace{8pt}
+\textbf{2. Reagan's final grade.}\par\vspace{4pt}
+$\begin{bmatrix}0.50&0.30&0.20\end{bmatrix}\begin{bmatrix}80\\70\\85\end{bmatrix}=0.50(\ans{1.0cm}{$80$})+0.30(\ans{1.0cm}{$70$})+0.20(\ans{1.0cm}{$85$})=\ans{1.4cm}{$78$}$\par\vspace{8pt}
+\textbf{3. Put both into one matrix.} Each element of $F$ is the sum of the products of the corresponding row elements in $W$ and column elements in $G$.\par\vspace{4pt}
+$F=WG=\begin{bmatrix}0.50&0.30&0.20\end{bmatrix}\begin{bmatrix}90&80\\95&70\\75&85\end{bmatrix}=\mrowtwo[1.4cm]{88.5}{78}$\par\vspace{8pt}
+\textbf{4. Dimensions.} \ $W$ is a $\ans{0.7cm}{$1$}\times\ans{0.7cm}{$3$}$ matrix and $G$ is a $\ans{0.7cm}{$3$}\times\ans{0.7cm}{$2$}$ matrix. In general, the product matrix $QR$ has the same number of rows, $r_Q$, as $Q$, and the same number of columns, $c_R$, as $R$:\par\vspace{4pt}
+\begin{center}
+\begin{tabular}{ccccc}
+$Q$ & $\cdot$ & $R$ & $=$ & $QR$ \\
+$(r_Q\times c_Q)$ & & $(r_R\times c_R)$ & & $(\ans{0.8cm}{$r_Q$}\times\ans{0.8cm}{$c_R$})$ \\
+\end{tabular}
+\end{center}\par\vspace{2pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{Callout.} If the number of \ans{2.0cm}{columns} in the first matrix does not match the number of \ans{1.6cm}{rows} in the second matrix, then the product matrix \ans{3.2cm}{does not exist}.}}\par\vspace{8pt}
+\textbf{5. Name the elements of $F$.} \ Oscar's grade, \ans{1.4cm}{$88.5$}, comes from row 1 of $W$ and column \ans{0.7cm}{$1$} of $G$, so it is element $a_{\ans{0.9cm}{$11$}}$ of $F$. Reagan's grade, \ans{1.0cm}{$78$}, comes from row 1 of $W$ and column \ans{0.7cm}{$2$} of $G$, so it is element $a_{\ans{0.9cm}{$12$}}$. So $F$ is a $\ans{0.7cm}{$1$}\times\ans{0.7cm}{$2$}$ matrix.\endgroup
+
+\tnote{TE answer: Oscar's final grade is 88.5 and Reagan's is 78; $F=\begin{bmatrix}88.5&78\end{bmatrix}$, columns Oscar and Reagan. TE callouts: the final grade is the sum of the weighted averages; the product $QR$ has the same number of rows as $Q$ and the same number of columns as $R$; if $c_Q\neq r_R$ the product does not exist (printed in the student copy as a fill-in sentence; the TE's symbols are kept in the table). TE questions: Without the labels, how do you know whether a row or a column of $G$ corresponds to a student? (W has 3 columns, one per kind of work; G has 3 rows, matching them, and 2 columns, one per student.) What do you notice about the weights? (They add to 1, so the weighted grades make up 100\% of the grade.) How can you tell two matrices cannot be multiplied before trying? (Columns of the first must equal rows of the second.) Does the order matter? (Yes: the product may not exist, and when it does it usually differs.) How is an average different from a weighted average? (A weighted average multiplies each value by a decimal and adds; the weights sum to 1.) TE COMMUNICATE PRECISELY: weighted grades are not simply averaged but multiplied by their weight, then added. TE COMMON ERROR: scalar multiplication is often confused with matrix multiplication (a matrix times a matrix versus a matrix times a number). The numbered step labels, the dimension blanks in steps 1 and 4 and step 5's frame are added scaffolds; the TE's printed repeats (``multiplying the element in'' twice) are not reproduced. Compressed out of the student copy: the TE sentences ``So, Oscar's final grade is 88.5, and Reagan's final grade is 78'' (an answer) and ``Since you are multiplying elements of the rows of $W$ by elements of the columns of $G$, it is important that the number of elements in each row of $W$ is equal to the number of elements in each column of $G$'' (the Callout box carries the same rule as a fill-in). Overlap flagged: Example 1 has the same task and method as Lesson Quiz item 1 (weights, two students) but other numbers; it is the packet's model for that item and for the row-by-column rule of Topic 10 Form A item 8 Part B.}
+
+\wspart{Try It 1}{Reorganize the matrices}
+How could you organize the weighting and grade information differently so that Oscar's and Reagan's final grades are given by $GW$?\par\vspace{4pt}
+\workbox{\textwidth}{1.6in}\par\vspace{4pt}
+\textbf{Explain:} \hrulefill\par\vspace{12pt}\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: write $G$ as a three-column, two-row matrix and $W$ as a one-column, three-row matrix. TE Elicit Evidence: Why would you need to change the matrices to determine $GW$? (The number of columns in $G$ is not equal to the number of rows in $W$, so $GW$ cannot be determined as it is.) TE Common Error: some students switch which matrix is assigned to each variable; have them write $G$ as it is and then rewrite it as $2\times3$, and $W$ as it is and then as $3\times1$. The blanks for the dimensions and the ``Check'' product are added (not in the TE; $GW=\begin{bmatrix}88.5\\78\end{bmatrix}$, a column, where $WG$ was a row: the shape of the product follows the order). No numbers collide with a protected item.}
+\tnote{\textbf{Try It 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $G$ becomes a $2\times3$ matrix (one row per student), $W$ becomes a $3\times1$ matrix, so $GW$ is $2\times1$; check $GW=\left[\begin{smallmatrix}88.5\\78\end{smallmatrix}\right]$.}
+
+\wspart{Example 2}{Examine Multiplication of Square Matrices}
+\pagequote{Matrix multiplication is not commutative: $AB$ and $BA$ can be different.}
+Look at square matrices $A$ and $B$ below. Decide whether each equation is true for $A$ and $B$. What can you conclude about the Commutative and Distributive Properties for multiplying square matrices?\par\vspace{2pt}
+\begin{center}$A=\begin{bmatrix}-2&1\\-1&0\end{bmatrix}$, \qquad $B=\begin{bmatrix}-1&-5\\0&4\end{bmatrix}$\end{center}\par\vspace{2pt}
+\textbf{A. Is $AB=BA$?} \ Find the product on each side of the equation.\par\vspace{4pt}
+$AB=\begin{bmatrix}-2&1\\-1&0\end{bmatrix}\begin{bmatrix}-1&-5\\0&4\end{bmatrix}=\mtwoe{-2(-1)+1(0)}{-2(-5)+1(4)}{-1(-1)+0(0)}{-1(-5)+0(4)}=\mtwo{2}{14}{1}{5}$\par\vspace{8pt}
+$BA=\begin{bmatrix}-1&-5\\0&4\end{bmatrix}\begin{bmatrix}-2&1\\-1&0\end{bmatrix}=\mtwoe{-1(-2)+(-5)(-1)}{-1(1)+(-5)(0)}{0(-2)+4(-1)}{0(1)+4(0)}=\mtwo{7}{-1}{-4}{0}$\par\vspace{8pt}
+The element $AB_{12}$ is found by multiplying the elements in row \ans{0.7cm}{$1$} of $A$ by the elements in column \ans{0.7cm}{$2$} of $B$.\par\vspace{8pt}
+\textit{Construct Arguments} Explain why the Commutative Property does not hold for matrix multiplication.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{A \textbf{square matrix} is a matrix that has the same number of \ans{1.6cm}{rows} as \ans{2.0cm}{columns}. \ {\footnotesize (\emph{matriz cuadrada})}\\[2pt]
+Since $AB\ \ans{0.8cm}{$\neq$}\ BA$, the Commutative Property \ans{3.2cm}{does NOT hold} for all square matrices.}}\par\vspace{10pt}
+\textbf{B. Is $A(A+B)=AA+AB$?} \ What is the product on each side of the equation?\par\vspace{6pt}
+\begin{minipage}[t]{0.64\textwidth}\vspace{0pt}
+$A+B=\mtwo{-3}{-4}{-1}{4}$ \quad $A(A+B)=\mtwo{5}{12}{3}{4}$\par\vspace{8pt}
+$AA=\mtwo{3}{-2}{2}{-1}$ \quad $AB=\mtwo{2}{14}{1}{5}$\par\vspace{8pt}
+$AA+AB=\mtwo{5}{12}{3}{4}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.85in}
+\end{minipage}\par\vspace{6pt}
+Two square matrices with the same dimensions always have a product, because the number of \ans{1.9cm}{columns} in the first equals the number of \ans{1.4cm}{rows} in the second.\par\vspace{8pt}
+Since $A(A+B)\ \ans{0.8cm}{$=$}\ AA+AB$, the Distributive Property \ans{2.2cm}{is true} for this case.\par\vspace{4pt}
+{\itshape Showing that an equation works for one example is not enough to prove it is true for all matrices.}
+
+\tnote{TE answer: A. $AB=\begin{bmatrix}2&14\\1&5\end{bmatrix}\neq BA=\begin{bmatrix}7&-1\\-4&0\end{bmatrix}$; the Commutative Property does NOT hold for all square matrices. B. $A(A+B)=AA+AB=\begin{bmatrix}5&12\\3&4\end{bmatrix}$; the Distributive Property is true for this case (with $A+B=\begin{bmatrix}-3&-4\\-1&4\end{bmatrix}$, $AA=\begin{bmatrix}3&-2\\2&-1\end{bmatrix}$). TE callout: $AB_{12}=14$ is found from the first row of $A$ and the second column of $B$ (the 14 is not printed in the student copy: it is the student's own result). TE Pose Purposeful Questions: How do you know you can always multiply square matrices with the same dimensions? (The number of rows and columns is the same, so the columns of the first equal the rows of the second.) What would you have to do to prove the Distributive Property is not true for all matrices? (Find one problem where the two sides differ.) \textbf{Corrected misprint:} the TE (line 278 of the transcription) says ``the number of rows in the first equals the number of columns in the second''; the rule is columns of the first = rows of the second, which is what the student copy prints. The entry-by-entry blanks in Part A and the sentence frames are added scaffolds. \textbf{Overlaps (statement overlaps, not number reuse; TE Example stays as printed):} Part B's $A(A+B)=AA+AB$ is quiz item 4 choice D and target 1 choice C with other letters; the closing TE sentence and Part A are the reasoning those items need (one counterexample kills a statement; agreeing on one example proves nothing). Lesson Quiz item 2 and Topic 10 Form A item 8 use other matrices; this Example's entry-by-entry layout is their method.}
+
+\wspart{Try It 2}{Do the equations hold?}
+Determine whether each equation may be true for the following matrices.\par\vspace{2pt}
+\begin{center}$A=\begin{bmatrix}3&0\\-1&-2\end{bmatrix}$, \qquad $B=\begin{bmatrix}-2&1\\3&-4\end{bmatrix}$, \qquad $C=\begin{bmatrix}6&2\\4&8\end{bmatrix}$\end{center}\par\vspace{2pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $(AB)C=A(BC)$\par\vspace{6pt}
+\workbox{\linewidth}{2.3in}\par\vspace{6pt}
+Equal? \ans{1.2cm}{Yes}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $(A+B)C=AC+BC$\par\vspace{6pt}
+\workbox{\linewidth}{2.3in}\par\vspace{6pt}
+Equal? \ans{1.2cm}{Yes}
+\end{minipage}
+
+\tnote{TE answers: a. Yes; $\begin{bmatrix}-24&12\\4&48\end{bmatrix}=\begin{bmatrix}-24&12\\4&48\end{bmatrix}$. b. Yes; $\begin{bmatrix}10&10\\-12&-44\end{bmatrix}=\begin{bmatrix}10&10\\-12&-44\end{bmatrix}$. TE Elicit Evidence: How would you determine whether each equation may be true? (Evaluate each side and check that they are equal.) The result grids and the ``Equal?'' blanks are added (the TE prints only the answers). \textbf{Why Try It 2 is required:} part a is the only place the lesson shows the Associative Property (target 1 choice A, quiz item 4 choice B); part b is the right-distributive form ($(A+B)C$; target 1 choice D and quiz item 4 choice E are the left form, $Z(X+Y)$ and $C(A+B)$). Overlap flagged: both statements are tested in target 1 and quiz item 4; the matrices are not. Habits of Mind (TE, extension): for $M=\begin{bmatrix}1&2\\3&4\end{bmatrix}$ and $N=\begin{bmatrix}-2&1\\1.5&-0.5\end{bmatrix}$, $MN=NM$ (both equal $I$), yet that does not make multiplication commutative (Example 2 Part A is the counterexample). The TE's own Do You Know How 5 uses this Try It's $A$ and $B$ (TE repetition, not protected).}
+\tnote{\textbf{Try It 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): find each side as its own product matrix, as in Example 2: $(AB)C=A(BC)=\left[\begin{smallmatrix}-24&12\\4&48\end{smallmatrix}\right]$ and $(A+B)C=AC+BC=\left[\begin{smallmatrix}10&10\\-12&-44\end{smallmatrix}\right]$.}
+
+\studentbreak
+
+\wspart{Example 3}{Understand Identity Matrices}
+\pagequote{The identity matrix leaves a matrix unchanged: $AI=IA=A$.}
+\begingroup\tighton
+What is the product of the 3-by-3 matrices $I=\begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}$ and $A=\begin{bmatrix}1&-3&2\\-4&5&-6\\9&-7&8\end{bmatrix}$? \ Multiply the matrices, and compare $IA$ and $AI$.\par\vspace{8pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{2. Multiply.}\par\vspace{4pt}
+$IA=\mthree{\rthree{1}{-3}{2}}{\rthree{-4}{5}{-6}}{\rthree{9}{-7}{8}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{3. Reverse the order.}\par\vspace{4pt}
+$AI=\mthree{\rthree{1}{-3}{2}}{\rthree{-4}{5}{-6}}{\rthree{9}{-7}{8}}$
+\end{minipage}\par\vspace{10pt}
+\textbf{4. Compare.} \ $IA\ \ans{0.8cm}{$=$}\ AI\ \ans{0.8cm}{$=$}\ \ans{0.8cm}{$A$}$\par\vspace{8pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{Study Tip.} When multiplying a matrix by 1, as in $1A=A$, you are using scalar multiplication. The identity for multiplication of matrices must be a matrix where $AI=A$ and $IA=A$.\\[2pt]
+The matrix $I$ is an \textbf{identity matrix}, because $M=MI=IM$ for every $3\times3$ matrix $M$. Identity matrices are always square matrices with a 1 as each element of the main diagonal and zeros for all other elements. {\footnotesize (\emph{matriz identidad})}\\[2pt]
+Although the identity matrix commutes with any matrix, matrix multiplication is not commutative in general.}}\endgroup
+
+\tnote{TE answer: $IA=AI=A=\begin{bmatrix}1&-3&2\\-4&5&-6\\9&-7&8\end{bmatrix}$. TE Pose Purposeful Questions: Why is $I$ called an identity matrix? (Multiplying a matrix of the same dimension by $I$ gives the original matrix.) Are there identity matrices that are not square? (The TE says no; this overstates it, since a rectangular matrix can be multiplied by a compatible square identity and returned unchanged. Say ``for a matrix to commute with $I$, it must be square''.) Habits of Mind: if $A=\begin{bmatrix}-1&0\\3&5\end{bmatrix}$ and $AB=A$, then $B=I$ ($j=1$, $k=0$, $l=0$, $m=1$). Support (TE): if $3\times3$ is hard, multiply $2\times2$ matrices by the $2\times2$ identity. ELL (TE): the word ``diagonal'' comes from Greek dia and gonia; \textit{commute} here means exchange the order. The numbered step labels and the row-1 blanks are added scaffolds. This is quiz item 3's Example (bonus); no IXL skill names the identity matrix by itself (RA5 is the nearest). The $A$ here is also the TE's own Practice 16 matrix $Q$ (TE repetition, not protected).}
+\tnote{\textbf{Example 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): write the three sums in row 1 of $IA$ first, as in Examples 1 and 2: $1(1)+0(-4)+0(9)$, $1(-3)+0(5)+0(-7)$, $1(2)+0(-6)+0(8)$.}
+
+\wspart{Try It 3}{Multiply by an identity}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} What is the product $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}1&0\\0&1\end{bmatrix}$?\par\vspace{8pt}
+$=\mtwo{a}{b}{c}{d}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} What is the product $\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}-1&0\\0&-1\end{bmatrix}$?\par\vspace{8pt}
+$=\mtwo{-a}{-b}{-c}{-d}$
+\end{minipage}\par\vspace{6pt}
+\workbox{\textwidth}{0.55in}
+
+\tnote{TE answers: a. $\begin{bmatrix}a&b\\c&d\end{bmatrix}$. b. $\begin{bmatrix}-a&-b\\-c&-d\end{bmatrix}$. TE Elicit Evidence: Can you determine the answers without calculating? (Part a: yes, a matrix times the identity is the matrix. The TE's printed explanation, ``the result is the matrix that is not the identity,'' does not fit part b, whose second matrix is the negative of the identity and gives the negative of the original; transcriber flag.) The grids are added. Symbolic, so no collision.}
+
+\vspace{2pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\textbf{Concept Summary: products of matrices.} \ The product of two matrices is a new matrix. Each element of the new matrix is the sum of the products of the corresponding row and column elements.\par\vspace{4pt}
+\centerline{$\begin{bmatrix}a&b\\c&d\end{bmatrix}\begin{bmatrix}w&x\\y&z\end{bmatrix}=\begin{bmatrix}aw+by&ax+bz\\cw+dy&cx+dz\end{bmatrix}$}\par\vspace{4pt}
+For the $n\times n$ matrix $A$, the multiplicative identity matrix $I$ is an $n\times n$ square matrix with 1s on the main diagonal and 0s for all other elements: $AI=IA=A$.}}\par
+
+\tnote{The TE's Concept Summary, Products of Matrices, printed as a reference box (not worked, nothing to fill in). TE question: How can you verify the equation $AI=IA=A$? (Perform each multiplication and verify that the results are equal.)}
+
+\studentbreak
+
+% Practice: parallels of target 1 (Practice 3), target 8 (Practice 2), quiz items 1 (Practice 1), 2 (Practice 2), 4 (Practice 3)
+% and 3 (Practice 4), with new numbers. Each is built so the usual slip gives a printed distractor or a different check value.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Weighted grades.} A teacher grades quizzes, tests, and a project with the weights in matrix $W$. Matrix $G$ gives the grades of two students, Dario and Mina. If $F=WG$, what is $F$?\par\vspace{2pt}
+\begin{center}
+\begin{tabular}{@{}r@{}l@{}}
+\hspace{0.2cm} & \hspace{0.3cm}\lbl{quizzes}\lbl{tests}\lbl{project}\\[-2pt]
+$W=$ & $\left[\begin{array}{@{}ccc@{}}\val{0.25}&\val{0.35}&\val{0.40}\end{array}\right]$
+\end{tabular}
+\hspace{1.6cm}
+\begin{tabular}{@{}r@{}l@{}}
+ & \hspace{0.3cm}\lbl{Dario}\lbl{Mina}\\[-2pt]
+$G=$ & $\left[\begin{array}{@{}cc@{}}\val{84}&\val{92}\\\val{76}&\val{88}\\\val{90}&\val{70}\end{array}\right]\begin{array}{l}\text{\scriptsize\itshape quizzes}\\\text{\scriptsize\itshape tests}\\\text{\scriptsize\itshape project}\end{array}$
+\end{tabular}
+\end{center}\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{26pt}\textbf{A.} $\begin{bmatrix}81.8&83.6\end{bmatrix}$ & \textbf{B.} $\begin{bmatrix}83.6\\81.8\end{bmatrix}$ & \textbf{C.} $\begin{bmatrix}83.6&81.8\end{bmatrix}$ & \textbf{D.} $\begin{bmatrix}83.3&83.3\end{bmatrix}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Choice \ans{0.6cm}{C} matches.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 1, weighted grades for Felipe and Helena: B, $[71\ \ 74]$; and Topic 10 Form A item 8 Part B's row-by-column rule). Answer \textbf{C}: Dario $0.25(84)+0.35(76)+0.40(90)=21+26.6+36=83.6$; Mina $0.25(92)+0.35(88)+0.40(70)=23+30.8+28=81.8$; a $1\times3$ times a $3\times2$ is $1\times2$. Slips: A swaps the two students (reads $G$'s columns in the wrong order); B has the right numbers but a column shape (the dimension rule ignored; quiz item 1's A and D slip); D is the plain average of each column, $(84+76+90)/3\approx83.3$ and $(92+88+70)/3\approx83.3$, the weights ignored (TE Example 1 question: how is an average different from a weighted average?). The answer avoids quiz item 1's slot B; no choice repeats a quiz item 1 choice under its letter. The two check lines are added.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the weights add to 1; $W$ is $1\times3$ and $G$ is $3\times2$, so $F$ is $1\times2$.}
+
+\vfill
+\textbf{2. Subtract, then multiply.} Consider matrices $P=\begin{bmatrix}4&-3\\2&5\end{bmatrix}$ and $Q=\begin{bmatrix}-1&6\\3&-2\end{bmatrix}$.\par\vspace{4pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{Part A.} \ What is $P-Q$?\par\vspace{6pt}
+$P-Q=\mtwo{5}{-9}{-1}{7}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{Part B.} \ What is $PQ$?\par\vspace{6pt}
+$PQ=\mtwo{-13}{30}{13}{2}$
+\end{minipage}\par\vspace{6pt}
+\workbox{\textwidth}{1.9in}\par\vspace{6pt}
+Is $QP=PQ$? \ans{1.0cm}{No}
+
+\tnote{Not a TE item (it parallels Topic 10 Form A item 8, $X=\begin{bmatrix}3&7\\-2&6\end{bmatrix}$, $Y=\begin{bmatrix}-5&1\\-4&2\end{bmatrix}$: $X-Y=\begin{bmatrix}8&6\\2&4\end{bmatrix}$, $XY=\begin{bmatrix}-43&17\\-14&10\end{bmatrix}$; and Lesson Quiz item 2, $XY$ for $X=\begin{bmatrix}-2&2\\1&-3\end{bmatrix}$, $Y=\begin{bmatrix}4&-1\\-3&2\end{bmatrix}$; fill-in, no slot). Answer: Part A $P-Q=\begin{bmatrix}5&-9\\-1&7\end{bmatrix}$ (the 10-1 skill, as in the reminder line). Part B $PQ=\begin{bmatrix}-13&30\\13&2\end{bmatrix}$: $4(-1)+(-3)(3)=-13$; $4(6)+(-3)(-2)=30$; $2(-1)+5(3)=13$; $2(6)+5(-2)=2$. Slips and what they give: $Q-P=\begin{bmatrix}-5&9\\1&-7\end{bmatrix}$ (order of subtraction); entry-by-entry product $\begin{bmatrix}-4&-18\\6&-10\end{bmatrix}$ (the TE's Practice 11 error); $QP=\begin{bmatrix}8&33\\8&-19\end{bmatrix}$ (wrong order; the check line shows 8 against $-13$ and also rehearses target 1's choice B); row times row $\begin{bmatrix}-22&18\\28&-4\end{bmatrix}$. The check line is added. The matrices share nothing with Form A item 8, Form B item 8 or quiz item 2 (13 appears as an entry of quiz item 2's computed key but in a different product).}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the entry in row 2, column 1 of $PQ$ uses row 2 of $P$ and column 1 of $Q$; row 1, column 1 of $QP$ is 8.}
+
+\studentbreak
+
+\textbf{3. Properties.} Matrices $M$, $N$, and $P$ are all $2\times2$ matrices. Which statements are true? Select all that apply.\par\vspace{4pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{(i)} $(M+N)P=MP+PN$\par\vspace{4pt}
+\textbf{(ii)} $M(N+P)=MN+MP$\par\vspace{4pt}
+\textbf{(iii)} $MN=NM$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{(iv)} $(M+N)(M+N)=MM+2MN+NN$\par\vspace{4pt}
+\textbf{(v)} $(MN)P=M(PN)$\par\vspace{4pt}
+\textbf{(vi)} $(MN)P=M(NP)$
+\end{minipage}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+The true statements are: \ans{2.8cm}{(ii) and (vi)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.3in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Topic 10 Form A item 1, $X$, $Y$, $Z$: A, C, D; and Lesson Quiz item 4, $A$, $B$, $C$: B, D, E). Answer: \textbf{(ii) and (vi)}. (ii) is the left Distributive Property; (vi) is the Associative Property; both verified on 200 random integer triples. Slips: (i) distributes correctly but writes the second product in the wrong order, $PN$ for $NP$ (the commutative slip, the same as quiz item 4's F); (iii) is the Commutative Property, refuted by Example 2 Part A; (iv) is the algebra habit $(x+y)^2=x^2+2xy+y^2$, which needs $MN=NM$ ($(M+N)(M+N)=MM+MN+NM+NN$); (v) regroups and reorders at once. Counterexamples with Example 2's $A$ and $B$ and Try It 2's $C$: (iv) $A,B$: $(A+B)(A+B)=\begin{bmatrix}13&-4\\-1&20\end{bmatrix}$ but $AA+2AB+BB=\begin{bmatrix}8&11\\4&25\end{bmatrix}$; (i): $(A+B)C=\begin{bmatrix}-34&-38\\10&30\end{bmatrix}$ but $AC+CB=\begin{bmatrix}-14&-18\\-10&10\end{bmatrix}$; (v): $(AB)C=\begin{bmatrix}68&116\\26&42\end{bmatrix}$ but $A(CB)=\begin{bmatrix}8&56\\6&22\end{bmatrix}$. \textbf{Format (deviation from the plan, plan K3 fallback):} the statements are numbered (i)-(vi), not lettered, and the answer line is one long blank, so the item shares no letter with target 1 (A, C, D) or quiz item 4 (B, D, E) and does not show that exactly two statements are true. (ii) and (vi) test the same properties as target 1 choices D and A and quiz item 4 choices E and B (a parallel must), written with other letters ($M$, $N$, $P$) and numbered with numerals, so no choice repeats a target or quiz choice word for word and no answer slot is shared. The ``Check'' sentence is added and is true for every statement of target 1 and quiz item 4.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): substitute $A$ for $M$, $B$ for $N$, and $C$ for $P$ (Example 2 and Try It 2); one example that fails is enough to rule out a statement.}
+
+\vfill
+\textbf{4. The identity.} For every $2\times2$ matrix $M$, which matrix $I$ makes $MI=IM=M$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{26pt}\textbf{A.} $\begin{bmatrix}0&1\\1&0\end{bmatrix}$ & \textbf{B.} $\begin{bmatrix}1&1\\1&1\end{bmatrix}$ & \textbf{C.} $\begin{bmatrix}1\\1\end{bmatrix}$ & \textbf{D.} $\begin{bmatrix}1&0\\0&1\end{bmatrix}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\raggedright My choice: \ans{2.6cm}{D}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.7in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 3, the $4\times4$ identity: A; the bonus). Answer \textbf{D}. Slips: A puts the 1s on the wrong diagonal (quiz item 3's B slip; $M$ times it swaps the columns, $\begin{bmatrix}5&2\\3&-1\end{bmatrix}$); B ``a matrix of 1s acts like the number 1'' (quiz item 3's C; gives $\begin{bmatrix}7&7\\2&2\end{bmatrix}$); C a column of 1s (quiz item 3's D; $MC=\begin{bmatrix}7\\2\end{bmatrix}$, and $CM$ does not exist). The answer avoids quiz item 3's slot A; no choice repeats a quiz item 3 choice (those are $4\times4$ or $4\times1$). The check line is added.}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): multiply $M=\left[\begin{smallmatrix}2&5\\-1&3\end{smallmatrix}\right]$ by the choice; do you get $M$ back?}
+
+\vfill\noindent\textbf{Problem 23: Three Reads.} This lesson's Three Reads problem, a candle business's profits, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{T64} & $\bigstar$ & Multiply two matrices & \texttt{RA5} & $\bigstar$ & Properties of matrices \\
+\texttt{38N} & $\bigstar$ & Add, subtract, and multiply matrices & \texttt{XCW} & & Matrix operation rules \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{T64 $\bigstar$}{Multiply two matrices}{See the Feeds note below.}
+\ixlrow{RA5 $\bigstar$}{Properties of matrices}{See the Feeds note below.}
+\ixlrow{38N $\bigstar$}{Add, subtract, and multiply matrices}{See the Feeds note below.}
+\ixlrow{XCW}{Matrix operation rules}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: T64 Examples 1-3, quiz items 1 and 2, Practice 1 and 2 and target 8 Part B; 38N target 8 (Part A $X-Y$ and Part B $XY$) and Practice 2; RA5 target 1, quiz item 4, Example 2, Try It 2 and Practice 3; XCW (unstarred) when a product exists and its dimensions (Example 1, Try It 1, quiz item 1's shape). The three stars are the short-form quiz's IXL replacement. No IXL skill names the identity matrix by itself (quiz item 3, Example 3); RA5 is the nearest. Codes and names checked in data/ixl-algebra2-skills.json (UU.6, UU.7, UU.9, UU.2).}
+
+% Teacher appendix: the quiz and Topic 10 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Short-form quiz (a2\_10-2\_quiz\_fast) grades Savvas items 1 (5 points), 2 (5) and 4 (10); bonus item 3 (5); item 5 left off. Item 1, weighted grades $F=WG$ for Felipe and Helena: B, $\begin{bmatrix}71&74\end{bmatrix}$ (Example 1, Try It 1, Practice 1; feeds target 8 Part B). Item 2, $XY$ for $X=\begin{bmatrix}-2&2\\1&-3\end{bmatrix}$ and $Y=\begin{bmatrix}4&-1\\-3&2\end{bmatrix}$: computed $\begin{bmatrix}-14&6\\13&-7\end{bmatrix}$ (row 2, column 1 is $1(4)+(-3)(-3)=13$); Savvas prints 12 there, a printed key error, so the quiz key uses 13 and names the printed 12 (Example 2 Part A, Example 1, Practice 2; feeds target 8 Part B). Item 3 (bonus), the $4\times4$ identity: A (Example 3, Try It 3, Practice 4). Item 4, select all about $A$, $B$, $C$ ($2\times2$): B, D, E (Example 2, Try It 2, Practice 3; feeds target 1). Left off the form: item 5, the reflection matrix over the $x$-axis, $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ (it stays off the short form: no 10-2 Example teaches it; it is taught in Lesson 10-3, Example 6 Part B, restored by Ruling 18 on Nov 19, so it is ready for a retake only after 10-3). IXL replacement on the quiz: T64, 38N and RA5.}
+\topictarget{10}{Target question 1 (Topic 10 Form A item 1): $X$, $Y$, $Z$ all $2\times2$; select all true: A, C, D, that is $(XY)Z=X(YZ)$, $XX+XZ=X(X+Z)$ and $Z(X+Y)=ZX+ZY$; B, $(XY)Z=(YX)Z$, is false because $XY\ne YX$ (Example 2 Parts A and B, Try It 2, Practice 3, IXL RA5). Target question 8 (Topic 10 Form A item 8): $X=\begin{bmatrix}3&7\\-2&6\end{bmatrix}$, $Y=\begin{bmatrix}-5&1\\-4&2\end{bmatrix}$; Part A $X-Y=\begin{bmatrix}8&6\\2&4\end{bmatrix}$ (10-1 Example 3; the reminder line; Practice 2 Part A); Part B $XY=\begin{bmatrix}-43&17\\-14&10\end{bmatrix}$ (Example 1 for the row-by-column rule and the dimensions, Example 2 Part A for the first $2\times2$ product, Practice 2 Part B, IXL T64 and 38N).}
+
+\end{document}

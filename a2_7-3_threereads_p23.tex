@@ -1,0 +1,153 @@
+% Algebra 2 Lesson 7-3: Assessment Practice item 23, Part E (Dominga's performance task) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_7-3_TE.tex, lines 717-733), Practice 23 "Performance Task", DOK 3 in the item
+% analysis, filed under Example 6, which the 7-3 packet teaches (Example 3B's reflection y = -f(x) is its tool).
+% The other DOK 3 items: 12 (csc against sin: one answer, "undefined", no claim to argue; a 7-5 idea), 19 and 20
+% (Example 5, cut). Chain: Topic 7 Form A items 2 and 12 -> Examples 1, 3 and 6 of the packet; this sheet extends
+% the Example 3B / Example 6 work (what a and b do to a sine graph). It is not a target question.
+% Nov 17 rule: a Three Reads works on ONE question and ends in a claim. P23 has five parts (A to E); Part E is
+% one question ("How is the graph of y = a sin(bx) affected when a or b is replaced with its opposite? Explain."),
+% so page 1 keeps the TE stem and Part E verbatim and adds a debate; Parts A to D live on page 2 as steps.
+% Nov 18 rule (Robert; model a2_2-2_threereads_p11.tex): the steps collect evidence and never answer the claim;
+% the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made rule in (c); "Test
+% your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): what counts as "the same thing"? Nadia: replacing a with -a and replacing b
+% with -b do the same thing to y = a sin(bx): the same picture (true for every sine function: sin(-2x) =
+% -sin(2x)). Tomas: they are different moves, a flips over the x-axis and b over the y-axis (true for every
+% function: h(x) = f(-x)). The TE's own answers point both ways: Part D says sin(2x) and sin(-2x) are
+% "reflections of each other over the x-axis", Part E says replacing b "reflects over the y-axis".
+% No step settles it: Parts B and D (the graphs of g and h coincide) support Nadia; Step 2 (h(pi/4) = f(-pi/4))
+% supports Tomas; neither refutes the other.
+% Test (added; same arithmetic as Step 3, evaluating at points): the same two changes on a COSINE function,
+% y = cos(4x), at x = 0, pi/8, pi/4: start 1, 0, -1; a -> -a: -1, 0, 1 (flips); b -> -b: 1, 0, -1 (unchanged).
+% Mixed: for cosine the b-change does nothing visible, so Nadia's "same picture" fails; Tomas's "reflection over
+% the y-axis" is still true but invisible. At x = pi/8 all three agree (0).
+% Picture (page 1, setup only): empty labeled axes (no curve: the graph of f(x) = sin 2x is half of Part A's answer, so
+% it is not drawn; audit round 1, M5) beside three cards: Dominga's start, "a -> -a" and "b -> -b". No graph is drawn.
+% Layout (brief, from Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question + "Make a
+% claim and support it with math." bold; the test has a fill-in frame.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+% a blank sketch grid, x in multiples of pi (pi/4 gridlines), y from -1.25 to 1.25
+\pgfplotsset{piwin/.style={
+  width=8.6cm, height=2.9cm, scale only axis, axis lines=middle,
+  xmin=-1.1, xmax=1.1, ymin=-1.3, ymax=1.3,
+  xtick={-1,-0.75,...,1}, xticklabels={$-\pi$,,$-\frac{\pi}{2}$,,,,$\frac{\pi}{2}$,,$\pi$},
+  ytick={-1,-0.5,0.5,1}, yticklabels={$-1$,$-0.5$,$0.5$,$1$},
+  grid=major, grid style={gray!45}, axis line style={thick},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.8pt},
+  every x tick label/.append style={yshift=0.5pt},
+  xlabel={$x$}, ylabel={$y$}, xlabel style={at={(ticklabel* cs:1.0)}, anchor=west, font=\scriptsize},
+  ylabel style={at={(ticklabel* cs:1.0)}, anchor=south, font=\scriptsize}, clip=true}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.5in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 7-3, Problem 23: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 3 and 6: what the numbers in $y=a\sin(bx)$ do to a graph. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain how the signs of $a$ and $b$ change a sine graph using the words \emph{parameter}, \emph{opposite}, \emph{reflected} and \emph{x-axis / y-axis}.}\par}
+% The picture: Dominga's starting function and the two changes. Neither changed graph is drawn.
+\begin{center}
+\begin{tikzpicture}[x=2.6cm, y=1.55cm, font=\footnotesize]
+  \draw[gray!35] (-1,-1) grid[xstep=0.25, ystep=0.5] (1,1);
+  \draw[->, thick] (-1.1,0) -- (1.14,0) node[right] {$x$};
+  \draw[->, thick] (0,-1.25) -- (0,1.35) node[above] {$y$};
+  \foreach \x/\l in {-1/{-\pi}, -0.5/{-\frac{\pi}{2}}, 0.5/{\frac{\pi}{2}}, 1/{\pi}}
+    \node[below, font=\scriptsize, inner sep=2pt] at (\x,-1) {$\l$};
+  \foreach \y in {-1,1} \node[left, font=\scriptsize, fill=white, inner sep=1pt] at (0,\y) {$\y$};
+  \node[anchor=west, draw, rounded corners, fill=blue!5, inner sep=5pt, text width=6.6cm, align=left] at (1.5,0.8)
+    {\textbf{Dominga starts with} $y=a\sin(bx)$, where $a=1$ and $b=2$.};
+  \node[anchor=west, draw, rounded corners, fill=orange!8, inner sep=5pt, text width=6.6cm, align=left] at (1.5,0)
+    {\textbf{Change 1:} replace $a$ with its opposite, $a\to -a$.};
+  \node[anchor=west, draw, rounded corners, fill=orange!8, inner sep=5pt, text width=6.6cm, align=left] at (1.5,-0.8)
+    {\textbf{Change 2:} replace $b$ with its opposite, $b\to -b$.};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+Dominga is testing how the signs of the parameters $a$ and $b$ transform the sine function.\par\vspace{4pt}
+\textit{Part E} How is the graph of $y=a\sin(bx)$ affected when $a$ or $b$ is replaced with its opposite? Explain.\par\vspace{7pt}
+Nadia says: ``Changing $a$ to $-a$ and changing $b$ to $-b$ do the same thing to $y=a\sin(bx)$. Both flip the graph over the $x$-axis. You get the exact same picture.''\par\vspace{4pt}
+Tomas says: ``They are different moves. Changing $a$ flips the graph over the $x$-axis. Changing $b$ flips it over the $y$-axis. The same picture does not mean the same move.''\par\vspace{6pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\mdseries\footnotesize\textit{Words:} parameter = par\'ametro (a number in the equation you can change); reflected = reflejada (flipped as in a mirror); opposite = opuesto ($2$ and $-2$).}\par\vspace{4pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in, top=0.3in, bottom=0.25in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 23: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{1pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1} (Parts A to D).}{\small
+\begin{minipage}[t]{0.495\linewidth}\vspace{0pt}\small
+\textit{Part A} Graph $f(x)=(\sin 2x)$ and $g(x)=-\sin(2x)$ on the same coordinate plane.\par\vspace{2pt}
+\centerline{\begin{tikzpicture}\begin{axis}[piwin, width=7.6cm]\end{axis}\end{tikzpicture}}\par\vspace{2pt}
+\textit{Part B} How are the graphs of $f(x)=\sin(2x)$ and $g(x)=-\sin(2x)$ related?\par\vspace{10pt}\rule{\linewidth}{0.4pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.495\linewidth}\vspace{0pt}\small
+\textit{Part C} Graph $f(x)=\sin(2x)$ and $h(x)=\sin(-2x)$ on the same coordinate plane.\par\vspace{2pt}
+\centerline{\begin{tikzpicture}\begin{axis}[piwin, width=7.6cm]\end{axis}\end{tikzpicture}}\par\vspace{2pt}
+\textit{Part D} How are the graphs of $f(x)=\sin 2x$ and $h(x)=\sin(-2x)$ related?\par\vspace{10pt}\rule{\linewidth}{0.4pt}
+\end{minipage}\par\vspace{3pt}
+\small\textbf{Step 2.} Put $x=\frac{\pi}{4}$ into each function, and $x=-\frac{\pi}{4}$ into $f$.\par\vspace{3pt}
+\hspace*{0.5em}$f\!\left(\frac{\pi}{4}\right)=\blank[1.1cm]$ \hfill $g\!\left(\frac{\pi}{4}\right)=\blank[1.1cm]$ \hfill $h\!\left(\frac{\pi}{4}\right)=\blank[1.1cm]$ \hfill $f\!\left(-\frac{\pi}{4}\right)=\blank[1.1cm]$\hspace*{0.5em}\par\vspace{4pt}
+I notice \hrulefill\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Nadia or Tomas? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Nadia (use your graphs and numbers): \hrulefill\par\vspace{5pt}
+b) Evidence for Tomas: \hrulefill\par\vspace{5pt}
+c) \textbf{My rule:} Two changes to a graph do \emph{the same thing} when \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule mean ``same graph'' or ``same transformation''? Would your rule give the same answer for a function that is not a sine?}): \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Dominga makes the same two changes to a \emph{cosine} function, $y=\cos(4x)$, where $a=1$ and $b=4$. Fill in each $y$.}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\begin{tabular}{|l|*{3}{>{\centering\arraybackslash}p{2.0cm}|}>{\raggedright\arraybackslash}p{4.6cm}|}
+\hline
+ & $x=0$ & $x=\frac{\pi}{8}$ & $x=\frac{\pi}{4}$ & Did the graph flip? \\ \hline
+\rule{0pt}{16pt}Start: \ $y=\cos(4x)$ & & & & \textit{(the original)} \\ \hline
+\rule{0pt}{16pt}$a\to -a$: \ $y=-\cos(4x)$ & & & & \\ \hline
+\rule{0pt}{16pt}$b\to -b$: \ $y=\cos(-4x)$ & & & & \\ \hline
+\end{tabular}}\par\vspace{4pt}
+Does your rule from (c) still work? \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{4pt}\textbf{Claim:} \hrulefill\par\vspace{4pt}\textbf{Evidence:} \hrulefill\par\vspace{4pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{-2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can graph $y=\sin 2x$ and tell how $-\sin 2x$ and $\sin(-2x)$ are related to it. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for ``the same thing,'' and tested it on a cosine. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

@@ -1,0 +1,58 @@
+% Dec 5 fade: the step frames cut from the student sheet are listed under "Moved from the student sheet".
+% Algebra 2 Lesson 12-6, Problem 22 Three Reads: TEACHER KEY (Nov 18 2026, with the two-page student sheet
+% a2_12-6_threereads_p22.tex; Nov 18 debate format, models a2_2-2_threereads_p11_key.tex, a2_4-5_threereads_p13_key.tex
+% and a2_12-2_threereads_p29_key.tex).
+% Math verified in overnight_T5-12/scratch/12-6/author_dok3/verify_dok3.py (output beside it; scipy.stats.binom).
+\input{fast-packet-template}
+\geometry{left=0.4in,right=0.4in,top=0.3in,bottom=0.3in}% Dec 5: top/bottom 0.3 in so the moved lines fit on one page
+\begin{document}
+\setlength{\parskip}{1pt}
+\newcommand{\keyhead}[1]{\par\vspace{2pt}{\normalsize\bfseries #1}\par}
+\fontsize{9.4}{11}\selectfont
+{\Large\bfseries Lesson 12-6, Problem 22: Three Reads}\hfill{\Large\bfseries Teacher Key}\par
+{\small Savvas enVision Algebra 2 (2024), Lesson 12-6 Practice \& Problem Solving item 22: Higher Order Thinking, DOK 3 in the TE item analysis, filed under Example 4 (binomial decisions, kept; every step uses Example 4's formula with $r=0$ or $1$). The stem's first four sentences and the question of Part b are the TE's, verbatim; Part a is Step 2 (reworded: ``Suppose the new parts still fail at the old rate of 4\%'' replaces ``Before the design improvements''; the question and the answer are the same); Part c closes Draft 2. \textbf{Added, not in the TE:} the picture, Priya and Tomas and the bold question, the word gloss, Steps 1, 3 and 4 and every slot, the Decide box (a)--(e), Tests A and B, the self-check. Routines: Three Reads (MLR 6), Stronger and Clearer Each Time (MLR 1).}
+
+\keyhead{TE answer (verbatim)}
+\textbf{a.} ``40\% (rounded to the nearest whole percent)'' \ \textbf{b.} ``Based on the test of 50 new components, the experimental probability for failure is 2\%. However, 50 is a relatively small sample, so I think that it is not reasonable to conclude that the new components have a lower failure rate than 4\%.'' \ \textbf{c.} ``Further testing of the new parts is recommended, since 50 is a relatively small sample.''
+
+\keyhead{Steps, worked (rounded values written with $\approx$)}
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt, topsep=1pt]
+\item[1.] $\frac{1}{50}=0.02$, so 2\%. Leans Priya: the test rate is below 4\%. It does not say whether 50 parts is enough.
+\item[2.] (TE Part a.) $P(0)=(0.96)^{50}\approx0.1299$; $P(1)=50(0.04)(0.96)^{49}\approx0.2706$; $P(\text{at most }1)=P(0)+P(1)\approx0.4005$, about 40\%. Leans Tomas: the old parts would do this well four times in ten. Slips: using $P(1)$ alone (about 27\%) or $P(0)$ alone (about 13\%) for ``at most one''; swapping the exponents ($0.96$ goes with the 49 good parts, $0.04$ with the 1 bad one).
+\item[3.] $P(0)=(0.98)^{50}\approx0.3642$; $P(1)=50(0.02)(0.98)^{49}\approx0.3716$; sum $\approx0.7358$, about 74\%. Leans Priya: the test is more typical of a 2\% rate than of a 4\% rate. It does not say how unusual a result has to be to count, and 74\% is not 100\%.
+\item[4.] $50(0.04)=2$ failed parts expected; the test's 1 is 1 below it. Neutral: one part under the expected count is a small gap, but it is below. No step names a cutoff, so none settles the debate.
+\end{itemize}
+
+\keyhead{Sample Draft 1 (a)--(e)}
+(a) For Priya: the test rate is 2\%, below 4\%; at a true 2\% the test result is common (about 74\%). \ (b) For Tomas: at the old 4\% rate, at most one bad part in 50 still happens about 40\% of the time; 1 failure is only 1 below the 2 expected. \ (c) A test shows the new parts are better than 4\% when \emph{the chance of a result this good, if the old 4\% rate were still true, is small (under 5\%, say)} (Tomas's kind of rule); or when \emph{the test's rate is below 4\%} (Priya's rule). \ (d) With the probability rule, Tomas: 40\% is not small, so the test does not show it. \ (e) Priya would be right if a much bigger test gave a rate below 4\% (the chance of that under the old rate would be small), or if ``better'' only means ``the test came out lower.''
+
+\keyhead{Test your rule: the numbers (``Did it flip?'' compares each verdict with the original test of 50 parts, 1 defective)}
+{\renewcommand{\arraystretch}{1.05}\begin{tabular}{|l|c|c|c|}
+\hline
+ & failure rate & chance of this result if the rate were still 4\% & compare \\ \hline
+Original: 1 of 50 & 2\% & $P(0)+P(1)\approx0.40$ (about 40\%) & (Step 2) \\ \hline
+Test A: 0 of 25 & 0\% & $(0.96)^{25}\approx0.360$ (about 36\%) & expected 1 failure \\ \hline
+Test B: 0 of 100 & 0\% & $(0.96)^{100}\approx0.017$ (about 1.7\%) & expected 4 failures \\ \hline
+\end{tabular}}\par
+\textbf{Mixed:} the same 0\% rate, a perfect record, is ordinary under the old rate in Test A (36\%) and very unlikely in Test B (1.7\%); the size of the test decides, not the rate. A student who wrote ``below 4\%'' accepts all three and should be asked about Test A. A student whose cutoff is a probability sees Test B flip the verdict. Same arithmetic as Step 2 (one binomial term).
+
+\keyhead{Defensible rules and the verdict each gives (original, Test A, Test B)}
+\begin{itemize}[leftmargin=1.6em, itemsep=0pt, topsep=1pt]
+\item \emph{R1: better when the chance of the result under the old rate is under 5\%.} No (40\%), no (36\%), \textbf{yes} (1.7\%; flips at Test B). The usual cutoff in later statistics. Push: why 5\%? (With 5\%, 0 of 60 parts, chance about 8.6\%, does not count; 0 of 75, about 4.7\%, does.)
+\item \emph{R2: the same with 10\%.} No, no, \textbf{yes}: same verdicts here; 0 of 60 now counts and 0 of 50 (about 13\%) does not. Push: a looser cutoff accepts a result that happens about 1 time in 12 by luck (0 of 60).
+\item \emph{R3: better when at least 100 parts were tested and the rate is below 4\%.} No, no, \textbf{yes}: agrees here. Breaks on 100 parts with 3 defective: the rate is 3\%, but the chance of 3 or fewer at the old rate is about 43\% (teacher only). Push: why 100?
+\item \emph{R4 (Priya's): better whenever the test rate is below 4\%.} Yes, yes, yes; nothing flips, but Test A (0 of 25, a perfect record that the old parts match 36\% of the time) should make the student revise. This is the rule the test is built to push on.
+\end{itemize}
+Grade (c), (d), (e), the test and Draft 2 on whether the rule is stated, applied consistently and flipped honestly, \emph{not} on which side the student takes. The TE's own answer to (b) takes Tomas's side; a Priya-side student who names a cutoff and applies it to Test A and Test B earns full credit. Part c: any answer that recommends more testing and says why is fine.
+
+\enlargethispage{3\baselineskip}
+\keyhead{Moved from the student sheet (Dec 5 fade; walk aloud if students stall)}
+{\footnotesize Step 2 had the formula hint $P(r)={}_nC_r\,p^r(1-p)^{n-r}$ and separate $P(0)$ and $P(1)$ blanks (packet Example 4 and Try It 4).\par}
+
+\keyhead{What the three reads should surface}
+\textbf{Read 1 (context):} a company improved a part and tested 50 new ones; 1 failed; the old failure rate was 4\%. \textbf{Read 2 (the question):} is the new rate really below 4\%, who is right, Priya or Tomas, and when. \textbf{Read 3 (information):} 4\%, 50 and 1; ``at most one'' means 0 or 1; the question is about the failure rate of \emph{all} new parts, not these 50. \textbf{Wrong method that reverses the TE's answer:} $\frac{1}{50}=2\%$, which is less than 4\%, so ``yes''; the 40\% in Part a shows why that is too fast.
+
+\keyhead{DOK note}
+Steps 1--4 are DOK 1--2 (a percent, two binomial terms and their sum, an expected count). The DOK 3 is (c), where students write their own criterion for ``better than 4\%'' (which Example 4's formula alone does not give), (e), and the test, where the same 0\% rate is convincing at 100 parts and not at 25. {\footnotesize\textit{Why this problem:} one claim question that a wrong method answers the opposite way; its math is Example 4's, which the packet teaches for quiz items 4 and 5. Target 16 (the lottery) is not rehearsed here. P18, P21, P26 go with Example 3 (cut); P13 has one answer; P19 is a computation.}
+
+\end{document}

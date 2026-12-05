@@ -1,0 +1,143 @@
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 1's formula hint and r-values/probabilities frames and the Test row's P(3) skeleton repeat packet
+% Example 4 and are cut. Step 4's expected-number line (not modeled in the packet) stays.
+% The cut lines are in the key ("Moved from the student sheet"). The three reads, the sentence starters
+% and the debate layout are unchanged. Pre-fade backup: school/backups/12-4_prefade_2026-12-04/.
+% Algebra 2 Lesson 12-4: Practice & Problem Solving item 28 (Higher Order Thinking: the new headache medication) as a Three Reads task.
+% Plan: overnight_T5-12/plans/12-4.md, section 7.
+% Chain: Topic 12 Form A target 10 (Precalculus: the binomial probability with replacement; Part A the number of orders, nCr;
+% Part B P(4 yellow, 2 blue in 6 draws) = 0.311) -> Lesson Quiz items 1 and 2 (binomial probabilities, including "no more than"
+% and "7 or 8": add several P(r)) -> TE Example 4 (P(r) = nCr p^r (1 - p)^(n - r)) and Try It 4 (P(4) + P(5)) -> this sheet.
+% Source: enVision A2 2024 TE (a2_12-4_TE.tex lines 669-673), Practice 28: Higher Order Thinking, DOK 3 in the item analysis,
+% filed under Example 4. Other DOK 3 items (not chosen): 13 and 15 (Example 3; one step settles 13, 15 is two "show" items),
+% 14 (Abby's error: listing the orders refutes one side outright; an error-correction, not a claim), 32 (index-card
+% performance task: needs 20 physical trials).
+% Nov 18 2026 rule (Robert; models a2_2-2_threereads_p11.tex, a2_4-5_threereads_p13.tex, a2_12-2_threereads_p29.tex): the steps
+% collect evidence and never answer the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a
+% student-made rule in (c); "Test your rule" gives a mixed result; then Draft 2.
+% Part b of the TE item is ONE claim question ("Is that cause for concern? Explain your reasoning."), kept verbatim in plain
+% type; the stem's first two sentences and Part b's supposition are on page 1; Part a is the TE's and is Step 1 on page 2.
+% Debate (added, not in the TE): what counts as evidence of a problem? Priya: the share with headaches is higher than 18%.
+% Marcus: only 8 people, so 2 headaches could be chance. Neither line prints a number a step asks for (the 25% is Step 4's).
+% No step settles it: Steps 1-3 lean to Marcus (2 or more of 8 is common), Step 4 leans to Priya (25% against 18%; 2 against
+% an expected 1.44), and none says how rare is rare enough.
+% Test (added): 3 and 4 headaches out of 8 with the same p = 0.18. P(3 or more) = 0.1608 (about 1 time in 6);
+% P(4 or more) = 0.0397 (about 1 time in 25). A percent rule calls 2, 3 and 4 all concerning; a "how unlikely" rule flips
+% between 3 and 4.
+% Picture: eight people, two marked "headache" (the Part b supposition), and a label for the old rate 18% (from the stem).
+% No probability or other value a step asks for.
+% Layout (brief, from Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question + "Make a claim and support
+% it with math." bold; Steps and the test have fill-in slots.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\usetikzlibrary{shapes.geometric}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+\newcommand{\person}[2]{% #1 = x position, #2 = 0 or 1 (headache mark)
+  \begin{scope}[shift={(#1,0)}]
+    \draw[thick] (0,0.55) circle (0.2);
+    \draw[thick] (0,0.35) -- (0,-0.25);
+    \draw[thick] (-0.28,0.15) -- (0,0.05) -- (0.28,0.15);
+    \draw[thick] (0,-0.25) -- (-0.2,-0.75);
+    \draw[thick] (0,-0.25) -- (0.2,-0.75);
+    \ifnum#2=1
+      \node[star, star points=8, star point ratio=1.7, draw, fill=gray!35, inner sep=0.8pt, font=\tiny\bfseries] at (0.42,0.98) {!};
+    \fi
+  \end{scope}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.35\colsum}
+\setlength{\wM}{0.39\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.45in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 12-4, Problem 28: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 4: probabilities in a binomial experiment. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain whether a result is cause for concern using the words \emph{probability}, \emph{trial}, \emph{expected}, \emph{sample size} and \emph{chance}.}\par}
+% The picture: eight subjects, two marked with a headache (Part b's supposition), and the old rate from the stem. No probabilities.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  \foreach \i/\m in {0/0, 1/1, 2/0, 3/0, 4/0, 5/1, 6/0, 7/0} \person{1.45*\i}{\m}
+  \draw[thick] (-0.5,-0.95) -- (-0.5,-1.1) -- (10.65,-1.1) -- (10.65,-0.95);
+  \node[below=1pt] at (5.075,-1.1) {\textbf{8 subjects, selected at random, taking the new medication}};
+  \node[draw, rounded corners, fill=gray!8, inner sep=4pt, align=center] at (13.3,0.1) {\textbf{Old medication}\\18\% of the subjects\\had headaches};
+  \node[star, star points=8, star point ratio=1.7, draw, fill=gray!35, inner sep=0.8pt, font=\tiny\bfseries] at (13.3,-0.95) {!};
+  \node[right=2pt, font=\scriptsize] at (13.3,-0.95) {\ = had a headache};
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+\textit{Higher Order Thinking} A pharmaceutical company is testing a new version of a medication. In a clinical trial of the old version of the medication, 18\% of the subjects taking the old medication experienced headaches.\par\vspace{3pt}
+Suppose that two of the eight subjects experience headaches after taking the new medication. Is that cause for concern? Explain your reasoning.\par\vspace{4pt}
+Priya says: ``Yes. The share of the subjects with headaches is higher than the share with the old medication.''\par\vspace{2pt}
+Marcus says: ``No. Only 8 people took it, so 2 headaches could just be chance.''\par\vspace{4pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{4pt}
+{\mdseries\footnotesize\textit{Words:} pharmaceutical = making medicines (\emph{farmac\'eutico}); medication = medicine (\emph{medicamento}); clinical trial = a test of a medicine on people (\emph{ensayo cl\'inico}); subjects = the people in a study (\emph{sujetos}); headache (\emph{dolor de cabeza}); cause for concern = a reason to worry.}\par\vspace{3pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.35in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+\renewcommand{\small}{\footnotesize}
+{\large\bfseries Problem 28: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{1pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} Suppose that 18\% of the people taking the new medication will experience headaches. If 8 subjects are selected at random and given the new medication, what is the probability that less than two of them will experience headaches? \ \textit{Round each probability to four decimal places.}}{\small\vspace{3pt}
+$P(\text{less than two})=$ \blank[2cm] \hfill about \blank[1cm]\%\par\vspace{4pt}}
+
+\partbox{\small\textbf{Step 2.} Find the probability that exactly 2 of the 8 subjects experience headaches. \hfill $P(2)=$ \blank[2.4cm]\par\vspace{8pt}
+\textbf{Step 3.} Find the probability that 2 or more of the 8 subjects experience headaches.\par\vspace{8pt}
+\hspace*{2em}$P(2\text{ or more})=$ \blank[2.4cm] \quad about \blank[1cm]\%\par\vspace{8pt}
+\textbf{Step 4.} What percent of the 8 subjects had headaches? \blank[1.2cm]\%\par\vspace{8pt}
+\hspace*{2em}If the rate is 18\%, the expected number of subjects with headaches is $8(0.18)=$ \blank[1.6cm]}{\vspace{1pt}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Priya or Marcus? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Priya (use your numbers from Steps 1--4): \hrulefill\par\vspace{5pt}
+b) Evidence for Marcus: \hrulefill\par\vspace{5pt}
+c) \textbf{My rule:} A result is cause for concern when \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Would your rule give the same answer for 2, 3 and 4 headaches out of 8? Should it?}): \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Suppose 3 of the 8 subjects had headaches, then 4 of the 8. The rate is still 18\%, as in Steps 1--4. Find the percent of the 8, then the probability of \emph{that many or more}, then use your rule from (c). \textit{Did the result change?} = a different answer than your answer for 2 of 8 in (d)?}{\small\vspace{2pt}
+Work for 3 or more: \hrulefill\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{4pt}\begin{tabular}{|>{\raggedright\arraybackslash}p{4.0cm}|>{\centering\arraybackslash}p{2.3cm}|>{\centering\arraybackslash}p{4.3cm}|>{\centering\arraybackslash}p{3.3cm}|>{\centering\arraybackslash}p{2.1cm}|}
+\hline
+Case & Percent of the 8 & $P(\text{that many or more})$ & Cause for concern by my rule? & Did the result change? \\ \hline
+\rule{0pt}{27pt}3 of 8 had headaches & & & & \\ \hline
+\rule{0pt}{27pt}4 of 8 had headaches & & & & \\ \hline
+\end{tabular}}\par\vspace{4pt}
+Does your rule still work? \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{7pt}\textbf{Claim:} \hrulefill\par\vspace{7pt}\textbf{Evidence:} \hrulefill\par\vspace{7pt}\textbf{Reasoning:} \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par}
+
+\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.05}\noindent\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own\par\vspace{1pt}
+\noindent\begin{tabular}{|l|c|}
+\hline
+I can find the probability of exactly $r$ successes and of ``that many or more.'' & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for ``cause for concern,'' and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

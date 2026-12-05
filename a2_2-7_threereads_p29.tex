@@ -1,0 +1,147 @@
+% Algebra 2 Lesson 2-7: Practice & Problem Solving item 29 (the golf ball and the water hazard) as a Three
+% Reads task.
+% Source: enVision A2 2024 TE (a2_2-7_TE.tex), Practice 29: Performance Task, DOK 3 in the item analysis
+% (the lesson's only DOK 3 item), filed under Example 3 (applying a linear-quadratic system: a ball and a
+% hill). Example 3 is cut from the fast packet, but its move is Example 2's substitution.
+% Nov 17 2026 rule (after the 2-1 co-teach in G with Ms. Bonnevie): a Three Reads works on ONE question and
+% ends in a claim. The TE's Part A ("will the golfer's ball bounce or splash?") is already a claim, so it is
+% the one question on page 1, verbatim; Part B (how far from the water) is a step on the work page and
+% Part C (horizontal or along the hill) is in the key as the extension. Answer: the ball meets the hill at
+% x = 162.5 yd (-x^2/100 + 3x/2 = -x/8), before the water at 180 yd: it bounces, 17.5 yd short.
+% Picture redrawn from the TE illustration (golfer, fairway sloping down to a water hazard, the ball's arc,
+% the function as a callout), flipped so the ball travels left to right with x. The landing is not drawn.
+% Nov 18 2026 (Robert's DOK 3 rule; model a2_2-2_threereads_p11): the old claim (Part A) was a readout of
+% the steps, and every wrong method (vertex 75, y = 0 at 150, the 137.5 slip) still said "bounce". The one
+% question is now the TE's Part C, verbatim ("Does it matter whether you measure the 180 yd horizontally or
+% along the hill?"), as the Imani-vs-Luis debate; Part A's given (golfer at the origin, water 180 yd away)
+% stays in the stem as a sentence, and Parts A and B become evidence (Step 3). The along-the-hill half of
+% Step 3 (the landing point's distance along the hill, 163.76 yd, by the Pythagorean theorem) is added.
+% Luis's line gives no number (162.5 is Step 2's answer). Students write their own rule
+% for "it matters" (c), then test it with the water at 163 yd: horizontally 162.5 < 163 bounces, along the
+% hill 163.76 > 163 splashes (mixed). The picture no longer says how the 180 yd is measured, and the work
+% page header no longer says "measured horizontally". The Imani/Luis lines, the along-the-hill half of
+% Step 3 and the test are added, not from the TE. Layout (Grok's 2-2 audit): the TE stem and question are in
+% plain type; only the debate question, ending "Make a claim and support it with math.", is bold. Step 3
+% and the test are fill-in frames.
+% Dec 4 fade (teacher; packet rule carried to the Three Reads): the frames that repeat packet Example 2
+% are cut: Step 2's '(Example 2)' look-back cue and its x = _ or x = _ frame (Landing point stays). They are
+% in the key ('Moved from the student sheet'). Step 3's Pythagorean cue is not a packet move and stays;
+% the three reads, the sentence starters, the Decide box, the test and the self-check are unchanged.
+% Pre-fade backup: school/backups/2-7_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.34\colsum}
+\setlength{\wM}{0.41\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.3in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 2-7, Problem 29: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 1 and 2: a line, a parabola, and where they meet. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain whether a measurement changes an answer using the words \emph{system}, \emph{intersection}, \emph{horizontal} and \emph{along the hill}.}\par}
+\begin{center}
+\begin{tikzpicture}[x=0.075cm, y=0.042cm, font=\footnotesize]
+  % sky
+  \fill[cyan!6] (-12,-40) rectangle (205,60);
+  % fairway (the hill, slope -1/8) and the water hazard from 180 yd on
+  \fill[green!35!black!40] (-12,1.5) -- (180,-22.5) -- (180,-40) -- (-12,-40) -- cycle;
+  \fill[blue!40] (180,-22.5) -- (205,-25.6) -- (205,-40) -- (180,-40) -- cycle;
+  \draw[very thick, green!40!black] (-12,1.5) -- (180,-22.5);
+  \draw[thick, blue!60!black] (180,-22.5) -- (205,-25.6);
+  \node[blue!60!black, font=\scriptsize] at (194,-33) {water};
+  % golfer at the origin
+  \fill (0,12.5) circle (1.6);
+  \draw[thick] (0,11) -- (0,4) (0,4) -- (-1.5,0) (0,4) -- (1.5,0) (0,8.5) -- (3,5.5) (0,8.5) -- (3.5,7);
+  \draw[thick, gray] (3.5,7) -- (6,0.5);
+  % the ball's path (stops before it comes down; no landing drawn)
+  \draw[dashed, thick, ->] plot[domain=1:140, samples=60, smooth] (\x,{-0.01*\x*\x+1.5*\x});
+  \node[right, fill=white, draw, rounded corners, inner sep=2pt] at (100,52) {$y=-\frac{1}{100}x^2+\frac{3}{2}x$};
+  \node[fill=white, inner sep=1pt, font=\scriptsize] at (60,2) {hill: slope $-\frac18$};
+  % 180 yd: two ways to measure it (the sheet does not say which)
+  \draw[<->] (2,-6.25) -- node[sloped, fill=green!35!black!40, inner sep=1pt, font=\scriptsize] {180 yd along the hill?} (178,-28.25);
+  \draw[<->] (0,-36) -- node[fill=green!35!black!40, inner sep=1pt, font=\scriptsize] {180 yd horizontally?} (180,-36);
+  \draw[dotted] (180,-22.5) -- (180,-36);
+  \draw[dotted] (0,0) -- (0,-36);
+  \node[below left] at (0,0) {$O$};
+  \node[font=\tiny\itshape, anchor=north west] at (2,-37.5) {not to scale};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+A golfer accidentally hits a ball downhill toward a water hazard from the fairway. A line through the origin with slope $-\dfrac18$ models the hill. The function $y=-\dfrac{1}{100}x^2+\dfrac32x$ models the path of the ball. The golfer stands at the origin, and the water hazard is 180\,yd away.\par\vspace{5pt}
+Does it matter whether you measure the 180\,yd horizontally or along the hill? Explain.\par\vspace{5pt}
+Imani says: ``It doesn't matter. The ball bounces, whichever way you measure.''\par Luis says: ``It matters. Along the hill, the ball goes farther than it does straight across, so it could reach the water.''\par\vspace{3pt}{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{5pt}
+{\mdseries\scriptsize\textit{Words:} water hazard = a pond on the golf course; fairway = the grass; bounce = land on the grass; splash = land in the water.}\par\vspace{3pt}
+{\mdseries\itshape\footnotesize Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\clearpage
+% ======================================================== page 2: steps and the claim
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 29: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Golfer at the origin; $x$ = horizontal distance (yd); $y$ = height (yd) above the golfer's feet (the hill goes below 0).}\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} Write the hill's equation (through the origin, slope $-\frac18$): \ $y=\blank[2.2cm]$}{}
+
+\partbox{\small\textbf{Step 2. Where does the ball meet the hill?} Write the system and solve it by substitution. One solution is where the golfer stands; the other is the landing point.}{%
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}\small
+\textit{Work:}\par\vspace*{0.9in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\linewidth}\vspace{4pt}\small
+\vspace{24pt}Landing point: $\bigl(\blank[1.4cm],\ \blank[1.4cm]\bigr)$
+\end{minipage}}
+
+\partbox{\small\textbf{Step 3. Two ways to measure} (along the hill: Pythagorean theorem on the landing point; nearest tenth).}{\vspace{4pt}\small
+Horizontally, the ball lands \blank[1.4cm]\,yd from the golfer, \blank[1.2cm]\,yd before / past 180.\par\vspace{6pt}
+Along the hill, it lands \blank[1.4cm]\,yd from the golfer, \blank[1.2cm]\,yd before / past 180 (water 180\,yd along the hill).\par\vspace{2pt}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): Imani or Luis (page 1)?}{%
+\small\textbf{Draft 1} (alone):\par\vspace{1pt}
+a) Evidence for Imani (use your numbers from Steps 2--3): \hrulefill\par\vspace{9pt}
+b) Evidence for Luis: \hrulefill\par\vspace{9pt}
+c) \textbf{My rule:} The way you measure matters when \hrulefill\par\vspace{9pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+d) Using my rule, \blank[2.4cm] is right because \hrulefill\par\vspace{9pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does ``matters'' mean bounce/splash changes, or a number changes? How close to the water before it matters?}):\par\vspace{9pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Suppose the water hazard started 163\,yd from the golfer instead of 180\,yd. Use your two landing distances from Step 3.}{\vspace{6pt}\small
+Horizontally: \blank[1.4cm]\,yd $\to$ bounce / splash, by \blank[1.2cm]\,yd.\par\vspace{10pt}
+Along the hill: \blank[1.4cm]\,yd $\to$ bounce / splash, by \blank[1.2cm]\,yd.\par\vspace{10pt}
+Did the answer change? \blank[2.2cm]\quad Does your rule still work? \hrulefill\par\vspace{8pt}
+\small\textbf{Draft 2} (revise your rule if you need to): \textbf{Claim:} \hrulefill\par\vspace{8pt}\textbf{Evidence:} \hrulefill\par\vspace{8pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can solve a linear-quadratic system by substitution. & 1 \quad 2 \quad 3 \\ \hline
+I can find a distance along a slope with the Pythagorean theorem. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when the way you measure matters and tested it with numbers. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

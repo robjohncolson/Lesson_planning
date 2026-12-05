@@ -1,0 +1,485 @@
+% Algebra 2 Lesson 12-5 packet: Expected Value
+% (enVision A2 2024 TE, a2_12-5_TE.tex, printed pages 616A-622B; plan RUN/plans/12-5.md; rulings 9 and 10)
+% 2026-11-18 overnight build (Topics 5-12). No old packet or Oct 31 quiz exists for 12-5.
+% THE CHAIN (target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet):
+%  Target question 8 (Topic 12 Form A item 8; Precalculus and SAT): minutes late over a table of days, 0-5 minutes with
+%      8, 7, 3, 4, 2, 1 days (25 days): 1.52 (38/25). Fill-in. Form B twin (ferry arrivals 10, 4, 6, 7, 2, 1; printed key
+%      1.65, computed 50/30, about 1.67) is protected, not used. Form A item 8's first cell is soft on the page image
+%      and is read as 8 (the printed key needs it).
+%   <- Lesson Quiz item 1 (expected value of a fair die from counts on its faces: (a) 4; (b) 5.125), graded, 5 points.
+%   <- Example 1 (E = x1 P(x1) + ... + xn P(xn)) plus the ADDED box "From counts to probabilities" (not in the TE; Ruling 9:
+%      turn counts into relative frequencies by dividing by the TOTAL count, and the slip of dividing by the number of
+%      categories). Example 4's table (outcomes 0-5, E = 0 P(0) + ... + 5 P(5)) is the same layout as target 8.
+%  Target question 16 (Topic 12 Form A item 16, taught in 12-6; Precalculus): the $5 lottery ticket, expected value and
+%      "fair": -3.5, is not. 12-5 keeps EXAMPLE 2 for it (Ruling 9: its expected-payoff arithmetic is Example 2; the word
+%      "fair" and the lottery are 12-6's). Lesson Quiz item 3 (charity pays $5, red $1, green $10: 2.20; 44), graded,
+%      10 points, uses the same arithmetic.
+%  Graded quiz item 2 (rain forecast, E = np: B, 1.4), 5 points (Ruling 10): EXAMPLE 4 and Try It 4 are kept for it (and for
+%      target 8's 0-5 table). Practice 5 is its parallel.
+% Form: items 1 (5), 2 (5), 3 (10) = 20 points, no bonus. Left off: item 4 (printed key -5.75 is ONE game; the item asks
+%      for two, -11.50) and item 5 (two insurance policies; now taught by Example 3 and Try It 3; the form does not change).
+% Kept: Examples 1, 2, 3, 4 with their Try Its. EXAMPLE 3 (insurance) and Try It 3 were restored by Ruling 18 point 2
+%      (Robert, Nov 19) to teach Topic 12 Form A item 6 (not a target; still protected) and left-off quiz item 5. Cut: the
+%      TE's Additional Examples 2 and 3 (except Additional Example 3's one "whichever is less" sentence, in Example 3).
+% Added, not in the TE: the "From counts to probabilities" box; the gloss lines; the minor gridlines on the warm-up graph
+%      (so 14 and 1 can be read); every Practice item (1-5) and the check lines in them; the blank frames; the "Method:" line
+%      in the warm-up; Example 3's "whichever is less" sentence (TE Additional Example 3, "crown" made "repair"), its gloss
+%      and its Part B printed corrected (pilot rule 4); Try It 3's two expected-cost blanks; Try It 4's "Check with E = np" line; Example 4's closing question (a TE question printed for the
+%      student). Nothing else.
+% MC slots used: Practice 1 C, Practice 4 D, Practice 5 C (Practices 2 and 3 are fill-in). Target 8 and target 16 are
+%      fill-in (no letter slot); quiz item 2 is B (A 0.7, B 1.4, C 2, D 2.7).
+% The DOK 3 is Practice 23 (the TV warranty; Item Analysis DOK 3 under Example 2) on its own sheet
+%      (a2_12-5_threereads_p23.pdf), with an added Nadia / Omar debate; see that file's header.
+% Teacher rules (Nov 16-18 and the pilot rules): examples NOT worked in the student copy (\ans); essential question in the
+%      goals box; room to write; IXL last; quiz and test boxes in a teacher appendix; no Try It, Practice, goal, gloss or
+%      check line reuses a protected number (every Lesson Quiz item; Form A and Form B items 2, 6, 8; courtesy: 12-6's
+%      items 16). Rounded values are written with \approx.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1 (expected
+% value), Example 2 (payoffs), Example 3 (expected cost) and Example 4 (binomial table, E = np). The
+% counts box and Example 4 no longer repeat Example 1's product-sum frame. Try It 4 loses its E = np
+% check; Practice helper rows and checks move to walk-aloud notes.
+% Language-goal words: expected value, payoff, probability distribution, binomial distribution.
+% Key sentences (teacher addition, not TE):
+%   1. Expected value is the sum of each outcome times its probability.
+%   2. A payoff is the money gained or lost, so it can be negative.
+%   3. To compare plans, I compare their expected costs.
+%   4. For a binomial distribution, the expected value is $np$.
+% Pre-fade backup: school/backups/12-5_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``Expected value is the sum of each outcome times its probability.''
+``A payoff is the money gained or lost, so it can be negative.''
+``To compare plans, I compare their expected costs.''
+``For a binomial distribution, the expected value is $np$.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 12-5}{Expected Value}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). The goals quote no protected item.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} What does expected value tell you about situations involving probability?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find an expected value from a table of outcomes with their probabilities or their counts, and I can find the expected payoff of a game for each player.}{I can explain an expected value using the words \emph{outcome}, \emph{probability}, \emph{relative frequency}, \emph{expected value}, \emph{weighted average} and \emph{payoff}. \emph{Frame:} ``On average I expect \blank[2.2cm] per \blank[2.2cm], because \blank[4.2cm].''}
+
+% Step 1 warm-up: EXPLORE & REASON, TE page 616B, verbatim: the stem and Parts A-C. The bar graph is redrawn
+% from the TE page (bars 14, 5, 1); the minor gridlines are added so a bar's height can be read.
+\wspart{Explore}{Explore \& Reason}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+A company has 20 employees whose hourly wages are shown in the bar graph.\par\vspace{2pt}
+{\footnotesize\itshape wage = money earned for each hour of work (\emph{salario}).}\par\vspace{8pt}
+\textbf{A.} An employee is chosen at random. What is the probability that their hourly wage is \$12? \$25? \$50?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}
+\begin{axis}[ybar, width=7.4cm, height=5.2cm, bar width=0.8cm, ymin=0, ymax=15,
+  ytick={0,5,10,15}, minor y tick num=4, ymajorgrids, yminorgrids,
+  major grid style={gray!60}, minor grid style={gray!28},
+  xmin=-0.7, xmax=2.7, xtick={0,1,2}, xticklabels={\$12,\$25,\$50},
+  ticklabel style={font=\scriptsize}, label style={font=\scriptsize},
+  xlabel={Hourly wage}, ylabel={Number of employees},
+  title={\scriptsize\bfseries Employee Hourly Wages}]
+\addplot[fill=gray!55, draw=black] coordinates {(0,14) (1,5) (2,1)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\par\vspace{4pt}
+$P(\$12)=\ans{1.5cm}{0.7}$ \qquad $P(\$25)=\ans{1.5cm}{0.25}$ \qquad $P(\$50)=\ans{1.5cm}{0.05}$\par\vspace{10pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\textbf{B.} What is the mean hourly wage? Explain your method.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.25in}
+\end{minipage}\par\vspace{2pt}
+Mean hourly wage: \ans{2.2cm}{\$17.15} \quad Method: \hrulefill\par\vspace{12pt}
+\textbf{C.} \textit{Construct Arguments} Is the mean a good description of the typical hourly wage at this company? Explain.\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: there are 20 employees in all; most earn the lowest wage; only one earns the highest; the three wages are not equally likely. Wonder: is the mean the middle wage? Is the mean $\$29$, the average of 12, 25 and 50? Why do the counts matter? Can I use probabilities instead of counts?
+\textbf{TE answers.} A: $P(\$12)=0.7$, $P(\$25)=0.25$, $P(\$50)=0.05$. B: $\$17.15$; multiply each hourly wage by the number of employees who earn that wage and divide by the number of employees: $\frac{12(14)+25(5)+50(1)}{20}=17.15$ (the total for one hour is $\$343$). C (TE sample): yes; the mean is between $\$12$ and $\$25$ and closer to $\$12$. The ``Method'' line and the gloss are added; the graph's minor gridlines are added so 14 and 1 can be read.
+\textbf{TE questions.} Before: Why are the probabilities of the three wages not all the same? (There is a different number of employees making each wage.) During: Why not just find the mean of the three wages? (Wages with greater frequency affect the mean more; the plain mean of 12, 25 and 50 is 29.) Do you expect the mean to be $\$25$, more than $\$25$, or less? (Less: most employees earn less.) Total money if each works one hour? ($\$343$.) Early finishers: another method? (Multiply the proportion of employees earning each wage by the wage and add: $12(0.7)+25(0.25)+50(0.05)=17.15$; this is Example 1's move.) After: if an employee is selected at random an unlimited number of times, what average wage would you expect? (About $\$17.15$: the relative frequency of each wage would be about the same as in the graph.) Habits of Mind (TE): compare the mean to the median ($\$12$); the mean is more useful for estimating the total paid, because total = mean times the number of employee-hours (the TE prints ``hours worked'').}
+
+\studentbreak
+
+\wspart{Example 1}{Evaluate and Apply Expected Value}
+\pagequote{Expected value is the sum of each outcome times its probability.}
+The table shows data on sales in one month for each item on a restaurant menu. To estimate future profits, the owner evaluates the average profit from each meal.\par\vspace{4pt}
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+\textbf{Meal} & \textbf{Profit per Serving} & \textbf{Percent Sold}\\ \hline
+Stew & \$0.34 & 12\%\\
+Soup & \$0.41 & 7\%\\
+Lasagna & \$0.64 & 45\%\\
+Chili & \$0.73 & 36\%\\ \hline
+\end{tabular}
+\end{center}\par\vspace{0pt}
+\textbf{A.} Based on the data, what is the average profit that the owner can expect to make from each meal?\par\vspace{4pt}
+Expected value is the sum of the value of each outcome multiplied by the probability of the outcome.\par\vspace{0pt}
+\begin{center}$E=x_1P(x_1)+x_2P(x_2)+x_3P(x_3)+\cdots+x_nP(x_n)$\end{center}\par\vspace{0pt}
+The outcomes are the \ans{2.4cm}{profits}; the \ans{2.8cm}{percent sold} column shows the probability distribution. Multiply each outcome by its probability. Then add.\par\vspace{5pt}
+$E=0.34(\ans{1.1cm}{$0.12$})+0.41(\ans{1.1cm}{$0.07$})+0.64(\ans{1.1cm}{$0.45$})+0.73(\ans{1.1cm}{$0.36$})=\ans{1.6cm}{$0.6203$}$\par\vspace{5pt}
+If this expected value continues, the owner can expect to earn about \ans{1.8cm}{\$0.62} per meal.\par\vspace{7pt}
+\textbf{B.} What is the expected profit for the next 200 meals ordered?\par\vspace{5pt}
+$\$\ans{1.6cm}{$0.6203$}\times200=\ans{2.2cm}{\$124.06}$ \qquad The owner can expect to earn about \ans{2.2cm}{\$124.06} in profit for the next 200 meals.
+
+\tnote{TE answers: A. about $\$0.62$ per meal ($0.34(0.12)+0.41(0.07)+0.64(0.45)+0.73(0.36)=0.6203$). B. about $\$124.06$ ($0.6203\times200=124.06$). TE callout: use the expected value formula when the probability of at least one outcome differs from the others. COMMON ERROR (TE): the average profit is not simply the average of the four profits, because the number of each kind of meal varies (the plain average is $\frac{0.34+0.41+0.64+0.73}{4}=0.53$; the TE prints ``cost of 1 serving'', read ``profit''). TE questions: what do $x_1, x_2, \ldots$ and $P(x_1), P(x_2), \ldots$ represent? (The values of the outcomes; the probabilities of those outcomes.) Which items have the greatest and least effect on expected profit? (Greatest: lasagna; least: soup; they have the greatest and least percent sold.) The definition and the formula print in plain type (they are the definition); the sentence ``The outcomes are the profits ... the percent-sold column shows the probability distribution'' is blanked so the student produces it (the TE prints it). Habits of Mind (TE): what happens to expected value when an outcome's value rises while its probability falls? (It can rise, fall or stay the same; the product cannot be predicted without the amounts.) Part B is the ``in so many games'' move of Lesson Quiz item 3. Overlap flag: none with a protected item.}
+
+\wspart{Try It 1}{Explain}
+\textbf{a.} What would happen to the expected value if fewer people ordered chili and more people ordered stew? Explain.\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\textbf{b.} Suppose the restaurant's profit on an order of stew increased by \$0.05 and the profit on an order of chili decreased by \$0.05. How would these changes affect the expected profit per meal?\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answers: a. the expected value would decrease, because 0.73 would be multiplied by a lesser number and 0.34 by a greater number. b. the expected profit would decrease: there are more orders of chili, so a $\$0.05$ gain on stew does not offset a $\$0.05$ loss on chili. Check (not printed): the change is $0.05(0.12)-0.05(0.36)=-0.012$, so the new expected profit is $0.6083$ per meal. No numbers to collide with a protected item.}
+
+\studentbreak
+% Added (not in the TE): Ruling 9's bridge for Target question 8. The warm-up and 12-4 Example 2 make the same move.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{From counts to probabilities.} \ A \textbf{relative frequency} is a probability found from data: the count for an outcome divided by the total count of all outcomes. \ {\footnotesize (\emph{frecuencia relativa})}\par\vspace{6pt}
+A soccer team recorded the number of goals it scored in each of its games.\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.4}\begin{tabular}{l|ccccc}
+Goals scored & 0 & 1 & 2 & 3 & 4\\ \hline
+Number of games & 4 & 7 & 5 & 3 & 1\\ \hline
+Relative frequency & \ans{1.3cm}{0.20} & \ans{1.3cm}{0.35} & \ans{1.3cm}{0.25} & \ans{1.3cm}{0.15} & \ans{1.3cm}{0.05}\\
+\end{tabular}}
+\end{center}\par\vspace{4pt}
+Total number of games: \ans{1.2cm}{20}\par\vspace{10pt}
+$E=\ans{1.2cm}{1.5}$ goals\par\vspace{6pt}
+\workbox{\linewidth}{0.95in}\par\vspace{10pt}
+The same answer another way: \ $\dfrac{0\cdot4+1\cdot7+2\cdot5+3\cdot3+4\cdot1}{\ans{1.2cm}{20}}=\dfrac{\nans{1.2cm}{30}}{\ans{1.2cm}{20}}=\ans{1.2cm}{1.5}$\par\vspace{10pt}
+Ben divided the sum of the products by 5, the number of columns in the table, and got an answer of 6 goals. Explain what Ben did wrong.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}}}\par
+
+\tnote{Added, not in the TE (Ruling 9's labeled bridge for Target question 8): the move of 12-4 Example 2 (counts to relative frequencies), and the move the warm-up already made (14 of 20 employees gives 0.7). Answers: total 20 games; relative frequencies $0.20, 0.35, 0.25, 0.15, 0.05$; $E=0(0.20)+1(0.35)+2(0.25)+3(0.15)+4(0.05)=1.5$ goals; shortcut $\frac{30}{20}=1.5$. Ben divided by 5 columns instead of the 20 games: $\frac{30}{5}=6$, more than the largest outcome (4), so it cannot be an expected value; the check sentence is true for every item in this lesson (it holds for an expected value of any distribution). Target question 8's usual slips, for the key: dividing 38 by the 6 categories ($\frac{38}{6}\approx6.33$, more than the largest outcome 5); averaging the minute values 0-5 (2.5); leaving the 8 on-time days out of the denominator ($\frac{38}{17}\approx2.24$). Numbers checked: none of target question 8's days (8, 7, 3, 4, 2, 1), Form B's (10, 4, 6, 7, 2, 1) or Lesson Quiz item 1's face counts.}
+\tnote{\textbf{Counts box, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $E=0(0.20)+1(0.35)+2(0.25)+3(0.15)+4(0.05)=1.5$, as in Example 1A. Check: an expected value cannot be more than the largest outcome or less than the smallest.}
+
+\vfill
+% Practice 1 sits here, right after the counts box, because it is Target question 8's parallel (the plan numbered it 1; the
+% number is unchanged).
+\wspart{Practice}{From counts to expected value}
+\textbf{1.} A dentist's office recorded how many minutes late its 9:00 appointment started on each weekday of one month. How many minutes late can you expect the appointment to start?\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.4}\begin{tabular}{l|cccccc}
+Minutes Late & 0 & 1 & 2 & 3 & 4 & 5\\ \hline
+Number of Days & 6 & 5 & 4 & 2 & 2 & 1\\
+\end{tabular}}
+\end{center}\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 2.5 & \textbf{B.} 5.33 & \textbf{C.} 1.6 & \textbf{D.} 2.29 \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}
+
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): total number of days: 20; the answer must be between the smallest and the largest number of minutes late.}
+\tnote{Not a TE item (it parallels Target question 8, Topic 12 Form A item 8: minutes late over a table of days, 1.52; the added counts box above it is its model). Placed on the counts-box page rather than with the rest of the Practice so the page is full and the target's parallel sits beside its model; its number (1) is the plan's. Answer \textbf{C}: $0(6)+1(5)+2(4)+3(2)+4(2)+5(1)=32$ over 20 days, $\frac{32}{20}=1.6$. Changed from the plan: the stem does not print the 20 days, so the student finds the total; it says ``each weekday of one month'' (a month has 20 to 23 weekdays) so a total of 20 is plausible. Distractors: A 2.5 is the mean of the minute values 0-5 (ignores the counts); B 5.33 is $\frac{32}{6}\approx5.33$ (divided by the 6 categories; it fails the check line, because it is larger than the largest outcome, 5); D 2.29 is $\frac{32}{14}\approx2.29$ (left the 6 on-time days out of the total). The check line is true for every item of the lesson. Slot: target 8 is fill-in; quiz item 2 is B with choices 0.7, 1.4, 2, 2.7, so no choice repeats under the same letter and the key C is not item 2's slot. Numbers checked: days 6, 5, 4, 2, 2, 1 are not a permutation or shift of target 8's (8, 7, 3, 4, 2, 1) or Form B's (10, 4, 6, 7, 2, 1). Overlap flag, not a reuse: the last two cells (4 minutes, 2 days; 5 minutes, 1 day) are the same as target 8's; the total (20 against 25) and the answer (1.6 against 1.52) differ.}
+
+\studentbreak
+
+\wspart{Example 2}{Find Expected Payoffs}
+\pagequote{A payoff is the money gained or lost, so it can be negative.}
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+A charity is considering a fundraising event in which donors will pay \$1 to spin the wheel 3 times. What is the expected payoff for the charity for each game?\par\vspace{2pt}
+{\footnotesize\itshape payoff = the money gained or lost (\emph{pago}); charity = a group that raises money for a good cause (\emph{organizaci\'on ben\'efica}); donor = a person who gives money (\emph{donante}).}\par\vspace{6pt}
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\textbf{EVEN THREES.} Spin 3 times. Get 3 even numbers. Win an item worth \$4.}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}
+\centering
+\begin{tikzpicture}
+\foreach \i/\a in {1/60,2/0,3/-60,4/-120,5/180,6/120}{\node[font=\small\bfseries] at (\a:0.98) {\i};}
+\foreach \a in {90,30,-30,-90,-150,150}{\draw (0,0)--(\a:1.55);}
+\draw[thick] (0,0) circle (1.55);
+\fill (0,1.62)--(-0.15,1.98)--(0.15,1.98)--cycle;
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize 6 equal sectors; 3 are even numbers.}
+\end{minipage}\par\vspace{10pt}
+{\linespread{1.4}\selectfont
+\textbf{Step 1. Find the probability distribution for the donor.}\par\vspace{4pt}
+There are $6^3$, or \ans{1.2cm}{216}, outcomes for spinning the wheel 3 times. There are $3^3$, or \ans{1.0cm}{27}, ways to spin 3 even numbers in a row, so the probability of a donor winning a \$4 prize is $\dfrac{\nans{1.0cm}{27}}{\ans{1.0cm}{216}}$, or $\dfrac{\nans{0.8cm}{1}}{\ans{0.8cm}{8}}$.\par\vspace{8pt}
+So the probability of a donor not winning is $1-\dfrac{\nans{0.8cm}{1}}{\ans{0.8cm}{8}}$, or $\dfrac{\nans{0.8cm}{7}}{\ans{0.8cm}{8}}$.\par\vspace{10pt}
+\textbf{Step 2. Find the probability distribution for the charity.}\par\vspace{4pt}
+The probability that the charity gains \$1 is $P(1)=\dfrac{\nans{0.8cm}{7}}{\ans{0.8cm}{8}}$.\par\vspace{8pt}
+The probability that the charity loses \$3 is $P(-3)=\dfrac{\nans{0.8cm}{1}}{\ans{0.8cm}{8}}$.\par\vspace{8pt}
+When the charity gives away a prize, why does it lose \$3, not \$4? Because \ans{6.4cm}{the donor already paid \$1}.\par\vspace{10pt}
+\textbf{Step 3. Find the expected value of each game for the charity.}\par\vspace{4pt}
+$E(x)=1\left(\dfrac{\nans{0.8cm}{7}}{\ans{0.8cm}{8}}\right)+(-3)\left(\dfrac{\nans{0.8cm}{1}}{\ans{0.8cm}{8}}\right)=\dfrac{\nans{0.8cm}{4}}{\ans{0.8cm}{8}}=\dfrac{\nans{0.8cm}{1}}{\ans{0.8cm}{2}}$\par\vspace{8pt}
+The charity can expect to earn \ans{1.8cm}{\$0.50} each game.\par}
+
+\tnote{TE answer: $\$0.50$ each game. TE callout: there are 6 possible outcomes and 3 of them are even numbers. Kept for Target question 16 (Topic 12 Form A item 16, taught in 12-6; Ruling 9) and for Lesson Quiz item 3: the expected payoff is each outcome's NET payoff times its probability, signed for the player asked about (the charity's $+\$1$ and $-\$3$, the donor's opposites). The wheel is redrawn from the TE page; its colors are dropped. The gloss line and the ``why does it lose \$3, not \$4?'' line are the TE's ELL question (``When the charity gives away a prize, why do they lose \$3, not \$4?'' answer ``The donor has paid \$1 to play, so the charity loses only \$3 instead of \$4''); it asks only for the reason, because the TE's Step 2 sentence just above it prints the \$3. TE questions: what is the sum of the expected payoffs for the charity and the donor? ($\$0$: the payout, a loss for the charity, is a gain for the donor, and the $\$1$ paid to play is a gain for the charity and a loss for the donor.) How could you change the prize so that E is $\$0$? (Increase the prize to $\$8$: the TE says the probability of losing is 8 times the probability of winning; it is 7 times ($\frac78$ against $\frac18$), but the $\$8$ answer is right, because then the charity's loss is $\$7$ and $\frac78(1)-\frac18(7)=0$.) ELL speaking: three coins, three heads wins (also 1 in 8). Habits of Mind (TE): when an outcome's value increases while its probability decreases, E can go up, down or stay the same. Overlap flag: none.}
+
+\wspart{Try It 2}{Find the donor's payoff}
+What is the expected payoff for the person making the donation?\par\vspace{6pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.4in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\raggedright Expected payoff for the donor:\par\vspace{10pt}
+\ans{2.2cm}{$-\$0.50$}
+\end{minipage}
+
+\tnote{TE answer: $-\$0.50$ (the charity's $+\$0.50$ and the donor's $-\$0.50$ add to $\$0$, the TE question for Example 2).}
+
+\studentbreak
+
+% Example 3 restored by Ruling 18 point 2 (Robert, Nov 19) for Topic 12 Form A item 6 (not a target; still protected)
+% and for left-off Lesson Quiz item 5 (now ready for a retake). TE text as printed; Part B printed corrected (pilot rule 4).
+\wspart{Example 3}{Use Expected Values to Evaluate Strategies}
+\pagequote{To compare plans, I compare their expected costs.}
+{\setlength{\parskip}{4pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+You are looking at options for an auto insurance policy. The insurance company offers new car replacement insurance in case your car is totaled. Each year, there is a 1\% chance your car is totaled.\par\vspace{2pt}
+{\footnotesize\itshape premium = the price of the policy for one year (\emph{prima}); deductible (\emph{deducible}); totaled = damaged too badly to repair.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\centering
+{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}\begin{tabular}{ccc}
+\hline
+\textbf{Plan} & \textbf{Premium (\$)} & \textbf{Deductible (\$)}\\ \hline
+A & 50 & 500\\
+B & 60 & 0\\ \hline
+\end{tabular}}
+\end{minipage}\par\vspace{0pt}
+The deductible is the portion of the cost that the car owner pays. The total cost is the premium plus the repair cost or the deductible, whichever is less.\par\vspace{2pt}
+\textbf{A.} Which of the two plans has the lower expected cost?\par\vspace{0pt}
+The total expected cost is the sum of the known costs and the expected value of the unknown cost. The cost of a new car is higher than the deductible, so you would pay the full deductible if the car needs to be replaced.\par\vspace{0pt}
+Known cost: Premium. \quad Expected value of unknown cost: Deductible $\cdot$ Probability of replacement.\par\vspace{0pt}
+{\centering Premium $+$ Deductible $\cdot$ Probability of replacement $=$ Expected cost of insurance\par}
+Plan A: \ $\$\ans{1.0cm}{50}+\$\ans{1.2cm}{500}\cdot\ans{1.2cm}{0.01}=\$\ans{1.2cm}{55}$\par\vspace{4pt}
+Plan B: \ $\$\ans{1.0cm}{60}+\$\ans{1.2cm}{0}\cdot\ans{1.2cm}{0.01}=\$\ans{1.2cm}{60}$\par\vspace{4pt}
+Plan \ans{1.0cm}{A} has the lower expected cost.\par\vspace{2pt}
+\textbf{B.} How can you decide whether or not to purchase replacement insurance?\par\vspace{0pt}
+The cost of a new car is very high, so purchasing replacement insurance can be a good idea. Solve an inequality to determine when having no insurance is more costly than having insurance.\par\vspace{4pt}
+Known cost: none (no insurance, so no premium). \quad Expected value of unknown cost: Cost of a new car $\cdot$ Probability of replacement.\par\vspace{2pt}
+{\centering Cost of a new car $\cdot$ Probability of replacement $>$ Expected cost of insurance\par}
+$x\cdot\ans{1.2cm}{0.01}>\$\ans{1.2cm}{55}$ \qquad\qquad $x>\$\ans{1.8cm}{5,500}$\par\vspace{2pt}
+With or without insurance, you have the same chance of needing a new car.\par\vspace{0pt}
+You should buy replacement insurance if the cost of a new car is greater than \$\ans{1.8cm}{5,500}.}
+
+\tnote{Restored by Ruling 18 point 2 (Robert, Nov 19) to teach Topic 12 Form A item 6 (collision insurance; not a target, still protected) and left-off Lesson Quiz item 5 (two policies), which is now ready for a retake. TE answers: A. Plan A has the lower expected cost (Plan A: $\$50+\$500(0.01)=\$55$; Plan B: $\$60+\$0(0.01)=\$60$). B. You should buy replacement insurance if the cost of a new car is greater than $\$5{,}500$ ($0.01x>55$). TE callouts: the deductible is the portion of the cost that the car owner pays; with or without insurance, you have the same chance of needing a new car. Added from the TE: the sentence ``The total cost is the premium plus the repair cost or the deductible, whichever is less'' is the TE's Additional Example 3 sentence (``the annual premium plus the cost of the crown or the deductible, whichever is less''), with ``crown'' made ``repair''. Form A item 6 turns on it (its \$683 minor accident costs the owner \$500 under the \$500 deductible but \$683 under the \$1,000 deductible), and it is true for quiz item 5 and Form A item 6 (checked). The gloss line is added. The two TE answer sentences are blanks (pilot rule 18). PRINTED ERROR, printed corrected (pilot rule 4): the TE's Part B prints ``Known cost: Premium'', ``Premium + Cost of a new car $\cdot$ Probability of replacement $>$ Expected cost of insurance'' and ``$\$50+x\cdot0.01>\$55$'', then ``$0.01x>\$55$''; with the \$50 the threshold would be \$500, so the premium is dropped from the uninsured side (no insurance, no premium), which gives the TE's \$5,500. Part B compares with the cheaper plan's expected cost (Plan A, \$55), as the TE's key does; the TE's question says ``either option'', so a student who uses Plan B's \$60 and gets $x>\$6{,}000$ has done the work right: ask which plan they compared with. TE questions: How is the deductible related to the expected value of the unknown cost in Part A? (The deductible times the probability of replacement equals it.) How are the total expected costs in Part A related to the decision in Part B? (Compare either option's expected cost with the expected cost of replacing the car with no insurance.) CONSTRUCT ARGUMENTS (TE): if the expected costs were the same, what other criteria could the owner use? Why might the company offer two plans with the same expected cost? Support struggling students (TE): if the car is not totaled, the cost is the premium only; if it is totaled you pay \$500 (A) or \$0 (B) on top; the expected replacement cost alone is \$5 (A) and \$0 (B). Extend (TE): an \$800 deductible gives $\$50+\$800(0.01)=\$58$, so A is still lower; at a 0.2\% chance the TE prints \$27,500, which keeps the old \$55; recomputed, insurance costs $50+500(0.002)=51$ and the threshold is \$25,500. Habits of Mind (TE, Examples 3 and 4): compare expected values to find the best or worst option; add them to find one value for all possibilities. Overlap flags (TE Example, kept as printed; Ruling 17): the \$500 deductible is also the \$500 option of Form A item 6 and Form B item 6 (different premiums, probabilities and answers: not a reuse); Plan A matches quiz item 5's keyed Policy A only as a label; the Extend question's \$800 is quiz item 5's Policy A deductible (teacher text only). IXL: no listed skill covers premiums and deductibles; 3K9 (Expected values of random variables) is the closest.}
+
+\wspart{Try It 3}{Compare two plans}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+The insurance company also offers safety glass coverage. There is a 50\% chance of no repairs (\$0), a 30\% chance of minor repairs (\$50), and a 20\% chance of full replacement (\$300). Which plan, C or D, has the lower expected cost?
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\centering
+{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}\begin{tabular}{ccc}
+\hline
+\textbf{Plan} & \textbf{Premium (\$)} & \textbf{Deductible (\$)}\\ \hline
+C & 50 & 200\\
+D & 100 & 0\\ \hline
+\end{tabular}}
+\end{minipage}\par\vspace{2pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.5in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\raggedright Expected cost of Plan C: \ \$\ans{1.4cm}{105}\par\vspace{14pt}
+Expected cost of Plan D: \ \$\ans{1.4cm}{100}\par\vspace{14pt}
+Plan \ans{1.0cm}{D} has the lower expected cost.
+\end{minipage}
+
+\tnote{TE answer: Plan D. Plan C: $50+0.5(0)+0.3(50)+0.2(200)=105$ (the \$50 minor repair is under the \$200 deductible, so the owner pays \$50; the \$300 replacement is capped at the \$200 deductible: the ``whichever is less'' rule); Plan D: $100+0=100$. The two expected-cost blanks are an added frame (the TE asks only which plan), so you can see whether the deductible was capped: the slips give C as 150 (the deductible on the minor repair too), 125 (no cap on the replacement) or 250 (the deductible even with no repair) and still pick D; the premium-only slip picks C. TE question (Elicit evidence): What strategy will you use to solve this problem? (For each option, add the known cost to the expected value of the unknown cost; compare the expected values.) Same-role check (every protected insurance item of Topic 12): no givens, working values or answers of quiz item 5, Form A item 6 or Form B item 6; kept as printed. Overlap flag, not a reuse: the \$200 deductible is quiz item 5's Policy B deductible (one number; different premiums, chances and answers).}
+
+\studentbreak
+
+\wspart{Example 4}{Use Binomial Probability to Find Expected Value}
+\pagequote{For a binomial distribution, the expected value is $np$.}
+According to the weather app on Talisha's smartphone, there is a 40\% chance of rain for each of the 5 days of her vacation. How many rainy days should Talisha expect during her vacation?\par\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{2.0}\begin{tabular}{c|l}
+\textbf{Days of Rain} & \textbf{Probability}\\ \hline
+0 & $_5C_0(0.4)^0(0.6)^5\approx$ \ans{1.7cm}{$0.0778$}\\
+1 & $_5C_1(0.4)^1(0.6)^4=$ \ans{1.7cm}{$0.2592$}\\
+2 & $_5C_2(0.4)^2(0.6)^3=$ \ans{1.7cm}{$0.3456$}\\
+3 & $_5C_3(0.4)^3(0.6)^2=$ \ans{1.7cm}{$0.2304$}\\
+4 & $_5C_4(0.4)^4(0.6)^1=$ \ans{1.7cm}{$0.0768$}\\
+5 & $_5C_5(0.4)^5(0.6)^0\approx$ \ans{1.7cm}{$0.0102$}\\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.95in}
+\end{minipage}\par\vspace{12pt}
+Multiply each probability by its number of rainy days and add, as in Example 1.\par\vspace{12pt}
+$\approx\ans{1.4cm}{$2$}$ \qquad Talisha should expect \ans{1.0cm}{2} rainy days during her vacation.\par\vspace{16pt}
+The table shows the probability of every outcome of a binomial experiment. This probability distribution is called a \textbf{binomial distribution}. A special relationship exists for the expected value for any binomial distribution.\par\vspace{4pt}
+\begin{center}$E=np$ \qquad ($E$ expected value, $n$ number of trials, $p$ probability of success)\end{center}\par\vspace{2pt}
+$\ans{1.0cm}{2}=\ans{1.0cm}{5}(\ans{1.0cm}{0.4})$\par\vspace{14pt}
+Why is binomial probability appropriate in this situation?\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: Talisha should expect 2 rainy days ($0\cdot0.0778+1\cdot0.2592+2\cdot0.3456+3\cdot0.2304+4\cdot0.0768+5\cdot0.0102\approx2$; the exact sum is 2.0000 and the rounded table gives 1.9998). TE misprint, printed corrected here: the TE's sum line prints $0(0.0776)$ where its table prints $0.0778$ (a term multiplied by 0, so no effect). TE callouts: apply the binomial probability formula with $n=5$, $p=0.4$, $1-p=0.6$; $E$ expected value, $n$ trials, $p$ probability. STUDY TIP: organize your work in a table showing each outcome and its probability. The binomial distribution sentences and $E=np$ print in plain type as the TE prints them (the blanks are the instance $2=5(0.4)$). Students compute $_nC_r$ by the calculator key or the formula (12-3). Kept for graded Lesson Quiz item 2 ($E=np$: 20\% rain, 7 days, B, 1.4) and because its 0-5 outcome table is target question 8's layout. Context overlap: rain like quiz item 2 and the TE's Do You KNOW HOW? 8 (40\% rain in April, 12 days; it shares Example 4's 40\%), and $E=np$ like TE Practice 19 and 20 (sunny days); the numbers differ (40\%, 5 days, 2). TE questions (the first is printed for the student, with lines, as the page's closing question): why is binomial probability appropriate? (Two outcomes each day, days independent, the same probability each day; independence is an assumption of the model.) What is the sum of the probabilities in the table, and why does that make sense? (1; there is a 100\% chance of 0, 1, 2, 3, 4 or 5 rainy days.) For what daily probability would 0 rainy days and 5 have equal probability? (50\%, 0.03125.) Is P(fewer than 2) equal to P(more than 2)? (No: $P(0\text{ or }1)\approx0.3370$ and $P(3,4\text{ or }5)\approx0.3174$.) What fraction of a binomial experiment's trials should be successes, and how does that explain $E=np$? ($p$; the fraction of successes is $\frac En$, so $E=np$.)}
+\tnote{\textbf{Example 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $0\cdot P(0)+1\cdot P(1)+\cdots+5\cdot P(5)=0(0.0778)+1(0.2592)+2(0.3456)+3(0.2304)+4(0.0768)+5(0.0102)\approx2$.}
+
+\studentbreak
+
+\wspart{Try It 4}{Complete the table}
+A carnival game has 4 orange lights and 1 green light that flash rapidly one at a time in a random order. When a player pushes a button, the game stops, leaving one light on. If the light is green, the player wins a prize. Complete the table, then find the number of prizes a player can expect to win if the game is played 4 times.\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.9}\begin{tabular}{c|l}
+\textbf{Number of Green Lights} & \textbf{Probability}\\ \hline
+0 & $_4C_0(0.2)^0(0.8)^4=$ \ans{1.7cm}{$0.4096$}\\
+1 & \ans{4.6cm}{$_4C_1(0.2)^1(0.8)^3$} $=$ \ans{1.7cm}{$0.4096$}\\
+2 & \ans{4.6cm}{$_4C_2(0.2)^2(0.8)^2$} $=$ \ans{1.7cm}{$0.1536$}\\
+3 & \ans{4.6cm}{$_4C_3(0.2)^3(0.8)^1$} $=$ \ans{1.7cm}{$0.0256$}\\
+4 & \ans{4.6cm}{$_4C_4(0.2)^4(0.8)^0$} $=$ \ans{1.7cm}{$0.0016$}\\
+\end{tabular}}
+\end{center}\par\vspace{4pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.6in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}
+\raggedright Prizes a player can expect to win in 4 plays:\par\vspace{8pt}
+\ans{1.6cm}{0.8}\par\vspace{14pt}
+\end{minipage}
+
+\tnote{TE answer: 0.8 prizes (table: $0.4096$, $0.4096$, $0.1536$, $0.0256$, $0.0016$; $0\cdot0.4096+1\cdot0.4096+2\cdot0.1536+3\cdot0.0256+4\cdot0.0016=0.8$). The TE prints row 0 and leaves the other rows' $_nC_r$, exponents and values blank; the blanks are as printed. The ``Check with $E=np$'' line is added (the TE's Common Error says students can check with the formula). TE Common Error (Try It 4): students may add all the probabilities; the sum is 1, not an expected value, so each probability must be multiplied by the number of wins. Changed for print (the blanks print as full written expressions, because a blank inside an exponent does not read well): the student writes each row's $_nC_r(0.2)^r(0.8)^{4-r}$ in the expression column. Overlap flag: the TE's Try It shares only $p=0.2$ with Lesson Quiz item 2 (20\% rain, 7 days, 1.4), with a different $n$ and question; kept as printed. (If an auditor rules it a collision, the fallback is 3 orange lights and 1 green, $p=0.25$, 4 plays: 0.3164, 0.4219, 0.2109, 0.0469, 0.0039; $E=1$.)}
+\tnote{\textbf{Try It 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check with $E=np=4(0.2)=0.8$.}
+
+\vspace{10pt}
+% Practice: parallels Target question 8 (Practice 1), Lesson Quiz item 1 (2), item 3 and Target question 16's arithmetic
+% (3, 4), item 2 (5). All numbers are new; each wrong choice is a named slip.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{2.} A fair 10-sided die has 1 on three faces, 3 on four faces, 6 on two faces and 10 on one face. \ \textbf{a.} What is the expected value of a roll? \ \textbf{b.} About what total should you expect in 50 rolls?\par\vspace{4pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.4}\begin{tabular}{l|cccc}
+Number on the face & 1 & 3 & 6 & 10\\ \hline
+Number of faces & 3 & 4 & 2 & 1\\ \hline
+\end{tabular}}
+\end{center}\par\vspace{2pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\textbf{a.} \ans{1.6cm}{3.7} \qquad \textbf{b.} \ans{1.6cm}{185}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.5in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 1, a fair die with counts on its faces: (a) 4; (b) 5.125). Answer \textbf{a. 3.7, b. 185}: $E=1(0.3)+3(0.4)+6(0.2)+10(0.1)=3.7$ (or $\frac{1(3)+3(4)+6(2)+10(1)}{10}=\frac{37}{10}$); $50(3.7)=185$. The probability row is an added scaffold. Slips with different check values: the mean of the four face values, $\frac{1+3+6+10}{4}=5$ (b: 250); $\frac{37}{4}=9.25$ (divided the weighted sum by the 4 kinds of face instead of the 10 faces). The check line is true for every die in the lesson (quiz item 1's 6 and 8 faces). Numbers checked: 3, 4, 2, 1 faces are not quiz item 1's (2, 2, 2; 2, 2, 3, 1).}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): probabilities 0.3, 0.4, 0.2, 0.1 (faces showing it $\div$ 10); they add to 1.}
+
+\studentbreak
+
+\wspart{Practice}{Payoffs and expected counts}
+\textbf{3.} A bag has 5 blue, 4 white and 1 gold marble. At a school fundraiser you pay \$4 to pull one marble at random. The payout is \$0.50 for blue, \$3 for white and \$15 for gold.\par\vspace{2pt}
+{\footnotesize\itshape payout = the money the game pays the player; fundraiser = an event that raises money.}\par\vspace{4pt}
+\textbf{a.} The expected payoff per game for the school is \$\ans{1.6cm}{1.05}.\par\vspace{4pt}
+\textbf{b.} In 30 games the school can expect to make \$\ans{1.6cm}{31.50}.\par\vspace{6pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.0in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 3, the charity's expected payoff per game and in 20 games: 2.20; 44, and Target question 16's arithmetic; Example 2 and Example 1 Part B are its models). Answer \textbf{a. \$1.05, b. \$31.50}: the expected payout is $0.5(0.50)+0.4(3)+0.1(15)=2.95$; the school takes in \$4 each game, so $4-2.95=1.05$; $30(1.05)=31.50$. Slips: \$2.95 (the expected payout, cost not subtracted; b would be $88.50$); $-\$1.05$ (the player's payoff); averaging the three payouts, $\frac{0.5+3+15}{3}\approx6.17$, giving $-\$2.17$. The check line (the TE's Example 2 question) is true for every game in the lesson. The gloss line is added. Numbers checked: none of quiz item 3's (8 red, 2 green, \$5, \$1, \$10, 20 games). Overlap flag, not a reuse: the \$15 gold payout shares \$15 with Form B item 2 (a \$15 carwash) and with Lesson Quiz item 4's \$15 green-spin prize (left off the form).}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the school's payoff and the player's payoff add to \$0.}
+
+\vspace{14pt}
+\textbf{4.} A club sells 500 raffle tickets for \$2 each. There is one \$300 prize, three \$50 prizes and ten \$10 prizes. What is the expected payoff of one ticket for the person who buys it?\par\vspace{2pt}
+{\footnotesize\itshape raffle = a game in which tickets are sold and the winners are chosen by chance (\emph{rifa}).}\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} \$1.10 & \textbf{B.} $-\$1.28$ & \textbf{C.} $-\$0.96$ & \textbf{D.} $-\$0.90$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{3.0in}
+
+\tnote{Not a TE item (it rehearses the expected-payoff step of Target question 16, Topic 12 Form A item 16, taught in 12-6; Example 2 is its model, and it avoids the word ``fair'', which is 12-6's). Answer \textbf{D}: the prizes total $300+3(50)+10(10)=550$, so the expected prize per ticket is $\frac{550}{500}=1.10$ and the buyer's payoff is $1.10-2=-0.90$ (by outcomes: $\frac{298(1)+48(3)+8(10)-2(486)}{500}=-0.90$). Distractors: A \$1.10 (forgot the ticket price); B $-\$1.28$ (counted each prize once: $\frac{300+50+10}{500}-2$); C $-\$0.96$ (subtracted \$2 from every prize and then again at the end: $\frac{522}{500}-2=-0.956\approx-0.96$). Slot: target 16 is fill-in; quiz item 2's choices differ under every letter. Numbers checked against Form A 16 (1,000 tickets, \$5, \$800, 2 x \$250, 4 x \$50) and Form B 16 (700, \$3, \$500, 2 x \$100, 5 x \$25). Overlap flags, none a reuse (a shared number in a different problem with a different answer): the 500 tickets share the number 500 with Form A item 6's \$500 deductible, Form A item 2's \$500 of sandwiches and Form B item 16's \$500 grand prize (Form B item 16 is also a raffle; its 700 tickets, \$3 price and prizes differ); Practice 3's \$15 gold payout shares \$15 with Form B item 2 and Lesson Quiz item 4.}
+
+\studentbreak
+
+\wspart{Practice}{Expected counts}
+\textbf{5.} A seed company says that 12\% of its seeds do not germinate. You plant 40 of its seeds. How many seeds should you expect not to germinate?\par\vspace{2pt}
+{\footnotesize\itshape germinate = begin to grow from a seed (\emph{germinar}).}\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 0.48 & \textbf{B.} 3.33 & \textbf{C.} 4.8 & \textbf{D.} 35.2 \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{4.9in}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 2, expected number of successes, $E=np$, as in Example 4 and Try It 4: B, 1.4). Answer \textbf{C}: the number of seeds that do not germinate is binomial with $n=40$ and $p=0.12$, so $E=np=40(0.12)=4.8$. Distractors: A 0.48 is $40(0.012)$ (12\% written as 0.012); B 3.33 is $\frac{40}{12}\approx3.33$ (divided by the percent instead of multiplying); D 35.2 is $40(0.88)$ (the seeds that DO germinate: used $1-p$). The check line is true for quiz item 2 (rain days, $p=0.2$) and Example 4 (rain days, $p=0.4$). Slot: quiz item 2 is B (0.7, 1.4, 2, 2.7); key C is not B and no choice repeats a quiz choice under the same letter. Target 8 is fill-in. Numbers checked: none of quiz item 2's (20\%, 7 days), Example 4's (40\%, 5 days) or Try It 4's (0.2, 4 plays).}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): which outcome is the question counting? Use its probability for $p$. An expected count can be a decimal.}
+
+\vfill\noindent\textbf{Problem 23: Three Reads.} This lesson's Three Reads problem, a TV warranty decision, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\hyphenpenalty=10000\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c Y l c Y@{}}
+\texttt{3K9} & $\bigstar$ & Expected values of random variables & \texttt{F2J} & $\bigstar$ & Expected values for a game of chance \\
+\texttt{RH6} & & Write a discrete probability distribution & \texttt{UFQ} & & Write the probability distribution for a game of chance \\
+\texttt{ZGX} & & Find probabilities using the binomial distribution & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{3K9 $\bigstar$}{Expected values of random variables}{See the Feeds note below.}
+\ixlrow{F2J $\bigstar$}{Expected values for a game of chance}{See the Feeds note below.}
+\ixlrow{RH6}{Write a discrete probability distribution}{See the Feeds note below.}
+\ixlrow{UFQ}{Write the probability distribution for a game of chance}{See the Feeds note below.}
+\ixlrow{ZGX}{Find probabilities using the binomial distribution}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: 3K9 (starred) Example 1, the counts box, Target question 8, quiz item 1, Practice 1 and 2; F2J (starred) Example 2, quiz item 3, Target question 16 (12-6), Practice 3 and 4; RH6 (unstarred) the counts box and Example 2 Steps 1-2, writing a distribution from counts; UFQ (unstarred) Example 2 Steps 1-2, the charity's distribution; ZGX (unstarred) Example 4 and Try It 4, the table of binomial probabilities. No IXL skill covers $E=np$ directly (quiz item 2, Practice 5); ZGX is the closest. Example 3 and Try It 3 (insurance premiums and deductibles): no listed skill fits; 3K9 is the closest. The two stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (QQ.5, QQ.9, QQ.3, QQ.8, RR.1).}
+
+% Teacher appendix: the quiz and Topic 12 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 12-5 short-form quiz (a2\_12-5\_quiz\_fast) grades Savvas Lesson Quiz items 1, 2 and 3 (20 points, no bonus). Item 1 (5 points), the expected value when rolling a fair die: (a) 6-sided with 2 twice, 4 twice, 6 twice: 4; (b) 8-sided with 1 twice, 5 twice, 7 three times, 8 once: 5.125 (Example 1, the counts box, Practice 2; feeds Target question 8). Item 2 (5 points), a 20\% chance of rain each day for 7 days, how many rainy days: B, 1.4 (Example 4, Try It 4, Practice 5). Item 3 (10 points), the bag of 8 red and 2 green tiles, \$5 to pull, payouts \$1 and \$10: the charity's expected payoff per game 2.20 and in 20 games 44 (Example 2, Try It 2, Example 1 Part B, Practice 3; feeds Target question 16 in 12-6). Left off: item 4 (the spinner with Ann paying \$10; the printed key $-5.75$ is the expected payoff of ONE game and the item asks for two, $-11.50$: key it $-11.50$ for a retake and name the printed $-5.75$ beside it) and item 5 (two accident policies: 2,120; 2,430; A; now taught by Example 3, its ``whichever is less'' line and Try It 3, restored by Ruling 18, so it is ready for a retake; Form A item 6's skill, not a target). IXL replacement: 3K9 and F2J at SmartScore 70.}
+\topictarget{12}{Target question 8 (Topic 12 Form A item 8): minutes late over 25 days (0 to 5 minutes with 8, 7, 3, 4, 2, 1 days): 1.52, which is $\frac{38}{25}$; fill-in, no letter slot (Example 1, the counts box, Example 4's table, Practice 1, IXL 3K9). Form B's ferry table (10, 4, 6, 7, 2, 1) has a printed key of 1.65, computed $\frac{50}{30}\approx1.67$. Also prepared here: Target question 16 (Topic 12 Form A item 16, taught in 12-6): a \$5 lottery ticket, expected value $-3.5$, the lottery is not fair (Example 2, Try It 2, Practice 3 and 4, IXL F2J; 12-6 teaches ``fair''). Form A items 2 and 6 are mapped to this lesson; they are not targets and their numbers are protected here, but both are taught. Item 2 (\$500 of sandwiches among the first 25 buyers of a \$7.99 sandwich; expected payoff for each customer 12.01) is taught by Example 2 and Try It 2 (each net payoff times its probability) with the Example 1 formula. Item 6 (collision insurance: a \$500 deductible at \$310 a year or a \$1,000 deductible at \$255; minor accident \$683 at 9\%, major \$4,612 at 6\%; the least expected yearly cost) is taught by Example 3, its ``whichever is less'' line and Try It 3 (restored by Ruling 18, Nov 19): key the \$1,000 deductible, \$376.47 ($255+0.09(683)+0.06(1{,}000)$; the \$500 option is $310+0.09(500)+0.06(500)=385$). Usual slips: leaving the major repair uncapped ($255+61.47+276.72=593.19$) or choosing by the premium alone (it picks the \$1,000 deductible by luck but reports \$255 as the cost). Form B item 6's printed cost \$214.20 is wrong: the \$250 option is right, and its cost is $150+0.10(250)+0.04(250)=185$.}
+
+\end{document}

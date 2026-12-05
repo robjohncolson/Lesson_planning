@@ -1,0 +1,495 @@
+% Algebra 2 Lesson 9-4 packet: Hyperbolas
+% (enVision A2 2024 TE, a2_9-4_TE.tex, printed pages 469A-477B)
+% 2026-11-18 overnight build for Topics 5-12 (plan: overnight_T5-12/plans/9-4.md). No old packet or Oct 31 quiz exists.
+% The chain: target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet.
+%   Target question 12 (Topic 9 Form A item 12, Precalculus, DOK 2, MC): the asymptotes of the hyperbola with
+%      vertices (+-9, 0) and foci (+-15, 0): C, y = +-(4/3)x (A +-(3/5)x, B +-(3/4)x, D +-(5/3)x). Moves: b from
+%      c^2 = a^2 + b^2 (Example 3 Part B; Example 2's foci step), then the slope +-b/a for a horizontal hyperbola
+%      (Example 2) against +-a/b for a vertical one (Example 2's MAKE SENSE callout, Example 3 Part A). Ruling 6:
+%      teach b/a against a/b by orientation explicitly (a/b is the printed distractor B): the added orientation box.
+%   Target question 16 (Topic 9 Form A item 16, Precalculus, DOK 1, match four equations to ellipse, circle,
+%      hyperbola, parabola): hyperbola, ellipse, parabola, circle (9x^2 - 9y^2 + 9 = 0; -3x^2 - 5y^2 + 15 = 0;
+%      5x^2 + x - 6y + 30 = 0; x^2 - 5x + y^2 - 15 = 0). Taught by Example 5 and the added sorting box.
+%   Protected, not targets (Form A 13, 14, 15, 17 and Form B 12-17): none of their numbers is printed here.
+% Feeding Savvas Lesson Quiz items (all DOK 1, skill G93): graded 1 (C: asymptotes +-(sqrt3/3)x for y^2/25 - x^2/75 = 1;
+%   feeds target 12), 3 (B: vertices (+-9, 0), asymptotes +-(2/3)x gives x^2/81 - y^2/36 = 1; feeds target 12),
+%   4 (graph 9x^2 - 4y^2 - 36 = 0; feeds targets 12 and 16), 5 (D: 3x^2 - 3y^2 + 15 = 0 is a hyperbola; feeds target
+%   16), 5 points each; item 2 (D: foci (0, +-6), difference 8 gives y^2/16 - x^2/20 = 1) is the 5-point bonus.
+% Examples kept: 2 (target 12's slope b/a and foci step; quiz 1 and 4), 3 (target 12's b from c and a, and the vertical
+%   a/b; quiz 1, 3 and bonus 2), 5 (target 16; quiz 4 and 5). Examples cut: 1 (the Distance Formula derivation: only
+%   Form A item 13, not a target, and bonus item 2 need it; its three vertex lines become the labeled hint frame
+%   under Try It 3) and 4 (telescope mirror: no target and no quiz item uses it). Added, not in the TE: the orientation
+%   box, the 2a hint frame under Try It 3, the completing-the-square reminder in Example 5, the sorting box, the box-
+%   corner and check lines, and Practice 1-5 (all new). MC slots: Practice 1 A, 2 B, 3 D; target 12 is C, quiz 1 C,
+%   quiz 2 D, quiz 3 B, quiz 5 D.
+% The DOK 3 is Practice 36 (Lateisha's calculator table), on its own sheet (a2_9-4_threereads_p36).
+% Teacher rules: Examples NOT worked in the student copy (\ans); essential question in the goals box; room to write;
+%   IXL last; quiz and target boxes in the teacher appendix. No Try It or Practice item reuses a protected item's numbers.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchors: Example 2 (graph: a, b, asymptotes,
+% vertices, foci), Example 3A (write the equation) and Example 5 A-C (classify). Example 3B and 5D keep
+% only their new moves. Try It 2, 3 and 5 lose their skeletons (Try It 3 keeps the TE's own printed hint in
+% the prompt; the added 'hint frame' goes). Practice skeletons and check cues move to the teacher copy.
+% Language-goal words: vertices, foci, asymptotes, transverse axis, center, hyperbola.
+% Key sentences (teacher addition, not TE):
+%   1. For every point on a hyperbola, the difference of the distances to the foci stays the same.
+%   2. The asymptotes pass through the corners of the box.
+%   3. For a hyperbola, $c^2=a^2+b^2$, so $c$ is the largest.
+%   4. Opposite signs on $x^2$ and $y^2$ mean a hyperbola.
+% Pre-fade backup: school/backups/9-4_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill; teacher curves are drawn only inside \ifdefined\teachernotes
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!40}, minor grid style={gray!22},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top=false, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``For every point on a hyperbola, the difference of the distances to the foci stays the same.''
+``The asymptotes pass through the corners of the box.''
+``For a hyperbola, $c^2=a^2+b^2$, so $c$ is the largest.''
+``Opposite signs on $x^2$ and $y^2$ mean a hyperbola.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 9-4}{Hyperbolas}
+
+% Essential question: verbatim from the TE (lesson overview). The learning goal uses Example 2's instance, never a
+% target's or quiz item's numbers.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How does the equation of a hyperbola relate to the features of its graph?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find the vertices, foci and asymptotes of a hyperbola from its equation, or from its vertices and foci, and I can tell which conic section a second-degree equation represents.}{I can describe a hyperbola using the words \emph{vertices}, \emph{foci}, \emph{asymptotes}, \emph{transverse axis} and \emph{center}, say whether it opens left and right or up and down, and name a conic as a \emph{parabola}, \emph{circle}, \emph{ellipse} or \emph{hyperbola}.}
+
+% Step 1 warm-up: TE page 469B, Explore \& Reason "Hyperbolas", verbatim (intro sentence, figure, Parts A-C). The
+% figure is redrawn: the ellipse x^2/5 + y^2/9 = 1 so that its foci (0, +-2) are exact.
+\wspart{Explore}{Explore \& Reason}
+An ellipse is the set of all points where the sum of the distances from any point to two fixed points (called foci) is a constant.\par\vspace{4pt}
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.84]
+\draw[<->, thick] (-3.3,0) -- (3.3,0) node[right, font=\scriptsize] {$x$};
+\draw[<->, thick] (0,-3.6) -- (0,3.7) node[above, font=\scriptsize] {$y$};
+\foreach \t in {-2,2}{
+  \draw (\t,0.08) -- (\t,-0.08) node[below, font=\scriptsize, fill=white, inner sep=1pt] {$\t$};
+  \draw (0.08,\t) -- (-0.08,\t) node[left=3pt, font=\scriptsize, fill=white, inner sep=1pt] {$\t$};}
+\node[font=\scriptsize, below left, inner sep=1pt] at (0,0) {$O$};
+\draw[thick] (0,0) ellipse (2.2361 and 3);
+\fill[blue!70!black] (0,2) circle (2.4pt) node[right=2pt, font=\scriptsize] {$F_1$};
+\fill[blue!70!black] (0,-2) circle (2.4pt) node[right=2pt, font=\scriptsize] {$F_2$};
+\fill[blue!70!black] (-1.8,1.78) circle (2.4pt) node[left=2pt, font=\scriptsize] {$P$};
+\draw[dashed, green!50!black, thick] (-1.8,1.78) -- (0,2) node[midway, below=1pt, font=\scriptsize] {$d_1$};
+\draw[dashed, green!50!black, thick] (-1.8,1.78) -- (0,-2) node[pos=0.55, left=1pt, font=\scriptsize] {$d_2$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.61\textwidth}\vspace{0pt}
+\textbf{A.} Describe how the lengths of $d_1$ and $d_2$ in the ellipse relate to each other. What happens to $d_2$ as $d_1$ gets larger?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}\par\vspace{8pt}
+\textbf{B.} Now imagine that the difference of the distances is constant instead of the sum. What happens to $d_2$ as $d_1$ gets larger?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{C.} \textit{Make Sense and Persevere} Imagine what the graph of those points would look like. Where would the points lie in relation to the foci? How would it compare to the graph of an ellipse?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the foci are on the $y$-axis; $d_1$ and $d_2$ change together; the ellipse is closed and symmetric; if $d_1$ gets bigger $d_2$ gets smaller. Wonder: what if we subtract the distances instead of adding? Would the curve ever close up? Would it have two pieces?
+\textbf{TE answers.} A: $d_1$ and $d_2$ have an inverse relationship: if $d_1+d_2=a$, then $d_2=a-d_1$, so as $d_1$ gets larger, $d_2$ gets smaller. B: in this case $d_1$ and $d_2$ have a direct relationship: if $d_2-d_1=a$, then $d_2=d_1+a$, so as $d_1$ gets larger, $d_2$ also gets larger. C: as $d_1$ and $d_2$ increase, the points are farther away from the foci; in an ellipse one distance decreases as the other increases, so all points exist within a limited distance from the foci. (TE note kept: ``inverse'' and ``direct'' here mean a decreasing and an increasing linear relationship, not inverse and direct variation.)
+\textbf{TE questions.} Before: What do you notice about the graph? (An ellipse; the foci are labeled and the distances from a point to the foci are shown.) During: When $F_1$ and $F_2$ are on the $y$-axis with a constant sum, what do you notice? (The bottom half is a reflection of the top half.) Sketch the constant-difference graph with the foci on the $y$-axis: patterns? (Still a reflection, but it extends toward infinity in all directions.) Early finishers: foci on the $x$-axis? (The parts open left and right; on the $y$-axis they open up and down.) After: Why are there two parts? (One where the distance from $F_1$ is greater, one where the distance from $F_2$ is greater.) Why does it continue to infinity? (The difference is constant, so as one distance grows the other grows by the same amount.) Habits of Mind: is Part C's graph symmetric across the $y$-axis? (Yes: reflecting a point across the $y$-axis leaves the distances to the two foci the same.)
+\textbf{Figure.} The TE sketch draws the foci at $(0,\pm2)$ with the ellipse about $\pm2$ wide; here the ellipse is $\frac{x^2}{5}+\frac{y^2}{9}=1$ so the foci $(0,\pm2)$ are exact ($c^2=9-5$), and $P=(-1.8,1.78)$ gives $d_1+d_2\approx1.81+4.19=6$. The Digital Explore text is not printed.}
+
+\studentbreak
+
+% TE CONCEPT box "Hyperbolas" (page 469), verbatim text; the schematic is redrawn without ticks.
+\pagequote{For every point on a hyperbola, the difference of the distances to the foci stays the same. The asymptotes pass through the corners of the box.}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\begin{minipage}[t]{0.50\dimexpr\textwidth-2\fboxsep-2\fboxrule}\vspace{0pt}
+\textbf{Hyperbolas.} A \textbf{hyperbola} is the set of all points $P$ such that the difference of the distances from any point $P$ to two fixed points, or \textbf{foci} of a hyperbola, is constant. A hyperbola has two branches and two \textbf{asymptotes}.\par\vspace{3pt}
+A line drawn through the foci intersects the hyperbola at two points called the \textbf{vertices} of a hyperbola.\par\vspace{3pt}
+The foci and the vertices lie along the \textbf{transverse axis}. The \textbf{conjugate axis} is perpendicular to the transverse axis and passes through the \textbf{center} of a hyperbola.\par\vspace{4pt}
+{\footnotesize\itshape hip\'erbola, v\'ertices, focos, as\'intota, eje transversal, eje conjugado, centro. \ (An asymptote is a line the curve gets closer and closer to but never touches; a branch is one of the two pieces, \emph{rama}.)}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\dimexpr\textwidth-2\fboxsep-2\fboxrule}\vspace{0pt}\centering
+\begin{tikzpicture}[scale=0.95]
+\draw[<->] (-3.9,0) -- (3.9,0);
+\draw[<->] (0,-2.3) -- (0,2.4);
+\draw[blue!70!black, thick, <->] (-1.9,-2.45) -- (1.9,2.45);
+\draw[blue!70!black, thick, <->] (-1.9,2.45) -- (1.9,-2.45);
+\draw[red!70!black, very thick, <->, domain=-1.15:1.15, samples=40] plot ({1.15*cosh(\x)},{1.3*sinh(\x)});
+\draw[red!70!black, very thick, <->, domain=-1.15:1.15, samples=40] plot ({-1.15*cosh(\x)},{1.3*sinh(\x)});
+\fill (0,0) circle (1.8pt);
+\fill[green!50!black] (1.15,0) circle (2.2pt);
+\fill[green!50!black] (-1.15,0) circle (2.2pt);
+\fill[violet] (1.74,0) circle (2.2pt);
+\fill[violet] (-1.74,0) circle (2.2pt);
+\node[font=\scriptsize, below=2pt] at (1.74,0) {$F_2$};
+\node[font=\scriptsize, below=2pt] at (-1.74,0) {$F_1$};
+\fill[red!70!black] ({1.15*cosh(0.8)},{1.3*sinh(0.8)}) coordinate (P) circle (2pt) node[above left=0pt, font=\scriptsize] {$P$};
+\draw[dashed, thick] (P) -- (1.74,0) node[pos=0.5, right=1pt, font=\scriptsize, fill=white, inner sep=0.5pt] {$d_1$};
+\draw[dashed, thick] (P) -- (-1.74,0) node[pos=0.4, above=1pt, font=\scriptsize, fill=white, inner sep=0.5pt] {$d_2$};
+\node[font=\scriptsize, fill=white, inner sep=1pt] (v1) at (0.55,-0.85) {vertex};
+\node[font=\scriptsize, fill=white, inner sep=1pt] (v2) at (-0.55,-0.85) {vertex};
+\draw[->, thin] (v1.north east) -- (1.13,-0.1);
+\draw[->, thin] (v2.north west) -- (-1.13,-0.1);
+\node[font=\scriptsize, fill=white, inner sep=1pt] (cen) at (0.0,-1.75) {center};
+\draw[->, thin] (cen.north) -- (0,-0.08);
+\node[font=\scriptsize, anchor=south east] at (3.9,0.06) {transverse axis};
+\node[font=\scriptsize, above] at (0,2.4) {conjugate axis};
+\node[font=\scriptsize, blue!70!black, fill=white, inner sep=1pt, anchor=east] at (-1.2,2.1) {asymptote};
+\end{tikzpicture}
+\end{minipage}}}\par
+
+\tnote{TE concept text, verbatim, except that the TE's last sentence (the plane and double-cone definition) is not printed; the schematic is the TE's, redrawn (no ticks). TE questions: How are the two branches related to the conjugate axis? (One branch is the reflection of the other over the conjugate axis.) How does the graph change if the transverse axis is vertical? (The branches open up and down; the conjugate axis is horizontal.) TE vocabulary activity: the axis through the foci and vertices is the transverse axis; the axis through the center perpendicular to it is the conjugate axis. Spanish from the TE: hip\'erbola, v\'ertices, focos, eje transversal, eje conjugado, centro (asc\'intota added as a cognate). The asymptote and branch gloss is added, not in the TE.}
+
+\wspart{Example 2}{Understand the Graph of a Hyperbola}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+\textbf{Graph} \ $\dfrac{x^2}{9}-\dfrac{y^2}{16}=1$.\par\vspace{6pt}
+The equation is in the form $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$, so the graph is a hyperbola that opens \ans{2.6cm}{horizontally}.\par\vspace{8pt}
+Here $a^2=9$ and $b^2=16$, so $a=\ans{0.8cm}{$3$}$ and $b=\ans{0.8cm}{$4$}$.\par\vspace{10pt}
+\textbf{Asymptotes.} Isolate the $y^2$-term, then solve for $y$.\par\vspace{6pt}
+$-\dfrac{y^2}{16}=1-\dfrac{x^2}{9}$ \qquad $y^2=\ans{3.4cm}{$-16+\frac{16}{9}x^2$}$\par\vspace{10pt}
+$y^2=\dfrac{16}{9}x^2\left(\ans{2cm}{$1-\frac{9}{x^2}$}\right)$\par\vspace{10pt}
+$y=\pm\,\ans{3.8cm}{$\frac43x\sqrt{1-\frac{9}{x^2}}$}$\par\vspace{10pt}
+As $x$ goes to $\pm\infty$, $\dfrac{9}{x^2}$ approaches \ans{0.7cm}{$0$}, so $\sqrt{1-\dfrac{9}{x^2}}$ approaches \ans{0.7cm}{$1$}.\par\vspace{10pt}
+So the graph gets close to the lines $y=\pm\ans{0.9cm}{$\frac43$}\,x$. These lines are the asymptotes. \ In terms of $a$ and $b$ the slopes are $\pm\ans{0.9cm}{$\frac{b}{a}$}$.\par\vspace{10pt}
+\textbf{Vertices.} The vertices are \ans{2.4cm}{$(\pm3,\,0)$}.\par\vspace{10pt}
+\textbf{Foci.} Use $c^2=a^2+b^2$:\par\vspace{4pt}
+$c^2=\ans{0.7cm}{$9$}+\ans{0.7cm}{$16$}=\ans{0.8cm}{$25$}$, \ so $c=\ans{0.7cm}{$5$}$.\par\vspace{4pt}
+The foci are \ans{2.4cm}{$(\pm5,\,0)$}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-6.3, xmax=6.3, ymin=-6.3, ymax=6.3, x=0.48cm, y=0.48cm,
+  xtick={-6,...,6}, xticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$}, ytick={-6,...,6}, yticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, blue!70!black, domain=-6.3:6.3] {4*x/3};
+\addplot[thick, dashed, blue!70!black, domain=-6.3:6.3] {-4*x/3};
+\addplot[very thick, red!80!black, <->, domain=-1.19:1.19, samples=60] ({3*cosh(x)},{4*sinh(x)});
+\addplot[very thick, red!80!black, <->, domain=-1.19:1.19, samples=60] ({-3*cosh(x)},{4*sinh(x)});
+\addplot[only marks, mark=*, mark size=1.6pt, red!80!black] coordinates {(3,0) (-3,0)};
+\addplot[only marks, mark=*, mark size=1.6pt, blue!70!black] coordinates {(5,0) (-5,0)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\raggedright\itshape Box corners $(\pm\ans{0.6cm}{$3$},\pm\ans{0.6cm}{$4$})$: sketch the box, draw the asymptotes through its corners (dashed), plot the vertices and foci, then sketch both branches. The graph approaches, but does not touch, the asymptotes.\par}
+\end{minipage}\par\vspace{6pt}
+\textbf{Domain and range.} Domain: $(-\infty,\ \ans{0.9cm}{$-3$}\,]$ and $[\,\ans{0.7cm}{$3$},\ \infty)$ \qquad Range: \ans{3.4cm}{all real numbers}
+
+\tnote{TE answer: vertices $(3,0)$, $(-3,0)$; foci $(5,0)$, $(-5,0)$; asymptotes $y=\pm\frac43x$; domain $(-\infty,-3]$ and $[3,\infty)$; range all real numbers; see graph (drawn red in this copy). TE callouts: the slopes of the lines equal $\pm\frac{b}{a}$ from $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$; draw the asymptotes to help you graph; the graph approaches, but does not touch, them. TE Make Sense and Persevere: for a vertical hyperbola $\frac{y^2}{a^2}-\frac{x^2}{b^2}=1$, what are the slopes of its asymptotes? (They are $\pm\frac{a}{b}$: the added orientation box answers it.) TE questions: How are a hyperbola's asymptotes different from other functions' asymptotes? (They are not vertical or horizontal.) How does the box relate to the asymptotes? (The asymptotes are the box's diagonals through the corners.) Why find $a$ and $b$ first? (They give the vertices, foci and asymptotes.) Relation between foci and vertices? (The vertices lie between the foci.) Habits of Mind (Use Structure): is the orientation set by the size of the denominators, as for an ellipse? (No: by the signs of the variable terms; the positive term is the one that tells the direction.) Added, not in the TE: the blank after ``opens'' keeps the TE's word; the ``slopes are $\pm\frac{b}{a}$'' blank turns the TE callout into a fill-in; the box-corner line and the graphing instruction are added. \textbf{Overlaps (flag, TE Example kept as printed):} this graph, $\frac{x^2}{9}-\frac{y^2}{16}=1$, is Form B item 14 exactly, and target question 12 (vertices $(\pm9,0)$, foci $(\pm15,0)$) is this 3-4-5 triangle times 3, with the same slope $\frac43$. Savvas design. Check with $x=3\sqrt2$: $y=\pm4$, and $\frac43\cdot3\sqrt2\cdot\sqrt{1-\frac{9}{18}}=4$.}
+
+\needspace{8cm}
+\wspart{Try It 2}{Graph the hyperbola}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+\textbf{Graph} \ $\dfrac{y^2}{64}-\dfrac{x^2}{36}=1$.\par\vspace{8pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-15.5, xmax=15.5, ymin=-15.5, ymax=15.5, x=0.17cm, y=0.17cm,
+  xtick={-15,-12,...,15}, xticklabels={,$-12$,,$-6$,,,,$6$,,$12$,}, ytick={-15,-12,...,15}, yticklabels={,$-12$,,$-6$,,,,$6$,,$12$,}]
+\node[pl, anchor=north east] at (axis cs:-0.3,-0.3) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, blue!70!black, domain=-15.5:15.5] {4*x/3};
+\addplot[thick, dashed, blue!70!black, domain=-15.5:15.5] {-4*x/3};
+\addplot[very thick, red!80!black, <->, domain=-1.2:1.2, samples=60] ({6*sinh(x)},{8*cosh(x)});
+\addplot[very thick, red!80!black, <->, domain=-1.2:1.2, samples=60] ({6*sinh(x)},{-8*cosh(x)});
+\addplot[only marks, mark=*, mark size=1.6pt, red!80!black] coordinates {(0,8) (0,-8)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\raggedright\itshape Each grid square is 3 units.\par}
+\end{minipage}
+
+\tnote{TE answer: see graph (red in this copy): vertices $(0,\pm8)$, dashed asymptotes $y=\pm\frac43x$ (the TE grid spacing is 3, window $-15$ to 15, as drawn here). The orientation line, the $a$, $b$ frame and the box corners are added frames; for a vertical hyperbola the box is $x=\pm b$, $y=\pm a$, so the corners are $(\pm6,\pm8)$ and the slope is $\frac{a}{b}=\frac86=\frac43$ (the same slope as Example 2, reached by $\frac{a}{b}$ here and $\frac{b}{a}$ there). The foci $(0,\pm10)$ are not asked. No collision with a protected item.}
+\tnote{\textbf{Try It 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): opens up and down; $a=8$, $b=6$; vertices $(0,\pm8)$; asymptotes $y=\pm\frac43x$; box corners $(\pm6,\pm8)$; sketch the box, draw the asymptotes through its corners, then the branches through the vertices (as in Example 2).}
+
+\vspace{4pt}
+% Added (not in the TE examples): the TE Concept Summary table (TE page 475) with the asymptote and foci rows as blanks.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Which one is it? \ Orientation (horizontal or vertical) decides the asymptote slope.}\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.4}\begin{tabular}{@{}l|c|c@{}}
+ & \textbf{Horizontal} (opens left and right) & \textbf{Vertical} (opens up and down) \\ \hline
+equation & $\dfrac{x^2}{a^2}-\dfrac{y^2}{b^2}=1$ & $\dfrac{y^2}{a^2}-\dfrac{x^2}{b^2}=1$ \\ \hline
+vertices & $(\pm a,\,0)$ & $(0,\,\pm a)$ \\ \hline
+asymptotes & $y=\pm\,\ans{1.3cm}{$\frac{b}{a}$}\,x$ & $y=\pm\,\ans{1.3cm}{$\frac{a}{b}$}\,x$ \\ \hline
+foci & $(\pm c,\,0)$, \ $c^2=\ans{2.2cm}{$a^2+b^2$}$ & $(0,\,\pm c)$, \ $c^2=\ans{2.2cm}{$a^2+b^2$}$ \\
+\end{tabular}}\par\vspace{6pt}
+\textbf{1.} $a$ always goes with the \emph{positive} squared term. The orientation decides whether $a$ is the run (horizontal) or the rise (vertical).\par\vspace{4pt}
+\textbf{2.} Both columns say: slope $=\pm\dfrac{\text{rise}}{\text{run}}=\pm\dfrac{\sqrt{\text{number under }y^2}}{\sqrt{\text{number under }x^2}}$. \ Check: Example 2 gives $\dfrac{\sqrt{16}}{\sqrt{9}}=\ans{0.9cm}{$\frac43$}$; \ Try~It~2~gives $\dfrac{\sqrt{64}}{\sqrt{36}}=\ans{0.9cm}{$\frac43$}$.\par\vspace{4pt}
+\textbf{3.} By the foci row, $c$ is the largest of $a$, $b$, $c$ in a hyperbola. \ {\footnotesize (The ellipse in Lesson 9-3 used $c^2=a^2-b^2$.)}}}\par
+
+\tnote{Added, not in the TE. The table is the TE Concept Summary table (TE page 475) with the asymptote and foci rows as blanks; the three lines are added. They answer the TE Make Sense callout in Example 2 and Ruling 6's point: $\frac{b}{a}$ for a horizontal hyperbola and $\frac{a}{b}$ for a vertical one. Line 2 is true for every hyperbola of the lesson: horizontal $\sqrt{b^2}/\sqrt{a^2}=\frac{b}{a}$, vertical $\sqrt{a^2}/\sqrt{b^2}=\frac{a}{b}$ (quiz item 1: $\frac{\sqrt{25}}{\sqrt{75}}=\frac{\sqrt3}{3}$, vertical; quiz item 3 uses $\frac{b}{a}=\frac23$ with $a=9$; quiz item 4, $\frac{x^2}{4}-\frac{y^2}{9}=1$, gives $\frac{\sqrt9}{\sqrt4}=\frac32$). Line 3 answers the false choice B of quiz item 1 (the ellipse relation $\sqrt{75-25}=5\sqrt2$ gives the wrong foci; here $c=\sqrt{25+75}=10$). The TE's rectangle check (TE page 471: draw $y=\pm b$ and $x=\pm a$; the asymptotes run through the corners, ``Is this true for all hyperbolas? Yes'') is stated for horizontal hyperbolas only (transcription note: vertical hyperbolas interchange $a$ and $b$); for a vertical one the box is $x=\pm b$, $y=\pm a$. TE Habits of Mind: the orientation of a hyperbola is set by the signs of the variable terms, not by the size of the denominators.}
+
+\needspace{7cm}
+\wspart{Example 3}{Write an Equation of a Hyperbola}
+\textbf{A.} What is the equation of a hyperbola with vertices $(0,-3)$ and $(0,3)$ and asymptotes $y=\pm\dfrac12x$?\par\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}\raggedright
+\textbf{Step 1.} The vertices are on the \ans{1.2cm}{$y$}-axis, so this hyperbola opens \ans{2.4cm}{up and down} and its equation has the form \ans{3.6cm}{$\frac{y^2}{a^2}-\frac{x^2}{b^2}=1$}.\par\vspace{5pt}
+\textbf{Step 2.} Find $a$ and $b$. The vertices are $(0,\pm3)$, so $a=\ans{0.8cm}{$3$}$. \ A vertical hyperbola has asymptotes $y=\pm\ans{1cm}{$\frac{a}{b}$}\,x$.\par\vspace{4pt}
+Here the asymptotes are $y=\pm\dfrac12x$, so \ $\dfrac12=\dfrac{\nans{0.8cm}{$3$}}{b}$ \ and $b=\ans{0.8cm}{$6$}$.\par\vspace{5pt}
+\textbf{Step 3.} Substitute $a$ and $b$:\par\vspace{4pt}
+The equation is \ans{4.2cm}{$\frac{y^2}{9}-\frac{x^2}{36}=1$}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-10.4, xmax=10.4, ymin=-10.4, ymax=10.4, x=0.225cm, y=0.225cm,
+  xtick={-10,-8,...,10}, xticklabels={,$-8$,,$-4$,,,,$4$,,$8$,}, ytick={-10,-8,...,10}, yticklabels={,$-8$,,$-4$,,,,$4$,,$8$,}]
+\node[pl, anchor=north east] at (axis cs:-0.2,-0.2) {$O$};
+\addplot[thick, blue!70!black, <->, domain=-10:10] {x/2};
+\addplot[thick, blue!70!black, <->, domain=-10:10] {-x/2};
+\addplot[only marks, mark=*, mark size=1.6pt, black] coordinates {(0,3) (0,-3)};
+\node[pl, text=blue!70!black, anchor=north east] at (axis cs:10.3,3.7) {$y=\frac12x$};
+\node[pl, text=blue!70!black, anchor=south east] at (axis cs:10.3,-3.7) {$y=-\frac12x$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, <->, domain=-1.28:1.28, samples=60] ({6*sinh(x)},{3*cosh(x)});
+\addplot[very thick, red!80!black, <->, domain=-1.28:1.28, samples=60] ({6*sinh(x)},{-3*cosh(x)});
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{1pt}
+{\footnotesize\itshape Given: the vertices and the asymptotes.\par}
+\end{minipage}
+
+\tnote{TE answer: A. $\frac{y^2}{9}-\frac{x^2}{36}=1$ (hyperbola in red on this copy). TE steps: vertices on the $y$-axis so vertical, form $\frac{y^2}{a^2}-\frac{x^2}{b^2}=1$; $a=3$; a vertical hyperbola has asymptotes $y=\pm\frac{a}{b}x$, so $\frac12=\frac3b$, $b=6$. TE COMMON ERROR: always check whether the transverse axis is horizontal or vertical: vertices on the horizontal axis give $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$, on the vertical axis $\frac{y^2}{a^2}-\frac{x^2}{b^2}=1$. TE callout: sketching the graph is not essential but may help. TE questions: how can you tell whether the transverse axis is the $x$- or $y$-axis from the vertices? (The $x$-axis if the $y$-coordinate of the vertices is 0.) When would you use $\frac{y^2}{a^2}-\frac{x^2}{b^2}=1$? (Vertices on the $y$-axis.) The step labels, the blanks for the form and the ``asymptotes $\pm\frac{a}{b}x$'' (the TE prints it; blanked here so it is not carried forward from the orientation box) are added frames. Overlap flagged: this asymptote slope $\frac12$ is Form A item 14's asymptote (an answer there, not a given); the TE Example is kept as printed. Check: at $x=6$ the hyperbola has $y=3\sqrt2\approx4.24$, above the asymptote's $y=3$.}
+
+\needspace{6.5cm}
+\vspace{6pt}
+\pagequote{For a hyperbola, $c^2=a^2+b^2$, so $c$ is the largest.}
+\textbf{B.} What is the equation of a hyperbola with foci at $(-3,0)$ and $(3,0)$ and vertices at $(2,0)$ and $(-2,0)$?\par\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}\raggedright
+{\footnotesize\itshape Decide the form as in Part A.}\par\vspace{8pt}
+The vertices are $(\pm2,0)$, so $a=\ans{0.8cm}{$2$}$. \ The foci are $(\pm3,0)$, so $c=\ans{0.8cm}{$3$}$.\par\vspace{8pt}
+Use $c^2=a^2+b^2$ to find $b^2$:\par\vspace{4pt}
+$\ans{0.7cm}{$3$}^2=\ans{0.7cm}{$2$}^2+b^2$ \quad so \quad $b^2=\ans{0.8cm}{$5$}$\par\vspace{8pt}
+The equation is \ans{4.2cm}{$\frac{x^2}{4}-\frac{y^2}{5}=1$}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-5.5, xmax=5.5, ymin=-5.5, ymax=5.5, x=0.55cm, y=0.55cm,
+  xtick={-5,...,5}, xticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}, ytick={-5,...,5}, yticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(2,0) (-2,0)};
+\addplot[only marks, mark=o, mark size=2.2pt, black, fill=white] coordinates {(3,0) (-3,0)};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, <->, domain=-1.5:1.5, samples=60] ({2*cosh(x)},{sqrt(5)*sinh(x)});
+\addplot[very thick, red!80!black, <->, domain=-1.5:1.5, samples=60] ({-2*cosh(x)},{sqrt(5)*sinh(x)});
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{1pt}
+{\footnotesize\itshape Given: $\bullet$ vertices, $\circ$ foci.\par}
+\end{minipage}
+
+\tnote{TE answer: B. $\frac{x^2}{4}-\frac{y^2}{5}=1$ (red on this copy). TE steps: vertices on the $x$-axis so horizontal, form $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$; $a=2$; $c=3$; $c^2=a^2+b^2$ gives $9=4+b^2$, $b^2=5$. TE Growth Mindset callout (not printed): when it takes time to learn something new, how do you stick with it? Habits of Mind (Examples 3 and 4): asymptotes $y=\pm\frac23x$ alone are not enough to sketch the hyperbola; you also need a focus or a point. This is the move target question 12 starts with (a vertex and a focus give $b$ from $c^2=a^2+b^2$). The step blanks are added frames; the form blank repeats the Part A pattern with the orientation decided by the vertices.}
+\tnote{\textbf{Example 3B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the vertices are on the $x$-axis, so it opens left and right and the form is $\frac{x^2}{a^2}-\frac{y^2}{b^2}=1$.}
+
+\wspart{Try It 3}{Write the equation}
+What is the equation of a hyperbola with foci $(-\sqrt5,0)$ and $(\sqrt5,0)$ and constant difference 2? \ \textit{(Hint: What is the relationship between the constant difference and the vertices?)}\par\vspace{6pt}
+\workbox{\textwidth}{2.4in}\par\vspace{8pt}
+The equation is \ans{3.4cm}{$\frac{x^2}{1}-\frac{y^2}{4}=1$}.
+
+\tnote{TE answer: $\frac{x^2}{1}-\frac{y^2}{4}=1$. TE hint printed: what is the relationship between the constant difference and the vertices? TE Common Error: some students write the equation using $a=2$; graphing a hyperbola shows $a$ is half the constant difference, 1. TE Elicit Evidence: the relationship gives the vertices and $a$; the foci give $c$; $a$ and $c$ give $b$. The hint frame is taken from the Example 1 opening (TE page 470: the distance from $(a,0)$ to $(-c,0)$ is $a+c$, to $(c,0)$ is $c-a$, the difference is $2a$), labeled as borrowed because Example 1 (the derivation) is cut; the blanks and the ``Constant difference $=2$, so $a=$'' lines are added frames (the right column does not print $2a$, so it does not answer the hint frame's last blank). It is true for every constant-difference item of this lesson (quiz item 2 has foci $(0,\pm6)$ and difference 8; the vertical case is the same with $(0,a)$). This is the idea quiz item 2 (the 5-point bonus) needs. Near-overlap flagged: the answer has Form A item 14's denominators with $x$ and $y$ swapped; the TE Try It is kept as printed.}
+\tnote{\textbf{Try It 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): a vertex is at $(a,0)$ and the foci at $(\pm c,0)$; the distances from $(a,0)$ to the foci are $a+c$ and $c-a$, so the constant difference is $2a$; $2a=2$ gives $a=1$; $c=\sqrt5$, so $b^2=c^2-a^2=4$.}
+
+\wspart{Example 5}{Classify a Second-Degree Equation}
+What conic section is represented by each equation? \ \textbf{Look at the $x^2$ and $y^2$ terms.}\par\vspace{2pt}
+{\footnotesize\itshape conic section = secci\'on c\'onica; second-degree = the highest power is 2 (segundo grado); parabola, circle (c\'irculo), ellipse (elipse), hyperbola (hip\'erbola).}\par\vspace{6pt}
+\begin{minipage}{\textwidth}
+\textbf{A.} \ $3x^2-12x-y+17=0$\par\vspace{4pt}
+There is no \ans{0.9cm}{$y^2$}-term. Solve for $y$: \ $y=\ans{3.6cm}{$3x^2-12x+17$}$.\par\vspace{6pt}
+This is a quadratic function, so its graph is a(n) \ans{2.2cm}{parabola}.
+\end{minipage}\par\vspace{12pt}
+\begin{minipage}{\textwidth}
+{\footnotesize\itshape Completing the square (Lesson 2-5), used in B and D: for $x^2+kx$ or $y^2+ky$, add $\left(\frac{k}{2}\right)^2$ inside the parentheses. Multiply that number by any factor in front of the parentheses, and add the result to the other side.}\par\vspace{6pt}
+\textbf{B.} \ $x^2+y^2-2x-8y+8=0$\par\vspace{6pt}
+$x^2-2x+y^2-8y=-8$\par\vspace{8pt}
+$(x^2-2x+\ans{0.7cm}{$1$})+(y^2-8y+\ans{0.7cm}{$16$})=-8+\ans{0.7cm}{$1$}+\ans{0.7cm}{$16$}$\par\vspace{8pt}
+$(x-\ans{0.7cm}{$1$})^2+(y-\ans{0.7cm}{$4$})^2=\ans{0.7cm}{$9$}$ \qquad The graph is a(n) \ans{2.2cm}{circle}.
+\end{minipage}\par\vspace{12pt}
+\begin{minipage}{\textwidth}
+\textbf{C.} \ $4x^2+9y^2-36=0$\par\vspace{6pt}
+$4x^2+9y^2=\ans{0.8cm}{$36$}$. \ Divide each side by \ans{0.8cm}{$36$} so the right side is 1:\par\vspace{8pt}
+$\dfrac{x^2}{\ans{0.7cm}{$9$}}+\dfrac{y^2}{\ans{0.7cm}{$4$}}=1$ \qquad The graph is a(n) \ans{2.2cm}{ellipse}.
+\end{minipage}\par\vspace{12pt}
+\begin{minipage}{\textwidth}
+\textbf{D.} \ $8x^2-9y^2+16x-64=0$\par\vspace{6pt}
+{\footnotesize\itshape Complete the square and divide so the right side is 1, as in B and C.}\par\vspace{0.9cm}
+The graph is a(n) \ans{2.6cm}{hyperbola}.
+\end{minipage}
+
+\tnote{TE answers: A. parabola; B. circle; C. ellipse; D. hyperbola. TE steps: A has no $y^2$-term, $y=3x^2-12x+17$, a quadratic function; B complete the square for each variable, $(x-1)^2+(y-4)^2=9$; C $\frac{x^2}{9}+\frac{y^2}{4}=1$; D $8(x+1)^2-9y^2=72$, $\frac{(x+1)^2}{9}-\frac{y^2}{8}=1$. TE Use Structure: by using algebra you can put some second-degree equations into standard form for the four conic sections. TE questions: when both coefficients equal 1, which conic? (A circle: in a parabola one of them is 0, in an ellipse or hyperbola they are not equal.) With opposite signs? (A hyperbola.) ELL: transform means to change into something different (trans = across/beyond, form = shape); transforming an equation writes it in an equivalent form. The TE writes ``divide each side by their least common multiple''; this works in C and D because the constant equals the LCM (36, 72), but the general step is to divide by the number on the right side so it becomes 1, which is what the packet prints and what quiz item 4 needs. The reminder line about completing the square is added (Ruling 6; Lesson 2-5); it replaces the TE's sentences ``When there are quadratic and linear terms for both $x$ and $y$, complete the square for each variable'' (B) and ``You may need to complete the square in one or both variables before dividing by the least common multiple'' (D), and its ``times any factor in front'' is what gives $64+8$ in D. The step blanks are added frames. Overlap flagged (TE Example kept as printed): Part C, $4x^2+9y^2-36=0$, has quiz item 4's numbers ($9x^2-4y^2-36=0$) with the sign and the variables changed: quiz item 4 rewrites the same way. Part D's $8x^2$ echoes Form A item 17's $8x^2$ only.}
+\tnote{\textbf{Example 5D, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $(8x^2+16x)-9y^2=64$; $8(x^2+2x+1)-9y^2=64+8$; $8(x+1)^2-9y^2=72$; divide by 72: $\frac{(x+1)^2}{9}-\frac{y^2}{8}=1$.}
+
+\wspart{Try It 5}{Which conic section?}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{a.} \ $x^2+y^2+4x-6y+9=0$\par\vspace{8pt}
+Conic: \ans{2.4cm}{circle}\par\vspace{8pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{b.} \ $6y^2-3x^2-18=0$\par\vspace{8pt}
+Conic: \ans{2.4cm}{hyperbola}\par\vspace{8pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}
+
+\tnote{TE answers: a. circle ($(x+2)^2+(y-3)^2=4$); b. hyperbola ($\frac{y^2}{3}-\frac{x^2}{6}=1$). TE Elicit Evidence: how can you tell without doing any algebra? (In a the coefficients of $x^2$ and $y^2$ are equal, so it can only be a circle; in b they have opposite signs, so it can only be a hyperbola.) TE Habits of Mind (Generalize): how can you recognize a parabola in general form? (It is the only one that does not have both $x$ and $y$ in the second degree.) The frames are added. Neither Try It reuses a protected item: b shares only $-3x^2$ and 18 in pieces with Form B item 16's $-9x^2-3y^2+18=0$; the TE Try It is kept as printed.}
+\tnote{\textbf{Try It 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): a. complete the square: $(x+2)^2+(y-3)^2=4$; b. standard form $\frac{y^2}{3}-\frac{x^2}{6}=1$; then use the sorting rule.}
+
+\vspace{4pt}
+% Added (not in the TE): the TE questions of Example 5 (Purposeful Questions, Elicit Evidence, Habits of Mind) as a sorting rule.
+\pagequote{Opposite signs on $x^2$ and $y^2$ mean a hyperbola.}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Sorting rule.} Put the $x^2$ and $y^2$ terms on the same side of the equal sign (when there is no $xy$-term), then look at their signs and coefficients.\par\vspace{5pt}
+Only one variable is squared: \ \ans{2.4cm}{parabola}\par\vspace{5pt}
+Both squared, same sign (both $+$ or both $-$), same coefficient: \ \ans{2cm}{circle}\par\vspace{5pt}
+Both squared, same sign, different coefficients: \ \ans{2.2cm}{ellipse}\par\vspace{5pt}
+Both squared, opposite signs: \ \ans{2.6cm}{hyperbola}\par\vspace{5pt}
+\textbf{Check:} Is $2x^2-2y^2+8=0$ a circle? \ \ans{6.4cm}{No: opposite signs, so a hyperbola}}}\par
+
+\tnote{Added, not in the TE. The rule is the TE's own questions: Purposeful Questions (coefficients both 1 give a circle; opposite signs give a hyperbola), Elicit Evidence (equal coefficients mean circle, opposite signs mean hyperbola) and Habits of Mind (only the parabola lacks one squared term). It needs no algebra, and it holds for every equation the lesson classifies (quiz item 5, target question 16's four equations, Examples 5A-D, Try It 5, Practice 4); the ``both $-$'' wording keeps a pair such as $-x^2-y^2$ a circle and $-3x^2-5y^2$ an ellipse. Check: $2x^2-2y^2+8=0$ gives $x^2-y^2=-4$, a hyperbola ($\frac{y^2}{4}-\frac{x^2}{4}=1$); the numbers are not a protected item's.}
+
+\studentbreak
+
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Asymptotes.} What are the asymptotes of the hyperbola with vertices $(\pm8,0)$ and foci $(\pm17,0)$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $y=\pm\dfrac{15}{8}x$ & \textbf{B.} $y=\pm\dfrac{8}{15}x$ & \textbf{C.} $y=\pm\dfrac{9}{8}x$ & \textbf{D.} $y=\pm\dfrac{8}{17}x$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\linewidth}{1.6in}\par\vspace{4pt}
+
+\tnote{Not a TE item (it parallels target question 12 (Topic 9 Form A item 12): vertices $(\pm9,0)$, foci $(\pm15,0)$, C, $y=\pm\frac43x$; Example 3 B and Example 2 are its models). Answer \textbf{A}: $a=8$, $c=17$, $b=\sqrt{289-64}=15$; vertices on the $x$-axis so horizontal, slope $\frac{b}{a}=\frac{15}{8}$. Slips: B is $\frac{a}{b}$ (the orientation slip, target question 12's choice B); C uses $b=c-a=9$ (no squares); D is $\frac{a}{c}$ (a focus used as the rise). Check: $8^2+15^2=17^2$ (a 8-15-17 triangle). The answer is in slot A, not target 12's slot C or quiz item 1's slot C; target 12's choice A is $\pm\frac35x$, so no choice repeats a target or quiz choice. Numbers: none of target 12's $(\pm9,0)$, $(\pm15,0)$ or Form B's $(\pm3,0)$, $(\pm6,0)$, and none of the quiz items'.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $a=8$, $c=17$; $b^2=c^2-a^2=225$, $b=15$; opens left and right, slope $\pm\frac ba=\pm\frac{15}8$; check $a^2+b^2=c^2$ and whether $a$ is the run or the rise.}
+
+\vfill
+\textbf{2. Asymptotes, vertical.} What are the asymptotes of the hyperbola with foci $(0,13)$ and $(0,-13)$ and a constant difference of 10?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $y=\pm\dfrac{12}{5}x$ & \textbf{B.} $y=\pm\dfrac{5}{12}x$ & \textbf{C.} $y=\pm\dfrac{5}{13}x$ & \textbf{D.} $y=\pm\dfrac{5}{8}x$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\linewidth}{1.6in}\par\vspace{4pt}
+
+\tnote{Not a TE item (it parallels target question 12 in the vertical orientation, and the ``constant difference $=2a$'' idea of bonus quiz item 2: foci $(0,\pm6)$, difference 8, D). Answer \textbf{B}: $2a=10$, $a=5$; $c=13$; $b=\sqrt{169-25}=12$; foci on the $y$-axis so vertical, slope $\frac{a}{b}=\frac{5}{12}$. Slips: A is $\frac{b}{a}$ (the horizontal rule on a vertical hyperbola, Ruling 6's point); C is $\frac{a}{c}$; D uses $b=c-a=8$. Using 10 as $a$ gives $b^2=69$, which matches no choice; the check line catches it. The answer B avoids target 12's slot C, quiz item 1's C and quiz item 2's D; no choice repeats a target or quiz choice under the same letter (target 12's B is $\pm\frac34x$, Form B 12's B is $\pm\frac{\sqrt3}{3}x$).}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): constant difference 10, so $a=5$ (half the distance between the vertices); $c=13$, $b^2=144$, $b=12$; opens up and down, slope $\pm\frac ab=\pm\frac5{12}$.}
+
+\vfill
+\textbf{3. Write the equation.} Write an equation for the hyperbola with vertices $(10,0)$ and $(-10,0)$ and asymptotes $y=\pm\dfrac25x$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $\dfrac{y^2}{100}-\dfrac{x^2}{16}=1$ & \textbf{B.} $\dfrac{x^2}{100}-\dfrac{y^2}{625}=1$ & \textbf{C.} $\dfrac{x^2}{10}-\dfrac{y^2}{4}=1$ & \textbf{D.} $\dfrac{x^2}{100}-\dfrac{y^2}{16}=1$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\linewidth}{1.5in}\par\vspace{4pt}
+
+\tnote{Not a TE item (it parallels quiz item 3: vertices $(\pm9,0)$, asymptotes $\pm\frac23x$, B, $\frac{x^2}{81}-\frac{y^2}{36}=1$; Example 3 is its model). Answer \textbf{D}: $a=10$, horizontal, $\frac{b}{a}=\frac25$ so $b=4$: $\frac{x^2}{100}-\frac{y^2}{16}=1$. Slips: A is the orientation slip (quiz item 3's choice A move); B solves $\frac{a}{b}=\frac25$ ($b=25$, the vertical rule on a horizontal hyperbola); C leaves $a$ and $b$ unsquared (quiz item 3's choice C move). Check: $(10,4)$ lies on $y=\frac25x$. The answer avoids quiz item 3's slot B; quiz item 3's C is $\frac{x^2}{9}-\frac{y^2}{4}=1$ and D is $\frac{y^2}{9}-\frac{x^2}{4}=1$, so no choice repeats a quiz choice under the same letter.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): opens left and right, $a=10$; slope $\pm\frac ba=\pm\frac25$, so $b=4$; check: the box corner in quadrant I lies on $y=\frac25x$.}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. Match the type of conic with each equation.} Word bank: \ ellipse \quad circle \quad hyperbola \quad parabola \quad {\footnotesize\itshape (Use each word once.)}\par\vspace{6pt}
+{\renewcommand{\arraystretch}{1.7}\begin{tabular}{@{}l l@{\hspace{1.2cm}}l l@{}}
+\textbf{a.} & $-4x^2-4y^2+8x+12=0$ \ \ans{2.4cm}{circle} & \textbf{b.} & $7x^2-7y^2-14=0$ \ \ans{2.6cm}{hyperbola} \\
+\textbf{c.} & $2x^2+5y^2-20=0$ \ \ans{2.4cm}{ellipse} & \textbf{d.} & $3y^2-x+6y-9=0$ \ \ans{2.4cm}{parabola} \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{1.3in}
+
+\tnote{Not a TE item (it parallels target question 16 (Topic 9 Form A item 16: hyperbola, ellipse, parabola, circle) and quiz item 5; the sorting rule is its model). Key: a circle ($x^2+y^2-2x-3=0$, $(x-1)^2+y^2=4$: both coefficients $-4$, so dividing by $-4$ gives $+1$ and $+1$); b hyperbola ($x^2-y^2=2$: equal size, opposite signs, the trap of target 16's first tile and quiz item 5); c ellipse ($\frac{x^2}{10}+\frac{y^2}{4}=1$); d parabola ($x=3(y+1)^2-12$: only $y$ is squared). The order circle, hyperbola, ellipse, parabola differs from target 16's and Form B 16's. Slips: a ``negative, so not a circle'' (the trap of TE Practice 30); b ``equal coefficients, so a circle''; c ``not a circle, so a hyperbola''. The italic sentence ``Use each word once'' is added so the match works on paper (the Savvas item is a tile match).}
+
+\vfill
+\ifdefined\teachernotes\needspace{7cm}\fi
+\textbf{5. Graph and describe.} Graph the hyperbola represented by \ $25y^2-16x^2-400=0$.\par\vspace{6pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}\raggedright
+Vertices: \ans{3cm}{$(0,\,\pm4)$}\par\vspace{10pt}
+Asymptotes: \ $y=\pm\ans{1cm}{$\frac45$}\,x$\par\vspace{8pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-8.4, xmax=8.4, ymin=-8.4, ymax=8.4, x=0.36cm, y=0.36cm,
+  xtick={-8,...,8}, xticklabels={$-8$,,$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$,,$8$}, ytick={-8,...,8}, yticklabels={$-8$,,$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$,,$8$}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, blue!70!black, domain=-8.4:8.4] {4*x/5};
+\addplot[thick, dashed, blue!70!black, domain=-8.4:8.4] {-4*x/5};
+\addplot[very thick, red!80!black, <->, domain=-1.5:1.5, samples=60] ({5*sinh(x)},{4*cosh(x)});
+\addplot[very thick, red!80!black, <->, domain=-1.5:1.5, samples=60] ({5*sinh(x)},{-4*cosh(x)});
+\addplot[only marks, mark=*, mark size=1.6pt, red!80!black] coordinates {(0,4) (0,-4)};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 4, $9x^2-4y^2-36=0$, and target question 12's slope by orientation). Answer: divide by 400: $\frac{y^2}{16}-\frac{x^2}{25}=1$; vertical, $a=4$, $b=5$; vertices $(0,\pm4)$; asymptotes $y=\pm\frac{a}{b}x=\pm\frac45x$; foci $(0,\pm\sqrt{41})$ (not asked). The branches reach the edge of the grid at $x=\pm8$ with $y\approx\pm7.55$. Slips: slope $\frac54$ ($\frac{b}{a}$ on a vertical hyperbola); vertices $(\pm4,0)$ or $(\pm5,0)$ (the orientation). Check: the corner $(5,4)$ lies on $y=\frac45x$; the box-corner line is added and is oriented by the student (the box is $x=\pm b$, $y=\pm a$ here). Graph in red on this copy.}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): standard form $\frac{y^2}{16}-\frac{x^2}{25}=1$; opens up and down; box corners $(\pm5,\pm4)$, and the asymptotes pass through them.}
+
+\vfill
+\noindent\textbf{Problem 36: Three Reads.} This lesson's Three Reads problem, Lateisha's calculator table, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{49W} & $\bigstar$ & Find the equations for the asymptotes of a hyperbola & \texttt{47M} & $\bigstar$ & Write equations of hyperbolas in standard form using properties \\
+\texttt{PFG} & $\bigstar$ & Convert equations of hyperbolas from general to standard form & \texttt{GNS} & & Find the foci of a hyperbola \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{49W $\bigstar$}{Find the equations for the asymptotes of a hyperbola}{See the Feeds note below.}
+\ixlrow{47M $\bigstar$}{Write equations of hyperbolas in standard form using properties}{See the Feeds note below.}
+\ixlrow{PFG $\bigstar$}{Convert equations of hyperbolas from general to standard form}{See the Feeds note below.}
+\ixlrow{GNS}{Find the foci of a hyperbola}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: 49W target question 12, quiz item 1, Example 2, the orientation box, Practice 1, 2 and 5; 47M quiz items 2 (bonus) and 3, Example 3, Try It 3, Practice 3; PFG quiz item 4, Example 5 D, Practice 5 and the DOK 3 Part C; GNS (unstarred) $c^2=a^2+b^2$ in Examples 2 and 3 B, target question 12's first move and quiz item 1's choice B. The three stars are the short-form quiz's IXL replacement. IXL has no skill for classifying a conic from its equation (target question 16, quiz item 5, Example 5, Practice 4), so nothing is starred for it. Codes and names checked in data/ixl-algebra2-skills.json (GG.4, GG.5, GG.7, GG.8; strand Hyperbolas).}
+
+% Teacher appendix: the quiz and Topic 9 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Lesson 9-4 Lesson Quiz (Savvas, all DOK 1, skill G93). The short-form quiz (a2\_9-4\_quiz\_fast) grades items 1, 3, 4 and 5, 5 points each (20), and item 2 is the 5-point bonus; none is left off. Item 1: which statement is true for $\frac{y^2}{25}-\frac{x^2}{75}=1$: C, asymptotes $y=\pm\frac{\sqrt3}{3}x$ (Example 2 and the orientation box, Example 3 A; B is the ellipse relation, answered by the orientation box's line 3; feeds target 12). Item 3: vertices $(\pm9,0)$, asymptotes $y=\pm\frac23x$: B, $\frac{x^2}{81}-\frac{y^2}{36}=1$ (Example 3 A in the horizontal direction, Practice 3; feeds target 12). Item 4: graph $9x^2-4y^2-36=0$ (Example 5 C and D to divide, Example 2 to graph, Practice 5; feeds targets 12 and 16). Item 5: $3x^2-3y^2+15=0$: D, hyperbola (Example 5, Try It 5 b, the sorting rule, Practice 4; feeds target 16). Bonus item 2: foci $(0,\pm6)$, constant difference 8: D, $\frac{y^2}{16}-\frac{x^2}{20}=1$ (Try It 3 with its hint frame, Example 3 B, Practice 2). Every printed key was recomputed and is right. IXL replacement on the quiz: 49W, 47M, PFG.}
+\topictarget{9}{Target question 12 (Topic 9 Form A item 12, Precalculus): vertices $(\pm9,0)$, foci $(\pm15,0)$: C, $y=\pm\frac43x$ ($b=\sqrt{225-81}=12$, horizontal so $\frac{b}{a}$); taught by Example 2 (slope $\pm\frac{b}{a}$, foci $c^2=a^2+b^2$), Example 3 B ($b$ from $c$ and $a$), Example 3 A and the orientation box ($\frac{a}{b}$ for a vertical hyperbola), Practice 1 and 2, IXL 49W. Target question 16 (Topic 9 Form A item 16, Precalculus): match $9x^2-9y^2+9=0$, $-3x^2-5y^2+15=0$, $5x^2+x-6y+30=0$, $x^2-5x+y^2-15=0$ to hyperbola, ellipse, parabola, circle; taught by Example 5, Try It 5, the sorting rule and Practice 4. Not targets (their numbers are protected and none is reused): Form A 13, 14, 15 and 17; Examples 2, 3 and 5 and Try It 3 teach the same skills, but no Practice item parallels them.}
+
+\end{document}

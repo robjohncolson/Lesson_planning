@@ -1,0 +1,479 @@
+% Algebra 2 Lesson 9-2 packet: Circles
+% (enVision A2 2024 TE, a2_9-2_TE.tex, printed pages 452A-458B)
+% 2026-11-18 overnight build, Topics 5-12. No earlier packet or Oct 31 quiz exists for 9-2. Plan: RUN/plans/9-2.md.
+% The chain: target question(s) -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% The packet works back from three Topic 9 Form A target questions (orchestrator's ruling 6; all three of 9-2's items):
+%   Target 6 (Topic 9 Form A item 6; both): the circle with radius 7 and center (0, 0): D, x^2 + y^2 = 49 (A x + y = 7,
+%      B x^2 + y^2 = 7, C x + y = 49). Form B twin: radius 4, center (0, 0), key D, x^2 + y^2 = 16.
+%   Target 7 (Topic 9 Form A item 7; both): standard form for radius 6 and center (2, 10): boxes 2, 10, 36. Form B twin:
+%      radius 2, center (-9, -1): boxes -9, -1, 4.
+%   Target 8 (Topic 9 Form A item 8; both): center and radius of x^2 + y^2 - 2x + 10y + 17 = 0 (two choice lists):
+%      center (1, -5) (option 3), radius 3 (option 1). Form B twin: x^2 + y^2 + 6x - 20y + 60 = 0 (center (-3, 10), radius 7).
+% The Savvas Lesson Quiz items that feed them: item 1 (radius 9, center (6, -4): D, (x - 6)^2 + (y + 4)^2 = 81) feeds
+% targets 6 and 7 (r^2 and the signs of the center); item 2 (radius 10, center (-7, 9): boxes -7, 9, 100) feeds target 7
+% (same box layout); item 4 (x^2 + y^2 - 8x - 4y - 5 = 0: center (4, 2), radius 5) feeds target 8 (same task); item 5
+% (x^2 + y^2 = 26, y = 5x: D, (1, 5) and (-1, -5)) feeds no target (orchestrator: the SAT-shaped line-and-circle idea
+% Form A does not test; it is graded). Item 3 (which graph fits (x - 3)^2 + (y - 1)^2 = 4: D) is left off.
+% Kept: Example 1 (derive the standard form; targets 6 and 7 use it; owns the DOK 3 item, Practice 17), Example 2
+% (Parts A and B: the equation from a center and radius, the origin case and the translated center; targets 6 and 7,
+% quiz items 1 and 2), Example 4 (complete the square twice: target 8, quiz item 4) and Example 5 (a line and a circle:
+% graded quiz item 5). Cut: Example 3 (the memorial: midpoint and distance formulas; no target or quiz item uses it).
+% The TE's Concept Summary is not reproduced (space); its definition and standard form are printed in Example 1.
+% Added (not in the TE): the Lesson 2-5 reminder box before Example 4; the check line in Example 4; the response
+% frames and check lines in the Practice; every Practice item; the gloss line under the warm-up.
+% Try Its adapted for G6: 2a (the TE's radius 4 at the origin is Form B item 6 exactly; here radius 3.5, which also
+% avoids repeating Example 2B's r^2 = 25/4 = 6.25). The plan chose radius 2.5; 2.5 = 5/2 would reuse Example 2B's radius,
+% so it is 3.5 here (see author_packet.md). The reminder box uses x^2 + 22x, not the plan's x^2 + 6x, because Form B
+% item 8 contains +6x (G6).
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box;
+% room to write; one packet, no day labels; IXL last; quiz and target boxes in a teacher appendix. No Try It or
+% Practice item reuses the numbers of a quiz, target or Form B item (checked in
+% RUN/scratch/9-2/author_packet/check_9-2.py). MC slots: target 6 D, quiz 1 D, quiz 5 D, target 8 lists option 3 and
+% option 1; Practice 1 is keyed B, Practice 2 C, Practice 4 B and B (option 2 in each list), Practice 5 B. No Practice
+% choice repeats a quiz or target choice word for word under the same letter.
+% The DOK 3 is Practice 17 (does x^2 + y^2 = 0 represent a circle?, DOK 3 under Example 1) on its own sheet
+% (a2_9-2_threereads_p17.pdf), with an added Nadia / Tomas debate on what counts as a circle.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchors: Example 1 (standard form), Example 4
+% (completing the square twice) and Example 5 (substitution). Example 2 keeps only its new moves (sketch,
+% domain, range); its standard-form substitution rows repeat Example 1. Try Its were already clean.
+% Practice 'Check' frames and the Practice 3/4 skeletons move to the teacher copy as walk-aloud notes.
+% Language-goal words: center, radius, squared, standard form, complete the square, intersection.
+% Key sentences (teacher addition, not TE):
+%   1. Every point on a circle is one radius from the center.
+%   2. In standard form, I subtract the center and square the radius.
+%   3. I complete the square twice to find the center and the radius.
+%   4. The intersection points make both equations true.
+% Pre-fade backup: school/backups/9-2_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill, printed over the curves
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!40}, minor grid style={gray!22},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``Every point on a circle is one radius from the center.''
+``In standard form, I subtract the center and square the radius.''
+``I complete the square twice to find the center and the radius.''
+``The intersection points make both equations true.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 9-2}{Circles}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1).
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} What are the geometric properties of a circle, and how do they relate to algebraic representations of a circle?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can write the equation of a circle from its center and radius, find the center and radius from an equation (completing the square when I need to), and solve a system of a line and a circle.}{I can explain a circle's equation with the words \emph{center}, \emph{radius}, \emph{squared}, \emph{standard form}, \emph{complete the square} and \emph{intersection}, in sentences like ``The center is (\blank[0.9cm], \blank[0.9cm]) because the equation subtracts \blank[0.9cm] from $x$ and \blank[0.9cm] from $y$; the radius is \blank[0.9cm] because $r^2=$ \blank[1cm].''}
+
+% Step 1 warm-up: TE page 452B, CRITIQUE & EXPLAIN, verbatim (stem, Latoya's and Jason's work, Parts A and B).
+% The TE's graph is redrawn (unit grid, three labeled points; black dots, target a square). The gloss line is added.
+\wspart{Explore}{Critique \& Explain}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+Latoya and Jason are lawn bowling. Each player tries to toss their ball closer to the target ball than the other player's ball. The graph shows where their first balls landed.\par\vspace{4pt}
+Latoya calculates the distance her ball is from the target ball: $d^2=(4-1)^2+(3-2)^2=10$, so $d\approx3.2$ ft.\par\vspace{4pt}
+Jason calculates the distance his ball is from the target ball: $\sqrt{(1-(-1))^2}+\sqrt{(2-0)^2}=2+2=4$.\par\vspace{3pt}
+{\footnotesize\itshape lawn bowling = a game of rolling balls on grass toward a small target ball (bochas); toss = throw (lanzar); target = the goal the ball aims at (objetivo); distance = distancia}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-2.5, xmax=6.5, ymin=-1.5, ymax=5.5, x=0.55cm, y=0.55cm,
+  xtick={-2,...,6}, xticklabels={$-2$,,,,$2$,,$4$,,}, ytick={-1,...,5}, yticklabels={,,,$2$,,$4$,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[only marks, mark=*, mark size=2pt, black] coordinates {(-1,0) (4,3)};
+\addplot[only marks, mark=square*, mark size=2pt, black] coordinates {(1,2)};
+\node[pl, anchor=south] at (axis cs:-1,0.2) {Jason};
+\node[pl, anchor=south] at (axis cs:4,3.2) {Latoya};
+\node[pl, anchor=north west] at (axis cs:1.15,1.85) {target};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\par\vspace{7pt}
+\textbf{A.} Did both players calculate the distances correctly? If not, who made a mistake, and what is the correct distance?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{9pt}
+\textbf{B.} \textit{Make Sense and Persevere} Latoya's next ball stops at $(-2,1)$. Is her ball now closer to the target than her opponent's? Explain.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{14pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{14pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: Jason added two square roots; Latoya squared first and took one square root; both subtract the coordinates; the balls are not in a straight line with the target; the grid makes right triangles. Wonder: which other points are $\sqrt{10}$ from the target? Is Jason's method ever right? Would a ball at $(1,5)$ be closer? What do all the points the same distance away look like?
+\textbf{TE answers.} A: No; Jason's calculation is incorrect. The correct distance is $\sqrt{(1-(-1))^2+(2-0)^2}=\sqrt{2^2+2^2}=\sqrt8\approx2.8$ ft. B: No; this ball is also $\sqrt{10}\approx3.2$ ft from the target ball ($(-2-1)^2+(1-2)^2=10$), so she is still not ahead of Jason.
+\textbf{TE questions.} Before: How can you determine which ball is closer to the target? (Compare the distances.) How are the methods alike and different? (Both subtract coordinates and use squares and square roots; Latoya finds $d^2$ first, Jason takes square roots in a middle step.) During: How does Jason's work compare to the Distance Formula? (One radical over both squared differences, not one radical for each.) How could Jason use Latoya's method to see his is wrong? (Set up the same equation with his coordinates and take the square root of both sides.) Early finishers: other points the same distance away (3 across and 1 up, or 2 and 2). After: Which ball was closer? (Jason's: $\sqrt8<\sqrt{10}$.) Is there more than one location the same distance from the target? (Yes; the points form a circle around the ball.) Habits of Mind (Use Structure): how might the grid help? (The grid lines make right angles, so diagonal distances can be calculated.)
+\textbf{Added / redrawn.} The TE's graph is redrawn with black dots and a square for the target (the TE colors the points orange and blue); the gloss line is added. The stem, Latoya's and Jason's work and Parts A and B are the TE's.
+\textbf{Bridge.} Every point $\sqrt{10}$ from the target lies on one circle. Example 1 writes that distance rule as an equation.}
+
+\studentbreak
+
+\wspart{Example 1}{Derive the Equation of a Circle}
+\pagequote{Every point on a circle is one radius from the center. In standard form, I subtract the center and square the radius.}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Circle.} A \textbf{circle} is a set of points that are a fixed distance, called the \textbf{radius}, from a fixed point, called the \textbf{center}. It is the cross section of a cone cut by a plane perpendicular to the cone's axis. \ {\footnotesize (\emph{c\'irculo}, \emph{radio}, \emph{centro})}}}\par\vspace{4pt}
+How can you write an equation in standard form that describes the circle with center $(2,-1)$ and radius 3? This circle is the set of all points that lie 3 units from the point $(2,-1)$.\par\vspace{2pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Let $P(x,y)$ be any point on the circle. Label the two legs of the right triangle in the figure. Use absolute value to find the lengths of the legs, since length is positive.\par\vspace{8pt}
+By the Pythagorean Theorem,\par\vspace{4pt}
+$(\ans{1.6cm}{$|x-2|$})^2+(\ans{2.2cm}{$|y-(-1)|$})^2=(\ans{0.7cm}{$3$})^2$,\par\vspace{8pt}
+or \ $(x-\ans{0.7cm}{$2$})^2+(y+\ans{0.7cm}{$1$})^2=\ans{0.8cm}{$9$}$.\par\vspace{4pt}
+{\footnotesize\itshape Squaring each term means you do not need absolute value bars (a square is never negative).}\par\vspace{8pt}
+The \textbf{standard form of the equation of a circle} with center $(h,k)$ and radius $r$ is\par\vspace{4pt}
+\begin{center}$(x-\ans{0.8cm}{$h$})^2+(y-\ans{0.8cm}{$k$})^2=\ans{0.9cm}{$r^2$}$\end{center}\par\vspace{2pt}
+{\footnotesize (\emph{forma est\'andar de la ecuaci\'on de un c\'irculo})}\par\vspace{6pt}
+In words: subtract the center's coordinates from $x$ and from $y$, and set the equation equal to the radius \ans{2.2cm}{squared}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.43\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, grid=none, axis line style={thick,<->}, xmin=-2.5, xmax=8.5, ymin=-5.5, ymax=3.5, x=0.64cm, y=0.64cm,
+  xtick={-2,...,8}, xticklabels={,,,,$2$,,$4$,,$6$,,$8$}, ytick={-5,...,3}, yticklabels={,$-4$,,,,,,$2$,},
+  every axis x label/.style={at={(ticklabel* cs:1.03)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1.03)}, anchor=south}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[thick, black, domain=0:360, samples=100] ({2+3*cos(x)},{-1+3*sin(x)});
+\addplot[thick, black] coordinates {(2,-1) (4,1.2361)};
+\addplot[thick, dashed, black] coordinates {(2,-1) (4,-1)};
+\addplot[thick, dashed, black] coordinates {(4,-1) (4,1.2361)};
+\addplot[only marks, mark=*, mark size=1.8pt, black] coordinates {(2,-1) (4,1.2361)};
+\node[pl, anchor=east] at (axis cs:1.85,-1.05) {$(2,-1)$};
+\node[pl, anchor=south west] at (axis cs:4.1,1.3) {$P(x,y)$};
+\node[pl, anchor=south east] at (axis cs:2.95,0.2) {$3$};
+\node[pl, anchor=north] at (axis cs:3,-1.3) {\ans{1.5cm}{$|x-2|$}};
+\draw[->, thin] (axis cs:5.05,0.6) -- (axis cs:4.12,0.15);
+\node[pl, anchor=west] at (axis cs:5.05,0.75) {\ans{1.9cm}{$|y-(-1)|$}};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\tnote{TE answer: $(x-2)^2+(y+1)^2=9$ (the TE's own words: ``By the Pythagorean Theorem, $|x-2|^2+|y-(-1)|^2=3^2$, or $(x-2)^2+(y+1)^2=9$''). TE callouts: use absolute value to find the lengths of the legs, since length is positive; squaring each term eliminates the need for absolute value. TE REASON: the four points directly above, below, left and right of the center cannot form a right triangle with the center, but you can verify that they satisfy the equation too (for example $(5,-1)$: $9+0=9$). TE questions: Why can the Pythagorean Theorem be applied? (The distance from the center to a point on the circle is the hypotenuse of a right triangle.) How does the formula work for all points on the circle? ($x$ and $y$ stand for the coordinates of any point.) Elicit Evidence: how does the equation change when the center is the origin? ($h=k=0$, so only $x^2$, $y^2$ and a constant remain.) Added: the leg labels and the Pythagorean line are blanks (the TE prints them), the standard-form box is a fill-in, and the last sentence is added to name the common slip (the radius, not the radius squared). The TE's cone picture is left out. The graph labels the $y$-axis at 2 and $-4$, as the TE does; a short arrow (added) points from the vertical leg's blank to the leg. Spanish terms are the TE's Vocabulary Builder. The student's blanks for $h$, $k$ and $r^2$ are meant to be a pattern read off the equation just written, not copied from a sentence. This is also the DOK 3 Example (Practice 17, $x^2+y^2=0$).}
+
+\wspart{Try It 1}{Write an equation}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} Write the equation of a circle with radius 1.8 and center at the origin.\par\vspace{10pt}
+\workbox{\linewidth}{6.2cm}\par\vspace{8pt}
+Equation: \ans{4.2cm}{$x^2+y^2=1.8^2=3.24$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} What is the equation if the radius is still 1.8 and the center is at $(-4,5)$?\par\vspace{10pt}
+\workbox{\linewidth}{6.2cm}\par\vspace{8pt}
+Equation: \ans{5.2cm}{$(x+4)^2+(y-5)^2=1.8^2$}
+\end{minipage}
+
+\tnote{TE answers: a. $x^2+y^2=1.8^2$ ($=3.24$). b. Replace $x^2$ with $(x+4)^2$ and $y^2$ with $(y-5)^2$: $(x+4)^2+(y-5)^2=1.8^2$. Verbatim, no collision with any protected item. TE Additional Example 1 questions: How do you show the center in the equation? (Subtract the $x$-coordinate from $x$ and the $y$-coordinate from $y$.) How do you show the radius? (Set the equation equal to the square of the radius.) 1a is the same task as target question 6 (radius 7 at the origin: D, $x^2+y^2=49$) with other numbers; 1b is the sign step of target question 7.}
+
+\studentbreak
+
+\wspart{Example 2}{Write and Graph an Equation of a Circle}
+Write an equation of each circle, and sketch its graph. What are the domain and range of the relation?\par\vspace{6pt}
+\textbf{A.} The circle centered at the origin with radius $\sqrt3$\par\vspace{2pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Equation: \ans{2.8cm}{$x^2+y^2=3$}\par\vspace{8pt}
+To sketch the circle, first plot points on the axes that are $\sqrt3$ units, or about \ans{1cm}{$1.7$} units, away from the origin. Then draw the circle through them.\par\vspace{8pt}
+Domain: \ans{2.6cm}{$[-\sqrt3,\sqrt3]$} \quad Range: \ans{2.6cm}{$[-\sqrt3,\sqrt3]$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis line style={thick,<->}, xmin=-2.5, xmax=2.5, ymin=-2.5, ymax=2.5, x=0.92cm, y=0.92cm, minor tick num=1,
+  xtick={-2,...,2}, xticklabels={$-2$,$-1$,,$1$,$2$}, ytick={-2,...,2}, yticklabels={$-2$,$-1$,,$1$,$2$},
+  every axis x label/.style={at={(ticklabel* cs:1.03)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1.03)}, anchor=south}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, domain=0:360, samples=100] ({sqrt(3)*cos(x)},{sqrt(3)*sin(x)});
+\addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(0,0) (1.7321,0) (-1.7321,0) (0,1.7321) (0,-1.7321)};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\tnote{TE answer: A. $x^2+y^2=3$; domain and range $[-\sqrt3,\sqrt3]$. TE callout: substitute the coordinates of the center $(0,0)$ for $h$ and $k$. TE Use Appropriate Tools: the easiest points to plot are those on the horizontal and vertical lines of symmetry. TE questions (Part A): Why is 0 subtracted from both $x$ and $y$? (The center is the origin, $(h,k)=(0,0)$.) Why is $r^2$ not a perfect square? ($r$ is irrational.) Can you graph the exact circle? (No; the radius is approximated.) Teacher copy: the red circle and its axis points. The blanks and the sketch instruction are added frames; the grid is the TE's half-unit grid, window $[-2.5,2.5]$. This is the task of target question 6 (radius 7 at the origin: D, $x^2+y^2=49$, with the slip $x^2+y^2=7$) with other numbers.}
+\tnote{\textbf{Example 2A, steps to walk aloud} (removed from the student copy in the Dec 5 fade): start from $(x-h)^2+(y-k)^2=r^2$ (Example 1): $(x-0)^2+(y-0)^2=(\sqrt3)^2$, so $x^2+y^2=3$.}
+
+\vspace{4pt}
+\textbf{B.} The circle centered at $(-3,5)$ with radius $\dfrac52$\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Equation: \ans{4.2cm}{$(x+3)^2+(y-5)^2=\frac{25}{4}$}\par\vspace{6pt}
+To sketch the circle, plot the center. Then plot points that are $\frac52$ units away horizontally and vertically.\par\vspace{6pt}
+Domain: $\Big[\ans{1.5cm}{$-\frac{11}{2}$},\ \ans{1.5cm}{$-\frac12$}\Big]$\par\vspace{6pt}
+Range: $\Big[\ans{1.5cm}{$\frac52$},\ \ans{1.5cm}{$\frac{15}{2}$}\Big]$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis line style={thick,<->}, xmin=-8, xmax=2, ymin=-1, ymax=9, x=0.47cm, y=0.47cm,
+  xtick={-8,...,2}, xticklabels={$-8$,,$-6$,,$-4$,,$-2$,,,,$2$}, ytick={-1,...,9}, yticklabels={,,,$2$,,$4$,,$6$,,$8$,},
+  every axis x label/.style={at={(ticklabel* cs:1.03)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1.03)}, anchor=south}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, domain=0:360, samples=100] ({-3+2.5*cos(x)},{5+2.5*sin(x)});
+\addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(-3,5) (-5.5,5) (-0.5,5) (-3,2.5) (-3,7.5)};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\tnote{TE answer: B. $(x+3)^2+(y-5)^2=\frac{25}{4}$; domain $[-\frac{11}{2},-\frac12]$, range $[\frac52,\frac{15}{2}]$. TE callout: substitute the coordinates of the center $(-3,5)$ for $h$ and $k$. TE questions (Part B): How do you know the graph of a circle is not a function? (Several $x$-values have two $y$-values.) How do you find the range? (The minimum and maximum $y$-values.) The domain? (The minimum and maximum $x$-values.) Teacher copy: the red circle, center and four extreme points. The line $(x-(-3))^2$ keeps the subtraction written out, which is the step the sign slip skips (target question 7's boxes, quiz items 1 and 2). The grid is the TE's, window $x\in[-8,2]$, $y\in[-1,9]$. The blanks for $\frac52$ and $\frac{25}{4}$ are fraction frames (added); accept 2.5 and 6.25, and the decimal endpoints $-5.5$, $-0.5$, $2.5$, $7.5$.}
+\tnote{\textbf{Example 2B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $(x-(-3))^2+(y-5)^2=\left(\frac52\right)^2$, then clear the double sign: $(x+3)^2+(y-5)^2=\frac{25}4$.}
+
+\needspace{7.9cm}
+\wspart{Try It 2}{Find an equation of each circle described. Sketch the graph.}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\centering
+\textbf{a.} center $(0,0)$ and radius 3.5\par\vspace{6pt}
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis line style={thick,<->}, xmin=-4.5, xmax=4.5, ymin=-4.5, ymax=4.5, x=0.52cm, y=0.52cm, minor tick num=1,
+  xtick={-4,...,4}, xticklabels={$-4$,,$-2$,,,,$2$,,$4$}, ytick={-4,...,4}, yticklabels={$-4$,,$-2$,,,,$2$,,$4$},
+  every axis x label/.style={at={(ticklabel* cs:1.03)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1.03)}, anchor=south}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, domain=0:360, samples=100] ({3.5*cos(x)},{3.5*sin(x)});
+\addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(3.5,0) (-3.5,0) (0,3.5) (0,-3.5)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{6pt}
+\raggedright Equation: \ans{4cm}{$x^2+y^2=12.25$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\centering
+\textbf{b.} center $(8,-3)$ and radius 1\par\vspace{6pt}
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis line style={thick,<->}, xmin=-1, xmax=9.5, ymin=-7, ymax=3, x=0.5cm, y=0.5cm,
+  xtick={-1,...,9}, xticklabels={,,,$2$,,$4$,,$6$,,$8$,}, ytick={-7,...,3}, yticklabels={,$-6$,,$-4$,,$-2$,,,,$2$,},
+  every axis x label/.style={at={(ticklabel* cs:1.03)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1.03)}, anchor=south}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, domain=0:360, samples=100] ({8+cos(x)},{-3+sin(x)});
+\addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(8,-3) (7,-3) (9,-3) (8,-2) (8,-4)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{6pt}
+\raggedright Equation: \ans{5.4cm}{$(x-8)^2+(y+3)^2=1$}
+\end{minipage}
+
+\tnote{TE answers: a. (TE: center $(0,0)$, radius 4: $x^2+y^2=16$.) ADAPTED (G6): the TE's 2a is Form B item 6 exactly (radius 4 at the origin, key $x^2+y^2=16$), so it is not printed. New: radius 3.5, $x^2+y^2=3.5^2=12.25$ (the plan's 2.5 would repeat Example 2B's radius $\frac52$ and its $r^2=6.25$). b. $(x-8)^2+(y+3)^2=1$, or $x^2+y^2-16x+6y+72=0$ (TE). The TE's window is $x\in[-1,9]$, $y\in[-7,3]$ and is kept, drawn a little larger. Teacher copy: the red circle and its center and axis points. TE Common Error (Try It 2b): students use the signs of the center's coordinates as the signs in the binomials; have them name $h$ and $k$ first, then substitute. TE Elicit Evidence: how does the equation of a circle centered at the origin look different from one that is not? (Nothing is subtracted from $x$ and $y$ at the origin.) TE Habits of Mind (Examples 1 and 2), for discussion: Sadie wrote the equation of a circle with center $(3,-5)$ and radius 4 as $(x+3)^2+(y-5)^2=16$; is she correct? (No; she added the coordinates. The correct equation is $(x-3)^2+(y+5)^2=16$.) The check numbers: none of target 6's radius 7, target 7's $(2,10)$ and 6, Form B's radius 4 and $(-9,-1)$, or quiz items 1 and 2.}
+
+\studentbreak
+
+% Added (not a TE box): target question 8 and quiz item 4 need completing the square twice (Lesson 2-5).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Reminder from Lesson 2-5: completing the square.} To make $x^2+bx$ a perfect square, add $\left(\frac b2\right)^2$ to \textbf{both sides} of the equation. The number inside the parentheses is half of $b$, with the same sign.\par\vspace{6pt}
+$x^2+22x+\ans{1.2cm}{$121$}=(x+\ans{0.9cm}{$11$})^2 \qquad\qquad y^2-22y+\ans{1.2cm}{$121$}=(y-\ans{0.9cm}{$11$})^2$}}\par
+
+\tnote{Added, not a TE box (orchestrator's Ruling 6: one labeled Lesson 2-5 reminder where completing the square is first used). Target question 8 ($x^2+y^2-2x+10y+17=0$) and quiz item 4 ($x^2+y^2-8x-4y-5=0$) need the move. The numbers are new and protected by nothing: $\left(\frac{22}{2}\right)^2=121$. (The plan's $x^2+6x$ was dropped because Form B item 8 is $x^2+y^2+6x-20y+60=0$.) The TE's RtI Support (Example 4) gives extra practice: $x^2+10x=-13$ (add 25, $(x+5)^2=12$) and $y^2-12y=4$ (add 36, $(y-6)^2=40$). IXL NPH (Solve a quadratic equation by completing the square) reviews the move.}
+
+\wspart{Example 4}{Complete the Square to Find the Center and Radius of a Circle}
+\pagequote{I complete the square twice to find the center and the radius.}
+Rewrite $x^2+y^2+4x-8y+4=0$ in standard form to show that it is a circle and find its center and radius.\par\vspace{6pt}
+\textit{Complete the square two times when there are two different squared variables.}\par\vspace{8pt}
+\textbf{1.} Group the $x$-terms and the $y$-terms, and move the constant.\par\vspace{4pt}
+$(x^2+4x)+(y^2-8y)=\ans{1.2cm}{$-4$}$\par\vspace{9pt}
+\textbf{2.} Complete the square in each group. Add to \textbf{both sides}.\par\vspace{4pt}
+$(x^2+4x+\ans{0.9cm}{$4$})+(y^2-8y+\ans{0.9cm}{$16$})=-4+\ans{0.9cm}{$4$}+\ans{0.9cm}{$16$}$\par\vspace{9pt}
+\textbf{3.} Write each group as a binomial squared.\par\vspace{4pt}
+$(x+\ans{0.8cm}{$2$})^2+(y-\ans{0.8cm}{$4$})^2=\ans{1cm}{$16$}$\par\vspace{9pt}
+\textbf{4.} The equation is of the form $(x-h)^2+(y-k)^2=r^2$, so its graph is a circle with radius \ans{0.9cm}{$4$} and center $(\ans{0.9cm}{$-2$},\ \ans{0.9cm}{$4$})$.\par\vspace{9pt}
+\textbf{Check.} The point \ans{0.9cm}{$4$} units to the right of the center is $(\ans{0.9cm}{$2$},\ \ans{0.9cm}{$4$})$. Put it in the \textbf{original} left side, $x^2+y^2+4x-8y+4$: \ \ans{1cm}{$0$}
+
+\tnote{TE answer: $(x+2)^2+(y-4)^2=16$; the graph is a circle with radius 4 and center $(-2,4)$. TE callout: complete the square two times when there are two different squared variables. TE questions: How does completing the square help express the equation in standard form and identify $(h,k)$ and $r$? (It gives the form $(x-h)^2+(y-k)^2=r^2$.) When you take the square root of 16, why consider only the positive root? (The radius is a length; distances are positive.) The numbered steps and their blanks are added frames (the TE shows the four lines of algebra only). The check line is added (not in the TE): the point $(2,4)$ is on the circle, and $4+16+8-32+4=0$, so a wrong center or radius is caught at once; the method (go the radius from the center, put the point in the original left side) works for every equation of this type. This is the task of target question 8 and quiz item 4 with other numbers.}
+
+\wspart{Try It 4}{Verify and identify}
+Verify that $x^2+y^2+10x-6y-2=0$ is an equation of a circle. Identify its center and radius.\par\vspace{6pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\workbox{\linewidth}{7.2cm}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}\vspace{0pt}\raggedright
+Standard form:\par\vspace{4pt}
+\ans{5.8cm}{$(x+5)^2+(y-3)^2=36$}\par\vspace{12pt}
+Center: $(\ans{0.9cm}{$-5$},\ \ans{0.9cm}{$3$})$\par\vspace{12pt}
+Radius: \ans{1cm}{$6$}
+\end{minipage}
+
+\tnote{TE answer: the circle has center $(-5,3)$ and radius 6 ($x^2+10x+25+y^2-6y+9=2+25+9=36$). Verbatim, no collision with a protected item (it shares the digits 10 and 2 with target question 8, $x^2+y^2-2x+10y+17=0$, in other roles; a different equation with a different answer). TE Habits of Mind (Examples 3 and 4), an extension: for $x^2+y^2+10x-6y+k=0$, what must be true about $k$? (The radius must be positive and 34 is added in completing the squares, so $k$ must be less than 34.) It previews the DOK 3 sheet's ``Test your rule''.}
+
+\studentbreak
+
+\wspart{Example 5}{Solve a Linear-Quadratic System}
+\pagequote{The intersection points make both equations true.}
+What is the solution of the system of equations? \quad $y=3x-5$ \quad and \quad $x^2+y^2-25=0$\par\vspace{4pt}
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}\raggedright
+\textbf{Step 1} Use substitution to solve for $x$.\par\vspace{6pt}
+$x^2+(\ans{1.6cm}{$3x-5$})^2-25=0$\par\vspace{11pt}
+$x^2+\ans{0.7cm}{$9$}x^2-\ans{0.8cm}{$30$}x+25-25=0$\par\vspace{11pt}
+$\ans{0.8cm}{$10$}x^2-\ans{0.8cm}{$30$}x=0$\par\vspace{11pt}
+$\ans{0.8cm}{$10$}x(x-\ans{0.7cm}{$3$})=0$\par\vspace{11pt}
+$x=\ans{0.8cm}{$0$}$ \ or \ $x=\ans{0.8cm}{$3$}$\par\vspace{8pt}
+\textbf{Step 2} Substitute the two $x$-values in $y=3x-5$ to find the solutions to the system.\par\vspace{6pt}
+$y=3(\ans{0.7cm}{$0$})-5=\ans{0.8cm}{$-5$}$ \qquad $y=3(\ans{0.7cm}{$3$})-5=\ans{0.8cm}{$4$}$\par\vspace{8pt}
+The solutions to the system are $(\ans{0.8cm}{$0$},\ \ans{0.8cm}{$-5$})$ and $(\ans{0.8cm}{$3$},\ \ans{0.8cm}{$4$})$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis line style={thick,<->}, xmin=-6.5, xmax=6.5, ymin=-6.5, ymax=6.5, x=0.46cm, y=0.46cm,
+  xtick={-6,...,6}, xticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$}, ytick={-6,...,6}, yticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$},
+  every axis x label/.style={at={(ticklabel* cs:1.03)}, anchor=west}, every axis y label/.style={at={(ticklabel* cs:1.03)}, anchor=south}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, black, domain=0:360, samples=120] ({5*cos(x)},{5*sin(x)});
+\addplot[very thick, red!80!black, <->, domain=-0.3:3.6] {3*x-5};
+\addplot[only marks, mark=*, mark size=1.8pt, red!80!black] coordinates {(0,-5) (3,4)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\itshape Verify the solutions by graphing: draw the circle and the line.}
+\end{minipage}\par\vspace{6pt}
+{\footnotesize\itshape Look for Relationships: It is possible that a line and a circle do not intersect or intersect in just one point. If there is no intersection, what might the solutions look like?}\par\vspace{2pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: $(0,-5)$ and $(3,4)$; check: $0+25=25$ and $9+16=25$. TE questions: Which method is used? (Substitution: the linear equation is solved for $y$ and substituted into the circle's equation.) Why are there two answers algebraically? Graphically? (The Zero Product Property gives two $x$-values; the line meets the circle in two points.) TE Look for Relationships (printed here as a discussion line, no answer): with no intersection the solutions are not real numbers (no real $x$ makes the equation true). Habits of Mind: which method would you be least likely to use? (Elimination: the $x$- and $y$-terms have different degrees; use graphing or substitution.) Teacher copy: the black circle $x^2+y^2=25$, the red line and its two points. The Step 1 and 2 blanks are the TE's lines. Students rewrite $x^2+y^2-25=0$ as the circle of radius 5 at the origin to draw it, which links to Example 1. This Example teaches quiz item 5 (graded, 5 points).}
+
+\wspart{Try It 5}{Solve the system}
+Solve the linear-quadratic system of equations. \quad $2x+y=3$ \quad and \quad $x^2+y^2=9$\par\vspace{6pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\workbox{\linewidth}{8.8cm}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}\raggedright
+Solution(s) of the system:\par\vspace{10pt}
+\ans{6.8cm}{$(0,3)$ and $\left(\frac{12}{5},-\frac95\right)$}
+\end{minipage}
+
+\tnote{TE answer: $(0,3)$ and $\left(\frac{12}{5},-\frac95\right)$ ($y=3-2x$, so $x^2+(3-2x)^2=9$, $5x^2-12x=0$, $x=0$ or $x=\frac{12}{5}$). Verbatim, no collision with a protected item (quiz item 5 is $x^2+y^2=26$, $y=5x$). The solution frame is one long blank, so neither the number of solutions nor the shape of the second point is given away (losing a root is Practice 5's choice D). TE RtI Extend (extension): write the equation of the circle with center $(0,0)$ that meets $x-y=2$ at $(-6,-8)$ and $(8,6)$; $r^2=(-6)^2+(-8)^2=100$, so $r=10$ (check $x-y=2$: $-6-(-8)=2$ and $8-6=2$). Link back to Lesson 2-7 (systems with a quadratic).}
+
+\studentbreak
+
+% Practice (R5): parallels of target 6 (Practice 1), quiz item 1 with target 7's sign step (Practice 2), target 7 and quiz
+% item 2 (Practice 3), target 8 and quiz item 4 (Practice 4) and quiz item 5 (Practice 5), with new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. An equation for a circle.} What is an equation for the circle with radius 12 and center $(0,0)$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $x^2+y^2=12$ & \textbf{B.} $x^2+y^2=144$ \\[8pt]
+\textbf{C.} $x+y=12$ & \textbf{D.} $x^2+y^2=24$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\linewidth}{1.7in}
+
+\tnote{Not a TE item (it parallels target question 6, radius 7 at the origin: D, $x^2+y^2=49$). Answer \textbf{B}, $x^2+y^2=144$ ($12^2=144$). Distractors: A uses $r$ instead of $r^2$ (target 6's choice B slip, the SAT's commonest circle slip); C is a line, not a circle (target 6's choices A and C); D doubles the radius instead of squaring it. Check: $(12,0)$ gives $144=144$, true, and $(6,6)$ gives $72\neq144$, false, so B passes; A fails ($144\neq12$); D fails ($144\neq24$); C passes the first test ($12=12$) but also the second ($6+6=12$), so it fails ``must be false'', which exposes the line. The check line is added. The answer is in slot B, not target 6's D, and no choice repeats a target 6 choice under its letter (target 6: A $x+y=7$, B $x^2+y^2=7$, C $x+y=49$, D $x^2+y^2=49$). Numbers checked: none of target 6's radius 7, Form B's radius 4, quiz item 1's radius 9.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: $(12,0)$ is 12 units from the center, so it must make the equation true; $(6,6)$ is not, so it must make it false.}
+
+\vfill
+\textbf{2. Write the equation.} Write the equation of a circle with radius 8 and center $(-5,2)$ in standard form.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $(x-5)^2+(y+2)^2=64$ & \textbf{B.} $(x+5)^2+(y-2)^2=8$ \\[8pt]
+\textbf{C.} $(x+5)^2+(y-2)^2=64$ & \textbf{D.} $(x-5)^2+(y+2)^2=8$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\linewidth}{1.7in}
+
+\tnote{Not a TE item (it parallels quiz item 1, radius 9 and center $(6,-4)$: D, $(x-6)^2+(y+4)^2=81$; and target question 7's sign step). Answer \textbf{C}, $(x+5)^2+(y-2)^2=64$: $h=-5$, so $x-(-5)=x+5$; $k=2$, so $y-2$; $r^2=64$. Distractors: A copies the center's signs into the binomials (the TE's Common Error at Try It 2b); B uses $r$ instead of $r^2$; D has both slips. Check at $(3,2)$: C gives $(3+5)^2+(2-2)^2=64$, true; A gives $(3-5)^2+(2+2)^2=20$, not 64. The check line is added. The answer is in slot C, not quiz item 1's D, and no choice repeats a quiz item 1 choice (its choices are built on $(6,-4)$, 9 and 81). Numbers checked: none of quiz items 1 and 2, target 7's $(2,10)$ and 6, or Form B's $(-9,-1)$ and 2.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: $(3,2)$ is 8 units right of the center, so it must make the equation true; the left side of C at $(3,2)$ is 64.}
+
+\vfill
+\textbf{3. Standard form.} What is the equation in standard form for the circle with radius 5 and center $(-3,-8)$?\par\vspace{6pt}
+\workbox{\linewidth}{1.9in}\par\vspace{6pt}
+Standard form: \ans{5cm}{$(x+3)^2+(y+8)^2=25$}
+
+\tnote{Not a TE item (it parallels target question 7, radius 6 and center $(2,10)$: boxes 2, 10, 36; and quiz item 2, radius 10 and center $(-7,9)$: boxes $-7$, 9, 100). Answer boxes \textbf{$-3$, $-8$, 25}, then $(x+3)^2+(y+8)^2=25$. Slips: 3 and 8 in the first boxes (the signs dropped); 5 in the last box ($r$, not $r^2$); 10 ($2r$). The ``without double signs'' line is added: it shows the negative coordinates become plus signs (Form B 7's step, boxes $-9$, $-1$, 4). The boxes are 1.2 cm wide so a student can write a sign and a digit. Numbers checked: none of target 7's, Form B's or quiz item 2's.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): write $(x-(-3))^2+(y-(-8))^2=25$, then rewrite without double signs: $(x+3)^2+(y+8)^2=25$.}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. Center and radius.} The center of the circle with equation $x^2+y^2-10x+4y+13=0$ is one of the points in the first list, and the radius is one of the values in the second list. Select one answer in each list.\par\vspace{4pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\textbf{center:}\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}l@{\hspace{1cm}}l@{}}
+\textbf{A.} $(-5,2)$ & \textbf{B.} $(5,-2)$ \\[6pt]
+\textbf{C.} $(-10,4)$ & \textbf{D.} $(10,-4)$ \\
+\end{tabular}}\par\vspace{8pt}
+\textbf{radius:}\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}l@{\hspace{1cm}}l@{}}
+\textbf{A.} $16$ & \textbf{B.} $4$ \\[6pt]
+\textbf{C.} $\sqrt{42}$ & \textbf{D.} $2\sqrt3$ \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\workbox{\linewidth}{4.1cm}
+\end{minipage}\par\vspace{6pt}
+
+\textbf{My answers:} \ center \ans{0.9cm}{B} \quad radius \ans{0.9cm}{B}
+
+\tnote{Not a TE item (it parallels target question 8, $x^2+y^2-2x+10y+17=0$: center option 3, $(1,-5)$, radius option 1, 3; and quiz item 4, $x^2+y^2-8x-4y-5=0$: center $(4,2)$, radius 5). Answer: center \textbf{B}, $(5,-2)$; radius \textbf{B}, 4. $(x^2-10x+25)+(y^2+4y+4)=-13+25+4=16$, so $(x-5)^2+(y+2)^2=16$. Distractors (center): A reads the signs off the general form ($-10x\to-5$, $+4y\to+2$); C and D do not halve the coefficients ($-10$ and 4; 10 and $-4$). Distractors (radius): A is $r^2=16$, not rooted (target 8's choice 9); C keeps $+13$ on the right ($13+25+4=42$); D adds only the 4 to the left side ($-13+25=12$, $r=2\sqrt3$). Check: $(9,-2)$ gives $81+4-90-8+13=0$. The frame and the check line are added; no number of the answer is printed. Slots: center B (target 8's option 3 and quiz 4's fill-in), radius B (target 8's option 1); no list entry repeats a target 8 entry in the same position (target 8: centers $(-1,-5)$, $(-1,5)$, $(1,-5)$, $(1,5)$; radii 3, 10, 4, 9). Numbers checked: none of target 8's $-2x$, $+10y$, 17; Form B's $+6x$, $-20y$, 60; quiz item 4's $-8x$, $-4y$, $-5$.}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): complete the square twice as in Example 4: $(x^2-10x+25)+(y^2+4y+4)=-13+25+4$, so $(x-5)^2+(y+2)^2=16$; check with the point one radius right of the center, $(9,-2)$, in the original left side.}
+
+\vfill
+\textbf{5. Solve the system.} Solve the system of equations. \quad $x^2+y^2=45$ \quad and \quad $y=2x$\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $(3,6)$ and $(-3,6)$ & \textbf{B.} $(3,6)$ and $(-3,-6)$ \\[8pt]
+\textbf{C.} $(3,-6)$ and $(-3,6)$ & \textbf{D.} $(3,6)$ only \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\linewidth}{1.4in}
+
+\tnote{Not a TE item (it parallels quiz item 5, $x^2+y^2=26$, $y=5x$: D, $(1,5)$ and $(-1,-5)$; the TE's Example 5). Answer \textbf{B}: $x^2+4x^2=45$, $x^2=9$, $x=3$ or $-3$; $y=6$ or $-6$. Distractors: A carries the sign wrongly ($y$ found as $2|x|$); C uses $y=-2x$ (the sign of the slope); D keeps only $x=3$ (the negative root is lost, the most common slip). Check: A's $(-3,6)$ fails $y=2x$ ($6\neq-6$). The check line is added. The answer is in slot B, not quiz item 5's D, and no choice repeats a quiz item 5 choice (its choices are built on $(1,5)$ and $(-1,5)$). Numbers checked: none of quiz item 5's 26 and 5, or Try It 5's 9 and 3.}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: every point must make both equations true; in the chosen pair, is each $y$-value 2 times its $x$-value?}
+
+\vfill\noindent\textbf{Problem 17: Three Reads.} This lesson's Three Reads problem, whether the equation $x^2+y^2=0$ represents a circle, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{SHN} & $\bigstar$ & Write equations of circles in standard form using properties & \texttt{2PA} & $\bigstar$ & Find properties of circles from equations in general form \\
+\texttt{DKB} & $\bigstar$ & Solve a linear-quadratic system of equations: lines and circles & \texttt{2PL} & & Graph circles \\
+\texttt{D2H} & & Convert equations of circles from general to standard form & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{SHN $\bigstar$}{Write equations of circles in standard form using properties}{See the Feeds note below.}
+\ixlrow{2PA $\bigstar$}{Find properties of circles from equations in general form}{See the Feeds note below.}
+\ixlrow{DKB $\bigstar$}{Solve a linear-quadratic system of equations: lines and circles}{See the Feeds note below.}
+\ixlrow{2PL}{Graph circles}{See the Feeds note below.}
+\ixlrow{D2H}{Convert equations of circles from general to standard form}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: SHN target questions 6 and 7 and quiz items 1 and 2 (Examples 1 and 2, Try Its 1 and 2, Practice 1 to 3); 2PA target question 8 and quiz item 4 (Example 4, Try It 4, Practice 4); DKB quiz item 5 (Example 5, Try It 5, Practice 5); 2PL (unstarred) Example 2 and Try It 2 sketches and the left-off quiz item 3; D2H (unstarred) the completing-the-square step of Example 4, Try It 4 and Practice 4. The three stars are the short-form quiz's IXL replacement. Codes and names copied from REPO/data/ixl-algebra2-skills.json (EE.4, EE.6, P.3, EE.7, EE.5). IXL NPH (Solve a quadratic equation by completing the square) reviews the Lesson 2-5 reminder; it is not in the table.}
+
+% Teacher appendix: the quiz and Topic 9 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Lesson 9-2 Lesson Quiz (Savvas items 1-5; the short form a2\_9-2\_quiz\_fast grades items 1, 2, 4 and 5, 5 points each, 20 points, no bonus). Item 1, radius 9 and center $(6,-4)$ in standard form: D, $(x-6)^2+(y+4)^2=81$ (A and C carry the center's signs, A and B use $r$; Example 1, Example 2, Try It 2, Practice 1 and 2); graded, 5 points. Item 2, radius 10 and center $(-7,9)$ (boxes $-7$, 9, 100) (Example 2 Part B, Try It 1b and 2b, Practice 3); graded, 5 points. Item 3, which graph could be $(x-3)^2+(y-1)^2=4$: D; left off (graphs with no scale; taught by Example 2's sketches; retake pool). Item 4, center and radius of $x^2+y^2-8x-4y-5=0$: $(4,2)$ and 5 (Example 4, Try It 4, Practice 4); graded, 5 points. Item 5, $x^2+y^2=26$ and $y=5x$: D, $(1,5)$ and $(-1,-5)$ (Example 5, Try It 5, Practice 5); graded, 5 points. IXL replacement: SHN, 2PA and DKB (SmartScore 70).}
+\topictarget{9}{Target question 6 (Topic 9 Form A item 6): D, $x^2+y^2=49$ for radius 7 and center $(0,0)$ (A $x+y=7$, B $x^2+y^2=7$, C $x+y=49$); taught by Example 1 (the standard form), Example 2 Part A (center at the origin, $x^2+y^2=3$), Try It 1a and 2a, Practice 1, IXL SHN. Target question 7 (Topic 9 Form A item 7): boxes 2, 10, 36 for radius 6 and center $(2,10)$; taught by Example 2 Part B (the subtraction kept: $(x-(-3))^2$), Try It 1b and 2b, Practice 2 and 3, IXL SHN. Target question 8 (Topic 9 Form A item 8, stem printed with a stray period after ``equation''): $x^2+y^2-2x+10y+17=0$, center $(1,-5)$ (option 3) and radius 3 (option 1) ($(x-1)^2+(y+5)^2=9$; the slips are radius 9, and center $(-1,5)$ from the signs of the general form); taught by the Lesson 2-5 reminder, Example 4, Try It 4, Practice 4, IXL 2PA.}
+
+\end{document}

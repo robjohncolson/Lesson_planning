@@ -1,0 +1,510 @@
+% Algebra 2 Lesson 6-4 packet: Logarithmic Functions
+% (enVision A2 2024 TE, a2_6-4_TE.tex, printed pages 309A-314B; plan: overnight_T5-12/plans/6-4.md)
+% 2026-11-18 overnight build (Topics 5-12). No old packet or Oct 31 quiz exists for 6-4.
+% THE CHAIN: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% TARGETS (Topic 6 Form A, ruling 3):
+%   Target 11 (Topic 6 Form A item 11): the asymptote of g(x) = ln x + 5: B, vertical at x = 0. (A vertical at x = e,
+%      C horizontal at y = e, D horizontal at y = 5.) Needs Example 1 (a log's asymptote is the VERTICAL line x = 0)
+%      and Example 2 (h moves a log's asymptote, k does not; Try It 2a is ln x + 4). Form B twin: log_2(x + 4), key B.
+%   Target 12 (Topic 6 Form A item 12): the inverse of f(x) = log(2x), tiles 1/2, 2, 10, 1/10: (1/2)(10)^x.
+%      Needs Example 3 (interchange, rewrite in the other form, solve; "log" means base 10) plus the added box after
+%      Try It 3 (a number multiplying x inside the log; no TE Example shows it). Form B twin: log_4(3x), (1/3)(4)^x.
+%   Other Form A item mapped to 6-4 (protected, not a target): item 10, f^-1(2) from the graph of 6(3)^x: -1
+%      (Example 1's swapped tables; Practice 1). Form B 10: 32(1/2)^x - 2, f^-1(2) = 3.
+% LESSON QUIZ ITEMS THAT FEED THEM: item 2 (log(x + 1) + 3: C, asymptote x = 0 to x = -1) feeds target 11;
+%   item 3 (inverse of log_2(9x): A, (1/9)(2^x)) and item 4 (R = 3 log(a + 2) + 15 solved for a: C,
+%   10^((R - 15)/3) - 2) feed target 12. Item 1 (f^-1(3) from the graph of 3^x: 1) is the 5-point bonus (Example 1).
+%   Item 5 is left off (it prints f(x) = 3x - 1 where 3^x - 1 is meant, and its last row is keyed g although f is
+%   also positive on (2, oo)); see the quiz key.
+% EXAMPLES KEPT: all four. 1 (the parent log's vertical asymptote and the swapped tables: target 11, quiz 1);
+%   2 (translations: target 11, quiz 2); 3 (inverses: target 12, quiz 3; Part B is the method); 4 (a model and its
+%   inverse: graded quiz 4 and the DOK 3 item, Practice 28). The TE's Coherence note says Examples 3 and 4 are not
+%   expected on high-stakes tests; target 12 and quiz items 3 and 4 need them anyway. Examples cut: none.
+% ADDED (not in the TE): the Example 1 key-feature table for f beside g and its "domain of g is the ___ of f" line;
+%   Example 2's two-point check and its REASON box printed as a fill-in (with the TE's printed g(x) = f(x + h) + k
+%   corrected to f(x - h) + k); the asymptote line under Try It 2b; the box after Try It 3; Practice 1-5.
+% MC slots: target 11 B; quiz 2 C, quiz 3 A, quiz 4 C. Practice 1 is keyed C (the quiz item it parallels is a
+%   fill-in), Practice 2 D, Practice 3 A, Practice 5 B; Practice 4 is a tile item (no letter).
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box;
+%   room to write; IXL last; quiz and test boxes in a teacher appendix; no Try It or Practice item reuses a
+%   protected item's numbers (quiz items 1-5, Form A 10-12, Form B 10-12); TE Try Its 1-4 are kept as printed and
+%   the overlaps are flagged in their teacher notes. The DOK 3 is Practice 28 (sales revenue and advertising,
+%   R = 12 log(a + 1) + 25; the printed Item Analysis marks only item 28 as DOK 3; its numbering is offset by two
+%   from the printed Practice) on its own sheet (a2_6-4_threereads_p28.pdf).
+% Dec 5 progressive-fade rebuild (teacher request, same rules as 2-3 / 2-4; page count kept at 7, no cuts):
+% Anchors: Example 1 (tables, key-feature table), Example 2 (translation), Example 3A (named inverse steps and
+% composition check), Example 4 (model). Example 3B keeps its new move (rewrite in exponential form, solve) and
+% loses the repeated 'Write as y =' / 'Interchange' lines and the composition skeleton (open space). Try It 1 =
+% graphs + open answer lines (the domain / range / intercept / asymptote / end-behavior frames are gone); Try It 2
+% loses the added 'Vertical asymptote of h' line; Try It 3 and 4 were already open (bigger boxes). Practice 1, 2,
+% 3 and 5 lose their check frames (answer + Why lines); Practice 4 loses its check. Every removed line is a
+% \tnote (teacher PDF only) listing the steps to walk aloud.
+% Quoted sentences (teacher addition, not TE), language-goal words inverse, interchange, domain, range, asymptote:
+%   1. A logarithmic function and the exponential function with the same base are inverses.  (page 2, Example 1)
+%   2. The domain of one is the range of the other.  (page 2, Example 1)
+%   3. A shift left or right moves the vertical asymptote of a log graph.  (page 3, Example 2)
+%   4. To find an inverse, I interchange x and y and rewrite in the other form.  (page 4, Example 3)
+% Pre-fade backup: school/backups/6-4_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.6in}
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill; a table cell the student fills (a box of width #1; red answer in the teacher copy)
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!40}, minor grid style={gray!22},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+\newcommand{\tv}[2]{\makebox[#1]{\teacheronly{\textcolor{\tred}{#2}}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the last-page closer.
+% Dec 5 (Topics 6-8): \enlargethispage lets the quoted line sit in the bottom margin, so it never pushes
+% content to a new page (the page count stays what it was before the fade).
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A logarithmic function and the exponential function with the same base are inverses.'' ``The domain of one is the range of the other.'' ``A shift left or right moves the vertical asymptote of a log graph.'' ``To find an inverse, I interchange $x$ and $y$ and rewrite in the other form.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\small\sayitbody}\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 6-4}{Logarithmic Functions}
+
+% Essential question: verbatim from the TE (lesson overview). The goals use Example 1-3's own instances, never a
+% target's or a quiz item's numbers.
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How is the relationship between logarithmic and exponential functions revealed in the key features of their graphs?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find the domain, range, intercept and asymptote of a logarithmic function and of its translations, and I can find the inverse of an exponential or a logarithmic function by interchanging $x$ and $y$ and rewriting in the other form.}{I can explain how a logarithmic function and its exponential inverse are related, using the words \emph{inverse}, \emph{interchange}, \emph{domain}, \emph{range} and \emph{asymptote}.}
+
+% Step 1: TE page 309B (Explore & Reason), verbatim: the stem and Parts A and B. The three parabolas are redrawn from the
+% TE (unit grid -4 to 4); the TE prints no equations on them, so they are labeled left, middle and right.
+\wspart{Explore}{Explore \& Reason}
+Compare the graphs.\par\vspace{2pt}
+\begin{minipage}[t]{0.325\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-4.5, xmax=4.5, ymin=-4.5, ymax=4.5, x=0.5cm, y=0.5cm,
+  xtick={-4,...,4}, xticklabels={,,$-2$,,,,$2$,,}, ytick={-4,...,4}, yticklabels={,,$-2$,,,,$2$,,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[very thick, black, <->, domain=-2.1:2.1, samples=60] {x^2};
+\end{axis}
+\end{tikzpicture}\par{\small\textbf{Left}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-4.5, xmax=4.5, ymin=-4.5, ymax=4.5, x=0.5cm, y=0.5cm,
+  xtick={-4,...,4}, xticklabels={,,$-2$,,,,$2$,,}, ytick={-4,...,4}, yticklabels={,,$-2$,,,,$2$,,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[very thick, black, <->, domain=-2.1:2.1, samples=60] ({x^2},{x});
+\end{axis}
+\end{tikzpicture}\par{\small\textbf{Middle}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.325\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-4.5, xmax=4.5, ymin=-4.5, ymax=4.5, x=0.5cm, y=0.5cm,
+  xtick={-4,...,4}, xticklabels={,,$-2$,,,,$2$,,}, ytick={-4,...,4}, yticklabels={,,$-2$,,,,$2$,,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[very thick, black, <->, domain=-2.1:2.1, samples=60] {-x^2};
+\end{axis}
+\end{tikzpicture}\par{\small\textbf{Right}}
+\end{minipage}\par\vspace{6pt}
+\textbf{A.} Which two graphs are inverses of each other? Explain.\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{B.} \textit{Look for Relationships} What is the relationship between the domain and the range of the two inverse relations?\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}\par\vspace{18pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: all three are parabolas with the vertex at the origin; they open up, to the right and down; the left and middle ones touch at $(0,0)$ and $(1,1)$; the middle one looks like the left one turned on its side. Wonder: what is a ``sideways'' function? Does the middle graph pass the vertical line test? What would the inverse of the right graph look like?
+\textbf{TE answers.} A: the left and the middle graphs are inverses (the left has $(-1,1)$, $(0,0)$, $(1,1)$; the middle has $(1,-1)$, $(0,0)$, $(1,1)$; the $x$- and $y$-values are interchanged). B: the domain of the left graph, all real numbers, is the range of the middle graph; the range of the left graph is the domain of the middle graph. The TE prints the range of the left graph and the domain of the middle graph as $y>0$ and $x>0$ (strict); the origin is on both graphs, so $y\geq0$ and $x\geq0$ are meant (accept ``zero or more''). The TE's sample answer lists the middle graph's points as $(1,-1)$, $(0,0)$, $(1,1)$ (both $(1,-1)$ and $(1,1)$ are on it; the sample is not wrong, only terse).
+\textbf{TE questions.} Before: How are the graphs similar? How are they different? (All three are parabolas with the vertex at $(0,0)$; they open in different directions.) During: How do the graphs of the inverse functions $y=2x+4$ and $y=\frac12x-2$ help? (They are reflections across $y=x$, not across the $x$-axis.) How could you represent each domain and range? (As inequalities.) Early finishers: describe the third graph in terms of the first (a reflection across the $x$-axis); describe the inverse of the function whose inverse is not shown (a parabola with the vertex at $(0,0)$ that opens to the left). After: What did you notice about the graphs that were inverses? (They are reflections across the line $y=x$.) Habits of Mind (Communicate Precisely): how are the points on the graphs of inverse functions related? (The $x$-values of a function are the $y$-values of its inverse, and the $y$-values are the $x$-values.)
+\textbf{Bridge.} The next page swaps the rows of a table to get an inverse; the same swap is the language goal's \emph{interchange}.}
+
+\studentbreak
+
+\wspart{Example 1}{Identify Key Features of Logarithmic Functions}
+Graph $g(x)=\log_2 x$. What are the domain, range, $x$-intercept, and asymptote? What is the end behavior of the graph?\par\vspace{4pt}
+Logarithmic functions are inverses of exponential functions. Create tables of values for $f(x)=2^x$ and $g(x)=\log_2 x$.\par\vspace{8pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{2.5}\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-1$ & $0$ & $1$ & $2$ \\ \hline
+$f(x)$ & \tv{0.95cm}{$\frac14$} & \tv{0.95cm}{$\frac12$} & \tv{0.95cm}{$1$} & \tv{0.95cm}{$2$} & \tv{0.95cm}{$4$} \\ \hline
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{2.5}\setlength{\tabcolsep}{3pt}%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & \tv{0.95cm}{$\frac14$} & \tv{0.95cm}{$\frac12$} & \tv{0.95cm}{$1$} & \tv{0.95cm}{$2$} & \tv{0.95cm}{$4$} \\ \hline
+$g(x)$ & \tv{0.95cm}{$-2$} & \tv{0.95cm}{$-1$} & \tv{0.95cm}{$0$} & \tv{0.95cm}{$1$} & \tv{0.95cm}{$2$} \\ \hline
+\end{tabular}}
+\end{minipage}\par\vspace{14pt}
+Graph the functions and note the key features of $g(x)$. \ {\footnotesize\itshape The graph of $f$ and the dashed line $y=x$ are drawn for you; reflect $f$ across the line to get $g$.}\par\vspace{8pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-5.5, xmax=5.5, ymin=-5.5, ymax=5.5, x=0.7cm, y=0.7cm,
+  xtick={-5,...,5}, xticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}, ytick={-5,...,5}, yticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[thick, dashed, green!50!black] coordinates {(-5.3,-5.3) (5.3,5.3)};
+\addplot[very thick, blue!70!black, <->, domain=-5.3:2.3, samples=100] {2^x};
+\node[pl, text=blue!70!black, anchor=east] at (axis cs:1.9,4.6) {$f$};
+\node[pl, text=green!50!black, anchor=north west] at (axis cs:3.9,3.5) {$y=x$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, <->, domain=0.04:5.3, samples=100] {ln(x)/ln(2)};
+\node[pl, text=red!80!black, anchor=west] at (axis cs:4.2,2.0) {$g$};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{2.5}\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{|l|c|c|}
+\hline
+ & $f(x)=2^x$ & $g(x)=\log_2 x$ \\ \hline
+Domain & \tv{3cm}{all real numbers} & \tv{2.6cm}{$x>0$} \\ \hline
+Range & \tv{3cm}{$y>0$} & \tv{2.6cm}{all real numbers} \\ \hline
+Intercept & \tv{3cm}{$y$-intercept 1} & \tv{2.6cm}{$x$-intercept 1} \\ \hline
+Asymptote & \tv{3cm}{$x$-axis} & \tv{2.6cm}{$y$-axis} \\ \hline
+\end{tabular}}\par\vspace{22pt}
+End behavior of $g$:\par\vspace{12pt}
+As $x\to0$, \ $y\to\ans{1.2cm}{$-\infty$}$ \qquad As $x\to\infty$, \ $y\to\ans{1.2cm}{$\infty$}$\par\vspace{22pt}
+The domain of $g$ is the \ans{1.4cm}{range} of $f$, and the range of $g$ is the \ans{1.4cm}{domain} of $f$.
+\end{minipage}\par\vspace{12pt}
+When you graph $y=\log_2 x$, why is it helpful to start by graphing $y=2^x$?\par\vspace{28pt}
+\rule{\linewidth}{0.4pt}\par\vspace{28pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: domain $\{x\mid x>0\}$; range all real numbers; $x$-intercept 1; asymptote the $y$-axis; end behavior: as $x\to0$, $y\to-\infty$; as $x\to\infty$, $y\to\infty$. TE callouts: the ordered pairs show the functions are inverses; the graphs are reflections across $y=x$; the logarithmic function accepts only positive inputs; its graph approaches $x=0$ but does not touch it. LOOK FOR RELATIONSHIPS (TE): state the exponential function's matching key feature (the table's $f$ column and the last line are added). TE question (printed under the graph, with two answer lines): when graphing $y=\log_2 x$, why is it helpful to start by graphing $y=2^x$? (The inverse relationship between exponential and logarithmic functions can be used to graph the logarithmic function.) The TE prints $f(x)$ and $g(x)$ as the first-row labels of its tables; $x$ is meant, and it is printed here. In the student copy every table cell is a blank (the TE prints both tables worked) and only $f$ and $y=x$ are drawn. The TE's own graph draws both curves. \textbf{Target 11} (the asymptote of $\ln x+5$) needs this Example: the asymptote of a logarithmic function is the \emph{vertical} line $x=0$, the reflection of the exponential's horizontal asymptote. \textbf{Quiz item 1} (bonus) is the swapped tables: the point $(a,b)$ on $f$ is $(b,a)$ on $f^{-1}$.}
+
+\pagequote{A logarithmic function and the exponential function with the same base are inverses.'' \ ``The domain of one is the range of the other.}
+\studentbreak
+
+\wspart{Try It 1}{Graph each function}
+Graph each function and identify the domain and range. List any intercepts or asymptotes. Describe the end behavior.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{a.} $y=\ln x$\rule[-0.5em]{0pt}{1.5em}\par\vspace{2pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-2.5, xmax=5.5, ymin=-4.5, ymax=4.5, x=0.7cm, y=0.7cm,
+  xtick={-2,...,5}, xticklabels={$-2$,,,,2,,4,}, ytick={-4,...,4}, yticklabels={,,$-2$,,,,$2$,,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, <->, domain=0.06:5.3, samples=100] {ln(x)};
+\addplot[thick, dashed, blue!70!black] coordinates {(0,-4.5) (0,4.5)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\raggedright\vspace{4pt}
+\hrulefill\par\vspace{12pt}\hrulefill\par\vspace{12pt}\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{b.} $y=\log_{\frac12}x$\rule[-0.5em]{0pt}{1.5em}\par\vspace{2pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-2.5, xmax=5.5, ymin=-4.5, ymax=4.5, x=0.7cm, y=0.7cm,
+  xtick={-2,...,5}, xticklabels={$-2$,,,,2,,4,}, ytick={-4,...,4}, yticklabels={,,$-2$,,,,$2$,,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, red!80!black, <->, domain=0.06:5.3, samples=100] {-ln(x)/ln(2)};
+\addplot[thick, dashed, blue!70!black] coordinates {(0,-4.5) (0,4.5)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\raggedright\vspace{4pt}
+\hrulefill\par\vspace{12pt}\hrulefill\par\vspace{12pt}\hrulefill
+\end{minipage}
+
+\tnote{TE answers: a. domain $\{x\mid x>0\}$; range all real numbers; $x$-intercept 1; asymptote the $y$-axis; as $x\to0$, $y\to-\infty$; as $x\to\infty$, $y\to\infty$ (the curve passes near $(2,0.7)$ and $(4,1.4)$). b. the same domain, range, intercept and asymptote; as $x\to0$, $y\to\infty$; as $x\to\infty$, $y\to-\infty$ (the curve passes $(2,-1)$ and $(4,-2)$). Verbatim from the TE; the answer frames are added. Overlap flagged: Try It 1a, $y=\ln x$, is the parent of target 11 ($\ln x+5$); it has no constant, so it is not a reuse. A base between 0 and 1 (part b) reverses the end behavior.}
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: the Domain / Range / Intercept / Asymptote / end-behavior frames under a and b).} a. $y=\ln x$: domain $x>0$; range all reals; $x$-intercept 1; asymptote the $y$-axis; $x\to0^+$, $y\to-\infty$; $x\to\infty$, $y\to\infty$. b. $y=\log_{1/2}x$: same domain, range, intercept and asymptote; $x\to0^+$, $y\to\infty$; $x\to\infty$, $y\to-\infty$ (reflect $(\frac12)^x$ across $y=x$, Example 1).}
+
+\vspace{10pt}
+\wspart{Example 2}{Graph Transformations of Logarithmic Functions}
+Graph the function $g(x)=\log_2(x+3)$. How do the asymptote and $x$-intercept of the given function compare to those of the parent function $f(x)=\log_2 x$?\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+$f(x)=\log_2 x$ \quad $g(x)=\log_2(x+3)=f(x-(\ans{0.9cm}{$-3$}))$\par\vspace{10pt}
+So $g$ is the graph of $f$ translated \ans{0.8cm}{$3$} units to the \ans{1.2cm}{left}.\par\vspace{10pt}
+Parent $f$: \ vertical asymptote $x=\ans{0.8cm}{$0$}$, \ $x$-intercept \ans{0.8cm}{$1$}.\par\vspace{10pt}
+$g$: \ vertical asymptote $x=\ans{0.9cm}{$-3$}$, \ $x$-intercept \ans{0.9cm}{$-2$}.\par\vspace{10pt}
+Two points to plot: \ $g(-1)=\ans{0.8cm}{$1$}$, \ $g(1)=\ans{0.8cm}{$2$}$.\par\vspace{10pt}
+The vertical asymptote and the $x$-intercept each shift \ans{0.8cm}{$3$} units to the \ans{1.2cm}{left}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-4.5, xmax=4.5, ymin=-3.5, ymax=5.5, x=0.62cm, y=0.62cm,
+  xtick={-4,...,4}, xticklabels={$-4$,,$-2$,,,,$2$,,$4$}, ytick={-3,...,5}, yticklabels={,$-2$,,,,$2$,,$4$,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[very thick, blue!70!black, <->, domain=0.1:4.4, samples=80] {ln(x)/ln(2)};
+\node[pl, text=blue!70!black, anchor=south] at (axis cs:4.0,2.4) {$f$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, green!50!black] coordinates {(-3,-3.5) (-3,5.5)};
+\addplot[very thick, red!80!black, <->, domain=-2.9:4.4, samples=100] {ln(x+3)/ln(2)};
+\node[pl, text=red!80!black, anchor=north] at (axis cs:4.0,2.5) {$g$};
+\fi
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape The graph of $f$ is drawn. Draw $g$ and its asymptote.}
+\end{minipage}\par\vspace{8pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Reason.} Consider a parent function translated by $(h,k)$ to get $g(x)=f(x-h)+k$. For exponential functions, \ans{0.7cm}{$k$} determines the shift of the horizontal asymptote. For logarithmic functions, \ans{0.7cm}{$h$} determines the shift of the vertical asymptote.}}\par
+
+\tnote{TE answer: $g(x)=\log_2(x+3)=f(x-(-3))=f(x+3)$, so $g$ is $f$ translated 3 units to the left; the vertical asymptote ($x=-3$) and the $x$-intercept ($-2$) each shift 3 units to the left (the TE's graph shows $g$ through $(-1,1)$ and $(1,2)$). \textbf{TE printed error, corrected here:} the REASON note prints $g(x)=f(x+h)+k$ for a translation by $(h,k)$; with $h=-3$ that would be a shift right. $f(x-h)+k$ is meant (it is the TE's own $f(x-(-3))$), and it is printed that way; the two sentences after it are the TE's, with the letters as blanks. The two-point line and the parent-feature line are added scaffolds. TE question (Use and Connect): how is graphing transformations of logarithmic functions the same as for exponential functions, and how is it different? (Same: $h=-3$ shifts left. Different: $h$ shifts the asymptote of a logarithmic function; $k$ shifts the asymptote of an exponential function.) Habits of Mind: does $y=\ln x+4$ or $y=\ln(x+4)$ have an intercept different from $y=\ln x$? (Both have a different $x$-intercept; $\ln x+4$ has no $y$-intercept.) \textbf{Target 11} needs this: $k$ does not move a logarithm's asymptote (choices C and D of Form A 11 carry the exponential rule); \textbf{quiz item 2} is this Example, $\log(x+1)+3$. Overlap flagged: $\log_2(x+3)$ is one unit from Form B 11, $\log_2(x+4)$; the Example stays as printed.}
+
+\pagequote{A shift left or right moves the vertical asymptote of a log graph.}
+\studentbreak
+
+\wspart{Try It 2}{Describe the transformation}
+Describe how each graph compares to the graph of $f(x)=\ln x$.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{a.} $g(x)=\ln x+4$\par\vspace{8pt}
+\ans{6.5cm}{translated up 4 units}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{b.} $h(x)=5\ln x$\par\vspace{8pt}
+\ans{6.5cm}{vertical stretch of 5}
+\end{minipage}
+
+\tnote{TE answers: a. translated up 4 units; b. vertical stretch of 5. The ``vertical asymptote of $h$'' line is added (not in the TE): it is target 11's move (a transformation that leaves the asymptote at $x=0$) on the Try It's own numbers. Overlap flagged: Try It 2a is the form of target 11 ($\ln x+5$) with a different constant; no asymptote line is printed under 2a, because with it 2a would be target 11's question with the same answer, $x=0$ (ask it aloud if you wish). Try It 2b shares $\ln$ and the 5. The TE Try Its stay as printed. RtI (TE, Example 2): find the $x$-intercept of $\log(x-5)$ (6) and the asymptote of $\log(x+3)$ ($x=-3$).}
+\tnote{\textbf{Try It 2, steps to walk aloud (removed from the student copy: the added line 'Vertical asymptote of $h$: $x=\underline{\ \ }$').} a. Up 4 (asymptote stays $x=0$). b. Vertical stretch by 5; the asymptote is still $x=0$, because only $h$ (inside) moves it (Reason box).}
+
+\vspace{10pt}
+\wspart{Example 3}{Inverses of Exponential and Logarithmic Functions}
+What is the equation of the inverse of each function? \ {\footnotesize\itshape Rewrite the function as $y=$, interchange $x$ and $y$, and solve for $y$.}\par\vspace{6pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\textbf{A.} $f(x)=10^{x+1}$\par\vspace{8pt}
+Write as $y=$: \ $y=\ans{2.2cm}{$10^{x+1}$}$\par\vspace{6pt}
+Interchange $x$ and $y$: \ $\ans{2.2cm}{$x=10^{y+1}$}$\par\vspace{6pt}
+Rewrite in logarithmic form: \ $y+1=\ans{1.6cm}{$\log x$}$\par\vspace{6pt}
+Solve for $y$: \ $y=\ans{2.2cm}{$\log x-1$}$\par\vspace{6pt}
+So $f^{-1}(x)=\ans{2.2cm}{$\log x-1$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Verify by function composition.\par\vspace{6pt}
+$f(f^{-1}(x))=\ans{3cm}{$10^{(\log x-1)+1}$}$\par\vspace{7pt}
+\hspace{1.2cm}$=\ans{1.8cm}{$10^{\log x}$}=\ans{0.8cm}{$x$}$\par\vspace{6pt}
+$f^{-1}(f(x))=\log\big(\ans{1.8cm}{$10^{x+1}$}\big)-1$\par\vspace{7pt}
+\hspace{1.2cm}$=\ans{1.2cm}{$x+1$}-1=\ans{0.8cm}{$x$}$
+\end{minipage}\par\vspace{12pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\textbf{B.} $g(x)=\log_7(x+5)$\par\vspace{8pt}
+Rewrite in exponential form: \ $y+5=\ans{1.2cm}{$7^x$}$\par\vspace{6pt}
+Solve for $y$: \ $y=\ans{2.2cm}{$7^x-5$}$\par\vspace{6pt}
+So $g^{-1}(x)=\ans{2.2cm}{$7^x-5$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Verify by function composition.\par\vspace{6pt}
+\vspace{1.0in}
+\end{minipage}
+
+\tnote{TE answers: A. $f^{-1}(x)=\log x-1$ (check: $10^{(\log x-1)+1}=10^{\log x}=x$ and $\log10^{x+1}-1=x$). B. $g^{-1}(x)=7^x-5$ (check: $\log_7(7^x-5+5)=x$ and $7^{\log_7(x+5)}-5=x$). TE callouts: rewrite the function as $y=$, interchange $x$ and $y$, solve for $y$ (printed, it is the language goal's \emph{interchange}). The step labels are added frames. LOOK FOR RELATIONSHIPS (TE, Part A): $f$ is the parent $10^x$ translated 1 left and $f^{-1}$ is $\log x$ translated 1 down; a horizontal shift of an exponential becomes a vertical shift of its inverse (the $x$- and $y$-values are interchanged). The TE's two graphs (the function, its inverse and $y=x$) are not redrawn here. TE ELL activity (Speaking): two students hold cards marked $x$ and $y$ and exchange them in front of the class; the word is \emph{interchange}. \textbf{Target 12} (the inverse of $\log(2x)$) is this method, and \textbf{quiz item 3} is Part B's method; the tiles' base ($\log$ means base 10) is Part A's step ``$y+1=\log x$''. Overlap flagged: Part A's base-10 inverse is the base of target 12 and Practice 4; different function.}
+\tnote{\textbf{Example 3B, steps to walk aloud (removed from the student copy: 'Write as $y=$', 'Interchange $x$ and $y$' and the composition skeleton, already modeled in Part A).} $y=\log_7(x+5)$; interchange: $x=\log_7(y+5)$; exponential form $y+5=7^x$; $y=7^x-5$. Verify: $\log_7(7^x-5+5)=x$ and $7^{\log_7(x+5)}-5=x$.}
+
+\wspart{Try It 3}{Find the inverse of each function}
+Find the inverse of each function. Then verify they are inverses by composition.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{a.} $f(x)=3^{x+2}$\par\vspace{4pt}
+\workbox{\linewidth}{2.25in}\par\vspace{6pt}
+$f^{-1}(x)=\ans{3.4cm}{$\log_3 x-2$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{b.} $g(x)=\log_7 x-2$\par\vspace{4pt}
+\workbox{\linewidth}{2.25in}\par\vspace{6pt}
+$g^{-1}(x)=\ans{3.4cm}{$7^{x+2}$}$
+\end{minipage}
+
+\tnote{TE answers: a. $f^{-1}(x)=\log_3x-2$; b. $g^{-1}(x)=7^{x+2}$ (verified by composition in each case; the work boxes are for that check). Verbatim from the TE; no collision (3a's base 3 is quiz item 1's base in a different function). The TE's Additional Example 3, $f(x)=11(4)^{x-6}+9$, with inverse $\log_4\frac{x-9}{11}+6$, is a good extra for the teacher.}
+
+\pagequote{To find an inverse, I interchange $x$ and $y$ and rewrite in the other form.}
+\studentbreak
+% Added (not a TE example): target 12 and quiz item 3 have a number multiplying x inside the log; no TE Example shows it.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Example 3, one more case: a number multiplying $x$ inside the log.} \ Find the inverse of $h(x)=\log(4x)$. \ After you interchange $x$ and $y$, you get $x=\log(4y)$.\par\vspace{6pt}
+Rewrite in exponential form: \ $\ans{0.9cm}{$4y$}=\ans{1.1cm}{$10^x$}$ \quad Divide both sides: \ $y=\dfrac{\nans{1.1cm}{$10^x$}}{\ans{0.7cm}{$4$}}=\dfrac{\nans{0.6cm}{$1$}}{\ans{0.6cm}{$4$}}(10)^x$\par\vspace{6pt}
+Dividing by 4 is the same as multiplying by \ans{0.9cm}{$\frac14$}, so $h^{-1}(x)=\ans{0.9cm}{$\frac14$}(\ans{0.7cm}{$10$})^x$.}}\par
+
+\tnote{Added, not a TE Example. It is the one move target 12 and quiz item 3 need that no TE Example shows: a number multiplying $x$ inside the log is divided out after rewriting in exponential form, $4y=10^x$, $y=\frac{10^x}{4}=\frac14(10)^x$. Check at $x=1$: $h^{-1}(1)=2.5$ and $\log(4\cdot2.5)=\log10=1$. The box's numbers (4, base 10) avoid every protected item (target 12 is $\log(2x)$, Form B 12 is $\log_4(3x)$, quiz item 3 is $\log_2(9x)$). The rule it states (divide by the coefficient, keep the base of the log as the base of the power) is true for each of them. TE Practice 24, $\log_2(8x)$, uses the same move.}
+
+\vspace{2pt}
+\wspart{Example 4}{Use a Logarithmic Function as a Model}
+A logarithmic function can approximate the altitude of a plane over time.\par\vspace{2pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\centering $A=9{,}200\ln t+10{,}000$ \quad where $A$ is the altitude in feet and $t$ is the time in minutes after takeoff}}\par\vspace{2pt}
+{\footnotesize\itshape altitude = height above the ground (altitud); takeoff = when a plane leaves the ground (despegue)}\par\vspace{6pt}
+\textbf{A.} What is the altitude of the plane 10 minutes after takeoff? Substitute 10 for $t$.\par\vspace{4pt}
+$A=9{,}200\ln\ans{0.8cm}{$10$}+10{,}000\approx9{,}200(\ans{1.4cm}{$2.303$})+10{,}000\approx\ans{1.8cm}{$21{,}188$}+10{,}000\approx\ans{1.8cm}{$31{,}188$}$\par\vspace{4pt}
+After 10 minutes, the plane's altitude is about \ans{2.2cm}{$31{,}188$ feet}.\par\vspace{8pt}
+\textbf{B.} How long after takeoff will the plane reach an altitude of 35,000 feet? Rearrange the equation to isolate the variable $t$.\par\vspace{4pt}
+$A=9{,}200\ln t+10{,}000$ \qquad $A-10{,}000=\ans{2.4cm}{$9{,}200\ln t$}$\par\vspace{8pt}
+$\dfrac{A-10{,}000}{9{,}200}=\ans{1.4cm}{$\ln t$}$ \qquad $t=\ans{3.4cm}{$e^{(A-10{,}000)/9{,}200}$}$\par\vspace{6pt}
+In the rearranged equation, time is a function of altitude, so substitute 35,000 for $A$.\par\vspace{6pt}
+$t=\ans{4.2cm}{$e^{(35{,}000-10{,}000)/9{,}200}$}\approx\ans{1.4cm}{$15.14$}$ minutes.\par\vspace{6pt}
+\textit{Study Tip.} The original equation is a(n) \ans{2.2cm}{logarithmic} function. The rearranged equation is a(n) \ans{2.4cm}{exponential} function, the \ans{1.8cm}{inverse} of the original.\par\vspace{6pt}
+\textbf{C.} Check the model against the plane's real altitude.\par\vspace{4pt}
+On the interval $(0,\ \ans{1.1cm}{$0.337$})$ the logarithmic function is \ans{1.8cm}{negative}, so the altitude is not correct there. Also, the plane starts at $t=\ans{0.6cm}{$0$}$, which is on the model's \ans{2.2cm}{vertical asymptote}.
+
+\tnote{TE answers: A. about 31,188 feet (the TE rounds $\ln10$ to 2.303 first; unrounded, $9{,}200\ln10+10{,}000\approx31{,}183.8$, so 31,184 is also correct). B. about 15.14 minutes ($t=e^{\frac{A-10{,}000}{9{,}200}}$; $t(35{,}000)\approx15.14$). STUDY TIP (TE): the original equation is a logarithmic function; the rearranged equation is an exponential function, the inverse of the logarithmic function. C. On $(0,0.337)$ the function is negative, so the altitude is not correct; the plane starts at the origin, which is on the asymptote of the model. TE question: why is the function not defined for negative $t$? (Negative times are before takeoff, when the plane is on the ground.) Habits of Mind (Reason): is it sensible that the plane is at 31,188 feet after 10 minutes but at only 35,000 feet after 15.14? (Yes; a logarithmic function's rate of increase decreases as $t$ increases; the TE prints 31,528 there, a misprint for 31,188.) The step frames, the one-line gloss of altitude and takeoff, and the formula box (in place of the TE's plane illustration) are added. \textbf{Quiz item 4} ($R=3\log(a+2)+15$ solved for $a$) is Part B's move: subtract the constant, divide by the coefficient, rewrite in exponential form, subtract the inside number; Practice 5 and the DOK 3 sheet (Practice 28) use it.}
+
+\wspart{Try It 4}{Use the model}
+Commercial airplanes usually fly no higher than 38,000 ft. How long will it take the plane to reach 38,000 ft? Does the model ever stop rising? Explain.\par\vspace{4pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}\par\vspace{4pt}
+$t\approx\ans{1.4cm}{$21$}$ minutes
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+Cruising height and the model:\par\vspace{10pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}
+
+\tnote{TE answer: about 21 minutes ($t=e^{(38{,}000-10{,}000)/9{,}200}\approx20.98$); the model is not accurate past about 21 minutes, since the logarithmic function keeps increasing above the cruising altitude. Verbatim from the TE; no collision.}
+
+% Practice 1-5 (new numbers). Each is built so the usual slip lands on a printed wrong choice (or gives a different check value).
+\studentbreak
+
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Inverse from a graph.} The graph shows $f(x)=3(2)^x$. What is the value of the inverse function, $f^{-1}$, at $x=12$?\par\vspace{2pt}
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-3.2, xmax=4.2, ymin=-1.5, ymax=14, x=0.68cm, y=0.5cm,
+  xtick={-3,...,4}, xticklabels={$-3$,$-2$,$-1$,,$1$,$2$,$3$,$4$}, ytick={0,2,...,14}, yticklabels={,2,4,6,8,10,12,}, clip mode=individual]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\addplot[very thick, blue!70!black, <->, domain=-3.1:2.17, samples=80] {3*2^x};
+\addplot[only marks, mark=*, mark size=1.6pt, black] coordinates {(-1,1.5) (0,3) (1,6) (2,12)};
+\node[pl, anchor=south east] at (axis cs:-1.1,2.0) {$(-1,\ 1.5)$};
+\node[pl, anchor=north west] at (axis cs:0.15,2.5) {$(0,\ 3)$};
+\node[pl, anchor=north west] at (axis cs:1.1,5.5) {$(1,\ 6)$};
+\node[pl, anchor=north west] at (axis cs:2.1,11.5) {$(2,\ 12)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{\qquad}l@{}}
+\rule{0pt}{16pt}\textbf{A.} $\dfrac{1}{12}$ & \textbf{B.} $12{,}288$ \\[8pt]
+\textbf{C.} $2$ & \textbf{D.} $4$ \\
+\end{tabular}}\par\vspace{8pt}
+Answer: \ans{0.8cm}{C} \quad Why: \hrulefill\par\vspace{8pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 1, $f^{-1}(3)$ from the graph of $3^x$: 1, and Form A 10 / Form B 10, $f^{-1}(2)$ from a labeled graph: $-1$ and 3; all three are fill-ins). Answer \textbf{C, 2}: the point $(2,12)$ on $f$ is $(12,2)$ on $f^{-1}$; $3(2^2)=12$. Distractors: A takes the $-1$ in $f^{-1}$ as an exponent on the input, $12^{-1}=\frac1{12}$; B computes $f(12)=3(2^{12})=12{,}288$ (evaluates $f$ instead of undoing it); D stops at $2^x=4$ (divides by 3 but does not take the logarithm). The check line catches A, B and D ($f(4)=48$, $f(\frac1{12})=3(2^{1/12})\approx3.18$). No quiz or target choice is repeated; the quiz and Form A 10 items have no letter slot. Numbers checked against quiz 1 ($3^x$), Form A 10 ($6(3)^x$) and Form B 10 ($32(\frac12)^x-2$): none reused. The labeled points follow Form A 10's style; the point $(2,12)$ answers the item by reading it, as the TE's Form A 10 does.}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the check $f(\text{your answer})=12$).} $f^{-1}(12)$ is the $x$ with $f(x)=12$; the graph shows $(2,12)$, so $f^{-1}(12)=2$: C. Check: $3(2)^2=12$.}
+
+\vfill
+\textbf{2. Asymptote.} What is the asymptote of the graph of $g(x)=\log_3 x-6$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} horizontal at $y=-6$ & \textbf{B.} vertical at $x=3$ & \textbf{C.} vertical at $x=6$ & \textbf{D.} vertical at $x=0$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{D} \quad Why: \hrulefill\par\vspace{8pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target 11, the asymptote of $\ln x+5$: B, vertical at $x=0$). Answer \textbf{D}: $-6$ is a vertical shift ($k$); it moves no vertical asymptote, and the parent $\log_3 x$ has $x=0$ (Examples 1 and 2). Distractors: A carries the Lesson 6-1 exponential rule (a vertical shift moves a horizontal asymptote; target 11's D); B takes the base for the asymptote (target 11's A and C do that with $e$); C reads the $-6$ as a shift right. Check values: $\log_3\frac13-6=-7$, $\log_3\frac1{27}-6=-9$, so $g$ falls without bound as $x\to0$. The answer sits in slot D, not target 11's slot B; no choice repeats a Form A 11 choice under the same letter (Form A 11: A vertical at $x=e$, B vertical at $x=0$, C horizontal at $y=e$, D horizontal at $y=5$; Form B 11: A vertical at $x=0$, B vertical at $x=-4$). Numbers: not $\ln x+5$, not $\log_2(x+4)$.}
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the $g(1)$, $g(\frac13)$, $g(\frac1{27})$ check and 'As $x$ gets close to \underline{\ \ }').} $-6$ shifts down, not sideways, so the asymptote stays $x=0$: D. $g(1)=-6$, $g(\frac13)=-7$, $g(\frac1{27})=-9$: down without bound as $x\to0$.}
+
+\vfill
+\textbf{3. Which statement is true?} The function $f(x)=\ln x$ is transformed to $g(x)=\ln(x-3)+2$. Which statement is true?\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}l@{}}
+\textbf{A.} The vertical asymptote shifts from $x=0$ to $x=3$. \\
+\textbf{B.} The graph of $f(x)$ is translated 3 units to the left. \\
+\textbf{C.} The vertical asymptote shifts from $x=0$ to $x=-3$. \\
+\textbf{D.} The asymptote shifts from $y=0$ to $y=2$. \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{A} \quad Why: \hrulefill\par\vspace{8pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 2, $\log(x+1)+3$: C; it also rehearses Form B 11's horizontal shift, $\log_2(x+4)$). Answer \textbf{A}: $x-3$ means $h=3$ (3 units right), so the vertical asymptote moves from $x=0$ to $x=3$; $+2$ (up 2) moves no vertical asymptote. Distractors: B and C read $x-3$ as a shift left (the sign); D carries the exponential rule (a vertical shift moves a horizontal asymptote). Check: $\ln0$ is undefined, so $x=3$ is out; $x=4$ gives $\ln1=0$. The answer sits in slot A, not quiz 2's slot C or target 11's slot B; no choice repeats a quiz 2 choice under the same letter (quiz 2: A translated 1 unit upward, B translated 3 units downward, C asymptote from $x=0$ to $x=-1$, D asymptote from $x=-1$ to $x=3$).}
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the checks 'can $x=3$ go into $\ln(x-3)$?' and 'can $x=4$?').} $x-3>0$, so the asymptote moves to $x=3$: A. $x=3$ is not allowed, $x=4$ is.}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. Complete the equation of the inverse of the function} $f(x)=\log(5x)$.\par\vspace{4pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\raggedright Tiles: \ \fbox{\parbox[c][0.8cm][c]{0.9cm}{\centering $10$}} \ \fbox{\parbox[c][0.8cm][c]{0.9cm}{\centering $\dfrac15$}} \ \fbox{\parbox[c][0.8cm][c]{0.9cm}{\centering $\dfrac1{10}$}} \ \fbox{\parbox[c][0.8cm][c]{0.9cm}{\centering $5$}}\par\vspace{12pt}
+$f^{-1}(x)=$ \fbox{\parbox[c][0.8cm][c]{0.9cm}{\centering\teacheronly{\textcolor{\tred}{$\dfrac15$}}\strut}}\,$\Big($\fbox{\parbox[c][0.8cm][c]{0.9cm}{\centering\teacheronly{\textcolor{\tred}{$10$}}\strut}}$\Big)^x$\par\vspace{12pt}
+\workbox{\linewidth}{1.35in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target 12, the inverse of $\log(2x)$ with tiles $\frac12$, 2, 10, $\frac1{10}$: $\frac12(10)^x$; and quiz item 3, $\log_2(9x)$: A, $\frac19(2^x)$). Answer \textbf{$\frac15(10)^x$}: $x=\log(5y)$, $5y=10^x$, $y=\frac{10^x}{5}$ (the added box after Try It 3 is its model). Slips: $5(10)^x$ multiplies instead of dividing (the check gives $f(50)=\log250\approx2.40$, not 1); $\frac1{10}(5)^x$ or $10(5)^x$ take the base from the argument, or read ``log'' as base 5 (checks: $f(\frac12)=\log2.5\approx0.40$ and $f(50)\approx2.40$). The tile order is not the order of the target's tiles, so a pattern of positions does not help. No letters, so gate G7 does not apply; it is not $\log(2x)$, $\log_4(3x)$ or $\log_2(9x)$.}
+\tnote{\textbf{Practice 4, steps to walk aloud (removed from the student copy: the check with $x=1$).} $x=\log(5y)$, $5y=10^x$, $y=\frac15(10)^x$ (one-more-case box). Check: $f^{-1}(1)=2$ and $\log(5\cdot2)=1$.}
+
+\vfill
+\textbf{5. Solve for the input.} A bakery models its weekly sales $S$, in hundreds of dollars, by $S=4\log(d+3)+11$, where $d$ is the amount it spends on advertising, in dollars. Solve for $d$ in terms of $S$.\par\vspace{1pt}
+{\footnotesize\itshape bakery = a shop that makes bread and cakes (panader\'ia); advertising = telling people about a product (publicidad)}\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\begin{tabular}{@{}l@{\qquad\qquad}l@{}}
+\rule{0pt}{18pt}\textbf{A.} $d=10^{(S-11)/4}+3$ & \textbf{B.} $d=10^{(S-11)/4}-3$ \\[8pt]
+\textbf{C.} $d=\dfrac{S-11}{4}-3$ & \textbf{D.} $d=10^{(S-11)/4-3}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{B} \quad Why: \hrulefill\par\vspace{8pt}
+\workbox{\linewidth}{1.45in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 4, $R=3\log(a+2)+15$: C, $10^{\frac{R-15}{3}}-2$; its method is Example 4B and target 12's). Answer \textbf{B}: $S-11=4\log(d+3)$, $\frac{S-11}{4}=\log(d+3)$, $d+3=10^{\frac{S-11}{4}}$, $d=10^{\frac{S-11}{4}}-3$. Slips: A makes the sign slip on the 3 (quiz 4's D); C never rewrites in exponential form (quiz 4's A); D subtracts 3 before rewriting, so the 3 slips into the exponent. Check at $S=15$: B gives $d=7$ and $4\log10+11=15$; A gives 13 (15.82), C gives $-2$ (11), D gives 0.01 (12.91). The answer sits in slot B, not quiz 4's slot C; quiz 4's B is $a=\frac1{10}(\frac{R-15}{3}-2)$, which is not repeated.}
+\tnote{\textbf{Practice 5, steps to walk aloud (removed from the student copy: the check with $S=15$).} $S-11=4\log(d+3)$, $\frac{S-11}4=\log(d+3)$, $d+3=10^{(S-11)/4}$, $d=10^{(S-11)/4}-3$: B. Check $S=15$: $d=7$, $4\log10+11=15$.}
+
+\vfill\noindent\textbf{Problem 28: Three Reads.} This lesson's Three Reads problem, sales revenue and advertising, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{QEQ} & $\bigstar$ & Graph logarithmic functions & \texttt{GLL} & & Domain and range of logarithmic functions \\
+\texttt{ZRQ} & $\bigstar$ & Find inverse functions and relations & \texttt{Z5C} & & Find values of inverse functions from graphs \\
+\texttt{8RK} & $\bigstar$ & Convert between exponential and logarithmic form: all bases & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{QEQ $\bigstar$}{Graph logarithmic functions}{see the IXL teacher note}
+\ixlrow{GLL}{Domain and range of logarithmic functions}{see the IXL teacher note}
+\ixlrow{ZRQ $\bigstar$}{Find inverse functions and relations}{see the IXL teacher note}
+\ixlrow{Z5C}{Find values of inverse functions from graphs}{see the IXL teacher note}
+\ixlrow{8RK $\bigstar$}{Convert between exponential and logarithmic form: all bases}{see the IXL teacher note}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: QEQ target 11 and quiz item 2 (Examples 1 and 2, Try Its 1 and 2, Practice 2 and 3); no IXL skill names the asymptote of a logarithm, and QEQ is the closest fit. ZRQ target 12 and quiz item 3 (Example 3, Try It 3, the added box, Practice 4). 8RK quiz item 4 (Example 3's ``rewrite in logarithmic form'' step, Example 4B, Practice 5, DOK 3 Step 1). GLL (unstarred) Example 1's key-feature table and Try It 1. Z5C (unstarred) quiz item 1 (the bonus), Practice 1 and Form A 10. The three stars are the short-form quiz's IXL replacement. Codes and names copied from data/ixl-algebra2-skills.json (BB.2, V.5, AA.3, BB.1, V.3).}
+
+% Teacher appendix: the quiz and Topic 6 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 6-4 short-form quiz (a2\_6-4\_quiz\_fast) grades Savvas items 2 and 3, 5 points each, and item 4, 10 points. Item 2, $f(x)=\log x$ transformed to $g(x)=\log(x+1)+3$: C, the vertical asymptote shifts from $x=0$ to $x=-1$ (Example 2, Try It 2, Practice 3 and 2; feeds target 11). Item 3, the inverse of $f(x)=\log_2(9x)$: A, $\frac19(2^x)$ (Example 3B, Try It 3, the added box, Practice 4; feeds target 12). Item 4, $R=3\log(a+2)+15$ solved for $a$: C, $a=10^{\frac{R-15}{3}}-2$ (Example 4B with Example 3B, Practice 5; feeds target 12). Bonus (5 points): item 1, the graph of $3^x$ and $f^{-1}(3)$: 1 (Example 1's swapped tables, Practice 1). Left off the form: item 5, $f(x)=3x-1$ [sic, $3^x-1$ meant] with the graph of $g$ (a vertical asymptote at $x=1$, $x$-intercept 2): printed key $g$, $f$, Both, $g$ (the stem misprint and an arguable last row; see the quiz key). IXL replacement on the quiz: QEQ, ZRQ and 8RK.}
+\topictarget{6}{Question 11 on the Topic 6 test (Form A 11): the asymptote of $g(x)=\ln x+5$: B, vertical at $x=0$ (Examples 1 and 2, Try It 2, Practice 2 and 3; IXL QEQ). Question 12 (Form A 12): complete the equation of the inverse of $f(x)=\log(2x)$: $\frac12(10)^x$ (Example 3, the added box after Try It 3, Practice 4; IXL ZRQ). Form A 10 (not a target): $f^{-1}(2)$ from the graph of $6(3)^x$: $-1$ (Example 1, Practice 1). Form B twins (protected, no number used): 10, $f^{-1}(2)$ for $32(\frac12)^x-2$: 3; 11, the asymptote of $\log_2(x+4)$: B, vertical at $x=-4$; 12, the inverse of $\log_4(3x)$: $\frac13(4)^x$.}
+
+\end{document}

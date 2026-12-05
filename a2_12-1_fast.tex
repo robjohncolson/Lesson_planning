@@ -1,0 +1,516 @@
+% Algebra 2 Lesson 12-1 packet: Probability Events
+% (enVision A2 2024 TE, a2_12-1_TE.tex, printed pages 585A-592B)
+% 2026-11-18 overnight build (Topics 5-12). Plan: overnight_T5-12/plans/12-1.md.
+% CHAIN: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% TARGET QUESTIONS (Topic 12 Assessment, Form A):
+%   Target question 17 (Form A item 17): Chen packs an orange, a red, a blue and a yellow shirt and one pair of pants
+%      and one pair of shorts; P(red shirt and shorts): C, 1/8 (A 1/3, B 1/6, D 1/12). Two separate random choices are
+%      independent, so P = (1/4)(1/2). Form B twin: Stefano's bagels, key B (1/4). Taught by Example 3 (are the two
+%      choices independent?), Example 4 (independent events multiply) and Practice 3.
+%   Target question 18 (Form A item 18): coins numbered 1 through 20; P(even or a multiple of 3): 65 (%) (10 + 6 - 3 = 13
+%      of 20). Fill-in, no slot. Form B twin: coins 1 through 30, odd or a multiple of 5, key 60. Taught by Additional
+%      Example 1 (the overlap rule, by counting), Example 2 (the same rule with areas), Example 1 (listing outcomes) and
+%      Practice 1 and 2.
+% FEEDING SAVVAS LESSON QUIZ ITEMS (a2_12-1_quiz_fast): item 2 (5 red and 5 blue tiles with the letter A, 6 red and 4
+%   blue with the letter B; P(blue or B): C, 3/4) 5 points, feeds target 18 (Additional Example 1, Example 2, Practice 1
+%   and 2); item 3 (select the independent pairs: B, D, F) 5 points, the independence decision under target 17 (Example
+%   3, the independence concept box, Try It 3, Practice 5); item 5 (Yuri, free throw 0.3: 0.09, 0.21, 0.49) 10 points,
+%   feeds target 17 (Example 4, Example 1C, Try It 4, Practice 4). Bonus (5 points): item 1 (stained glass, 4/11), taught
+%   by Example 2 (probability as a ratio of areas) and Try It 2, with Example 1 (two separate regions are added). LEFT
+%   OFF: item 4 (track team 8%, 32%, 12%; 0.4), DOK 1, the mutually exclusive "add" case that Example 1 and item 2 already
+%   cover.
+% EXAMPLES KEPT: Examples 1, 2, 3 and 4, plus the TE's Additional Example 1 (printed before Example 2). Example 1 is the
+%   base for both targets (outcomes as a subset of the sample space, mutually exclusive, the complement); Additional
+%   Example 1 is the counting form of the overlap rule (target 18 and quiz item 2 are counts); Example 2 is the map's
+%   Example for target 18 and the area method of bonus item 1; Example 3 gives the independence judgment (target 17 and
+%   quiz item 3); Example 4 is the map's Example for target 17 and quiz item 5. CUT: nothing of the four TE Examples;
+%   Additional Example 4, the Extend and the Support tree (Example 4) stay teacher-note options.
+% ADDED (not in the TE examples): the Practice items (all new); the Check lines; the ``Numbers that are in both A and B'' and
+%   ``Why is the overlap handled this way?'' frames; the frames under Try Its 1 to 4; the word glosses. Examples are not
+%   worked in the student copy: every step is an \ans blank, and a TE sentence that states a blank's answer is blanked
+%   or turned into a question (rule 18); the TE wording is in each teacher note.
+% PROTECTED NUMBERS (no Try It, Practice, goal, hint or gloss reuses them): every Lesson Quiz item (quiz 1 stained
+%   glass 5, 2, 3, 6 cm; quiz 2 tiles 5/5/6/4; quiz 3 cards, number cube, 0.4/0.2/0.8, 0.1/0.5/0.05; quiz 4 8%, 32%,
+%   12%; quiz 5 Yuri 0.3) and Form A and B items 1, 11, 13, 14, 17 and 18. Try It 1 is adapted (10 orange balls become
+%   14: the TE's answer 0.4 is quiz item 4's answer); Try Its 2, 3 and 4 collide with none.
+% MC slots: target 17 C; quiz item 2 C; quiz item 3 key B, D, F. Practice 2 is keyed B, Practice 3 is keyed D, Practice 5
+%   is keyed A, C, E (select all). No Practice choice repeats a quiz or target choice word for word under the same letter.
+% IXL: B9L, X5U and RTZ starred (the quiz's IXL replacement); QRS unstarred.
+% DOK 3: Practice 27 (Paula's three-day forecast; Savvas files it under Examples 3 and 4) is on its own sheet,
+%   a2_12-1_threereads_p27.pdf.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1A (sample
+% space, favorable over total), Additional Example 1 and Example 2 (overlap), Example 3A (replacement)
+% and Example 4 (multiply, then add). Later parts keep only their new move (1B, 3B, 4A Step 1). Try Its
+% lose their area, count and product frames; Practice frames and checks move to walk-aloud notes.
+% Language-goal words: mutually exclusive, overlap, complement, independent, dependent, probability.
+% Key sentences (teacher addition, not TE):
+%   1. Mutually exclusive events cannot happen at the same time.
+%   2. When events overlap, I subtract $P(A\text{ and }B)$ so the overlap is not counted twice.
+%   3. Independent events do not change each other's probabilities.
+%   4. For independent events, $P(A\text{ and }B)=P(A)\cdot P(B)$.
+% Pre-fade backup: school/backups/12-1_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\newcommand{\studentneed}[1]{}\else\newcommand{\studentbreak}{\newpage}\newcommand{\studentneed}[1]{\needspace{#1}}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% a fraction frame: \ffr{numerator}{denominator} (1.0 cm blanks), \ffw{width}{numerator}{denominator}
+\newcommand{\ffr}[2]{\dfrac{\nans{1.0cm}{$#1$}}{\ans{1.0cm}{$#2$}}}
+\newcommand{\ffw}[3]{\dfrac{\nans{#1}{$#2$}}{\ans{#1}{$#3$}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``Mutually exclusive events cannot happen at the same time.''
+``When events overlap, I subtract $P(A\text{ and }B)$ so the overlap is not counted twice.''
+``Independent events do not change each other's probabilities.''
+``For independent events, $P(A\text{ and }B)=P(A)\cdot P(B)$.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 12-1}{Probability Events}
+
+% Essential question: verbatim from the TE (lesson overview). Goals: no target or protected number or sentence here.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How does describing events as mutually exclusive or independent affect how you find probabilities?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can describe how two events are related and choose the rule that finds the probability that one event or the other happens, and the rule that finds the probability that both happen.}{I can explain my choice using the words \emph{mutually exclusive}, \emph{overlap}, \emph{independent}, \emph{complement}, \emph{replaced} and \emph{not replaced}. \emph{Frame:} ``Events \underline{\hspace{1.2cm}} and \underline{\hspace{1.2cm}} are (not) mutually exclusive because \underline{\hspace{4.2cm}}.''}
+
+% R12 Opener: TE page 585B, Step 1 (Explore \& Reason), verbatim: the stem and Parts A and B; the TE's spinner and cards figure redrawn.
+\wspart{Explore}{Explore \& Reason}
+Allie spins the spinner and draws one card without looking. She gets a 3 on the spinner and the 3 card. Then she sets the card aside, spins again, and draws another card.\par\vspace{2pt}
+{\footnotesize\itshape without looking = at random (\emph{al azar}); to set aside = to put to one side (\emph{dejar aparte}); a spinner = a wheel with a pointer (\emph{ruleta}).}\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[scale=1]
+\def\r{1.2}
+\fill[orange!35] (0,0) -- (90:\r) arc (90:180:\r) -- cycle;
+\fill[green!30] (0,0) -- (0:\r) arc (0:90:\r) -- cycle;
+\fill[purple!30] (0,0) -- (270:\r) arc (270:360:\r) -- cycle;
+\fill[blue!25] (0,0) -- (180:\r) arc (180:270:\r) -- cycle;
+\draw (0,0) circle (\r); \draw (-\r,0)--(\r,0); \draw (0,-\r)--(0,\r);
+\node at (147:0.76) {\large 1}; \node at (33:0.76) {\large 2}; \node at (-33:0.76) {\large 3}; \node at (-147:0.76) {\large 4};
+\draw[->,very thick] (0,0)--(72:0.98);
+\node[font=\small] at (0,-1.55) {spinner};
+\foreach \n/\x/\y in {1/3.6/0.5,2/4.5/0.5,3/3.6/-0.45,4/4.5/-0.45}{
+ \node[draw,fill=blue!8,minimum size=0.78cm,inner sep=0pt] at (\x,\y) {\large \n};}
+\node[font=\small] at (4.05,-1.55) {cards};
+\end{tikzpicture}
+\end{center}\par\vspace{2pt}
+\textbf{A.} Is it possible for Allie to get a 3 on her second spin? On her second card? Explain.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{B.} \textit{Construct Arguments} How does getting the 3 card on her first draw affect the probability of getting the 2 card on her second draw? Explain.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the spinner can land on 3 again but the card cannot come back; there are four numbers on the spinner and four cards at the start; the second card has fewer cards to pick from. Wonder: what if she put the card back? Does the spinner result change what the card can be? What is the chance of a 2 on the second draw?}
+
+\tnote{\footnotesize\textbf{TE answers.} A: Sample student work: yes; no; she can get any number on her second spin, but her second card cannot be the same as her first card, because she set it aside. B: Getting the 3 card on her first draw increases the probability of getting the 2 card on her second draw, because there are fewer cards left to choose from. On the first draw Allie has a one out of four chance to draw a 2. On the second draw, the chances go up to one out of three.}
+
+\tnote{\footnotesize\textbf{TE questions.} Before: What is another way to say that Allie draws a card without looking? (She chooses a card at random.) What are the possible outcomes on the first spin? On the first card? (1, 2, 3 and 4; 1, 2, 3 and 4.) During: What is the probability of a particular number on the spinner? In the card draw? ($\frac14$; $\frac14$.) Is anything different about the second spin? The second draw? (No; yes, only 3 cards are left.) If the first card is the 2 card, what is the probability that the second card is a 2? (0.) If the first card is the 1 or the 4 card, what is the probability that the second is the 2 card? ($\frac13$.) Early finishers: 5 cards numbered 1 to 5; how does the first card affect the second being the 3 card? (0 or $\frac14$.) Printed third-card answer depends only on the first card; it also depends on whether the second card was a 3 (TE slip, teacher-only). After: How is spinning twice different from drawing a card and then another? (The first spin does not affect the second spin's probabilities; a card that is not put back does affect the second draw.) Habits of Mind, Look for Relationships: the spinner results and the card results are unrelated, or independent. Gloss line added; the spinner and cards are redrawn from the TE figure (numbers carry the meaning, colors are light).
+\textbf{Bridge.} A: the spinner has the same four numbers every time; the cards do not. That difference is what ``independent'' will mean in Example 3.}
+
+\studentbreak
+
+\wspart{Example 1}{Find Probabilities of Mutually Exclusive Events}
+\pagequote{Mutually exclusive events cannot happen at the same time.}
+You roll a standard number cube once. Let $E$ represent the event ``roll an even number.'' Let $T$ represent the event ``roll a 3 or 5.''\par\vspace{4pt}
+\textbf{A.} What is the probability that you roll an even number or roll a 3 or 5?\par\vspace{2pt}
+Show the outcomes of events $E$ and $T$ as a subset of the sample space $S$: write each number of the cube where it belongs.\par\vspace{4pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.88]
+\draw (0,0) rectangle (6.2,3.3); \node[anchor=north west] at (0,3.3) {$S$};
+\draw (1.9,1.55) circle (1.05); \draw (4.3,1.55) circle (1.05);
+\node at (1.9,2.88) {$E$}; \node at (4.3,2.88) {$T$};
+\teacheronly{\node[\tred] at (1.9,1.55) {2\quad 4\quad 6}; \node[\tred] at (4.3,1.55) {3\quad 5}; \node[\tred] at (0.45,0.4) {1};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+Outcomes in both circles: \ans{2.4cm}{none}\par\vspace{10pt}
+So $E$ and $T$ \ans{1.6cm}{cannot} happen on the same roll: they are mutually exclusive.\par\vspace{10pt}
+{\footnotesize\itshape favorable outcome = an outcome you are counting; it is not always a good result (\emph{resultado favorable}).}
+\end{minipage}\par\vspace{4pt}
+$P(E\text{ or }T)=\dfrac{\text{number of favorable outcomes}}{\text{number of total possible outcomes}}=\dfrac{\nans{0.8cm}{$3$}+\nans{0.8cm}{$2$}}{\ans{0.8cm}{$6$}}=\ffr{3}{6}+\ffr{2}{6}=\ffr{5}{6}$\par\vspace{8pt}
+\textbf{B.} What is the probability that you roll an even number and a 3 or 5?\par\vspace{4pt}
+$P(E\text{ and }T)=\ans{1.0cm}{$0$}$\par\vspace{8pt}
+\textbf{C.} What is the probability that you do not roll an even number?\par\vspace{4pt}
+$P(\text{not }E)=\ffr{3}{6}$ or $\ffr{1}{2}$ \qquad $P(E)+P(\text{not }E)=\ans{1.2cm}{$1$}$
+
+\tnote{TE answers: A. $\frac56$ (E has 2, 4, 6; T has 3, 5; 1 is in neither). B. 0. C. $\frac12$. TE callouts (not printed, they state blanks' answers; rule 18): ``Events $E$ and $T$ are mutually exclusive because there is no outcome in both sets''; ``There are 5 outcomes that are even numbers or a 3 or 5 ($\{2,3,4,5,6\}$) out of 6''; ``There are 3 outcomes in event $E$ and 2 outcomes in event $T$''; ``This is equivalent to $P(E)+P(T)$''; ``Because events $E$ and $T$ are mutually exclusive, there are no outcomes in both sets.'' The student copy asks ``Outcomes in both circles'' and ``So $E$ and $T$ \underline{\ \ \ } happen on the same roll'' (answer: cannot) instead; the term ``mutually exclusive'' prints in plain type because the Example's own title states it, so a blank for it would be answered by the heading. The empty Venn diagram is redrawn from the TE (in the TE the outcomes are shown), and the instruction ``write each number of the cube where it belongs'' is added; the outcomes show red only in this copy.}
+
+\tnote{TE questions: What is another example of a pair of mutually exclusive events for this experiment? (``Roll an even number'' and ``roll an odd number,'' because only one can happen in one roll.) What does favorable outcomes mean in the first equation in A? (The outcomes in $E$ or in $T$: every number except 1.) Why is there a 6 in the denominator? (6 possible outcomes in the sample space.) TE VOCABULARY on favorable (a footnote gloss is added). TE GENERALIZE: $E$ and not $E$ are mutually exclusive, so $P(E)+P(\text{not }E)=1$ (printed as a blank; it is the complement used in Example 4A and in quiz item 5). Numbers: no protected item uses a number cube with these events.}
+\tnote{\textbf{Example 1B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): same fraction as Part A: $\frac{\text{favorable}}{\text{total}}=\frac06=0$.}
+
+\wspart{Try It 1}{A box of balls}
+A box contains 100 balls. Thirty of the balls are purple and 14 are orange. If you select one of the balls at random, what is the probability of each of the following events?\par\vspace{4pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\textbf{a.} The ball is purple or orange.\par\vspace{8pt}
+\hspace{0.6cm}$P=\ans{2.6cm}{$0.44$}$\par\vspace{10pt}
+\textbf{b.} The ball is not purple and not orange.\par\vspace{8pt}
+\hspace{0.6cm}$P=\ans{2.6cm}{$0.56$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.25in}
+\end{minipage}
+
+\tnote{ADAPTED (gate G6, pilot rule 2: a Try It whose answer equals a protected item's answer is a reuse). The TE prints ``Thirty of the balls are purple and 10 are orange'', with answers a. 0.4, 40\%, or $\frac25$ and b. 0.6, 60\%, or $\frac35$; 0.4 is the answer to Lesson Quiz item 4 (track team, $0.08+0.32$, left off this form and kept for a retake), the same ``or'' of mutually exclusive events. Here 10 orange becomes 14 orange. Answers: a. $\frac{30}{100}+\frac{14}{100}=\frac{44}{100}=0.44$ (44\%, or $\frac{11}{25}$). b. $1-0.44=0.56$ (56\%, or $\frac{14}{25}$; the complement of Example 1C). The two answer lines are added (decimal form shown; accept a decimal, a percent or a fraction).}
+
+\vspace{4pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\begin{minipage}[t]{0.66\linewidth}\vspace{0pt}
+\textbf{Probabilities of Mutually Exclusive Events.} \ If $A$ and $B$ are mutually exclusive events, then $P(A\text{ or }B)=P(A)+P(B)$ and $P(A\text{ and }B)=0$.\par\vspace{3pt}
+The \textbf{complement} of an event is the set of all outcomes in a sample space that are not included in the event. If $C$ is the event that $A$ does not occur, then $P(C)=1-P(A)$. \ {\footnotesize (\emph{complemento})}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.5]
+\draw (0,2.6) rectangle (5,4.6); \node[anchor=north west,font=\footnotesize] at (0,4.6) {$S$};
+\draw (1.8,3.5) circle (0.7); \draw (3.9,3.5) circle (0.7); \node at (1.8,3.5) {$A$}; \node at (3.9,3.5) {$B$};
+\draw (0,0) rectangle (5,2.0); \node[anchor=north west,font=\footnotesize] at (0,2.0) {$S$};
+\draw (1.8,1.0) circle (0.7); \node at (1.8,1.0) {$A$}; \node at (3.9,1.0) {$C$};
+\end{tikzpicture}
+\end{minipage}}}\par
+
+\tnote{TE concept box ``Probabilities of Mutually Exclusive Events'' (TE lines 255-265), printed in plain type with no blanks: each blank would be answered by the sentence in front of it (rule 18). Students produce the sum, the 0 and the complement in Example 1 (A, B, C), Try It 1 and Example 4. The two small diagrams are redrawn from the TE (separate circles A and B; circle A with its complement C).}
+
+\studentbreak
+
+\wspart{Additional Example 1}{Events that share outcomes}
+You roll a ten-sided number polyhedron that has the numbers 1 through 10 on its faces. Each face has a different number. You observe the number that ends up on top. Let $A$ be the event ``the number is less than 8'' and $B$ be the event ``the number is even.''\par\vspace{2pt}
+{\footnotesize\itshape polyhedron = a solid shape with flat faces (\emph{poliedro}); on top = on the upper face (\emph{arriba}).}\par\vspace{6pt}
+\textbf{A.} Find $P(A)$, $P(B)$ and $P(A\text{ and }B)$.\par\vspace{6pt}
+$P(A)=\ffr{7}{10}$ \qquad $P(B)=\ffr{5}{10}$ \qquad $P(A\text{ and }B)=\ffr{3}{10}$\par\vspace{8pt}
+Numbers that are in both $A$ and $B$: \ans{3.6cm}{2, 4, 6}\par\vspace{8pt}
+\textbf{B.} Find $P(A)+P(B)-P(A\text{ and }B)$.\par\vspace{4pt}
+$P(A)+P(B)-P(A\text{ and }B)=\ffr{7}{10}+\ffr{5}{10}-\ffr{3}{10}=\ffr{9}{10}$\par\vspace{8pt}
+\textbf{C.} Find $P(A\text{ or }B)$ by listing and counting the numbers that are less than 8 or even.\par\vspace{4pt}
+Numbers in $A$ or $B$: \ans{6.4cm}{1, 2, 3, 4, 5, 6, 7, 8, 10} \qquad How many? \ans{0.9cm}{9}\par\vspace{6pt}
+$P(A\text{ or }B)=\ffr{9}{10}$\par\vspace{8pt}
+How do the answers to parts B and C compare? Explain why that is the case.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{Not a numbered TE Example: the TE's Additional Example 1 (TE lines 218-233, ``Help students explore probabilities of non-mutually exclusive events''), printed here because target question 18 and quiz item 2 are counts with an overlap and Example 2 shows the rule only with areas. TE answers: A. $P(A)=\frac{7}{10}$ (7 numbers are less than 8), $P(B)=\frac{5}{10}$ (5 are even), $P(A\text{ and }B)=\frac{3}{10}$ (3 are both). B. $\frac7{10}+\frac5{10}-\frac3{10}=\frac9{10}$. C. 9 numbers are less than 8 or even (all but 9), so $\frac9{10}$. TE question: How do the answers to B and C compare? (They are the same, because for all events $A$ and $B$, $P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$; the 3 numbers in both are counted once in $P(A)$ and once in $P(B)$, so one copy is subtracted.) Added, not in the TE: the heading ``Events that share outcomes''; the two prompts (``Numbers in both'', ``Numbers in $A$ or $B$ ... How many?''); and Part C's words ``by listing and counting the numbers that are less than 8 or even'' (the TE prints ``C. Find $P(A\text{ or }B)$.''). The polyhedron photo is not redrawn. Overlap flagged: the word ``even'' also appears in target question 18 (coins 1-20) and Form B 18 uses ``odd'' (coins 1-30); different sample space, second event and numbers, so no reuse.}
+
+\wspart{Example 2}{Find the Probabilities of Non-Mutually Exclusive Events}
+\pagequote{When events overlap, I subtract $P(A\text{ and }B)$ so the overlap is not counted twice.}
+A student-made target includes two overlapping squares. Assume that a sticky ball thrown at the target is equally likely to land anywhere on the target. What is the probability that the ball lands inside one or both of the squares?\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.76]
+\filldraw[fill=gray!10,draw=black] (0,0) rectangle (12,4);
+\filldraw[fill=yellow!45,draw=black,opacity=0.9] (4,1.4) rectangle (6,3.4);
+\filldraw[fill=blue!25,draw=black,opacity=0.65] (5,0.4) rectangle (7,2.4);
+\draw (4,1.4) rectangle (6,3.4); \draw (5,0.4) rectangle (7,2.4);
+\node at (4.45,3.0) {$A$}; \node at (6.55,0.8) {$B$};
+\draw[<->] (0,-0.55) -- (12,-0.55); \node[fill=white,inner sep=1pt] at (6,-0.55) {\small 60 cm};
+\draw[<->] (-0.35,0) -- (-0.35,4); \node[fill=white,inner sep=1pt,rotate=90] at (-0.35,2) {\small 20 cm};
+\draw[<->] (4,3.7) -- (6,3.7); \node[left,font=\small] at (3.95,3.7) {10 cm};
+\draw[<->] (7.35,0.4) -- (7.35,2.4); \node[right,font=\small] at (7.35,1.4) {10 cm};
+\draw[<->] (5,0.22) -- (6,0.22); \node[anchor=south east,font=\small,inner sep=1pt] at (4.95,0.06) {5 cm};
+\draw[<->] (3.65,1.4) -- (3.65,2.4); \node[left,font=\small] at (3.65,1.9) {5 cm};
+\end{tikzpicture}
+\end{center}\par\vspace{4pt}
+\textbf{Step 1} \ Find the area of the squares, and their overlapping area.\par\vspace{6pt}
+Each square: \ans{1.4cm}{100} cm$^2$ \qquad The overlap: \ans{1.4cm}{25} cm$^2$ \qquad The whole target: \ans{1.7cm}{1,200} cm$^2$\par\vspace{8pt}
+\studentneed{8\baselineskip}\textbf{Step 2} \ Find the probabilities.\par\vspace{6pt}
+\textbf{One method:} \ \ans{1.2cm}{75} cm$^2$ $+$ \ans{1.2cm}{25} cm$^2$ $+$ \ans{1.2cm}{75} cm$^2$ $=$ \ans{1.4cm}{175} cm$^2$\par\vspace{8pt}
+\hspace{2.2cm}$P(A\text{ or }B)=\ffw{1.4cm}{175}{1{,}200}=\ffr{7}{48}$\par\vspace{12pt}
+\textbf{Another method:} \ $P(A\text{ or }B)=\ffw{1.4cm}{100}{1{,}200}+\ffw{1.4cm}{100}{1{,}200}-\ffw{1.4cm}{25}{1{,}200}$\par\vspace{8pt}
+\hspace{2.2cm}$=\ffw{1.4cm}{175}{1{,}200}=\ffr{7}{48}$\par\vspace{10pt}
+Why is the overlap handled this way in the second method? \ans{7.5cm}{counted twice, once per square}\par\vspace{12pt}
+The probability that the ball lands inside one or both squares is about \ans{1.0cm}{15} \%.
+
+\tnote{TE answer: $\frac{7}{48}$, or about 15\%. PRINTED SLIP (checked on the page image, PDF p.16, at 450 dpi): the TE's one-method line prints $\frac{175}{1{,}200}=\frac{7}{12}$; $175\div25=7$ and $1200\div25=48$, so it is $\frac{7}{48}$, as the next line and the final answer say. The red answer is $\frac{7}{48}$. TE callout: Subtract the probability of the overlapping area because it was included twice, once for each large square (printed as a question and a blank). USE STRUCTURE (TE): to avoid counting the overlapping region twice, subtract $P(A\text{ and }B)$ from the sum of $P(A)$ and $P(B)$. TE questions: What is the area of the yellow square? The area of the yellow square not counting the overlap? (100 cm$^2$; 75 cm$^2$.) What is $P(A)$? ($\frac{100}{1200}=\frac1{12}$.) What is $P(A\text{ and }B)$? ($\frac{25}{1200}=\frac1{48}$.) How does the method differ for mutually exclusive and non-mutually exclusive events? (Find the sum, then subtract the probability that both occur.) TE Elicit Evidence: if $A$ and $B$ are mutually exclusive, is $P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$ still true? (Yes: $P(A\text{ and }B)=0$.) For two events, which is greater, $P(A\text{ or }B)$ or $P(A\text{ and }B)$? (Or, except when $A$ and $B$ are the same set.) Habits of Mind (Examples 1 and 2), Generalize: mutually exclusive events cannot occur at the same time, for example heads and tails on one flip. Printing choice: the ``Step 1'' figure is merged into one drawing and its labels (100, 25, 1,200) are the blanks. The dimension arrows (60 cm by 20 cm, 10 cm sides, the 5 cm overlap) follow the TE figure; the ``why is the overlap handled this way'' line is added. Grayscale: the squares are labeled $A$ and $B$ and filled lightly.}
+
+\wspart{Try It 2}{The starship}
+A video game screen is a rectangle with dimensions 34 cm and 20 cm. A starship on the screen is made of two circles with radius 6 cm, and overlapping area of 20 cm$^2$. A black hole appears randomly on the screen. What is the probability that it appears within the starship?\par\vspace{4pt}
+$P(\text{black hole in the starship})\approx$ \ans{1.2cm}{30} \%\par\vspace{8pt}
+\workbox{\textwidth}{3.4in}
+
+\tnote{TE answer: 30\%. Work: two circles, $2\cdot\pi\cdot6^2=72\pi\approx226.2$ cm$^2$; the overlap was counted twice, so the starship covers $72\pi-20\approx206.2$ cm$^2$ of $34\times20=680$ cm$^2$; $\frac{206.2}{680}\approx0.303$, about 30\%. Slip: not subtracting the overlap gives $\frac{226.2}{680}\approx0.333$ (33\%). The three answer lines are added frames (the TE prints only the answer); the TE prints no figure for Try It 2. No protected item uses these numbers (34 by 20 cm, radius 6, overlap 20 cm$^2$). Bonus quiz item 1 (stained glass) is the area-ratio relative of this Try It.}
+\tnote{\textbf{Try It 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): find the areas first, as in Example 2: screen $34\cdot20=680$ cm$^2$; starship $2\pi(6^2)-20\approx206.2$ cm$^2$.}
+
+\vspace{4pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\begin{minipage}[t]{0.66\linewidth}\vspace{0pt}
+\textbf{Probabilities of Non-Mutually Exclusive Events.} \ If $A$ and $B$ are not mutually exclusive events, then\par\vspace{3pt}
+\hspace{0.4cm}$P(A\text{ or }B)=P(A)+P(B)-P(A\text{ and }B)$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\linewidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.5]
+\draw (0,-0.2) rectangle (5,3.4);
+\begin{scope}\clip (1.9,1.2) circle (1.0); \fill[gray!40] (3.0,1.2) circle (1.0);\end{scope}
+\draw (1.9,1.2) circle (1.0); \draw (3.0,1.2) circle (1.0);
+\node at (1.2,1.2) {$A$}; \node at (3.7,1.2) {$B$};
+\node[font=\scriptsize] at (2.45,2.95) {$A$ and $B$}; \draw[->] (2.45,2.65) -- (2.45,1.45);
+\end{tikzpicture}
+\end{minipage}}}\par
+
+\tnote{TE concept box ``Probabilities of Non-Mutually Exclusive Events'' (TE lines 312-318), printed in plain type with no blanks: the blank would be answered by the sentence in front of it. Students produce the subtraction in Additional Example 1B, Example 2 (Another method), Try It 2 and Practice 1 and 2. The overlapping-circles diagram is redrawn from the TE.}
+
+\studentbreak
+
+\wspart{Example 3}{Identify Independent Events}
+\pagequote{Independent events do not change each other's probabilities.}
+A jar contains 12 green marbles and 8 violet marbles.\par\vspace{2pt}
+{\footnotesize\itshape at random = without looking (\emph{al azar}); replaced = put back, placed again (\emph{devuelto}); not replaced = not put back; violet = purple (\emph{violeta}).}\par\vspace{6pt}
+\textbf{A.} A marble is chosen at random from the jar and replaced. Another marble is chosen at random from the jar. Does the color of the first marble chosen affect the possible outcomes for the second marble chosen?\par\vspace{4pt}
+Determine the probabilities for each choice to decide whether the first marble chosen affects the possibilities for the second marble.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.7}\begin{tabular}{|p{8.4cm}|p{8.4cm}|}\hline
+\textbf{First Choice -- Sample Space} & \textbf{Second Choice -- Sample Space}\\ \hline
+12 Green \quad 8 Violet & \ans{1.0cm}{12} Green \quad \ans{1.0cm}{8} Violet\\[4pt]
+$P(G)=\ffr{12}{20}=\ffr{3}{5}$ & $P(G)=\ffr{12}{20}=\ffr{3}{5}$\\[8pt]
+$P(V)=\ffr{8}{20}=\ffr{2}{5}$ & $P(V)=\ffr{8}{20}=\ffr{2}{5}$\\[6pt] \hline
+\end{tabular}}\par\vspace{6pt}
+The color of the first marble chosen \ans{2.2cm}{does not} affect the possible outcomes for the second marble chosen.\par\vspace{10pt}
+\textbf{B.} A marble is chosen at random from the jar and not replaced. Another marble is chosen at random from the jar. Does the color of the first marble chosen affect the possible outcomes for the second marble chosen?\par\vspace{4pt}
+Determine whether the events are independent.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.7}\begin{tabular}{|p{8.4cm}|p{8.4cm}|}\hline
+\textbf{Second choice, if a green marble was chosen first} & \textbf{Second choice, if a violet marble was chosen first}\\ \hline
+\ans{1.0cm}{11} Green \quad \ans{1.0cm}{8} Violet & \ans{1.0cm}{12} Green \quad \ans{1.0cm}{7} Violet\\[6pt]
+$P(G)=\ffr{11}{19}$ \quad $P(V)=\ffr{8}{19}$ & $P(G)=\ffr{12}{19}$ \quad $P(V)=\ffr{7}{19}$\\[8pt] \hline
+\end{tabular}}\par\vspace{6pt}
+When the first marble is not replaced in the jar, the color of the first marble chosen \ans{2.2cm}{does} affect the possible outcomes for the second marble chosen. These events are \ans{3.6cm}{not independent}.\par\vspace{8pt}
+{\small\textit{COMMON ERROR} \ When two or more items are selected from the same set, you must determine whether the first item is replaced before the next item is selected. Then find the probabilities.}\par\vspace{8pt}
+Write one result of Part B: \ If the first marble is \ans{1.8cm}{green}, then the probability that the second marble will be \ans{1.8cm}{green} is $\ffr{11}{19}$.
+
+\tnote{TE answers: A. The color of the first marble chosen does not affect the possible outcomes for the second marble chosen (both probabilities are the same, 3/5 and 2/5). B. These events are not independent (after green: 11 green, 8 violet, $\frac{11}{19}$ and $\frac{8}{19}$; after violet: 12 green, 7 violet, $\frac{12}{19}$ and $\frac{7}{19}$). Rule 18: the TE's tables print the remaining counts (11 Green, 8 Violet; 12 Green, 7 Violet; and the second choice in A) as headings, and its sentences ``The probabilities are the same'' and ``These events are not independent'' state blanks' answers; in the student copy the counts and the two conclusions are blanks. The TE defines independent events after Part A (``Two events are independent events if and only if the occurrence of one event does not affect the probability of a second event''); that sentence is printed in the box after Try It 3, because in front of Part A's blank it would answer it. TE COMMON ERROR printed as the TE has it.}
+
+\tnote{The sentence frame at the end is the TE's English Language Learners starter (Writing, developing): ``If the first marble is ..., then the probability that the second marble will be ... is ...''; four different sentences describe all the results of Part B; sample: after a green marble is chosen and not replaced, there are 11 green marbles and 8 violet marbles. TE questions: What does at random mean? (Each marble is equally likely; for example, choosing without looking.) In A, does the first color affect the probability that the second is green? (No; $\frac35$ either way.) In B? (Yes: $\frac{12}{19}$ after violet, $\frac{11}{19}$ after green.) ELL: replace means placed again; speaking: independent can mean does not depend on someone or something. TE Learn Together (give kind and helpful feedback) is not printed. Overlap flagged only for the cross-check: 12 green and 8 violet match the counts (12 and 8) in Topic 12 Form A item 10 (12-4's target), not a 12-1 protected item.}
+\tnote{\textbf{Example 3B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the first choice is the same as in Part A: $P(G)=\frac35$, $P(V)=\frac25$.}
+
+\studentbreak
+
+\wspart{Try It 3}{Cards from a box}
+There are 10 cards in a box, 5 black and 5 red. Two cards are selected from the box, one at a time.\par\vspace{4pt}
+\textbf{a.} A card is chosen at random and then replaced. Another card is chosen. Does the color of the first card affect the possible outcomes for the second card? Explain.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\textbf{b.} A card is chosen at random and not replaced. Another card is chosen. Does the color of the first card affect the possible outcomes for the second card? Explain.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+
+\tnote{TE answers: a. No; since the first card is replaced before the second card is drawn, the same cards are in the box as before. b. Yes; since the first card is removed and not replaced, there are fewer cards in the box than before. TE strategy (Elicit Evidence): for each part, first assume the first card is black and find the number of cards of each color remaining; then assume it is red and repeat. The last line is added and is that strategy for Part b. Not a collision: quiz item 3 A and B are the 52-card versions of the same skill with named cards.}
+\tnote{\textbf{Try It 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): b. if the first card is black, the box has 4 black and 5 red; if red, 5 black and 4 red.}
+
+\vspace{4pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Independent events.} \ Two events are independent if and only if whether one event happens does not affect the probability of the other event. \ {\footnotesize (\emph{sucesos independientes})}}}\par
+
+\tnote{The TE's definition sentence from Example 3, Part A, printed here in plain type after both parts, as a box, so it does not answer Part A's blank (rule 18).}
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Probability of Independent Events.} \ If $A$ and $B$ are independent events, then $P(A\text{ and }B)=P(A)\cdot P(B)$. \ If $P(A\text{ and }B)=P(A)\cdot P(B)$, then $A$ and $B$ are independent events.\par\vspace{3pt}
+\textit{Example:} When rolling a die and tossing a coin, the result of the die roll and the result of the coin toss are independent events. \ $P(4)=\dfrac16$, \ $P(H)=\dfrac12$, \ $P(4\text{ and }H)=\dfrac16\cdot\dfrac12=\ffr{1}{12}$}}\par
+
+\tnote{TE concept box ``Probability of Independent Events'' (TE lines 413-422). The two rule sentences are printed in plain type with no blanks (rule 18); the die-and-coin example is the TE's, with its last result blanked ($\frac1{12}$), so students do one multiplication. The converse sentence is the product test used by quiz item 3 (E and F) and Practice 5 (D and E). TE questions: $A$ ``roll a 6'' and $B$ ``toss heads'': independent? (Yes: $\frac16\cdot\frac12=\frac1{12}=P(A\text{ and }B)$.) $E$ ``roll an even number'' and $L$ ``roll a number less than 4'': independent? (No: $\frac12\cdot\frac12=\frac14$, but only 2 is in both, so $P(E\text{ and }L)=\frac16\neq\frac14$.)}
+
+\wspart{Example 4}{Find Probabilities of Independent Events}
+\pagequote{For independent events, $P(A\text{ and }B)=P(A)\cdot P(B)$.}
+Alex cannot decide which shirt to wear today, so she chooses one at random. The probability of rain today is 40\%, or $\frac25$.\par\vspace{2pt}
+{\footnotesize\itshape striped = with stripes (\emph{a rayas}); solid-colored = one color only (\emph{de un solo color}); shirt = \emph{camisa}.}\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\shirtpath{(0.3,1) -- (0,0.75) -- (0.2,0.5) -- (0.4,0.62) -- (0.4,0) -- (1.2,0) -- (1.2,0.62) -- (1.4,0.5) -- (1.6,0.75) -- (1.3,1) -- (1.0,0.9) -- (0.6,0.9) -- cycle}
+\foreach \x/\c in {0/yellow!30,2.4/blue!35,4.8/yellow!50}{
+ \begin{scope}[shift={(\x,0)}]\filldraw[fill=\c] \shirtpath;\end{scope}}
+\begin{scope}[shift={(7.2,0)}]
+\filldraw[fill=green!20] \shirtpath;
+\begin{scope}\clip \shirtpath;
+\foreach \y in {0.1,0.25,0.4,0.55,0.7,0.85}{\draw[green!50!black,thick] (0,\y)--(1.6,\y);}
+\end{scope}
+\draw \shirtpath;
+\end{scope}
+\end{tikzpicture}
+\end{center}\par\vspace{2pt}
+\textbf{A.} What is the probability that Alex chooses a solid-colored shirt and it does not rain today?\par\vspace{4pt}
+Let $S$ represent the event ``solid-colored shirt.'' Let $N$ represent ``no rain.''\par\vspace{4pt}
+Why are $S$ and $N$ independent? \ans{12.4cm}{the shirt does not change the weather}\par\vspace{8pt}
+\studentneed{4\baselineskip}\textbf{Step 1} \ Find $P(N)$ and $P(S)$.\par\vspace{4pt}
+$P(N)=1-\ffr{2}{5}=\ffr{3}{5}$ \qquad $P(S)=\ffr{3}{4}$\par\vspace{8pt}
+\studentneed{5\baselineskip}\textbf{Step 2} \ Apply the formula and multiply the probabilities of $S$ and $N$.\par\vspace{4pt}
+$P(S\text{ and }N)=P(S)\cdot P(N)=\ffr{3}{4}\cdot\ffr{3}{5}=\ffr{9}{20}=\ans{1.1cm}{$45$}\%$\par\vspace{8pt}
+\textbf{B.} What is the probability that Alex chooses a solid-colored shirt and it does not rain today, or chooses a striped shirt and it rains today?\par\vspace{4pt}
+Let $T$ represent ``striped shirt.'' Let $R$ represent ``rain.''\par\vspace{4pt}
+The events ``$S$ and $N$'' and ``$T$ and $R$'' are \ans{3.4cm}{mutually exclusive}.\par\vspace{4pt}
+Why? \ans{16.4cm}{no outcome is in both events}\par\vspace{8pt}
+\textbf{Step 1} \ Find $P(T\text{ and }R)$.\par\vspace{4pt}
+$P(T\text{ and }R)=P(T)\cdot P(R)=\ffr{1}{4}\cdot\ffr{2}{5}=\ffr{2}{20}=\ffr{1}{10}=\ans{1.1cm}{$10$}\%$\par\vspace{8pt}
+\textbf{Step 2} \ Find $P\big((S\text{ and }N)\text{ or }(T\text{ and }R)\big)$.\par\vspace{4pt}
+$P\big((S\text{ and }N)\text{ or }(T\text{ and }R)\big)=\ans{1.1cm}{$45$}\%+\ans{1.1cm}{$10$}\%=\ans{1.1cm}{$55$}\%$
+
+\tnote{TE answers: A. 45\%. B. 55\%. Rule 18: the TE prints before Step 1 ``$S$ and $N$ are independent because Alex's choice of shirt does not affect the weather, and the weather does not affect Alex's choice of shirt,'' and ``The events $S$ and $N$ and $T$ and $R$ are mutually exclusive because no outcomes are in both events''; both state blanks' answers, so the first becomes the question ``Why are $S$ and $N$ independent?'' (the word ``independent'' prints because the Example's title states it) and the second is a blank with its own ``Why?''.}
+
+\tnote{TE callouts: ``Subtract the probability that it will rain, $\frac25$, from 1 to find the probability that it will not rain'' (not printed; the complement is in the box after Try It 1); ``Use the rule for the probability of independent events''; ``Add to find the probability that either event will occur'' (not printed; it states Step 2's operation). STUDY TIP (TE): probabilities can be written as fractions, decimals or percents; choose the most convenient. TE questions: In A, Step 1, why is $P(S)=\frac34$? (Alex chooses from 4 shirts and 3 are solid.) In B, Step 1, why is $P(T\text{ and }R)=P(T)\cdot P(R)$? (The shirt does not affect the weather and the weather does not affect the shirt, so $T$ and $R$ are independent.) The four shirts are drawn (three solid, one striped) from the TE photo.}
+
+\tnote{FLAG: the Example's context (one of 4 shirts chosen at random, times a second event) is the context of target question 17 (Chen's shirt and bottom); the Example stays as printed. Optional board moves (not printed): the TE's tree diagram (Support Struggling Students; shirt colors Y 1/2, B 1/4, G 1/4, each then R 2/5 and N 3/5; multiply along a path); the TE's Extend (5 cards, three 1s and two 2s, with replacement: $\frac9{25}$, $\frac4{25}$, $\frac{13}{25}$); TE Additional Example 4 (13 girls and 11 boys, cards 1-5: P(boy and odd) = $\frac{11}{24}\cdot\frac35=\frac{11}{40}$). Habits of Mind (Examples 3 and 4): mutually exclusive events cannot happen at the same time; independent events each have no effect on the likelihood of the other.}
+\tnote{\textbf{Example 4A, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $P(S)=\frac{\text{favorable}}{\text{total}}=\frac34$, as in Example 1.}
+
+\wspart{Try It 4}{Two spins}
+You spin the spinner two times. Assume that the probability of Blue ($B$) each spin is $\frac13$ and the probability of Orange ($O$) each spin is $\frac23$. What is the probability of getting the same color both times? Explain.\par\vspace{4pt}
+\begin{minipage}[t]{0.20\textwidth}\vspace{0pt}
+\begin{tikzpicture}[scale=0.85]
+\def\r{1.1}
+\fill[blue!25] (0,0) -- (90:\r) arc (90:210:\r) -- cycle;
+\fill[orange!35] (0,0) -- (210:\r) arc (210:450:\r) -- cycle;
+\draw (0,0) circle (\r); \draw (0,0)--(90:\r); \draw (0,0)--(210:\r);
+\node at (150:0.62) {$B$}; \node at (-30:0.62) {$O$};
+\draw[->,very thick] (0,0)--(40:0.92);
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.78\textwidth}\vspace{0pt}
+$P(\text{same color both times})=\ffr{5}{9}$\par\vspace{8pt}
+Explain: \ans{12.2cm}{BB and OO cannot both happen, so I add them}
+\end{minipage}\par\vspace{8pt}
+\workbox{\textwidth}{3.0in}
+
+\tnote{\textbf{Try It 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): as in Example 4: $P(BB)=\frac13\cdot\frac13=\frac19$, $P(OO)=\frac23\cdot\frac23=\frac49$; add (mutually exclusive).}
+\studentbreak
+
+\tnote{TE answer: $\frac59$; since getting blue twice and getting orange twice are mutually exclusive events, add $P(BB)$ and $P(OO)$. $P(BB)=\frac13\cdot\frac13=\frac19$; $P(OO)=\frac23\cdot\frac23=\frac49$; $\frac19+\frac49=\frac59$. The spinner is redrawn from the TE (one-third blue sector, two-thirds orange). The frame is added (the TE prints the answer only). TE Elicit Evidence: What are two ways of getting the same color twice? (Blue both times or orange both times.) Mutually exclusive or independent? (Mutually exclusive: blue and orange are the only colors on the spinner; each spin is independent of the other.) TE COMMON ERROR (Try It 4): students add when they should multiply or multiply when they should add. Keep two simple examples in mind: odd or even on a number cube, $\frac12+\frac12=1$ (add; 100\% chance of either); two heads on two coins, $\frac12\cdot\frac12=\frac14$ (multiply; adding would give 100\%). Not printed as a rule of thumb: ``add for or, multiply for and'' is not true for every item of this lesson (an ``or'' with an overlap subtracts), so only the two TE examples are named here.}
+
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1.} A raffle uses tickets numbered 1 through 50. One ticket is drawn at random. What is the probability that the number on the ticket is a multiple of 4 or a multiple of 6? Write your answer as a percent.\par\vspace{2pt}
+{\footnotesize\itshape raffle = a drawing where numbered tickets are picked (\emph{rifa}); multiple of 4 = 4, 8, 12, and so on.}\par\vspace{4pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Answer: \ans{1.4cm}{32} \%\par\vspace{10pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 18, coins 1-20, even or a multiple of 3: 65; the overlap rule by counting is Additional Example 1). Answer \textbf{32\%}: multiples of 4: 12 (4 to 48); multiples of 6: 8 (6 to 48); both (multiples of 12: 12, 24, 36, 48): 4. $P=\frac{12}{50}+\frac{8}{50}-\frac{4}{50}=\frac{16}{50}=0.32$. Slips, each a different value: no subtraction $\frac{20}{50}=40\%$; subtracting the overlap twice $\frac{12}{50}=24\%$; ``and'' only $\frac{4}{50}=8\%$. The Check line is the trap catcher, since the item is fill-in: a student at 40\% finds 16 tickets when listing. The check is true for every item of the lesson that has an overlap (target 18, quiz item 2, Practice 2). Protected numbers checked: coins 1-20 and 1-30, quiz item 2's tile counts; none reused.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): numbers on both lists: 12, 24, 36, 48; count a second way: list every ticket on at least one list (16).}
+
+\vspace{6pt}
+\textbf{2.} A box holds 7 green cards and 5 yellow cards, all showing a circle. It also holds 3 green cards and 9 yellow cards, all showing a square. What is the probability that a randomly selected card is green or shows a square?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $\dfrac{1}{8}$ & \textbf{B.} $\dfrac{19}{24}$ & \textbf{C.} $\dfrac{2}{3}$ & \textbf{D.} $\dfrac{11}{12}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Choice \ans{0.6cm}{B} matches.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 2, 5 red and 5 blue tiles with the letter A, 6 red and 4 blue with the letter B: C, $\frac34$; and target question 18). \textbf{Answer B}: green cards $7+3=10$; cards that show a square $3+9=12$; green and a square: 3; total $7+5+3+9=24$. $P=\frac{10}{24}+\frac{12}{24}-\frac{3}{24}=\frac{19}{24}$. Distractors: A $\frac{3}{24}$ (``and'' only: the green squares); C $\frac{16}{24}=\frac23$ (the overlap thrown out entirely: 10 green + 12 square $-$ 3 $-$ 3 $=16$); D $\frac{22}{24}=\frac{11}{12}$ (no subtraction: the 3 green squares counted twice). The key B avoids quiz item 2's slot C and target 17's slot C; no choice repeats a quiz item 2 choice (A $\frac9{20}$, B $\frac12$, C $\frac34$, D $\frac{19}{20}$) or a target 17 choice under the same letter. The ``counted twice'' line is added.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): total cards 24; cards counted twice 3.}
+
+\textbf{3.} Dario packed a black cap, a white cap, and a gray cap. He also packed 5 pairs of socks, and 2 of the pairs are striped. He chooses one cap and one pair of socks at random. What is the probability that he wears the gray cap and striped socks?\par\vspace{2pt}
+{\footnotesize\itshape cap = \emph{gorra}; socks = \emph{calcetines}; striped = \emph{a rayas}.}\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $\dfrac{1}{15}$ & \textbf{B.} $\dfrac{11}{15}$ & \textbf{C.} $\dfrac{1}{4}$ & \textbf{D.} $\dfrac{2}{15}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Choice \ans{0.6cm}{D} matches.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 17, Chen's shirt and bottom: C, $\frac18$; and quiz item 5). \textbf{Answer D}: the two choices are made separately at random, so the cap chosen does not change the socks' probabilities (Example 3's test): independent. $P=\frac13\cdot\frac25=\frac{2}{15}$. Counting check: $3\times5=15$ equally likely pairs, 2 are gray cap with striped socks: $\frac2{15}$. Distractors: A $\frac13\cdot\frac15=\frac1{15}$ (uses one striped pair instead of two); B $\frac13+\frac25=\frac{11}{15}$ (adds instead of multiplying: the TE Common Error); C $\frac{2}{8}=\frac14$ (2 striped pairs out of all 8 items packed). The key D avoids target 17's slot C; no choice repeats a target 17 choice (A $\frac13$, B $\frac16$, C $\frac18$, D $\frac1{12}$) or a Form B 17 choice (A $\frac13$, B $\frac14$, C $\frac16$, D $\frac1{12}$) under the same letter. The first line (independent?) and the Check line are added. The Check line is true for target 17 as well: $4\times2=8$ outfits, 1 favorable.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the cap and socks choices are independent; $3\times5=15$ pairs, 2 are gray cap with striped socks.}
+
+\vspace{6pt}\studentneed{12\baselineskip}
+\textbf{4.} The probability that Nadia hits the bull's-eye on one throw is 0.4. Her throws are independent. Find each probability.\par\vspace{2pt}
+{\footnotesize\itshape bull's-eye = the center of a target (\emph{diana}); throw = \emph{lanzamiento}.}\par\vspace{4pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+She hits the bull's-eye on two throws in a row: \ans{1.4cm}{0.16}\par\vspace{8pt}
+She hits on the first throw and not the second: \ans{1.4cm}{0.24}\par\vspace{8pt}
+She hits on neither throw: \ans{1.4cm}{0.36}\par\vspace{10pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.7in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 5, Yuri's free throws, 0.3: 0.09, 0.21, 0.49: independent events multiply, with a complement). Answers 0.16, 0.24 and 0.36: both $0.4\cdot0.4=0.16$; first and not second $0.4\cdot(1-0.4)=0.24$; neither $0.6\cdot0.6=0.36$. Slips: ``neither'' as $1-0.16=0.84$ (reads neither as not both); ``first and not second'' as $0.4\cdot0.4=0.16$ (forgets the complement) or 0.6 (only the complement). $0.4-0.16=0.24$ is a correct second method. The sum check holds: $0.16+0.24+0.24+0.36=1$. Numbers checked: Yuri's 0.3, 0.09, 0.21, 0.49 and TE Practice 24 (0.8, 0.64, 0.04) are not reused.}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: both $+$ first only $+$ second only $+$ neither $=0.16+0.24+0.24+0.36=1$.}
+
+\vspace{6pt}
+\textbf{5.} Select all the pairs of events that are independent.\par\vspace{2pt}
+\textbf{A.} A bag has 7 red and 3 blue marbles. Pick a marble, put it back, then pick a marble.\par\vspace{1pt}
+\textbf{B.} A class of 24 students chooses a president at random, then a vice president at random from the other students.\par\vspace{1pt}
+\textbf{C.} Flip a coin and spin a spinner with 5 equal sections.\par\vspace{1pt}
+\textbf{D.} Events $A$ and $B$, where $P(A)=0.25$, $P(B)=0.35$, and $P(A\text{ and }B)=0.6$.\par\vspace{1pt}
+\textbf{E.} Events $A$ and $B$, where $P(A)=0.3$, $P(B)=0.6$, and $P(A\text{ and }B)=0.18$.\par\vspace{1pt}
+\textbf{F.} The same bag as in A. Pick a marble, do not put it back, then pick a marble.\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+My selection: \ans{4.0cm}{A, C, E}\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 3, select the independent pairs: B, D, F). \textbf{Answer A, C, E} (shares no letter with quiz item 3's B, D, F). A independent: with replacement the second pick has the same bag ($P(\text{red})=\frac7{10}$ both times). B not independent: the first choice removes a student from the pool for the second. C independent: the coin and the spinner do not affect each other. D not independent: $0.25\times0.35=0.0875\neq0.6$ (and 0.6 is the sum $0.25+0.35$; $P(A\text{ and }B)$ cannot exceed $P(A)$). E independent: $0.3\times0.6=0.18$. F not independent: after a red pick, $\frac69$ red left; after a blue pick, $\frac79$ red left. The ``My selection'' line is one blank, so it does not show how many answers there are (rule 6). No choice repeats a quiz item 3 choice word for word under the same letter. Note: D has the same shape as quiz item 3's E (a joint probability above P(A)); the numbers differ.}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): for D and E: $P(A)\times P(B)=0.0875$ and $0.18$; does each equal $P(A\text{ and }B)$?}
+
+\vfill\noindent\textbf{Problem 27: Three Reads.} This lesson's Three Reads problem, the weekend weather forecast, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X@{}}
+\texttt{B9L} & $\bigstar$ & Find probabilities using the addition rule \\
+\texttt{X5U} & $\bigstar$ & Probability of independent and dependent events \\
+\texttt{RTZ} & $\bigstar$ & Identify independent events \\
+\texttt{QRS} & & Calculate probabilities of events \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{B9L $\bigstar$}{Find probabilities using the addition rule}{See the Feeds note below.}
+\ixlrow{X5U $\bigstar$}{Probability of independent and dependent events}{See the Feeds note below.}
+\ixlrow{RTZ $\bigstar$}{Identify independent events}{See the Feeds note below.}
+\ixlrow{QRS}{Calculate probabilities of events}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: B9L target question 18 and quiz item 2 (Additional Example 1, Example 2, Try It 2, Practice 1 and 2); X5U target question 17 and quiz item 5 (Examples 3 and 4, Try It 4, Practice 3 and 4); RTZ quiz item 3 (Example 3, Try It 3, Practice 5); QRS (unstarred) counting favorable outcomes and the complement in Example 1, and the ratio in bonus item 1. The three stars are the short-form quiz's IXL replacement. Codes and names copied from data/ixl-algebra2-skills.json (PP.12, PP.7, PP.6, PP.1). Not used: the two-way-table and conditional skills (12-2) and the counting skills (12-3).}
+
+% Teacher appendix: the quiz and Topic 12 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 12-1 short-form quiz (a2\_12-1\_quiz\_fast) grades Savvas items 2 and 3, 5 points each, and item 5, 10 points: item 2, tiles (5 red and 5 blue with the letter A, 6 red and 4 blue with the letter B), $P(\text{blue or has the letter B})$: C, $\frac34$ (A $\frac9{20}$, B $\frac12$, D $\frac{19}{20}$) (Additional Example 1, Example 2, Practice 1 and 2, IXL B9L; feeds target 18); item 3, select the independent pairs: B, D, F (A and C are not independent, and E has $P(A\text{ and }B)=0.8$, more than $P(A)=0.4$) (Example 3, the independence concept box, Try It 3, Practice 5, IXL RTZ; the independence decision under target 17); item 5, Yuri's free throws, $P=0.3$: 0.09, 0.21, 0.49 (Example 4, Example 1C, Try It 4, Practice 4, IXL X5U; feeds target 17). Bonus (5 points): item 1, stained glass, a leaf lands in a right-triangle section: $\frac4{11}$ (the two triangles have areas 5 and 15 cm$^2$, 20 of the rectangle's 55 cm$^2$; Example 2, Try It 2, Example 1). Left off the form: item 4, track team, $8\%+32\%=0.4$ (DOK 1; Example 1, Try It 1). All five Savvas keys were checked; none is disputed. IXL replacement on the quiz: B9L, X5U and RTZ.}
+\topictarget{12}{Target question 17 (Form A item 17): Chen packs an orange, a red, a blue and a yellow shirt and one pair of pants and one pair of shorts; $P(\text{red shirt and shorts})=\frac14\cdot\frac12=\frac18$: C (A $\frac13$, B $\frac16$, D $\frac1{12}$) (Example 4, Example 3 for the independence judgment, Practice 3, IXL X5U). Form B twin: Stefano's bagels, key B ($\frac36\cdot\frac12=\frac14$). Target question 18 (Form A item 18): coins numbered 1 through 20, $P(\text{even or a multiple of 3})=\frac{10}{20}+\frac6{20}-\frac3{20}=\frac{13}{20}$: 65 (\%) (Additional Example 1, Example 2, Example 1, Practice 1 and 2, IXL B9L). Form B twin: coins 1 through 30, odd or a multiple of 5: 60. Also taught here, not targets (their numbers are protected here): item 1, seven cards, events as sets and $P(S\text{ or }L)$ (Example 1, Additional Example 1); item 11, marble and coin, which statements show independence (Example 3, the Probability of Independent Events box); item 13, salad or hot lunch with 1\% both (Example 2, Additional Example 1, the Probabilities of Non-Mutually Exclusive Events box); item 14, marbles drawn with replacement (Example 3A, Example 4, the complement box after Try It 1). Savvas's printed keys do not match the computation on item 1 Part B ($\frac67\approx0.857$ is not a choice; keyed D), item 13 (27\%, choice C; keyed D) and item 14 Part A rows 1 and 4 (0.20 and 0.23; printed 0.21 and 0.53).}
+
+\end{document}

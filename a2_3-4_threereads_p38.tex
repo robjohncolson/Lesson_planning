@@ -1,0 +1,138 @@
+% Algebra 2 Lesson 3-4: Practice & Problem Solving item 38 (the x^n - 1 performance task) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_3-4_TE.tex), Practice 38: Performance Task, DOK 3 in the item analysis,
+% filed under Example 2 (synthetic division), which the 3-4 packet teaches. The other DOK 3 items: 11
+% (Example 1, cut), 15 (prove the Factor Theorem), 33 (Darren's boxes: part b needs long division by a
+% quadratic, Example 1, cut, and the TE's part c answer is negative) and 34 (the DVD stand: one question,
+% but its only wrong-method split is the sign slip).
+% Nov 17 2026 rule: a Three Reads works on ONE question and ends in a claim; P38 has three parts (A-C) and
+% no claim, so the stem and table are the TE's and Parts A-C appear only as Steps 1-2 on page 2.
+% Nov 18 2026 rule (Robert; model a2_2-2_threereads_p11.tex): the steps collect evidence and never answer
+% the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made rule
+% in (c); "Test your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): Rosa says x + 1 is a factor of x^n - 1 too (true for x^2 - 1, the TE's first
+% row); Malik says x + 1 is not a factor of x^n - 1 (true for x^3 - 1). Each is right for half the n's, and
+% Step 3 gives one case to each, so no step settles it; (d) is anchored to x^8 - 1 and x^9 - 1.
+% Nov 18 layout (brief, from Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question +
+% "Make a claim and support it with math." bold; Steps and the test have fill-in slots. Right answer: x + 1 is a factor exactly when n is even
+% ((-1)^n - 1 = 0). Wrong methods give other answers: a = +1 for x + 1 gives remainder 0 every time
+% (Rosa always); dropping the 0 placeholders turns x^4 - 1 into 1, -1 and remainder -2 (Malik always);
+% trusting the first row alone gives Rosa always.
+% Test (added): Jae says x + 1 is never a factor of x^n + 1. Remainders for x^2 + 1, x^3 + 1, x^5 + 1 are
+% 2, 0, 0: x + 1 IS a factor when n is odd, so an "n is even" rule must be scoped or replaced by P(-1) = 0.
+% Picture: the TE's table, redrawn with "?" in the missing quotients (setup only).
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 1's cue 'Write a 0 for each missing term.'
+% (packet Example 2, Step 1) and Step 3's method cue '(Use synthetic division or the Remainder Theorem.)'
+% (packet Example 5) are cut. The work spaces, answer lines, the three reads, the sentence starters, the
+% Decide box, the test and the self-check are unchanged.
+% Pre-fade backup: school/backups/3-4_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.42in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 3-4, Problem 38: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 2 (synthetic division) and Example 5 (the Factor Theorem). Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain when a binomial is a factor of a polynomial using the words \emph{divisor}, \emph{quotient}, \emph{remainder}, \emph{factor} and \emph{evenly}.}\par}
+% The picture: the TE's table, with the three missing quotients as question marks.
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \def\cw{3.4}\def\rh{0.62}
+  \fill[headfill] (0,0) rectangle (3*\cw,-\rh);
+  \foreach \lab [count=\c from 0] in {Dividend, Divisor, Quotient}
+    \node[font=\small\bfseries] at (\c*\cw+\cw/2,-\rh/2) {\lab};
+  \foreach \dv/\q [count=\r from 1] in {{x^2-1}/{x+1}, {x^3-1}/{x^2+x+1}, {x^4-1}/{?}, {x^5-1}/{?}, {x^6-1}/{?}} {
+    \node at (\cw/2,-\r*\rh-\rh/2) {$\dv$};
+    \node at (\cw+\cw/2,-\r*\rh-\rh/2) {$x-1$};
+    \node[font=\normalsize\bfseries] at (2*\cw+\cw/2,-\r*\rh-\rh/2) {$\q$};
+  }
+  \draw[thick] (0,0) rectangle (3*\cw,-6*\rh);
+  \foreach \r in {1,...,5} \draw (0,-\r*\rh) -- (3*\cw,-\r*\rh);
+  \foreach \c in {1,2} \draw (\c*\cw,0) -- (\c*\cw,-6*\rh);
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+The table shows some quotients of the polynomial $x^n-1$ divided by the linear factor $x-1$.\par\vspace{8pt}
+Rosa says: ``$x+1$ is a factor of $x^n-1$ too, just like $x-1$. Look at the first row: $x^2-1=(x+1)(x-1)$.''\par\vspace{4pt}
+Malik says: ``No. $x-1$ always divides $x^n-1$ evenly. $x+1$ is not a factor of $x^n-1$.''\par\vspace{5pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{8pt}
+{\mdseries\footnotesize\textit{Words:} dividend = the polynomial you divide; divisor = what you divide by; quotient = the answer to a division; divides evenly = leaves a remainder of 0.}\par\vspace{6pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\clearpage
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 38: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} Use synthetic division to divide $x^4-1$, $x^5-1$ and $x^6-1$ by $x-1$. Write the three quotients.}{%
+\begin{minipage}[t]{0.30\linewidth}\vspace{0pt}\small\textit{$x^4-1$ work:}\par\vspace*{0.62in}\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.32\linewidth}\vspace{0pt}\small\textit{$x^5-1$ work:}\par\vspace*{0.62in}\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\small\textit{$x^6-1$ work:}\par\vspace*{0.62in}\end{minipage}\par\vspace{4pt}
+\small Quotients: \ \blank[4.0cm]\hfill\blank[4.8cm]\hfill\blank[5.6cm]\par
+\vspace{3pt}\rule{\linewidth}{0.4pt}\par\vspace{3pt}
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\small
+\textbf{Step 2.} Look for a pattern. Describe the pattern when $x^n-1$ is divided by $x-1$. Then use it to divide $x^{10}-1$ by $x-1$.\par\vspace{9pt}
+Pattern: \hrulefill\par\vspace{9pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}\hfill\vrule\hfill
+\begin{minipage}[t]{0.48\linewidth}\vspace{0pt}\small
+\textbf{Step 3.} Now divide by $x+1$. Find the remainder when you divide $x^2-1$ by $x+1$, and when you divide $x^3-1$ by $x+1$.\par\vspace{2pt}
+\textit{Work:}\par\vspace*{0.36in}
+$x^2-1$: remainder \blank[1.2cm] \quad $x^3-1$: remainder \blank[1.2cm]
+\end{minipage}\par\vspace{7pt}
+\small\textbf{Step 2, last part:} \ $x^{10}-1$ divided by $x-1$: \hrulefill}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Rosa or Malik? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Rosa (use your numbers from Steps 1--3): \hrulefill\par\vspace{8pt}
+b) Evidence for Malik: \hrulefill\par\vspace{8pt}
+c) \textbf{My rule:} $x+1$ is a factor of $x^n-1$ when \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule: for $x^8-1$, \blank[1.8cm] is right; for $x^9-1$, \blank[1.8cm] is right, because \hrulefill\par\vspace{8pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does it work for $x^7-1$? Why?}): \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Jae says: ``$x+1$ is never a factor of $x^n+1$.'' Find the remainder when $x^2+1$, $x^3+1$ and $x^5+1$ are divided by $x+1$. Do you need a rule that works for $x^n-1$ and $x^n+1$?}{%
+\small\textit{Work:}\par\vspace*{0.14in}
+Remainders: \qquad $x^2+1$: \blank[1.6cm] \qquad $x^3+1$: \blank[1.6cm] \qquad $x^5+1$: \blank[1.6cm]\par\vspace{8pt}
+Is Jae right? \blank[1.6cm] \quad Did your rule's answer change? \blank[2.4cm] \quad Does your rule still work? \hrulefill\par\vspace{5pt}
+\small\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{4pt}\textbf{Claim:} \hrulefill\par\vspace{4pt}\textbf{Evidence:} \hrulefill\par\vspace{4pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can use synthetic division when terms are missing (I write the 0s). & 1 \quad 2 \quad 3 \\ \hline
+I can use the remainder to decide whether a binomial is a factor. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when $x+1$ is a factor and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

@@ -1,312 +1,419 @@
-% Algebra 2 Lesson 3-1 fast-track packet: Graphing Polynomial Functions (enVision A2, Example 2 and Example 3 only)
-% Draft 2026-10-30 for the PLC. Keep/cut and quiz scoring are proposals (content/a2/lesson-prep.json "3-1").
+% Algebra 2 Lesson 3-1 packet: Graphing Polynomial Functions
+% (enVision A2 2024 TE, a2_3-1_TE.tex)
+% 2026-11-17 rebuild (teacher request) in the 2-2 to 2-7 format; the Oct 30 packet is in
+% _backup_pre_topic34_rebuild\a2_3-1_fast.tex. The quiz is Robert's Oct 31 short form, a2_3-1_quiz_fast.tex:
+% Savvas items 2 and 3 (10 points each) and item 4 (bonus, 5; its turning points named a = 0.21 and
+% b = 3.12, not Savvas's 1/3 and 3); items 1 and 5 are left off; SmartScore 70 on XMK, XJU and PHD replaces it (PHD starred Nov 18, Robert).
+% The packet works back from the district Topic 3 form (C:\Users\rober\Downloads\topic3Assess.pdf;
+% a2_topics3-4_district_map.md):
+%   Q5 (Savvas Topic item 6): the graph of f(x) = x^3 - 2x^2 is shown; the zeros are 0 and 2; as x increases
+%      to infinity f(x) increases; as x decreases to negative infinity f(x) decreases (drag tiles: 0, 1,
+%      remains constant, 2, decreases, -2, increases). Examples 2 (end behavior) and 3 (read a graph).
+%      The district's printed graph is right (touches at 0, minimum near (1.33, -1.19), crosses at 2); the
+%      Savvas TE's answer sketch for item 6 is not (see the item map notes).
+%   Q8 (Savvas Topic item 9): cube V(x) = x^3 vs a graphed sphere of radius x: which volume increases faster
+%      over [0.5, 1]? Sphere (cube 1.75, sphere about 7.33). Example 3 Part B (average rate of change).
+% The Savvas Lesson Quiz items that feed them: item 2 (end behavior of x^3 - 7x^2 + 10x, select all: A, E;
+% Example 2, Q5's end-behavior half), item 4 (word bank on a graphed cubic: decreasing, negative,
+% increasing, positive; Example 3, the sign changes at the zeros are Q5's zeros half) and item 3 (turning
+% points from a graph, select all: B, D, G; Example 3). Not on the short form: item 1 (true statement about
+% x^2 + 6x^3 - 4 + 2x^5: C, exactly one x-intercept; Example 2's standard form and end behavior) and item 5
+% (the y-intercept of the tank model: 2, volume of water, turned on; Example 5, cut). No quiz item tests average rate of
+% change, so Q8 is fed only by Example 3B, Try It 3b and Practice 2.
+% Kept: Example 2 (end behavior from the degree and the leading coefficient: Q5, quiz items 1 and 2) and
+% Example 3 (table of values, turning points, sketch; Part B average rate of change: Q8, quiz items 3, 4).
+% Cut: Example 1 (standard form, degree, number of terms: owns no district Q; standard form is folded into
+% Try It 2 and Practice 3), Example 4 (sketch from a verbal description: owns no district Q) and Example 5
+% (interpret a model: owns no district Q; its context move is the Three Reads, Practice 15).
+% Teacher rules (Nov 16-17): examples NOT worked in the student copy (\ans); essential question in the
+% goals box; room to write; 4 pages; IXL last; quiz and test boxes in a teacher appendix; no Practice item
+% reuses a quiz or district item's numbers, and an MC answer never sits in a district or quiz item's slots
+% (quiz item 2: A and E, so Practice 3's answers are B and D; Q5 and Q8 are tiles and dropdowns with no
+% letters; Q8's dropdown answer is the second, graphed choice, so Practice 2's answer is the formula one, and
+% Practice 2 uses neither Q8's cube x^3 nor its sphere: Box A 2x^3 vs a graphed Box B 8x^2 on [2, 4]).
+% The DOK 3 is Practice 15 (the CEO and the revenue model) on its own sheet (a2_3-1_threereads_p15.pdf):
+% already one question and a claim, and the wrong methods (the largest coefficient 6x^4 as the leading
+% term; the first three years only) give the opposite answer.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchor: Example 2 (the four end-behavior panels and the box) and Example 3 (table, key features, average rate of change).
+% Example 3A's end-behavior line keeps only its conclusion (Example 2's degree / leading-coefficient
+% blanks are cut). Try It 2 loses its Degree / Leading coefficient skeleton (answer line kept). Try It 3
+% loses the pre-filled x table and the End behavior / Turning points frames (graph grid and work box kept).
+% Practice 1 loses 'Check with the equation: degree _, leading coefficient _'; Practice 2 loses Box A's
+% V(2), V(4), formula frame and Box B's read-off frame (answer line and the comparison question kept).
+% The Example 2 box's 'Say it two ways' line is relabeled 'In words' (same content) so the only 'Say it:'
+% is the page-4 closer.
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): pages 1--3 end with that page's sentence(s) in quotes, no
+% label; page 4 ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. The degree tells me if the two ends point the same way or opposite ways.  (page 1, Explore)
+%   2. The leading coefficient tells me which way the right end goes.  (page 2, Example 2 / Try It 2)
+%   3. Zeros are where the graph meets the x-axis; turning points are where it changes direction.  (page 3, Example 3)
+%   4. Average rate of change is the change in y over the change in x.  (page 3, Example 3B / Try It 3b)
+% Pre-fade backup: school/backups/3-1_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% Example 2 panels: f solid, g long dashes, h round dots (grayscale-safe). Window x [-3.5, 3.5], y [-5.5, 5.5]
+% (the TE draws [-5, 5]; every h curve lives inside [-1.2, 1.4], so the narrower x-window loses nothing;
+% widened Nov 17 after the Grok audit: about 4.6 cm square).
+\tikzset{gline/.style={thick, dash pattern=on 5pt off 2.5pt}, hline/.style={line width=1.5pt, dash pattern=on 0pt off 2.6pt, line cap=round}}
+\pgfplotsset{ebgrid/.style={sheetgrid, xmin=-3.5, xmax=3.5, ymin=-5.5, ymax=5.5, x=0.64cm, y=0.42cm,
+  xtick={-3,-2,...,3}, ytick={-4,-2,2,4}, minor ytick={-5,...,5},
+  xticklabels={,$-2$,,,,$2$,}, grid=both, minor grid style={gray!30}, major grid style={gray!30},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, xlabel={}, ylabel={},
+  axis on top}}% tick labels (white fill) print over the curves, so -2 never reads as +2
+% one Example 2 panel: #1 title, #2 the three functions, #3 plots, #4 parent, #5 as x->inf, #6 as x->-inf
+\newcommand{\ebpanel}[6]{%
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}\begin{axis}[ebgrid]#3\end{axis}\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\vspace{0pt}\raggedright\small
+\textbf{#1}\par\vspace{1pt}
+{\scriptsize #2}\par\vspace{4pt}
+Like the parent \ans{1.5cm}{#4}\par\vspace{5pt}
+As $x\to\infty$, $y\to\ans{1.1cm}{#5}$\par\vspace{5pt}
+As $x\to-\infty$, $y\to\ans{1.1cm}{#6}$
+\end{minipage}
+\end{minipage}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``The degree tells me if the two ends point the same way or opposite ways.''
+``The leading coefficient tells me which way the right end goes.''
+``Zeros are where the graph meets the $x$-axis; turning points are where it changes direction.''
+``Average rate of change is the change in $y$ over the change in $x$.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 3-1}{Graphing Polynomial Functions}
-\goals{I can predict the end behavior of a polynomial function from its degree and leading coefficient, and use a table of values to find its turning points and sketch its graph.}{I can describe a polynomial graph using the words \emph{degree}, \emph{leading coefficient}, \emph{end behavior}, \emph{turning point}, and \emph{relative maximum / relative minimum}.}
 
-\quiztarget{Quiz 2: end behavior from the degree and the leading coefficient (Example 2). Quiz 3: all the turning points on a graph (Example 3). Quiz 4, bonus: where a graph is increasing, decreasing, positive, or negative (Example 3 and the Practice). Quiz 1, a true statement about a degree-5 polynomial, and Quiz 5, what a $y$-intercept means in context: full Savvas quiz only.}
-\topictarget{3}{Question 6 asks you to sketch a cubic from a table and end behavior (Examples 2 and 3). Question 9 asks which volume grows faster on an interval (Example 3).}
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). Goals rewritten Nov 17.
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How do the key features of a polynomial function help you sketch its graph?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can tell the end behavior of a polynomial function from its degree and leading coefficient, read its zeros and turning points from a table or graph, and find its average rate of change over an interval.}{I can describe a polynomial graph using the words \emph{degree}, \emph{leading coefficient}, \emph{end behavior}, \emph{zero}, \emph{turning point} and \emph{average rate of change}.}
+
+% R12 Opener: TE page 119B, Step 1 Explore (Explore & Reason), verbatim: the stem and Parts A, B, C. The TE
+% shows a sample graph of y = x, x^3, x^5 as student work, so the student copy gets blank grids and the teacher
+% copy draws the curves. Notice / Wonder follows.
+\wspart{Explore}{Explore \& Reason}
+Consider functions of the form $f(x)=x^n$, where $n$ is a positive integer.
+
+\textbf{A.} Graph $f(x)=x^n$ for $n=1$, $3$, and $5$. Look at the graphs in Quadrant I. As the exponent increases, what is happening to the graphs? Which quadrants do the graphs pass through?
+
+\textbf{B.} \textit{Look for Relationships} Now graph $f(x)=x^n$ for $n=2$, $4$, and $6$. What happens to these graphs in Quadrant I as the exponent increases? Which quadrants do the graphs pass through?
+
+\vspace{2pt}
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}\centering
+{\small\bfseries A.\ $n=1,3,5$}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[sheetgrid, xmin=-2.25, xmax=2.25, ymin=-2.25, ymax=2.25, x=1.25cm, y=1.25cm,
+  xtick={-2,-1,...,2}, ytick={-2,-1,...,2}, minor xtick={-2,-1.5,...,2}, minor ytick={-2,-1.5,...,2},
+  grid=both, minor grid style={gray!20}, major grid style={gray!40}]
+\teacheronly{\addplot[thick, red!70!black, domain=-2.2:2.2] {x};
+\addplot[thick, dashed, blue!70!black, domain=-1.3:1.3, samples=60, smooth] {x^3};
+\addplot[thick, densely dotted, green!50!black, domain=-1.17:1.17, samples=60, smooth] {x^5};}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+\vspace{0pt}\centering
+{\small\bfseries B.\ $n=2,4,6$}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[sheetgrid, xmin=-2.25, xmax=2.25, ymin=-2.25, ymax=2.25, x=1.25cm, y=1.25cm,
+  xtick={-2,-1,...,2}, ytick={-2,-1,...,2}, minor xtick={-2,-1.5,...,2}, minor ytick={-2,-1.5,...,2},
+  grid=both, minor grid style={gray!20}, major grid style={gray!40}]
+\teacheronly{\addplot[thick, red!70!black, domain=-1.48:1.48, samples=60, smooth] {x^2};
+\addplot[thick, dashed, blue!70!black, domain=-1.21:1.21, samples=60, smooth] {x^4};
+\addplot[thick, densely dotted, green!50!black, domain=-1.13:1.13, samples=60, smooth] {x^6};}
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\vspace{4pt}
+\textbf{A.} As the exponent increases, the graphs \ans{3.6cm}{become steeper} \ \ Quadrants: \ans{2.4cm}{I and III}\par\vspace{8pt}
+\textbf{B.} As the exponent increases, the graphs \ans{3.6cm}{become steeper} \ \ Quadrants: \ans{2.4cm}{I and II}
+
+\vspace{6pt}
+\textbf{C.} Write two equations in the form $f(x)=x^n$ with graphs that you predict are in Quadrants I and II. Write two equations with graphs that you predict are in Quadrants I and III. Use graphing technology to test your predictions.\par\vspace{8pt}
+\begin{minipage}[t]{0.48\textwidth}
+Quadrants I and II: \ $f(x)=\ans{1.4cm}{$x^6$}$, \ $f(x)=\ans{1.4cm}{$x^8$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.5\textwidth}
+Quadrants I and III: \ $f(x)=\ans{1.4cm}{$x^7$}$, \ $f(x)=\ans{1.4cm}{$x^9$}$
+\end{minipage}
+
+\vfill
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{12pt}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: every graph goes through $(0,0)$ and $(1,1)$; odd powers also go through $(-1,-1)$ and even powers through $(-1,1)$; odd-power graphs rise left to right, even-power graphs are U-shaped; higher powers are flatter between $-1$ and $1$ and steeper outside. Wonder: what changes if the coefficient is $-1$? What does $x^3+$ (other terms) do at the ends?
+\textbf{TE questions.} Before: What do you know about the effect of exponents on negative and positive numbers? (A negative number raised to an even power is positive; raised to an odd power it stays negative.) During: What general observation can you make about the graphs with exponents that are odd numbers? (They start at the bottom left, in Quadrant III, and move to the top right, in Quadrant I.) Early finishers: for $f(x)=-x^n$, graph $n=2,3,4,5$. What happens to the graphs and the range when $-1$ is the coefficient? (Reflected across the $x$-axis; for $n=3$ or 5 the range is unchanged; for $n=2$ or 4 it changes from $y\geq0$ to $y\leq0$.) After: What generalizations can be made about how features of equations cause behaviors in the graphs? (Even exponent: points on both sides of the $y$-axis have positive $y$-values. Odd exponent: negative $y$-values on the left, positive on the right.) Habits of Mind: compare the end behavior for $n=1,3,5$ with $n=2,4,10$. (Odd $n$: the signs of the $y$-values differ as $x\to\pm\infty$; even $n$: the same.)
+\textbf{Answers.} A: as the exponent increases the graph becomes steeper; Quadrants I and III. B: steeper; Quadrants I and II. C: sample $x^6$, $x^8$ (I and II); $x^7$, $x^9$ (I and III). TE note: ``steeper'' describes the outer parts; between 0 and 1 the higher powers are flatter (the curves on the teacher grids show it).
+\textbf{Bridge.} Parts A and B are the two end-behavior shapes; Example 2 adds the sign of the leading coefficient. District Q5 asks for the ends of a cubic in words (``as $x$ increases to infinity, $f(x)$ increases'').}
+
+\pagequote{The degree tells me if the two ends point the same way or opposite ways.}
+\studentbreak
 
 \wspart{Example 2}{Understand End Behavior of Polynomial Functions}
 How do the sign of the leading coefficient and the degree of a polynomial affect the end behavior of the graph of a polynomial function?
 
-Write the polynomial in \textbf{standard form} (terms from the greatest power of $x$ down). The \textbf{degree} is the greatest power; the \textbf{leading coefficient} is the coefficient of that term. The \textbf{end behavior} of a graph describes what happens to the function values as $x\to\pm\infty$.
+A \textbf{polynomial function} is a function whose rule is a polynomial. The \textbf{end behavior} of a graph describes what happens to the function values as $x$ approaches positive and negative infinity, $x\to\pm\infty$. \ {\footnotesize (Solid: $f$; dashed: $g$; dotted: $h$.)}
 
 \vspace{2pt}
-\noindent
-% TE panels: square unit grid x,y=[-5,5], labeled ticks -4,-2,2,4, origin O, arrowed axes, curves labeled f, g, h.
-% The y tick labels sit at the left edge of each panel (the curves crowd the y-axis); an x tick label that would sit on a curve is drawn as a node beside its tick.
-\pgfplotsset{ebgrid/.style={unitgrid, x=0.33cm, y=0.33cm,
-  xtick={-4,-2,2,4}, ytick={-4,-2,2,4}, minor xtick={-5,...,5}, minor ytick={-5,...,5},
-  minor grid style={gray!45}, ticklabel style={font=\tiny, fill=white, inner sep=0.5pt},
-  yticklabels={}, clip=false, xlabel={\tiny$x$}, ylabel={\tiny$y$}}}
-\tikzset{tl/.style={font=\tiny, fill=white, inner sep=0.5pt},
-         cl/.style={font=\scriptsize, fill=white, inner sep=0.3pt}}
-\newcommand{\ebpanel}[7]{%
-\begin{minipage}[t]{0.24\textwidth}\centering
-{\footnotesize\textbf{#1}}\\[1pt]
-{\scriptsize #2}\\[1pt]
-\begin{tikzpicture}
-\begin{axis}[ebgrid, #3]
-#4
-\pgfplotsinvokeforeach{-4,-2,2,4}{\node[tl, anchor=east] at (axis cs:-5.5,##1) {$##1$};}
-\end{axis}
-\end{tikzpicture}\\[1pt]
-{\scriptsize #5}\\
-{\scriptsize\itshape #6}
-\end{minipage}#7}%
-\ebpanel{Odd degree\\ Positive leading coefficient}
- {\textcolor{red}{$f(x)=x$}\\ \textcolor{blue}{$g(x)=0.5x^3-x^2+3$}\\ \textcolor{green!50!black}{$h(x)=2x^5-x^2-x-2$}}
- {}
- {\addplot[very thick, red, <->] coordinates {(-5.3,-5.3) (5.3,5.3)};
-  \addplot[very thick, blue, <->, domain=-2.03:2.65, samples=80] {0.5*x^3-x^2+3};
-  \addplot[very thick, green!50!black, <->, domain=-1.098:1.397, samples=120] {2*x^5-x^2-x-2};
-  \node[tl, anchor=south east] at (axis cs:0,0) {$O$};
-  \node[cl, text=red] at (axis cs:4.6,3.3) {$f$};
-  \node[cl, text=blue] at (axis cs:-1.15,3.5) {$g$};
-  \node[cl, text=green!50!black] at (axis cs:0.6,3.9) {$h$};}
- {As $x\to\infty$, $y\to\infty$;\\ as $x\to-\infty$, $y\to-\infty$.}
- {like the parent $f(x)=x$}{\hfill}%
-\ebpanel{Even degree\\ Positive leading coefficient}
- {\textcolor{red}{$f(x)=x^2$}\\ \textcolor{blue}{$g(x)=0.9x^4-2x^3+x^2-2x$}\\ \textcolor{green!50!black}{$h(x)=2x^6+x^2-2$}}
- {xtick={-4,-2,4}}
- {\addplot[very thick, red, <->, domain=-2.3:2.3, samples=60] {x^2};
-  \addplot[very thick, blue, <->, domain=-0.954:2.507, samples=120] {0.9*x^4-2*x^3+x^2-2*x};
-  \addplot[very thick, green!50!black, <->, domain=-1.196:1.196, samples=120] {2*x^6+x^2-2};
-  \node[tl, anchor=north, yshift=-1pt] at (axis cs:1.75,0) {$2$};
-  \node[tl, anchor=north east] at (axis cs:0,0) {$O$};
-  \node[cl, text=red] at (axis cs:-2.7,3.4) {$f$};
-  \node[cl, text=blue] at (axis cs:1.8,-3.8) {$g$};
-  \node[cl, text=green!50!black] at (axis cs:0.6,-2.8) {$h$};}
- {As $x\to\pm\infty$, $y\to\infty$.\\ \phantom{x}}
- {like the parent $f(x)=x^2$}{\hfill}%
-\ebpanel{Odd degree\\ Negative leading coefficient}
- {\textcolor{red}{$f(x)=-x$}\\ \textcolor{blue}{$g(x)=-0.5x^3+x^2-3$}\\ \textcolor{green!50!black}{$h(x)=-2x^5+x^2+x+2$}}
- {}
- {\addplot[very thick, red, <->] coordinates {(-5.3,5.3) (5.3,-5.3)};
-  \addplot[very thick, blue, <->, domain=-2.03:2.65, samples=80] {-0.5*x^3+x^2-3};
-  \addplot[very thick, green!50!black, <->, domain=-1.098:1.397, samples=120] {-2*x^5+x^2+x+2};
-  \node[tl, anchor=north east] at (axis cs:0,0) {$O$};
-  \node[cl, text=red] at (axis cs:4.6,-3.3) {$f$};
-  \node[cl, text=blue] at (axis cs:-1.15,-3.5) {$g$};
-  \node[cl, text=green!50!black] at (axis cs:0.7,-4.6) {$h$};}
- {As $x\to\infty$, $y\to-\infty$;\\ as $x\to-\infty$, $y\to\infty$.}
- {like $f(x)=-x$}{\hfill}%
-\ebpanel{Even degree\\ Negative leading coefficient}
- {\textcolor{red}{$f(x)=-x^2$}\\ \textcolor{blue}{$g(x)=-0.9x^4+2x^3-x^2+2x$}\\ \textcolor{green!50!black}{$h(x)=-2x^6-x^2+2$}}
- {xtick={-4,-2,4}}
- {\addplot[very thick, red, <->, domain=-2.3:2.3, samples=60] {-x^2};
-  \addplot[very thick, blue, <->, domain=-0.954:2.507, samples=120] {-0.9*x^4+2*x^3-x^2+2*x};
-  \addplot[very thick, green!50!black, <->, domain=-1.196:1.196, samples=120] {-2*x^6-x^2+2};
-  \node[tl, anchor=north, yshift=-1pt] at (axis cs:1.75,0) {$2$};
-  \node[tl, anchor=south east] at (axis cs:0,0) {$O$};
-  \node[cl, text=red] at (axis cs:-2.7,-3.4) {$f$};
-  \node[cl, text=blue] at (axis cs:1.8,3.8) {$g$};
-  \node[cl, text=green!50!black] at (axis cs:0.6,2.8) {$h$};}
- {As $x\to\pm\infty$, $y\to-\infty$.\\ \phantom{x}}
- {like $f(x)=-x^2$}{}
+\noindent\ebpanel{Odd degree, positive leading coefficient}
+ {$f(x)=x$\\ $g(x)=0.5x^3-x^2+3$\\ $h(x)=2x^5-x^2-x-2$\\ degrees 1, 3 and 5}
+ {\addplot[thick, red!70!black, domain=-3.5:3.5] {x};
+  \addplot[gline, blue!70!black, domain=-2.03:2.65, samples=80, smooth] {0.5*x^3-x^2+3};
+  \addplot[hline, green!50!black, domain=-1.098:1.397, samples=120, smooth] {2*x^5-x^2-x-2};}
+ {$f(x)=x$}{$\infty$}{$-\infty$}\hfill
+\ebpanel{Even degree, positive leading coefficient}
+ {$f(x)=x^2$\\ $g(x)=0.9x^4-2x^3+x^2-2x$\\ $h(x)=2x^6+x^2-2$\\ degrees 2, 4 and 6}
+ {\addplot[thick, red!70!black, domain=-2.34:2.34, samples=60, smooth] {x^2};
+  \addplot[gline, blue!70!black, domain=-0.954:2.507, samples=120, smooth] {0.9*x^4-2*x^3+x^2-2*x};
+  \addplot[hline, green!50!black, domain=-1.196:1.196, samples=120, smooth] {2*x^6+x^2-2};}
+ {$f(x)=x^2$}{$\infty$}{$\infty$}
 
-\vspace{4pt}
-\textbf{The rule.} The \textbf{degree} decides whether the two ends point the \emph{same} way (even) or \emph{opposite} ways (odd). The sign of the \textbf{leading coefficient} decides where the right end goes: $+$ up, $-$ down. The other terms do not change the ends: the leading term has the greatest exponent, so it has the greatest effect as $x\to\pm\infty$.
+\vspace{6pt}
+\noindent\ebpanel{Odd degree, negative leading coefficient}
+ {$f(x)=-x$\\ $g(x)=-0.5x^3+x^2-3$\\ $h(x)=-2x^5+x^2+x+2$\\ degrees 1, 3 and 5}
+ {\addplot[thick, red!70!black, domain=-3.5:3.5] {-x};
+  \addplot[gline, blue!70!black, domain=-2.03:2.65, samples=80, smooth] {-0.5*x^3+x^2-3};
+  \addplot[hline, green!50!black, domain=-1.098:1.397, samples=120, smooth] {-2*x^5+x^2+x+2};}
+ {$f(x)=-x$}{$-\infty$}{$\infty$}\hfill
+\ebpanel{Even degree, negative leading coefficient}
+ {$f(x)=-x^2$\\ $g(x)=-0.9x^4+2x^3-x^2+2x$\\ $h(x)=-2x^6-x^2+2$\\ degrees 2, 4 and 6}
+ {\addplot[thick, red!70!black, domain=-2.34:2.34, samples=60, smooth] {-x^2};
+  \addplot[gline, blue!70!black, domain=-0.954:2.507, samples=120, smooth] {-0.9*x^4+2*x^3-x^2+2*x};
+  \addplot[hline, green!50!black, domain=-1.196:1.196, samples=120, smooth] {-2*x^6-x^2+2};}
+ {$f(x)=-x^2$}{$-\infty$}{$-\infty$}
 
-\textbf{Say it:} $g(x)=-0.5x^3+x^2-3$ has \textbf{degree} \blank[1.2cm], which is \blank[1.6cm], and \textbf{leading coefficient} \blank[1.2cm], which is \blank[1.8cm]. So its \textbf{end behavior} is: as $x\to\infty$, $y\to$ \blank[1.2cm], and as $x\to-\infty$, $y\to$ \blank[1.2cm].
+\vspace{8pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{End behavior.} Write the polynomial in standard form first: the \textbf{leading term} has the greatest exponent.\\[5pt]
+\textbf{Degree:} even, the two ends point the \ans{2.2cm}{same way}; \ odd, the ends point \ans{2.6cm}{opposite ways}.\\[5pt]
+\textbf{Leading coefficient:} positive, the right end goes \ans{1.4cm}{up}; \ negative, the right end goes \ans{1.4cm}{down}.\\[5pt]
+\textbf{In words:} ``as $x\to\infty$, $y\to\infty$'' means ``as $x$ increases to infinity, $f(x)$ \ans{2cm}{increases}''.\\[3pt]
+\phantom{\textbf{In words:}} ``as $x\to-\infty$, $y\to-\infty$'' means ``as $x$ decreases to negative infinity, $f(x)$ \ans{2cm}{decreases}''.}}
 
-\newpage
-\wspart{Try It 2}{Use the leading coefficient and degree}
-Use the leading coefficient and degree of the polynomial function to determine the end behavior of each graph.
+\tnote{TE answers: positive leading coefficient: odd degree, left end down and right end up (like $f(x)=x$); even degree, both ends up (like $x^2$). Negative leading coefficient: odd degree, left up and right down (like $-x$); even degree, both ends down (like $-x^2$). TE Look for Relationships: the leading term has the greatest exponent, so it has the greatest effect on the function values as $x\to\pm\infty$. TE questions: What differences and similarities do you notice between the graphs? (Two of the graphs are the same shape but going in different directions; one opens upward and one downward.) How does each feature describe the end behavior? (The degree determines the shape; the sign of the leading coefficient affects the orientation.) Habits of Mind: How does the leading coefficient help determine the end behavior of a function with an even degree? (Positive: both ends approach $+\infty$; negative: both approach $-\infty$.) The ``two ways to say it'' line is not in the TE: district Q5 uses the words (``as $x$ increases to infinity, $f(x)$ increases''), quiz item 2 the arrows ($x^3-7x^2+10x$: A and E).}
 
+\wspart{Try It 2}{End behavior from the leading term}
+Use the leading coefficient and degree of each polynomial function to find the end behavior of its graph.
+
+\vspace{2pt}
 \begin{minipage}[t]{0.48\textwidth}
-\textbf{a.} $f(x)=2x^6-5x^5+6x^4-x^3+4x^2-x+1$
-
-\vspace{4pt}
-degree \blank[1cm] \quad leading coefficient \blank[1cm]
-
-\vspace{6pt}
-As $x\to\infty$, $y\to$ \blank[1.4cm]
-
-\vspace{6pt}
-As $x\to-\infty$, $y\to$ \blank[1.4cm]
+\vspace{0pt}
+\textbf{a.} $f(x)=2x^6-5x^5+6x^4-x^3+4x^2-x+1$\par\vspace{4pt}
+\workbox{\linewidth}{0.7in}\par\vspace{6pt}
+As $x\to\infty$, $y\to$ \blank[1.2cm]; \ as $x\to-\infty$, $y\to$ \blank[1.2cm]
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
-\textbf{b.} $g(x)=-5x^3+8x+4$
-
-\vspace{4pt}
-degree \blank[1cm] \quad leading coefficient \blank[1cm]
-
-\vspace{6pt}
-As $x\to\infty$, $y\to$ \blank[1.4cm]
-
-\vspace{6pt}
-As $x\to-\infty$, $y\to$ \blank[1.4cm]
+\vspace{0pt}
+\textbf{b.} $g(x)=-5x^3+8x+4$\par\vspace{4pt}
+\workbox{\linewidth}{0.7in}\par\vspace{6pt}
+As $x\to\infty$, $y\to$ \blank[1.2cm]; \ as $x\to-\infty$, $y\to$ \blank[1.2cm]
 \end{minipage}
 
-\vspace{6pt}
+\tnote{TE answers: a. the leading coefficient is positive and the degree is even, so the graph opens upward: as $x\to\pm\infty$, $y\to+\infty$ (degree 6, leading coefficient 2). b. negative leading coefficient, odd degree: as $x\to-\infty$, $y\to+\infty$; as $x\to+\infty$, $y\to-\infty$ (degree 3, leading coefficient $-5$). TE Common Error: students may take the greatest coefficient as the leading coefficient (in a, 6 instead of 2); remind them to rewrite in standard form first. The same slip is the wrong method on the Three Reads (Practice 15).}
+\tnote{\textbf{Try It 2, steps to walk aloud (removed from the student copy: the Degree \underline{\ \ } (odd / even) and Leading coefficient \underline{\ \ } (positive / negative) lines under each part).} a. Degree 6, even: the ends point the same way; leading coefficient 2, positive: the right end goes up, so both ends go up. b. Degree 3, odd: opposite ways; leading coefficient $-5$, negative: the right end goes down, the left end up. Look back at the Example 2 box if students stall.}
+
+\pagequote{The leading coefficient tells me which way the right end goes.}
+\studentbreak
+
 \wspart{Example 3}{Graph a Polynomial Function}
 Consider the polynomial function $f(x)=-0.5x^4+3x^2+2$.
 
 \textbf{A.} How can you use a table of values to identify key features and sketch a graph of the function?
 
-\begin{minipage}[t]{0.55\textwidth}
-\vspace{0pt}
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=2pt]
-\item Make a table of values. For example,\newline $f(-2)=-0.5(16)+3(4)+2=6$.
-
 \vspace{2pt}
-{\small
+Make a table of values. \ {\footnotesize\itshape Example: $f(-1)=-0.5(-1)^4+3(-1)^2+2$.}\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.5}\small
 \begin{tabular}{|c|c|c|c|c|c|c|c|}
 \hline
 $x$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\ \hline
-$f(x)$ & $-11.5$ & $6$ & $4.5$ & $2$ & $4.5$ & $6$ & $-11.5$ \\ \hline
-\end{tabular}}
-% TE table braces ("increasing from -3 to -2; decreasing from -2 to 0; ...") describe the listed values; f itself turns at x = -sqrt(3), 0, sqrt(3), so the sentence is about the table.
-\item Read the table left to right. The values of $f$ \textbf{increase} from $x=-3$ to $x=-2$, \textbf{decrease} from $x=-2$ to $x=0$, increase from $x=0$ to $x=2$, and decrease from $x=2$ to $x=3$.
-\item A \textbf{turning point} is where the values change from increasing to decreasing, or vice versa. The table shows turning points near $x=-2$, $x=0$, and $x=2$; it only estimates where they are.
-\item End behavior: degree $4$ (even), leading coefficient $-0.5$ (negative), so both ends approach $-\infty$.
-\item Plot the points and sketch a smooth curve.
-\end{enumerate}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.42\textwidth}
+$f(x)$ & \ans{1.1cm}{$-11.5$} & \ans{1.1cm}{$6$} & \ans{1.1cm}{$4.5$} & \ans{1.1cm}{$2$} & \ans{1.1cm}{$4.5$} & \ans{1.1cm}{$6$} & \ans{1.1cm}{$-11.5$} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+\begin{minipage}[t]{0.6\textwidth}
 \vspace{0pt}
-\centering
+Read the table left to right. The values increase from $x=-3$ to $x=\ans{0.7cm}{$-2$}$, then decrease to $x=\ans{0.6cm}{$0$}$, then increase to $x=\ans{0.6cm}{$2$}$, then decrease to $x=3$.\par\vspace{6pt}
+\textbf{Turning points} (the values change from increasing to decreasing, or the reverse): near $x=\ans{0.7cm}{$-2$}$, $x=\ans{0.6cm}{$0$}$ and $x=\ans{0.6cm}{$2$}$.\par\vspace{6pt}
+\textbf{Relative minimum} (least value over an interval): near $(\ans{0.6cm}{$0$},\ans{0.6cm}{$2$})$.\par\vspace{5pt}
+\textbf{Relative maximums} (greatest value over an interval): near $(\ans{0.7cm}{$-2$},\ans{0.6cm}{$6$})$ and $(\ans{0.6cm}{$2$},\ans{0.6cm}{$6$})$.\par\vspace{6pt}
+\textbf{End behavior:} both ends approach \ans{1cm}{$-\infty$}.\par\vspace{6pt}
+\textbf{Zeros} (where the graph touches or crosses the $x$-axis, $f(x)=0$): $f$ changes sign between $x=\ans{0.6cm}{2}$ and $x=\ans{0.6cm}{3}$, and between $x=\ans{0.7cm}{$-3$}$ and $x=\ans{0.7cm}{$-2$}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}\centering
+{\footnotesize\itshape Plot the points; sketch a smooth curve.}\par\vspace{2pt}
 \begin{tikzpicture}
-% TE window x=[-5,5], y=[-2,8], unit grid, x labels -4,-2,O,2,4, y labels 2,4,6; the "2" label is drawn left of the curve.
-\begin{axis}[unitgrid, xmin=-5.5, xmax=5.5, ymin=-2.5, ymax=8.5,
-  xtick={-4,-2,2,4}, ytick={4,6}, minor xtick={-5,...,5}, minor ytick={-2,...,8},
-  minor grid style={gray!45}, x=0.62cm, y=0.62cm]
-\addplot[very thick, red, <->, domain=-2.66:2.66, samples=120] {-0.5*x^4+3*x^2+2};
-\node[closed, red] at (axis cs:-2,6) {};
-\node[closed, red] at (axis cs:-1,4.5) {};
-\node[closed, red] at (axis cs:0,2) {};
-\node[closed, red] at (axis cs:1,4.5) {};
-\node[closed, red] at (axis cs:2,6) {};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south east] at (axis cs:-2.2,6.6) {rel.\ max};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south west] at (axis cs:2.2,6.6) {rel.\ max};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north west] at (axis cs:0.3,1.6) {rel.\ min $(0,2)$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=east] at (axis cs:-0.45,2) {$2$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north east] at (axis cs:0,0) {$O$};
-\node[font=\small, text=red, fill=white, inner sep=1pt] at (axis cs:3.3,4) {$f$};
+\begin{axis}[sheetgrid, xmin=-4.5, xmax=4.5, ymin=-3.5, ymax=8.5, x=0.66cm, y=0.4cm, clip mode=individual,
+  xtick={-4,...,4}, ytick={-2,0,...,8}, minor ytick={-3,...,8}, grid=both,
+  minor grid style={gray!25}, major grid style={gray!45},
+  xticklabels={$-4$,,$-2$,,,,$2$,,$4$}, yticklabels={$-2$,,$2$,$4$,$6$,$8$}]
+\teacheronly{\addplot[very thick, red!70!black, <->, domain=-2.62:2.62, samples=120, smooth] {-0.5*x^4+3*x^2+2};
+\addplot[only marks, mark=*, mark size=1.8pt, red!70!black] coordinates {(-2,6) (-1,4.5) (0,2) (1,4.5) (2,6)};}
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
 
-A point where the function has the least value over an interval is a \textbf{relative minimum}: near $(0,2)$. A point where it has the greatest value over an interval is a \textbf{relative maximum}: near $(-2,6)$ and $(2,6)$. (A table only estimates: the smooth curve's relative maximums are at $\left(\pm\sqrt3,\,6.5\right)$, about $(\pm1.73,\,6.5)$.)
+\vspace{4pt}
+\textbf{B.} How can you use the graph to estimate the average rate of change over the interval $[-2,0]$?\par\vspace{2pt}
+Average rate of change $=\dfrac{f(b)-f(a)}{b-a}$ \ for two points $(a,f(a))$ and $(b,f(b))$. \quad Points: $(\ans{0.7cm}{$-2$},\ans{0.6cm}{$6$})$ and $(\ans{0.6cm}{$0$},\ans{0.6cm}{$2$})$\par\vspace{6pt}
+Change in $f$: \ $f(0)-f(-2)=\ans{1.6cm}{$2-6=-4$}$ \qquad Change in $x$: \ $0-(-2)=\ans{0.7cm}{$2$}$ \qquad Average rate of change $=\ans{1.2cm}{$-2$}$
 
-\textbf{B.} How can you use the graph to estimate the average rate of change over the interval $[-2,0]$?
+\tnote{TE answers: A. Table $-11.5, 6, 4.5, 2, 4.5, 6, -11.5$; turning points near $(-2,6)$, $(0,2)$ and $(2,6)$; even degree and negative leading coefficient, so both ends approach $-\infty$; relative minimum near $(0,2)$, relative maximums near $(-2,6)$ and $(2,6)$. B. $\frac{2-6}{0-(-2)}=-2$. A table only estimates: the curve's maximums are at $(\pm\sqrt3,\,6.5)$, about $(\pm1.73,6.5)$ (TE Use Appropriate Tools). The ``Zeros'' line is added (TE Practice 24--25 ask for intercepts from a table): the zeros are $\pm\sqrt{3+\sqrt{13}}\approx\pm2.57$. TE questions: What can be determined from the function before graphing? (Negative leading coefficient, even degree: both ends go down.) How is the table helpful? What points are important? (It shows the behavior between the ends; the turning points.) How can you identify the turning points? (Where the values change from increasing to decreasing.) District Q8 is Part B's move with two functions: cube $\frac{1-0.125}{0.5}=1.75$, sphere $\frac{4.19-0.52}{0.5}\approx7.33$, so the sphere. Quiz item 3 (turning points of a W-shaped graph: B, D, G) and item 4 (intervals on a graphed cubic) read the same features from a graph.}
 
-Average rate of change $=\dfrac{f(b)-f(a)}{b-a}=\dfrac{f(0)-f(-2)}{0-(-2)}=\dfrac{2-6}{0-(-2)}=\dfrac{-4}{2}=-2$. \quad Substitute $(-2,6)$ and $(0,2)$.
-
-\textbf{Say it:} $f$ has a \textbf{relative minimum} near \blank[1.6cm] and \textbf{relative maximums} near \blank[1.6cm] and \blank[1.6cm], so it has \blank[0.8cm] \textbf{turning points}. Its \textbf{degree} is \blank[0.8cm] and its \textbf{leading coefficient} is \blank[1cm], so both ends \blank[2.8cm].
-\lines[1]
-
-\newpage
 \wspart{Try It 3}{Graph a polynomial function}
 Consider the polynomial function $f(x)=x^5+18x^2+10x+1$.
 
-\textbf{a.} Make a table of values to identify key features and sketch a graph of the function.
-
-\begin{minipage}[t]{0.5\textwidth}
+\begin{minipage}[t]{0.6\textwidth}
 \vspace{0pt}
-{\small
-\begin{tabular}{|c|c|c|c|c|c|c|c|}
-\hline
-$x$ & $-3$ & $-2$ & $-1$ & $0$ & $1$ & $2$ & $3$ \\ \hline
-$f(x)$ & \rule{0pt}{18pt}\hspace{0.66cm} & \hspace{0.66cm} & \hspace{0.66cm} & \hspace{0.66cm} & \hspace{0.66cm} & \hspace{0.66cm} & \hspace{0.66cm} \\ \hline
-\end{tabular}}
-
-\vspace{8pt}
-Degree \blank[1cm] \quad leading coefficient \blank[1cm]
-
-\vspace{6pt}
-End behavior: as $x\to-\infty$, $y\to$ \blank[1.3cm];\\[4pt]
-as $x\to\infty$, $y\to$ \blank[1.3cm].
-
-\vspace{6pt}
-Turning points: between $x=$ \blank[1cm] and $x=$ \blank[1cm],\\[4pt]
-and between $x=$ \blank[1cm] and $x=$ \blank[1cm].
-
-\vspace{6pt}
-\textbf{b.} Find the average rate of change over the interval $[0,2]$.
-\lines[2]
+\textbf{a.} Make a table of values to identify key features and sketch a graph of the function.\par\vspace{2pt}
+\workbox{\linewidth}{1.15in}\par\vspace{6pt}
+\textbf{b.} Find the average rate of change over the interval $[0,2]$.\par\vspace{2pt}
+\workbox{\linewidth}{0.6in}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
-\vspace{0pt}
-\centering
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}\centering
 \begin{tikzpicture}
-% TE window x=[-5,5], y=[-10,30]; x grid 1, labels -4,-2,O,2,4; y grid 5, labels 10,20.
-\begin{axis}[sheetgrid, xmin=-5.5, xmax=5.5, ymin=-10.5, ymax=30.5,
-  xtick={-4,-2,2,4}, ytick={10,20}, minor xtick={-5,...,5}, minor ytick={-10,-5,...,30},
-  minor grid style={gray!45}, x=0.68cm, y=0.19cm]
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north east] at (axis cs:0,0) {$O$};
+\begin{axis}[sheetgrid, xmin=-4.5, xmax=4.5, ymin=-10.5, ymax=30.5, x=0.66cm, y=0.1cm,
+  xtick={-4,...,4}, ytick={-10,-5,...,30}, grid=both, major grid style={gray!45},
+  xticklabels={$-4$,,$-2$,,,,$2$,,$4$}, yticklabels={$-10$,,,,$10$,,$20$,,$30$}]
 \end{axis}
 \end{tikzpicture}
 \end{minipage}
 
-\wspart{Practice}{Read a polynomial graph}
-% R5 structural parallel of Savvas 3-1 Lesson Quiz item 4 (the short form's bonus): a different cubic, same four sentences and word bank.
-% f'(x) = (3x-11)(x+1)/4, so the turning points are exactly (-1, 9) and (11/3, -100/27).
-The graph shows the polynomial function $f(x)=\tfrac14(x+3)(x-2)(x-5)$. Its turning points are at $(-1,9)$ and near $\left(\tfrac{11}{3},-3.7\right)$.
+\tnote{TE answers: a. table $-110, 21, 8, 1, 30, 125, 436$; positive leading coefficient, odd degree, so as $x\to-\infty$, $y\to-\infty$ and as $x\to\infty$, $y\to\infty$. TE graph: local maximum near $(-1.8,22)$, local minimum near $(-0.28,-0.39)$. The table shows turning points between $x=-3$ and $x=-1$ (21 is the largest nearby value) and between $x=-1$ and $x=1$ (1 is the smallest). Trap: the table misses two zeros near $-0.43$ and $-0.13$ (the minimum dips just below 0); only the zero between $-3$ and $-2$ shows. b. $\frac{f(2)-f(0)}{2-0}=\frac{125-1}{2}=62$. Values 125 and 436 are off the grid: plot $x$ from $-2$ to $1$ and draw the ends with arrows.}
 
-\begin{minipage}[t]{0.42\textwidth}
-\vspace{0pt}
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: the pre-filled table with $x=-3,\dots,3$, the End behavior line and the Turning points between \underline{\ \ } and \underline{\ \ } line).} 1. Table at $x=-3,\dots,3$: $-110,\ 21,\ 8,\ 1,\ 30,\ 125,\ 436$ (as in Example 3A). 2. End behavior from the degree (5, odd) and leading coefficient (1, positive): left end down, right end up. 3. Turning points: between $x=-3$ and $x=-1$, and between $x=-1$ and $x=1$ (see the TE answers above). b. $\frac{f(2)-f(0)}{2-0}=\frac{125-1}{2}=62$ (Example 3B).}
+
+\pagequote{Zeros are where the graph meets the $x$-axis; turning points are where it changes direction. Average rate of change is the change in $y$ over the change in $x$.}
+\studentbreak
+
+% Practice (R5): parallels of district Q5 (with quiz items 2 and 4), district Q8, and quiz item 2, with new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Read the graph.} The graph of $f(x)=-x^3+3x^2$ is shown. Use the word bank.\par\vspace{2pt}
+\begin{minipage}[t]{0.38\textwidth}
+\vspace{0pt}\centering
 \begin{tikzpicture}
-% Unit grid; the "2" label is drawn below-left of the zero (2,0) so it covers neither the dot nor the curve; y labels skip 8, which the curve crosses at the y-axis.
-\begin{axis}[sheetgrid, xmin=-5.5, xmax=7.5, ymin=-8.5, ymax=10.5,
-  xtick={-4,-2,4,6}, ytick={-8,-4,4}, minor xtick={-5,...,7}, minor ytick={-8,...,10},
-  minor grid style={gray!45}, x=0.5cm, y=0.27cm]
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north east, xshift=-1.5pt, yshift=-1.5pt] at (axis cs:2,0) {$2$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north east] at (axis cs:0,0) {$O$};
-\addplot[very thick, blue, <->, domain=-3.64:6.064, samples=120] {0.25*(x+3)*(x-2)*(x-5)};
-\node[closed, blue] at (axis cs:-3,0) {};
-\node[closed, blue] at (axis cs:2,0) {};
-\node[closed, blue] at (axis cs:5,0) {};
-\node[closed, blue] at (axis cs:-1,9) {};
-\node[closed, blue] at (axis cs:3.667,-3.704) {};
+\begin{axis}[sheetgrid, xmin=-2.5, xmax=4.5, ymin=-4.5, ymax=6.5, x=0.62cm, y=0.36cm, clip mode=individual,
+  xtick={-2,...,4}, ytick={-4,...,6}, grid=both, major grid style={gray!45},
+  xticklabels={$-2$,$-1$,,$1$,$2$,,$4$}, yticklabels={$-4$,,$-2$,,,,$2$,,$4$,,}]
+\addplot[very thick, blue!70!black, <->, domain=-1.21:3.37, samples=120, smooth] {-x^3+3*x^2};
+% the 3 sits below-left of the zero (3, 0) so the falling curve does not cover it
+\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north east, xshift=-1pt, yshift=-1pt] at (axis cs:3,0) {$3$};
 \end{axis}
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.56\textwidth}
+\begin{minipage}[t]{0.6\textwidth}
 \vspace{0pt}\raggedright
-Word bank: \emph{decreasing}; \emph{increasing}; \emph{negative}; \emph{positive}.
-
-\vspace{6pt}
-$f$ is \blank[2.4cm] on the intervals $(-3,2)$ and $(5,\infty)$.
-
-\vspace{6pt}
-$f$ is \blank[2.4cm] on the interval $\left(-1,\tfrac{11}{3}\right)$.
-
-\vspace{6pt}
-$f$ is \blank[2.4cm] on the intervals $(-\infty,-3)$ and $(2,5)$.
-
-\vspace{6pt}
-$f$ is \blank[2.4cm] on the intervals $(-\infty,-1)$ and $\left(\tfrac{11}{3},\infty\right)$.
-
-\vspace{6pt}
-Which turning point is a \textbf{relative maximum}? How do you know?
-\lines[2]
+Word bank: \ \fbox{$0$} \ \fbox{$2$} \ \fbox{$3$} \ \fbox{$-3$}\par\vspace{3pt}
+\phantom{Word bank: }\ \fbox{increases} \ \fbox{decreases} \ \fbox{remains constant}\par\vspace{12pt}
+The zeros of $f$ are \blank[1.4cm] and \blank[1.4cm].\par\vspace{12pt}
+As $x$ increases to infinity, $f(x)$ \blank[2.6cm].\par\vspace{12pt}
+As $x$ decreases to negative infinity, $f(x)$ \blank[2.6cm].
 \end{minipage}
 
-\newpage
-\wspart{IXL}{Practice for the quiz}
-Do the starred skills first. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
-
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{XMK $\bigstar$}{Match polynomial functions and graphs using end behavior}{Quiz 2: end behavior from the degree and the leading coefficient (Example 2); also choice B of Quiz 1 (full Savvas quiz only)}
-\ixlrow{XJU $\bigstar$}{Match polynomial functions and graphs}{Quiz 3 and Quiz 4 (bonus): read a polynomial graph (Example 3)}
-\ixlrow{DYB}{Polynomial vocabulary}{Warm-up: standard form, degree, leading coefficient}
-\ixlrow{PHD}{Average rate of change}{Optional: Example 3B and Try It 3b (not on the quiz; Topic 3 test Question 9)}
-\bottomrule
-\end{tabularx}
-
-\wspart{Exit question}{Use end behavior to reason}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-An analyst for a new company used the first three years of revenue data to project future revenue for the company. The analyst predicts the function $f(x)=-2x^5+6x^4-x^3+5x^2+6x+50$ will give the revenue after $x$ years. Should the CEO expect the company to be successful? Explain.
-
-\vspace{6pt}
-The \textbf{degree} of $f$ is \blank[1.2cm], which is \blank[1.6cm], and the \textbf{leading coefficient} is \blank[1.2cm], which is \blank[1.8cm].
-
-\vspace{6pt}
-So the \textbf{end behavior} is: as $x\to\infty$, $y\to$ \blank[1.4cm]. In this context that means \dots
-\lines[3]
-}}
-
-\vspace{6pt}
-\textbf{Before the quiz, finish these sentences.}
-
-The \textbf{degree} tells you whether the two ends of the graph point \blank[3.5cm].
-
-The sign of the \textbf{leading coefficient} tells you whether the right end goes \blank[3cm].
-
-A \textbf{turning point} is where the graph changes from \blank[3cm] to \blank[3cm], or the reverse.
-
-A \textbf{relative maximum} is a turning point where the graph changes from \blank[2.2cm] to \blank[2.2cm].
+\tnote{Not a TE item (it parallels district Q5, $x^3-2x^2$, and quiz items 2 and 4). Answers: zeros 0 and 3; as $x$ increases to infinity, $f(x)$ decreases; as $x$ decreases to negative infinity, $f(x)$ increases. Degree 3, leading coefficient $-1$: the opposite ends from Q5, so a student copying a memorized pattern is caught. Distractors: 2 is the $x$ of the relative maximum $(2,4)$, not a zero; $-3$ is a sign slip from the factor $(3-x)$. Like Q5, the graph \emph{touches} the axis at 0 (a double zero, $f(x)=x^2(3-x)$), and 0 is still a zero.}
 
 \vspace{4pt}
-{\small\textit{Want more?} Practice \& Problem Solving 14 (DOK 3): write a polynomial in standard form with 6 terms, $y$-intercept at 1, and end behavior as $x\to-\infty$, $y\to+\infty$; as $x\to+\infty$, $y\to-\infty$. Explain how you chose it and graph it to check.}
+\textbf{2. Which grows faster?} Box A has a square base with side $x$ and height $2x$, so its volume is $V(x)=2x^3$. The volume of Box B is shown on the graph. Over the interval $[2,4]$, which volume is increasing faster?\par\vspace{2pt}
+\begin{minipage}[t]{0.38\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[sheetgrid, xmin=0, xmax=4.75, ymin=0, ymax=168, x=0.88cm, y=0.025cm, clip mode=individual,
+  axis lines=left, xtick={0,0.5,...,4.5}, ytick={0,16,...,160}, grid=both, major grid style={gray!40},
+  xticklabels={$0$,,$1$,,$2$,,$3$,,$4$,}, yticklabels={$0$,,$32$,,$64$,,$96$,,$128$,,$160$},
+  xlabel={$x$}, ylabel={}, xlabel style={at={(axis description cs:1,0)}, anchor=west}]
+\addplot[very thick, blue!70!black, ->, domain=0:4.45, samples=80, smooth] {8*x^2};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.6\textwidth}
+\vspace{0pt}\raggedright
+\workbox{\linewidth}{1.25in}\par\vspace{6pt}
+The volume of \blank[1.6cm] (Box A / Box B) is increasing faster.\par\vspace{8pt}
+{\footnotesize\itshape Compare the two volumes at $x=4$. Does that tell you which volume is increasing faster? \blank[2.2cm]}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels district Q8, cube $x^3$ vs sphere on $[0.5,1]$, with new functions, neither the cube nor the sphere, and a new interval). Box A: $V(2)=16$, $V(4)=128$, rate $\frac{128-16}{2}=56$. Box B (not given to students, read from the graph; $B(x)=8x^2$): $B(2)=32$, $B(4)=128$ (grid lines every 16), rate $\frac{128-32}{2}=48$. So \textbf{Box A} increases faster. Wrong methods: comparing the volumes at $x=4$ (both 128, ``the same''); comparing at one point ($B(2)>V(2)$ suggests Box B); ``the graphed one looks steeper''. The answer is the formula-given function, not the graphed one (Q8's answer, the sphere, is the graphed one).}
+
+\vspace{4pt}
+\textbf{3. Select all.} Use the leading coefficient and degree of $f(x)=3x^2-x^4+2x$ to find the end behavior of its graph. Select \textbf{all} the true statements.\par\vspace{2pt}
+\begin{minipage}[t]{0.5\textwidth}
+\vspace{0pt}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}l@{\quad}l@{}}
+\textbf{A.} As $x\to-\infty$, $y\to\infty$. & \textbf{B.} As $x\to-\infty$, $y\to-\infty$. \\
+\textbf{C.} As $x\to\infty$, $y\to\infty$. & \textbf{D.} As $x\to\infty$, $y\to-\infty$. \\
+\textbf{E.} As $x\to\infty$, $y\to0$. & \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{0.8in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 2, $x^3-7x^2+10x$: A and E). Standard form $-x^4+3x^2+2x$: degree 4 (even), leading coefficient $-1$, so both ends go down: \textbf{B and D}. Distractors: A and C come from taking the first written term, $3x^2$, as the leading term (TE Common Error); E confuses end behavior with a horizontal asymptote. The answers are not in quiz item 2's slots (A, E), and no letter holds the statement it holds on the quiz (quiz A--E: $\infty/\infty$, $\infty/-\infty$, $\infty/0$, $-\infty/\infty$, $-\infty/-\infty$; reordered after the Grok audit).}
+
+\vspace{4pt}\noindent\textbf{Problem 15: Three Reads.} This lesson's Three Reads problem, the CEO and the revenue model, is on its own sheet.
+
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{XMK} & $\bigstar$ & Match polynomial functions and graphs using end behavior & \texttt{PHD} & $\bigstar$ & Average rate of change \\
+\texttt{XJU} & $\bigstar$ & Match polynomial functions and graphs & \texttt{DYB} & & Polynomial vocabulary \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{XMK $\bigstar$}{Match polynomial functions and graphs using end behavior}{district Q5's end behavior and short-form quiz item 2 (also item 1 on the full Savvas quiz) (Example 2, Try It 2, Practice 1 and 3)}
+\ixlrow{PHD $\bigstar$}{Average rate of change}{district Q8, the only IXL skill for it (Example 3B, Try It 3b, Practice 2)}
+\ixlrow{XJU $\bigstar$}{Match polynomial functions and graphs}{district Q5's zeros and quiz items 3 and 4 (Example 3, Practice 1)}
+\ixlrow{DYB}{Polynomial vocabulary}{standard form, degree and leading coefficient (Example 1's vocabulary, cut)}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: XMK district Q5's end behavior and short-form quiz item 2 (also item 1 on the full Savvas quiz) (Example 2, Try It 2, Practice 1 and 3); XJU district Q5's zeros and quiz items 3 and 4 (Example 3, Practice 1); PHD (starred Nov 18 by Robert; also assigned in 1-1) district Q8, the only IXL skill for it (Example 3B, Try It 3b, Practice 2); DYB (unstarred) standard form, degree and leading coefficient (Example 1's vocabulary, cut). The Desk's stars (data/a2-lesson-skills.json) still show XMK and XJU only; the Desk is deprecated.}
+
+% Teacher appendix: the quiz and Topic 3 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's short-form quiz (\texttt{a2\_3-1\_quiz\_fast}, Oct 31): Savvas items 2 and 3 (10 points each) and item 4 (bonus, 5 points); items 1 and 5 are not on it; SmartScore 70 on XMK, XJU and PHD replaces it. The packet also works back from the district form. Item 2, the end behavior of $f(x)=x^3-7x^2+10x$, select all: A and E (as $x\to\infty$, $y\to\infty$; as $x\to-\infty$, $y\to-\infty$) (Example 2, Try It 2, Practice 3; district Q5's end behavior); item 4, the word bank on the graph of $f(x)=-x^3+5x^2-2x-8$: decreasing; negative; increasing; positive (the short form names the turning points $a\approx0.21$ and $b\approx3.12$, exactly $\frac{5\mp\sqrt{19}}{3}$; the Savvas print rounds them to $\frac13$ and 3) (Example 3, Practice 1; the sign changes at the zeros $-1$, 2, 4 are district Q5's zeros); item 3, the turning points of a W-shaped graph, select all: B, D, G ($0$, $-1.5$, $1.5$) (Example 3). On the full Savvas quiz only: item 1, which statement is true of $f(x)=x^2+6x^3-4+2x^5$: C, the graph has exactly one $x$-intercept (Example 2's standard form; the zero is near 0.78); item 5, the $y$-intercept of the tank model $y=1.15x^3-0.1x^2+2$: 2, the volume of water before the faucet is turned on (Example 5, cut). No quiz item tests average rate of change (district Q8).}
+\topictarget{3}{Question 5 on the district test (Savvas 6) shows the graph of $f(x)=x^3-2x^2$: the zeros are 0 and 2; as $x$ increases to infinity, $f(x)$ increases; as $x$ decreases to negative infinity, $f(x)$ decreases (Example 2, Example 3's zeros line, Practice 1). The graph touches the $x$-axis at 0 (relative maximum $(0,0)$), has a minimum near $(1.33,-1.19)$ and crosses at 2; the Savvas TE's answer sketch for Form A is wrong, but the district's printed graph is right. Question 8 (Savvas 9): the cube $V(x)=x^3$ vs the graphed sphere of radius $x$ on $[0.5,1]$: cube $\frac{1-0.125}{0.5}=1.75$, sphere $\frac{\frac43\pi(1-0.125)}{0.5}\approx7.33$, so the sphere (Example 3B, Try It 3b, Practice 2).}
 
 \end{document}

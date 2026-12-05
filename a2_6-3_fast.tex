@@ -1,185 +1,489 @@
-% Algebra 2 Lesson 6-3 fast-track packet: Logarithms (enVision A2 2024 TE, Example 1 and Example 5 only)
-% Bridge lesson, re-cut 2026-10-31 toward the Topic 6 test. Topic items: 7 = the inverse of y = 4^x
-% (Example 1), 9 = solve log_4(5x+9) = 3 (Example 5). Quiz items (Savvas 6-3 Lesson Quiz): 1 = the
-% inverse of y = 3^x (Example 1), 3 = log form to exponential form (Example 5 Part B's step, bonus),
-% 5 = solve log(2x+4)=2 (Example 5). Cut: Examples 2, 3, 4, 6 (the box below keeps the TE concept
-% summary and the common/natural log notation; items 2 and 4 are full Savvas quiz only).
+% Algebra 2 Lesson 6-3 packet: Logarithms
+% (enVision A2 2024 TE, a2_6-3_TE.tex, printed pages 302A-308B)
+% 2026-11-18 overnight rebuild for Topics 5-12 (chain: target questions -> Savvas Lesson Quiz items -> TE Examples ->
+% this packet). The Oct 31 packet (Examples 1 and 5 only, worked in part, with a sentence-completion exit and TE
+% Practice 17 as the extension) and the Oct 31 quiz are in _backup_pre_topic5-12_rebuild\.
+% TARGET QUESTIONS (orchestrator's ruling 3; Topic 6 Form A):
+%   Target question 7 (Topic 6 Form A item 7; Precalculus; DOK 2, F14): "What function is the inverse of the
+%      exponential function y = 4^x?" A. y = x^(1/4)  B. y = (1/4)^x  C. y = log_x 4  D. y = log_4 x. Key D (slot D).
+%      (Form B twin: y = (1/3)^x; key C, y = log_(1/3) x.) Taught by Example 1 ("Example 1 continued": the logarithmic
+%      function y = log_b x is the inverse of y = b^x), Try It 1 with the added switch-x-and-y line, Practice 1 and 4.
+%   Target question 9 (Topic 6 Form A item 9; both lenses; DOK 2, F82): "What is the solution to the equation
+%      log_4(5x + 9) = 3?" x = [ ]. Key 11 (4^3 = 64 = 5x + 9). (Form B twin: log_3(2x - 3) = -1, round to the nearest
+%      thousandth; key 1.667.) It needs two moves: (1) write a log_b equation in exponential form (Example 2 Part B,
+%      Try It 2b, which has base 4) and (2) solve the linear equation that results when the variable sits in the
+%      argument (Example 5 Part B, Try It 5a). The item map names Example 5 alone; the TE shows the base-b switch only in
+%      Example 2 (Example 5 uses base 10 and base e), so Example 2 is kept too (the plan's key decision 1).
+%   Target LQ4 (Lesson Quiz item 4; supplementary, added by the orchestrator's Ruling 14 so the packet answers its essential
+%      question, "how are they evaluated?"; Precalculus; DOK 1, F69): "Select all the logarithmic expressions that have
+%      been evaluated correctly." A. ln 1 = 0  B. log_2 9 = 3  C. log(1/100) = 1/2  D. log_3(-1) = 1/3  E. log_5(1/125) = -3.
+%      Key A, E. Taught by Example 3 and Try It 3 (B, D, E by the definition), Example 4's box and Part C (A: ln is base e;
+%      C: log is base 10), Practice 7.
+% SAVVAS LESSON QUIZ items that feed them: item 1 (inverse of y = 3^x; C) feeds target 7; item 3 (log_8 64 = a in
+%   exponential form; D) feeds target 9's first move; item 5 (log(2x + 4) = 2; 48) feeds target 9's whole method;
+%   item 4 (select all evaluated correctly; A, E) is target LQ4. Item 2 (ln 16; B) feeds no target; it is taught by
+%   Example 4 (kept for the reason below).
+% SHORT-FORM QUIZ (a2_6-3_quiz_fast): graded items 1, 3, 4 and 5 (5 points each); bonus item 2 (5); none left off.
+% EXAMPLES KEPT: 1 (target 7, quiz 1), 2 (target 9's first move, quiz 3), 3 (restored by Ruling 14: target LQ4, quiz 4;
+%   it is the Example that evaluates a logarithm from its definition), 4 (kept on the orchestrator's ruling, NOT for a
+%   6-3 target: targets 11, 12 and 13 in 6-4 and 6-5 assume that log means base 10 and what ln is; it also teaches the
+%   bonus, quiz 2, and quiz 4's choices A and C), 5 (target 9, quiz 5). Example 4 is kept for a later lesson's targets,
+%   not only for the bonus.
+% EXAMPLES CUT: 6 (seismic energy: no target, no quiz item; the TE says Examples 5 and 6 are not necessarily expected on
+%   high-stakes assessments).
+% ADDED (not in the TE): the Example 1 frames, the line after Try It 1 (switch x and y: the inverse FUNCTION of y = 8^x)
+%   and its check line, the Example 3 lead sentence and THINK / Since frames, the Try It 3 THINK / Value frames, the
+%   "Check" lines under Example 4 Part A, Example 5 Part B, Try It 4 and Practice 1, 2, 3, 5, 6 and 7, the one-line
+%   definition of e in the logarithm box before Example 4 (taken from the 6-2 TE, a2_6-2_TE.tex, Example 3, per the
+%   orchestrator's ruling: 6-2 cuts the Example that defines e), the language gloss under the warm-up, and all seven
+%   Practice items. MC slots: target 7 D, quiz 1 C, quiz 2 B, quiz 3 D, quiz 4 A and E (select all; quiz 5 and target 9
+%   have no slot); Practice 1 is keyed A, Practice 2 B, Practice 3 C, Practice 6 B, Practice 7 B and D. No Practice
+%   choice repeats a quiz or target choice word for word under the same letter.
+% Protected numbers (never in a student Try It, Practice, goal, hint or gloss): every Lesson Quiz item (y = 3^x;
+%   ln 16; log_8 64 = a; ln 1, log_2 9, log(1/100), log_3(-1), log_5(1/125); log(2x + 4) = 2) and target items 7 and 9 on
+%   Forms A and B (y = 4^x; y = (1/3)^x; log_4(5x + 9) = 3; log_3(2x - 3) = -1). TE Try Its: 1 (y = 8^x) shares only
+%   base 8 with quiz 3; 2b (log_4 16 = 2) shares only base 4 with targets 7 and 9; both kept as printed and flagged.
+%   TE Try It 5a (log(3x - 2) = 2, answer 34) is quiz 5's task with the same base and right side (both turn on
+%   10^2 = 100), so it is ADAPTED to log(3x - 2) = 1 (x = 4) under gate G6; the TE original is in its note.
+%   TE Try It 4 shares nothing with ln 16 or ln 1. TE Try It 3 (log_3(1/81), log_7(-7), log_5 5^9) shares only bases and
+%   the kind of item with quiz 4 (no expression, argument or value), so it is kept as printed and flagged. TE Example 3
+%   Part A (log_5 125 = 3) rests on 5^3 = 125, the fact behind quiz 4E; a TE Example, kept as printed and flagged.
+% The DOK 3 is Practice 15 (use the graph of y = 3^x to estimate log_3 50, DOK 3 under Example 4) on its own sheet
+% (a2_6-3_threereads_p15.pdf), with an added Maya / Jonah debate; see that file's header.
+% Dec 5 progressive-fade rebuild (teacher request, same rules as 2-3 / 2-4; page count kept at 9, no cuts):
+% Anchors: Example 1 (definition), Example 2A (base / exponent / result frame), Example 3A (THINK b^? = x),
+% Example 4 (calculator + check), Example 5A (convert, then solve). Later parts keep only their new move:
+% Example 2B loses the repeated base/exponent/result line; Examples 3B and 3D lose THINK (3C keeps 'Is there such
+% a power?'); Example 5B keeps 'Convert to __ form' but not the base/exponent/result blanks. Try It 1-5 = TE prompt
+% + open work box + answer lines (frames, THINK lines and checks gone). Practice 1-3, 5 and 6 lose their check
+% frames (answer + Why lines); Practice 7 loses 'Check each one'. Every removed line is a \tnote (teacher PDF only).
+% Quoted sentences (teacher addition, not TE), language-goal words base, exponent, argument, logarithm, inverse,
+% common logarithm, natural logarithm:
+%   1. A logarithm is an exponent: log_b x = y means b^y = x.  (page 2, Example 1)
+%   2. The logarithmic function is the inverse of the exponential function.  (page 2, Example 1)
+%   3. In log_a c = b, a is the base, c is the argument, and b is the exponent.  (page 3, Example 2)
+%   4. The argument of a logarithm must be positive.  (page 4, Example 3)
+%   5. The common logarithm has base 10; the natural logarithm has base e.  (page 5, Example 4)
+% Pre-fade backup: school/backups/6-3_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{margin=0.6in}
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the last-page closer.
+% Dec 5 (Topics 6-8): \enlargethispage lets the quoted line sit in the bottom margin, so it never pushes
+% content to a new page (the page count stays what it was before the fade).
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A logarithm is an exponent: $\log_b x=y$ means $b^y=x$.'' ``The logarithmic function is the inverse of the exponential function.'' ``In $\log_a c=b$, $a$ is the base, $c$ is the argument, and $b$ is the exponent.'' ``The argument of a logarithm must be positive.'' ``The common logarithm has base 10; the natural logarithm has base $e$.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\small\sayitbody}\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 6-3}{Logarithms}
-\goals{I can write the inverse of an exponential function as a logarithm, and solve an equation by switching between logarithmic form and exponential form.}{I can explain how I found an inverse or solved an equation using the words base, exponent, argument, inverse, and logarithmic form.}
 
-\quiztarget{(1) Name the inverse of an exponential function: Example 1, Practice. (2) Estimate $\ln$ of a number (full Savvas quiz only). (3) Rewrite a logarithmic equation in exponential form: Example 5 Part B's first step (bonus). (4) Select the logarithms evaluated correctly (full Savvas quiz only). (5) Solve an equation with a common logarithm in it: Example 5.}
-\topictarget{6}{Question 7 asks which function is the inverse of an exponential function (Example 1). Question 9 asks you to solve an equation with a base-4 logarithm in it (Example 5).}
-
-\vspace{4pt}
+% Essential question: verbatim from the TE (lesson overview). The learning goal uses the concept box's letters, not a target's numbers or an Example's answer.
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
 \fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-\textbf{Exponential and logarithmic forms.} A logarithm \emph{is} an exponent.\par
-\renewcommand{\arraystretch}{1.15}%
-\begin{tabularx}{\linewidth}{@{}l Y Y@{}}
- & \textbf{Exponential form} & \textbf{Logarithmic form} \\
-Algebra & $b^x=y$ & $\log_b y=x$ \\
-Words & the \textbf{base} raised to the \textbf{exponent} is the result & the log, base $b$, of the result (the \textbf{argument}) is the exponent \\
-Numbers & $3^4=81$ & $\log_3 81=4$ \\
-\end{tabularx}\renewcommand{\arraystretch}{1.35}\\[2pt]
-$\log x$ means base 10 (\textbf{common logarithm}); $\ln x$ means base $e$ (\textbf{natural logarithm}). Spanish: logaritmo.}}
+\textbf{Essential question:} What are logarithms and how are they evaluated?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can switch between exponential and logarithmic form ($a^b=c$ means $\log_a c=b$), name the inverse of an exponential function, evaluate a logarithm from its definition and common and natural logarithms with a calculator, and solve an equation by switching forms.}{I can explain each step using the words \emph{base}, \emph{exponent}, \emph{argument}, \emph{logarithm}, \emph{inverse}, \emph{common logarithm} and \emph{natural logarithm}. {\footnotesize (\emph{logaritmo}, \emph{funci\'on inversa})}}
 
-\wspart{Example 1}{Understand Logarithms}
-Solve $2^x=8$. The operation in $2^x=8$ is exponentiation. To solve this equation, you need an inverse operation that answers the question, ``To what exponent would you raise the base 2 to get 8?''
+% R12 Opener: TE page 302B, Step 1 (Critique & Explain), verbatim: the stem, the table, Taylor's and Chen's work, Parts A-C.
+\wspart{Explore}{Critique \& Explain}
+\setlength{\parskip}{3pt}
+{\looseness=-1 Earthquakes send seismic waves through the ground. The equation $y=10^x$ relates the wave's amplitude $y$ (height in microns on a seismograph) to the earthquake's magnitude $x$ (strength of the shaking it can cause).\par}\vspace{1pt}
+{\footnotesize\itshape seismic wave (onda s\'ismica): ground vibration; amplitude (amplitud): wave height; magnitude (magnitud): strength.}\par\vspace{4pt}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{|c|c|}\hline
+\textbf{Magnitude, $x$} & \textbf{Amplitude, $y$}\\\hline
+2 & 100\\ 3 & 1,000\\ ? & 5,500\\ 4 & 10,000\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.65\textwidth}\vspace{0pt}
+Taylor and Chen used different methods to find the magnitude of the earthquake with amplitude 5,500.\par\vspace{4pt}
+\textbf{Taylor:} 5,500 is halfway between 1,000 and 10,000. 3.5 is halfway between 3 and 4. The magnitude is about 3.5.\par\vspace{4pt}
+\textbf{Chen:} \ $y=10^x$\par\vspace{2pt}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{\hspace{1.2em}}l@{}}
+$10^{3}=1{,}000$ & $10^{3.5}\approx3{,}162$ & $10^{3.8}\approx6{,}310$\\
+$10^{4}=10{,}000$ & $10^{3.7}\approx5{,}012$ & $10^{3.74}\approx5{,}500$
+\end{tabular}\par\vspace{2pt}
+The magnitude is about 3.74.
+\end{minipage}\par\vspace{8pt}
+\textbf{A.} What is the magnitude of an earthquake with amplitude 100,000? How do you know?\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{B.} \textit{Construct Arguments} Critique Taylor's and Chen's work. Is each method valid? Could either method be improved?\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{15pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{C.} Describe how you could write the exact value of that magnitude.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}
 
+\setlength{\parskip}{6pt}
+\studentbreak
+\wspart{Notice \& Wonder}{Look back at the warm-up}
 \begin{minipage}[t]{0.48\textwidth}
-\textbf{Compare:} $2x=8$. Division is the inverse of multiplication, so you can divide both sides by 2:
-$\frac{2x}{2}=\frac82$, \ $x=4$.
+\textbf{Notice:} \hrulefill\par\vspace{18pt}
+\hrulefill\par\vspace{18pt}
+\hrulefill
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
-\textbf{Now:} $2^x=8$. A logarithm is the inverse of exponentiation, so you can write
-$\log_2 8=x$ (read ``log base 2 of 8''). \\
-$\log_2 8=3$ \ because \ $2^3=8$.
-\end{minipage}
+\textbf{Wonder:} \hrulefill\par\vspace{18pt}
+\hrulefill\par\vspace{18pt}
+\hrulefill
+\end{minipage}\par\vspace{4pt}
 
-\vspace{4pt}
-\textbf{Definition.} $\log_b x=y$ \ if and only if \ $b^y=x$, \ for $b>0$, $b\neq1$, and $x>0$.\\
-The logarithmic function $y=\log_b x$ is the \textbf{inverse} of the exponential function $y=b^x$.
-
-\textbf{Say it:} To solve $2^x=8$, I ask what exponent on the base \blank[1.2cm] gives the argument \blank[1.2cm]. In logarithmic form, $\log_2 8=$ \blank[1.2cm] because \blank[2cm]. The inverse of $y=b^x$ is $y=$ \blank[2.4cm].
-
-\wspart{Try It 1}{Understand Logarithms}
-Write the logarithmic form of $y=8^x$.
-
-Base \blank[1cm] \ exponent \blank[1cm] \ result \blank[1cm] \qquad Logarithmic form: \blank[4cm]
-\lines[1]
-
-\newpage
-
-% R5: structural parallel of Savvas quiz item 1 ("Which function is the inverse of the exponential
-% function y = 3^x?"; also Topic 6 item 7). Try It 1 writes the log form x = log_8 y but never names
-% the inverse function. Different bases below.
-\wspart{Practice}{Name the inverse}
-Write the inverse of each exponential function as a logarithmic function $y=\log_b x$.
-
-\begin{minipage}[t]{0.31\textwidth}
-\textbf{a.} $y=5^x$
-\lines[2]
-Inverse: $y=$ \blank[2cm]
-\end{minipage}\hfill
-\begin{minipage}[t]{0.31\textwidth}
-\textbf{b.} $y=10^x$
-\lines[2]
-Inverse: $y=$ \blank[2cm]
-\end{minipage}\hfill
-\begin{minipage}[t]{0.31\textwidth}
-\textbf{c.} $y=\left(\tfrac12\right)^x$
-\lines[2]
-Inverse: $y=$ \blank[2cm]
-\end{minipage}
-
-\vspace{4pt}
-In part b, how do you write the inverse without writing the base? (Look at the box on page 1.)\lines[1]
-
-\wspart{Example 5}{Solve Equations With Logarithms}
-What is the solution to each equation? Round to the nearest thousandth.
-
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{A.} $25=10^{x-1}$
-
-The variable is in the \textbf{exponent}. Convert to logarithmic form (base 10, exponent \mbox{$x-1$}, result 25):
-\begin{enumerate}[label=\arabic*.]
-\item $25=10^{x-1}$
-\item $\log25=x-1$
-\item $1+\log25=x$
-\item $2.398\approx x$
-\end{enumerate}
-\textbf{Solution:} $x\approx2.398$.
-
-\textbf{Common error:} 10 is not a coefficient, it is a base. You cannot divide both sides by 10 and then add 1.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{B.} $\ln(2x+3)=4$
-
-The variable is in the \textbf{argument}. Convert to exponential form (base $e$, exponent 4, result \mbox{$2x+3$}):
-\begin{enumerate}[label=\arabic*.]
-\item $\ln(2x+3)=4$
-\item $2x+3=e^4$
-\item $2x+3\approx54.598$
-\item $2x\approx51.598$
-\item $x\approx25.799$
-\end{enumerate}
-\textbf{Solution:} $x\approx25.799$.
-
-\textbf{Check:} $\ln\bigl(2(25.799)+3\bigr)=\ln 54.598\approx4$. \checkmark
-\end{minipage}
-
-\vspace{4pt}
-\textbf{Say it:} In Part B, I rewrote the logarithmic form $\ln(2x+3)=4$ in exponential form. The base is \blank[1.2cm], the exponent is \blank[1.2cm], and the argument $2x+3$ equals \blank[1.5cm]. Then I \dots \lines[2]
-
-\newpage
-
-\wspart{Try It 5}{Solve Equations With Logarithms}
-Solve each equation. Round to the nearest thousandth.
-
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{a.} $\log(3x-2)=2$
-
-Base \blank[1cm] \ exponent \blank[1cm] \ argument \blank[1.6cm]
-
-Exponential form: \blank[3.4cm]
-\lines[4]
-$x=$ \blank[2.4cm]
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{b.} $e^{x+2}=8$
-
-Base \blank[1cm] \ exponent \blank[1cm] \ result \blank[1.6cm]
-
-Logarithmic form: \blank[3.4cm]
-\lines[4]
-$x\approx$ \blank[2.4cm]
-\end{minipage}
-
-\vspace{4pt}
-Why did you switch to exponential form in part a but to logarithmic form in part b? Use the words \emph{exponent} and \emph{argument}.\lines[2]
-
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
-
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{8RK $\bigstar$}{Convert between exponential and logarithmic form: all bases}{Quiz 1 and 3; the first step of Quiz 5 (Examples 1 and 5, Practice)}
-\ixlrow{BXU $\bigstar$}{Solve logarithmic equations I}{Quiz 5 (Example 5, Try It 5a)}
-\ixlrow{GBR}{Evaluate logarithms (optional)}{Quiz 4 (full Savvas quiz only)}
-\ixlrow{TDF}{Evaluate logarithms using a calculator (optional)}{Quiz 2 (full Savvas quiz only); the calculator step in Example 5}
-\bottomrule
-\end{tabularx}
-
-\vspace{4pt}
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
-
-\newpage
-
-% DOK 3: TE Practice & Problem Solving 17 (Understand, Use Structure). The item analysis files every
-% DOK 3 item under a cut Example (17 under Example 3; 13, 15, 18 under Example 4; 57 under Example 6),
-% so R3 names 17 as the self-paced extension. The box and Example 1's definition are enough to do it.
-\wspart{Extension (self-paced)}{Use Structure}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-A student says that $\log_3\!\left(\frac1{27}\right)$ simplifies to $-3$. Is the student correct? Explain.
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: each time the magnitude goes up by 1, the amplitude is multiplied by 10; 5,500 sits between 1,000 and 10,000; Taylor halves the interval and Chen guesses and checks; Chen's guesses get closer. Wonder: is there a way to write the exact magnitude? Is 3.74 exactly right? Can you solve $10^x=5{,}500$ without guessing?
+\textbf{TE answers.} A: 5, because $10^5=100{,}000$. B: Taylor's method gives a rough estimate but is not valid if you need a more precise value; Chen's method gives a much closer approximation, although guess and check is not the most efficient way to solve problems. C: the exact value of the magnitude is the value of $x$ when $10^x=5{,}500$.
+\textbf{TE questions.} Before: What do you notice about the relationship between the magnitude and the amplitude? (As $x$ increases by 1, $y$ is multiplied by 10.) During: How are Taylor's and Chen's work alike? (Both estimate and both may have started by thinking $x$ is halfway between 3 and 4; Chen used the equation to check and refine.) When would each method be more appropriate? (Taylor's when an estimate is acceptable; Chen's when a more precise answer is needed.) Early finishers: find the magnitude with amplitude 400. ($10^{2.4}\approx251$, $10^{2.5}\approx316$, $10^{2.6}\approx398$; about 2.6.) After: How would you solve the equation $y=10x$? (Substitute 5,500 for $y$ and solve for $x$; the TE prints $y=10x$, with no exponent, on purpose.) Can you use the same method for $y=10^x$? (No; you cannot divide both sides by 10 because $x$ is an exponent, not a factor.) Habits of Mind (Reason): what is incorrect about Taylor's reasoning? (Exponential functions do not grow at a constant rate: there is more growth between $10^{3.5}$ and $10^4$ than between $10^3$ and $10^{3.5}$.)
+\textbf{Added, not in the TE:} the one-line gloss under the stem (seismic wave, amplitude, magnitude, with the Spanish cognates). The table and both students' work are redrawn from the TE as printed ($10^{3.74}\approx5{,}495$, printed $5{,}500$).
+\textbf{Bridge.} Part C asks for ``the value of $x$ when $10^x=5{,}500$'': a logarithm is exactly that exponent, and Example 1 gives it a name and a notation.}
 
 \vspace{6pt}
-The student is \blank[2.4cm] because the base \blank[1.2cm] raised to the exponent \blank[1.2cm] gives the argument \blank[1.5cm].
-\lines[3]\vspace{6pt}}}
+\wspart{Example 1}{Understand Logarithms}
+Solve $2^x=8$. \ The operation in $2^x=8$ is \ans{3cm}{exponentiation}. To solve this equation, you need an inverse operation that answers the question, ``To what exponent would you raise the base \ans{0.8cm}{$2$} to get \ans{0.8cm}{$8$}?''\par\vspace{8pt}
+\textbf{Compare} $2x=8$. Division is the inverse of multiplication, so you can divide both sides by \ans{0.8cm}{$2$}: \ $x=\ans{0.8cm}{$4$}$.\par\vspace{8pt}
+\textbf{Now} $2^x=8$. A logarithm is the \ans{2cm}{inverse} of exponentiation. To solve the equation, you can write \ $\ans{2.4cm}{$\log_2 8=x$}$, read ``log base \ans{0.8cm}{$2$} of \ans{0.8cm}{$8$}.'' \ Solving this gives \ $\ans{1.4cm}{$\log_2 8$}=\ans{0.8cm}{$3$}$ \ because \ $2^{\nans{0.8cm}{$3$}}=8$.\par\vspace{8pt}
+\textbf{Example 1, continued.} The logarithm base $b$ of $x$ is defined as follows.\par\vspace{4pt}
+\hspace{1.4em}$\log_b x=y$ \ if and only if \ $\ans{1.4cm}{$b^y$}=x$, \ for $b>0$, $b\neq1$ and $x>0$.\par\vspace{8pt}
+\hspace{1.4em}The inverse of the exponential function $y=b^x$ is the logarithmic function \ $y=\ans{2cm}{$\log_b x$}$.
 
-\vspace{8pt}
-\textbf{Before the quiz, finish these sentences.}
+\tnote{TE answer: $\log_2 8=3$ because $2^3=8$. TE callouts: division is the inverse of multiplication, so you can divide both sides by 2 ($\frac{2x}{2}=\frac82$, $x=4$); this is read ``logarithm base 2 of 8'' or ``log base 2 of 8.'' USE STRUCTURE (TE): creating the notation $\log_2 x$ for the exponent to which you raise 2 to get $x$ is like creating the radical notation $\sqrt{x}$ for the number you square to get $x$. TE questions: How is solving $2^x=8$ similar to solving $2x=8$? (Both use inverse operations; the inverse of multiplication is division, the inverse of exponentiation is a logarithm.) When might you need the log notation? (To solve harder problems.) ``Example 1 continued'' is the TE's definition box and its last sentence, the inverse of $y=b^x$, is the sentence \textbf{Target question 7} turns on (Form A: the inverse of an exponential function; D). The blanks are added frames; the words and numbers are the TE's.}
 
-A logarithm is an \blank[3cm]: $\log_b x$ is the exponent you put on the base \blank[1.2cm] to get the argument \blank[1.2cm].
+\wspart{Try It 1}{Write the logarithmic form of $y=8^x$}
+\workbox{\textwidth}{2.6in}\par\vspace{6pt}
+Logarithmic form: \ans{3cm}{$x=\log_8 y$} \qquad Inverse function: $y=$ \ans{2.6cm}{$\log_8 x$}
 
-The \blank[2.2cm] of the exponential function $y=b^x$ is the logarithmic function $y=$ \blank[2.4cm].
+\tnote{TE answer: $x=\log_8 y$. The TE stops at the logarithmic form of the equation. The line ``Now switch $x$ and $y$'' and its check line are \textbf{added, not in the TE}: Target question 7 asks for the inverse as a function of $x$, and the 5-6 inverse move (switch $x$ and $y$) is assumed. The check uses $8^3=512$ (not quiz item 3's $\log_8 64$). The TE Try It shares only the base 8 with quiz item 3 ($\log_8 64=a$); it is not the same item, so it is kept as printed. The method is general: write $x$ as a logarithm of $y$, then switch the letters.}
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: the base / exponent / result frame, the 'Now switch $x$ and $y$' line and the check through $x=3$).} 1. Base 8, exponent $x$, result $y$: $x=\log_8y$. 2. Switch $x$ and $y$ for the inverse function: $y=\log_8x$. 3. Check: $8^3=512$ and $\log_8512=3$.}
 
-When the variable is in the exponent, rewrite the equation in \blank[3.4cm] form.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Exponential and Logarithmic Forms.}\par\vspace{2pt}
+\textit{Exponential form} shows that a base raised to an exponent equals the result: \ $a^b=c$.\par\vspace{2pt}
+\textit{Logarithmic form} shows that the log, with the given base, of the result equals the exponent: \ $\log_a c=b$.\par\vspace{2pt}
+When an equation is written in logarithmic form, the number that was the result in the exponential equation is often called the \textbf{argument}. {\footnotesize (\emph{argumento})}}}\par
 
-To solve $\log(\text{expression})=c$, rewrite it in \blank[4cm] form: $10^{c}=$ \blank[3cm].
+\tnote{TE concept box (printed as in the TE). The TE color-codes base red, exponent green and result purple; the packet does not, so that red stays the teacher-copy answer color.}
+
+\pagequote{A logarithm is an exponent: $\log_b x=y$ means $b^y=x$.'' \ ``The logarithmic function is the inverse of the exponential function.}
+\studentbreak
+
+\wspart{Example 2}{Convert Between Exponential and Logarithmic Forms}
+\textbf{A.} What is the logarithmic form of $3^4=81$?\par\vspace{4pt}
+The base is \ans{1cm}{$3$}, the exponent is \ans{1cm}{$4$}, and the result is \ans{1cm}{$81$}.\par\vspace{4pt}
+So, in logarithmic form, \ $3^4=81\ \rightarrow\ \log_{\ans{0.8cm}{$3$}}\ans{1cm}{$81$}=\ans{0.8cm}{$4$}$.\par\vspace{12pt}
+\textbf{B.} What is the exponential form of $\log_{10}1{,}000=3$?\par\vspace{4pt}
+So, in exponential form, \ $\log_{10}1{,}000=3\ \rightarrow\ \ans{3.2cm}{$10^3=1{,}000$}$.
+
+\tnote{TE answers: A. $\log_3 81=4$. B. $10^3=1{,}000$. TE STUDY TIP: a fact family for 2, 3 and 5 is the four addition and subtraction equations that relate the three numbers; think of the exponential and logarithmic forms as a fact family for the three numbers. TE questions (Use and Connect Representations): Why convert from one form to the other? (Both forms hold the same information; one is easier when you solve for a variable.) What equations relate 2, 5 and 25? ($5^2=25$ and $\log_5 25=2$.) Habits of Mind (Communicate Precisely): $\log_a b=c$ means $b$ is $a$ raised to the $c$th power. Extend (TE): rewrite $y=x^5$ as $\log_x y=5$; rewrite $\log_3(n+2)=n-5$ as $3^{n-5}=n+2$ (TE answer $n=7$; there is also a second solution, $n\approx-1.9995$, which the TE does not give). \textbf{Why this Example:} Part B is the first move of \textbf{Target question 9} ($\log_4(5x+9)=3$ becomes $4^3=5x+9$) and of quiz item 3 ($\log_8 64=a$ becomes $8^a=64$): the base stays the base and the number on the right of the equals sign is the exponent. Part B has right side 3, as target 9 does; the TE Example stays as printed. TE Common Error: students confuse the placement of the numbers and write $\log_2 5=32$ instead of $\log_2 32=5$ for $2^5=32$; show the three parts with color or a diagram. Blank frames are added.}
+\tnote{\textbf{Example 2B, steps to walk aloud (removed from the student copy: the base / exponent / result line, already modeled in Part A).} Base 10, exponent 3, argument (result) 1,000, so $10^3=1{,}000$.}
+
+\wspart{Try It 2}{Convert}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} What is the logarithmic form of $7^3=343$?\par\vspace{8pt}
+\workbox{\linewidth}{6.3in}\par\vspace{6pt}
+Logarithmic form: \ans{3cm}{$\log_7 343=3$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} What is the exponential form of $\log_4 16=2$?\par\vspace{8pt}
+\workbox{\linewidth}{6.3in}\par\vspace{6pt}
+Exponential form: \ans{3cm}{$4^2=16$}
+\end{minipage}
+
+\tnote{TE answers: a. $\log_7 343=3$. b. $4^2=16$. The ``Base / exponent / result'' lines and the answer lines are added frames. 2b has base 4, as target questions 7 ($y=4^x$) and 9 ($\log_4(5x+9)=3$) do; it shares only that base with them (different task, answer 16 and 2), so it is kept as printed. Practice 2 is the extra rehearsal of this move.}
+\tnote{\textbf{Try It 2, steps to walk aloud (removed from the student copy: the base / exponent / result frames under a and b).} a. Base 7, exponent 3, result 343: $\log_7343=3$. b. Base 4, exponent 2, argument 16: $4^2=16$.}
+
+\pagequote{In $\log_a c=b$, $a$ is the base, $c$ is the argument, and $b$ is the exponent.}
+\studentbreak
+
+\wspart{Example 3}{Evaluate Logarithms}
+What is the value of each logarithmic expression? \ For each one, THINK: the base to what power gives the number? Write that as an equation with a ?, then answer it.\par\vspace{8pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{A.} $\log_5 125$\par\vspace{8pt}
+THINK: \ \ans{2.4cm}{$5^{?}=125$}\par\vspace{10pt}
+Since \ \ans{2.4cm}{$5^3=125$}, \ $\log_5 125=\ans{1cm}{$3$}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{B.} $\log_{1/4}16$\par\vspace{8pt}
+Since \ \ans{3cm}{$\left(\frac14\right)^{-2}=16$}, \ $\log_{1/4}16=\ans{1cm}{$-2$}$.
+\end{minipage}\par\vspace{16pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{C.} $\log_3 0$\par\vspace{8pt}
+THINK: \ \ans{2.4cm}{$3^{?}=0$}\par\vspace{10pt}
+Is there such a power? \ \ans{1cm}{no}\par\vspace{10pt}
+So \ $\log_3 0$ is \ \ans{2.2cm}{undefined}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{D.} $\log_2 2^8$\par\vspace{8pt}
+Since \ \ans{2.4cm}{$2^8=2^8$}, \ $\log_2 2^8=\ans{1cm}{$8$}$.
+\end{minipage}\par\vspace{14pt}
+\textbf{Generalize.} The output of any exponential function of the form $y=b^x$, with $b>0$, is always a \ans{2cm}{positive} number. Therefore, the input of a logarithmic function must also be a \ans{2cm}{positive} number. Why?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answers: A. 3 (since $5^3=125$). B. $-2$ (since $(\frac14)^{-2}=16$). C. undefined (there is no such power). D. 8 (since $2^8=2^8$). GENERALIZE (TE callout, no printed answer): $\log_b x=y$ means $b^y=x$, and $b^y$ is positive for every $y$ when $b>0$, so $x$ must be positive; a logarithm of 0 or of a negative number is undefined. TE question (Support Productive Struggle): Must all parts of a logarithmic expression be positive? (No. The base must be positive by definition and the input must be positive, but since $a^{-b}=\frac1{a^b}$ the value can be negative, as in B.) Habits of Mind (Reason, Examples 3 and 4): for $\log x$ or $\ln x$ to be defined, $x>0$. \textbf{Added, not in the TE:} the lead sentence ``For each one, THINK: \dots then answer it.''; the THINK lines and the ``Since'' lines are blanks (the TE prints them worked); Part C's TE sentence ``There is no such power, so $\log_3 0$ is undefined'' is turned into a question (pilot rule 18); the two blanks in the GENERALIZE callout (the TE prints ``positive'') and its answer lines. \textbf{Why this Example:} it answers the essential question's ``how are they evaluated?'' (orchestrator's Ruling 14), and it teaches \textbf{Target LQ4 (Lesson Quiz item 4)}, select all evaluated correctly, key A and E: E ($\log_5\frac1{125}=-3$) is Part B's negative value, B ($\log_2 9=3$ is false, $2^3=8$) is Part A's THINK, D ($\log_3(-1)$ is undefined) is Part C's question; A ($\ln1=0$) and C ($\log\frac1{100}$, base 10) also need Example 4's box. Overlaps (TE Example, kept as printed, pilot rule 2): Part A rests on $5^3=125$, the fact behind quiz item 4E ($\log_5\frac1{125}=-3$), a different expression with a different value; Part C has the base 3 of quiz items 1 and 4D and Form B item 9; Part D has the base 2 of quiz item 4B. The TE color coding is not used (red is the teacher-copy answer color). Part B's base is set as $\log_{1/4}$ (the TE prints a stacked $\frac14$ in the subscript, too small to read on paper); same number.}
+\tnote{\textbf{Example 3B and 3D, steps to walk aloud (removed from the student copy: the THINK lines, already modeled in Part A).} B. THINK $(\frac14)^?=16$: $(\frac14)^{-2}=16$, so $-2$. D. THINK $2^?=2^8$: 8.}
+
+\wspart{Try It 3}{What is the value of each logarithmic expression?}
+\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}
+\textbf{a.} $\log_3\left(\dfrac1{81}\right)$\par\vspace{8pt}
+\raggedright
+Value: \ans{1.6cm}{$-4$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}
+\textbf{b.} $\log_7(-7)$\par\vspace{8pt}
+\raggedright
+Value: \ans{2.2cm}{undefined}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}
+\textbf{c.} $\log_5 5^9$\par\vspace{8pt}
+\raggedright
+Value: \ans{1.6cm}{$9$}
+\end{minipage}\par\vspace{10pt}
+\workbox{\textwidth}{3.1in}
+
+\tnote{TE answers: a. $-4$ ($3^{-4}=\frac1{81}$). b. undefined (no power of 7 is negative). c. 9 ($5^9=5^9$). TE question (Elicit and Use Evidence): How is Part a in the Try It different from Part B of the example? (In the Try It the argument is a fraction; in the Example the base is a fraction.) The THINK and Value frames are added. Kept as printed (pilot rule 2; no shared expression, argument or value): a has the base 3 of quiz items 1 and 4D and Form B item 9, and its value is negative like quiz item 4E ($-4$ against $-3$); b has a negative argument like quiz item 4D ($\log_3(-1)$), with no number shared; c has the base 5 of quiz item 4E, with a different argument and value. Practice 7 is the extra rehearsal of this Example.}
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: the THINK lines under a, b and c).} a. $3^?=\frac1{81}$: $-4$. b. $7^?=-7$: no power, undefined. c. $5^?=5^9$: 9.}
+
+\pagequote{The argument of a logarithm must be positive.}
+\studentbreak
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Common Logarithms and Natural Logarithms.} The base 10 logarithm is called the \textbf{common logarithm} and is written $\log x$, with the base 10 implied. The base $e$ logarithm is called the \textbf{natural logarithm} and is written $\ln x$. \ {\footnotesize (\emph{logaritmo com\'un}, \emph{logaritmo natural})}\par\vspace{3pt}
+Here $e$ is the \textbf{natural base}: an irrational number, $e=2.718281828\ldots$, that $\left(1+\frac1n\right)^n$ gets closer and closer to as $n$ increases forever. It is a number, not a variable.}}\par
+
+\tnote{The first paragraph is the TE concept box. The second paragraph (the one-line definition of $e$) is \textbf{added, not in the Lesson 6-3 TE}: it is taken from the 6-2 TE, a2\_6-2\_TE.tex, Example 3 (``The natural base $e$ is defined as the value that $(1+\frac1n)^n$ approaches as $n\to+\infty$. The number $e$ is an irrational number. $e=2.718281828459\ldots$''), because the orchestrator's ruling is that the 6-2 packet cuts that Example, so $\ln$ would otherwise be met undefined here. ``It is a number, not a variable'' is the TE's own Exercise 11 Common Error (students treat $e$ as a variable; compare $e$ with $\pi$). Example 4 is in this packet because targets 11, 12 and 13 in 6-4 and 6-5 assume $\log$ means base 10 and $\ln$ means base $e$, and because it teaches the bonus, quiz item 2.}
+
+\wspart{Example 4}{Evaluate Common and Natural Logarithms}
+What is the value of each logarithmic expression to the nearest ten-thousandth?\par\vspace{6pt}
+\textbf{A.} $\log 900$ \quad On a calculator, $\log900\approx\ans{2cm}{$2.9542$}$.\par\vspace{4pt}
+Check with the exponential form: \ $10^{\nans{1.8cm}{$2.9542$}}\approx\ans{1.2cm}{$900$}$.\par\vspace{10pt}
+\textbf{B.} $\ln e$ \quad $\ln e=\ans{1cm}{$1$}$ \ because \ $e^{\nans{0.8cm}{$1$}}=\ans{0.8cm}{$e$}$.\par\vspace{10pt}
+\textbf{C.} $\ln(-1.87)$ \quad The calculator shows \ans{1.8cm}{ERROR}. \ $e^{?}=-1.87$.\par\vspace{4pt}
+No exponent gives a negative number when you raise $e$ to it, so $\ln(-1.87)$ is \ans{2.4cm}{undefined}.
+
+\tnote{TE answers: A. 2.9542 ($10^{2.9542}\approx900$). B. 1 ($e^1=e$). C. undefined (the calculator shows an error). TE STUDY TIP: scientific calculators have a LOG key (common logarithm) and an LN key (natural logarithm); evaluate the exponential forms to reinforce that the two operations are inverses. TE question: Why can the exponential form be used to check? (It is the inverse of the logarithmic form, as multiplication checks division.) Habits of Mind (Reason, Examples 3 and 4): for $\log x$ or $\ln x$ to be defined, $x>0$. The Check lines and the ``because'' frame in B are added. Part C repeats Example 3 Part C's idea (no power of the base is 0 or negative, so the logarithm is undefined) with $\ln$ and a calculator. With Example 3, this Example teaches graded quiz item 4's choices A ($\ln1=0$, because $\ln$ has base $e$ and $e^0=1$) and C (no base written means base 10, so $\log\frac1{100}=-2$, not $\frac12$). This Example teaches the bonus, quiz item 2 ($\ln16\approx2.7726$, B): the LN key, not the LOG key ($\log16\approx1.2041$).}
+
+\wspart{Try It 4}{Evaluate to the nearest ten-thousandth}
+\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}
+\textbf{a.} $\log321$\par\vspace{8pt}
+\raggedright Answer: \ans{2cm}{$2.5065$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}
+\textbf{b.} $\ln1{,}215$\par\vspace{8pt}
+\raggedright Answer: \ans{2cm}{$7.1025$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}
+\textbf{c.} $\log0.17$\par\vspace{8pt}
+\raggedright Answer: \ans{2cm}{$-0.7696$}
+\end{minipage}\par\vspace{10pt}
+\workbox{\textwidth}{4.6in}
+
+\tnote{TE answers: a. 2.5065. b. 7.1025. c. $-0.7696$ (the check gives $10^{2.5065}\approx321.00$, $e^{7.1025}\approx1215.00$, $10^{-0.7696}\approx0.1700$; verified). The Check lines are added (the TE's own question about checking with the exponential form). No overlap with $\ln16$ or $\ln1$ (quiz items 2 and 4).}
+\tnote{\textbf{Try It 4, steps to walk aloud (removed from the student copy: the 'Check: $10^{\ }\approx$' lines under a, b and c).} Check each answer in exponential form (Example 4A): $10^{2.5065}\approx321$, $e^{7.1025}\approx1215$, $10^{-0.7696}\approx0.17$.}
+
+\pagequote{The common logarithm has base 10; the natural logarithm has base $e$.}
+\studentbreak
+
+\wspart{Example 5}{Solve Equations With Logarithms}
+What is the solution to each equation? Round to the nearest thousandth.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{A.} $25=10^{x-1}$\par\vspace{6pt}
+Convert to \ans{2.4cm}{logarithmic} form: the base is \ans{0.9cm}{$10$}, the exponent is \ans{1.2cm}{$x-1$}, the result is \ans{0.9cm}{$25$}.\par\vspace{8pt}
+$\ans{2.6cm}{$\log25=x-1$}$\par\vspace{8pt}
+$\ans{2.6cm}{$1+\log25=x$}$\par\vspace{8pt}
+$x\approx\ans{1.8cm}{$2.398$}$\par\vspace{8pt}
+\textit{Common error:} 10 is not a coefficient, but a base. You cannot divide both sides by 10 and then add 1 to solve for $x$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{B.} $\ln(2x+3)=4$\par\vspace{6pt}
+Convert to \ans{2.4cm}{exponential} form.\par\vspace{8pt}
+$\ans{1.2cm}{$2x+3$}=\ans{1.2cm}{$e^4$}\approx\ans{1.8cm}{$54.598$}$\par\vspace{8pt}
+$2x\approx\ans{1.8cm}{$51.598$}$\par\vspace{8pt}
+$x\approx\ans{1.8cm}{$25.799$}$\par\vspace{8pt}
+\textit{Check:} $\ln\bigl(2(\ans{1.5cm}{$25.799$})+3\bigr)=\ln(\ans{1.5cm}{$54.598$})\approx\ans{0.7cm}{$4$}$
+\end{minipage}
+
+\tnote{TE answers: A. $x\approx2.398$ ($1+\log25\approx2.3979$). B. $x\approx25.799$ ($e^4\approx54.598$, $2x\approx51.598$). TE callouts: ``Convert to logarithmic form'' (A) and ``Convert to exponential form'' (B). COMMON ERROR (TE, A): 10 is not a coefficient, but a base; you cannot divide both sides by 10 and then add 1. TE question (Facilitate Discourse): how is solving exponential and logarithmic equations like solving linear ones? (Both use inverse operations; logarithms undo exponentials and exponentials undo logarithms.) The Check line in B is \textbf{added, not in the TE}. \textbf{Why this Example:} Part B is the second move of \textbf{Target question 9} ($\log_4(5x+9)=3$: once $4^3=5x+9$ is written, the equation is linear in $x$) and the method of quiz item 5 ($\log(2x+4)=2$: $10^2=2x+4$, x = 48). Part A has no logarithmic-in-the-argument step; it shows the opposite direction.}
+\tnote{\textbf{Example 5B, steps to walk aloud (removed from the student copy: the base / exponent / result blanks, already modeled in Part A).} Base $e$, exponent 4, result $2x+3$: $2x+3=e^4$.}
+
+\wspart{Try It 5}{Solve each equation. Round to the nearest thousandth}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $\log(3x-2)=1$\par\vspace{8pt}
+\workbox{\linewidth}{3.0in}\par\vspace{6pt}
+$x=\ans{2.4cm}{$4$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $e^{x+2}=8$\par\vspace{8pt}
+\workbox{\linewidth}{3.0in}\par\vspace{6pt}
+$x\approx\ans{2.4cm}{$0.079$}$
+\end{minipage}\par\vspace{10pt}
+In part a you wrote an exponential form, and in part b a logarithmic form. What in each equation told you which form to use? Use the words \emph{exponent} and \emph{argument}.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{\textbf{Part a is adapted (gate G6).} The TE prints a.\ $\log(3x-2)=2$, answer 34 ($10^2=3x-2$, $3x=102$). That is quiz item 5's task with the same base and the same right side ($\log(2x+4)=2$; both turn on $10^2=100$), so the packet prints $\log(3x-2)=1$: $10^1=3x-2$, $3x=12$, $x=4$ (check: $\log10=1$). TE answer b: 0.079 ($x+2=\ln8\approx2.0794$). The frames are added. Example 5 Part B and Practice 5 and 6 rehearse quiz item 5's method. Sample answer to the reflection (added): in a the variable is in the argument of the logarithm, so I wrote the exponential form; in b the variable is in the exponent, so I wrote the logarithmic form.}
+\tnote{\textbf{Try It 5, steps to walk aloud (removed from the student copy: the base / exponent / argument frames and the 'Exponential form' / 'Logarithmic form' lines).} a. Base 10, exponent 1, argument $3x-2$: $10=3x-2$, $x=4$. b. Base $e$, exponent $x+2$, result 8: $\ln8=x+2$, $x\approx0.079$ (Example 5).}
+
+\studentbreak
+
+% Practice: parallels of target 7 (Practice 1 and 4), quiz 1 (1), quiz 3 (2), quiz 2 (3), target 9 and quiz 5 (5 and 6), target LQ4 and quiz 4 (7).
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. The inverse function.} Which function is the inverse of the exponential function $y=6^x$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $y=\log_6 x$ & \textbf{B.} $y=x^{1/6}$ & \textbf{C.} $y=\log_x 6$ & \textbf{D.} $y=\left(\dfrac16\right)^x$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\raggedright Answer: \ans{0.8cm}{A}\par\vspace{8pt}Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.15in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 7, $y=4^x$: D, and quiz item 1, $y=3^x$: C). Answer \textbf{A}: $y=\log_b x$ is the inverse of $y=b^x$ (Example 1 continued), $b=6$. Check: $6^3=216$ and $\log_6 216=3$; B gives $216^{1/6}\approx2.45$ and C gives $\log_{216}6=\frac13$. The check uses $x=3$, not $x=2$, on purpose (pilot rule 13): on target 7 ($y=4^x$), $x=2$ gives 16 and choice A passes too ($16^{1/4}=2$), while at $x=3$ only D passes ($64^{1/4}\approx2.83$); $x=3$ also singles out the key on quiz item 1 and on Form B. Distractors: B is the root that ``undoes a power'' (target 7's choice A slip); C swaps base and argument (the slip behind target 7's C and quiz item 1's D); D is the reciprocal base, ``inverse read as reciprocal'' (target 7's B slip). The answer avoids slot D (target 7) and slot C (quiz 1); no choice repeats a target or quiz choice under the same letter (bases 6 versus 4, 1/3, 3). Numbers checked against target 7, Form B's $(1/3)^x$ and quiz 1.}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the check through $x=3$).} $y=6^3=216$; $\log_6216=3$, so A.}
+
+\vfill
+\textbf{2. Exponential form.} Which is the logarithmic equation $\log_7 49=n$, written in exponential form?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $49^n=7$ & \textbf{B.} $7^n=49$ & \textbf{C.} $n^7=49$ & \textbf{D.} $n^{49}=7$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\raggedright Answer: \ans{0.8cm}{B}\par\vspace{8pt}Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.15in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 3, $\log_8 64=a$: D, and target 9's first move). Answer \textbf{B}: base 7, exponent $n$, result 49, so $7^n=49$ (and $n=2$). Distractors: A swaps base and result (quiz 3's choice A slip); C puts the variable in the base; D swaps both. The answer avoids quiz 3's slot D; no choice repeats a quiz 3 choice under the same letter (49, 7, n versus 64, 8, a). Numbers checked against quiz 3 and Try It 2a (shares only the base 7 with Try It 2a, not protected).}
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the 'what is $n$?' check).} Base 7, exponent $n$, result 49: $7^n=49$ ($n=2$), B.}
+
+\vfill
+\textbf{3. Estimate.} Which is the best estimate of the value of $\ln 30$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} 0.29 & \textbf{B.} 1.48 & \textbf{C.} 3.40 & \textbf{D.} 11.04 \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\raggedright Answer: \ans{0.8cm}{C}\par\vspace{8pt}Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.7in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 2, $\ln16$: B, the bonus; Example 4). Answer \textbf{C}: $\ln30\approx3.4012$; $e^3\approx20.09$ and $e^4\approx54.60$ put it between 3 and 4 (the check line has students find those two powers themselves; added, pilot rule 6). Distractors: A is $\log_{30}e=1/\ln30\approx0.294$ (base and argument swapped); B is the LOG key, $\log30\approx1.4771$; D is $30/e\approx11.04$ (``ln means divide by $e$''). The answer avoids quiz 2's slot B; no choice repeats a quiz 2 choice (1.20, 2.77, 3.23, 4.00). Method for every $\ln$ item: use the LN key, then check with $e^{\text{answer}}$.}
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the powers-of-$e$ frame).} $e^3\approx20$ and $e^4\approx55$, so $\ln30$ is between 3 and 4: C (3.40).}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4. Inverse functions.} Write the inverse of each exponential function as a logarithmic function.\par\vspace{8pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $y=10^x$ \qquad Inverse: $y=\ans{2cm}{$\log x$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $y=e^x$ \qquad Inverse: $y=\ans{2cm}{$\ln x$}$
+\end{minipage}\par\vspace{8pt}
+\workbox{\textwidth}{1.2in}
+
+\tnote{Not a TE item (it parallels Target question 7 with the common and natural logarithm; Examples 1 and 4). Answers: a. $y=\log x$ (the base 10 is not written); b. $y=\ln x$. This is the notation that 6-4's target 12 (the inverse of $f(x)=\log(2x)$) and 6-5's target 13 assume. TE Practice 21 ($y=10^x$, written as the logarithmic form $\log y=x$) is the same idea, not the same item.}
+
+\vspace{6pt}
+\textbf{5. Solve.} What is the solution to the equation $\log_5(3x+7)=2$?\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+$x=\ans{1.6cm}{$6$}$\par\vspace{12pt}
+\raggedright\par\vspace{8pt}Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.7in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 9, $\log_4(5x+9)=3$: 11, and quiz item 5, $\log(2x+4)=2$: 48). Answer \textbf{6}: $5^2=3x+7$, $25=3x+7$, $3x=18$, $x=6$; $\log_5 25=2$. Slips and the wrong values they give (the Check catches each): $5\cdot2=10$ gives $x=1$; $2^5=32$ gives $x=\frac{25}{3}$; dropping the log ($3x+7=2$) gives $x=-\frac53$. Numbers checked against targets 9 (A and B) and quiz item 5.}
+\tnote{\textbf{Practice 5, steps to walk aloud (removed from the student copy: the 'Exponential form' line and the check).} $5^2=3x+7$, $x=6$; check $\log_525=2$.}
+
+\vspace{6pt}
+\textbf{6. A negative right side.} What is the solution to the equation $\log_2(4x+1)=-2$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $x=-1.25$ & \textbf{B.} $x=-0.1875$ & \textbf{C.} $x=0.75$ & \textbf{D.} no solution, because $x$ cannot be negative \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\raggedright Answer: \ans{0.8cm}{B}\par\vspace{8pt}Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.3in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 9 in its Form B shape, a negative right side, and quiz item 5). Answer \textbf{B}: $4x+1=2^{-2}=\frac14$, $4x=-\frac34$, $x=-\frac{3}{16}=-0.1875$; check $4(-0.1875)+1=0.25=2^{-2}$. Distractors: A multiplies, $2\cdot(-2)=-4$, so $4x+1=-4$, $x=-1.25$ (its argument is $-4$, which fails the check); C swaps base and exponent, $(-2)^2=4$, so $4x+1=4$, $x=0.75$ (its argument is 4, but $\log_2 4=2$, not $-2$); D believes $x$ itself must be positive (the argument $4x+1$ must be positive, not $x$). Exact value: no rounding instruction, which avoids the $-0.1875$ rounding tie. The target and quiz item 5 are fill-ins (no slot); the answer sits in B. Numbers checked against target 9's Forms A and B ($\log_3(2x-3)=-1$).}
+\tnote{\textbf{Practice 6, steps to walk aloud (removed from the student copy: the check frame (put $x$ into $4x+1$, positive?, $\log_2$ of it)).} $2^{-2}=4x+1$, $0.25=4x+1$, $x=-0.1875$: B. The argument $0.25$ is positive, so it counts.}
+
+\studentbreak
+\textbf{7. Check the value.} Select all the logarithmic expressions that have been evaluated correctly.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}p{0.2\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $\log_6 40=2$ & \textbf{B.} $\log_2\dfrac1{32}=-5$ & \textbf{C.} $\log_{49}7=2$ & \textbf{D.} $\ln e^5=5$ & \textbf{E.} $\log_9(-81)=-2$ \\
+\end{tabular}}\par\vspace{6pt}
+\workbox{\textwidth}{5.6in}\par\vspace{10pt}
+I select: \ \ans{6cm}{B and D}
+
+\tnote{Not a TE item (it parallels Target LQ4, Lesson Quiz item 4: A and E; Examples 3 and 4). Answer \textbf{B and D}: $2^{-5}=\frac1{32}$ and $e^5=e^5$. Wrong choices and the slip behind each: A takes the nearest whole power as exact ($6^2=36$ is close to 40; $\log_6 40\approx2.059$; quiz item 4B's slip); C swaps base and argument ($\log_7 49=2$, but $\log_{49}7=\frac12$ because $49^{1/2}=7$; Practice 2 used $\log_7 49$, so the swap is tempting); E carries the minus sign out of the argument because $9^2=81$ (every power of 9 is positive, so $\log_9(-81)$ is undefined; quiz item 4D's slip). The check line (added) is true for every choice of quiz item 4 too (pilot rule 13): on the quiz it accepts exactly A and E. One long blank, not one per correct letter (pilot rule 6). The answer letters avoid quiz item 4's A and E, and no choice repeats a quiz choice under the same letter. Numbers checked against all five quiz items and Form A and Form B items 7 and 9 (no shared expression, argument or value; the base 2 also appears in quiz item 4B, a different item). Cross-lesson note (Ruling 16): choice B, $\log_2\frac1{32}=-5$, settles Lesson 6-5's quiz item 4D (the 6-5 bonus), which prints $\log_2 32$ as 1.51 (false: $2^5=32$, so $\log_2 32$ is 5; 1.51 is $\log 32$). A different expression with a different value, so not a reuse; but a student who did this Practice can see that 6-5's D is false.}
+\tnote{\textbf{Practice 7, steps to walk aloud (removed from the student copy: the hint 'Check each one: write it in exponential form').} Write each in exponential form: $2^{-5}=\frac1{32}$ (B), $e^5=e^5$ (D) are true; A, C, E fail.}
+
+\vfill\noindent\textbf{Problem 15: Three Reads.} This lesson's Three Reads problem, estimating a logarithm from the graph of an exponential function, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{8RK} & $\bigstar$ & Convert between exponential and logarithmic form: all bases & \texttt{5KM} & & Convert between natural exponential and logarithmic form \\
+\texttt{BXU} & $\bigstar$ & Solve logarithmic equations I & \texttt{TDF} & & Evaluate logarithms using a calculator \\
+\texttt{GBR} & $\bigstar$ & Evaluate logarithms & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{8RK $\bigstar$}{Convert between exponential and logarithmic form: all bases}{see the IXL teacher note}
+\ixlrow{5KM}{Convert between natural exponential and logarithmic form}{see the IXL teacher note}
+\ixlrow{BXU $\bigstar$}{Solve logarithmic equations I}{see the IXL teacher note}
+\ixlrow{TDF}{Evaluate logarithms using a calculator}{see the IXL teacher note}
+\ixlrow{GBR $\bigstar$}{Evaluate logarithms}{see the IXL teacher note}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: 8RK, quiz items 1 and 3 and target 7 (Examples 1 and 2, Try Its 1 and 2, Practice 1, 2 and 4) and the first move of target 9; BXU, quiz item 5 and target 9 (Example 5, Try It 5a, Practice 5 and 6); 5KM (unstarred), Example 5 Part B and Try It 5b; TDF (unstarred), Example 4, Try It 4 and quiz item 2, the bonus (Practice 3); GBR (starred), Example 3, Try It 3 and quiz item 4, Target LQ4 (Practice 7). No IXL skill names ``the inverse of $y=b^x$ as a function'' (target 7); 8RK is the nearest. The three stars are the short-form quiz's IXL replacement and cover every graded item: 8RK items 1 and 3, GBR item 4, BXU item 5 (GBR is starred by the orchestrator's Ruling 16 because item 4 is graded since Ruling 14; the bonus, item 2, is TDF, unstarred). Codes and names checked in data/ixl-algebra2-skills.json (AA.3, CC.6, AA.2, AA.7, AA.4).}
+
+% Teacher appendix: the quiz and Topic 6 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The Savvas 6-3 Lesson Quiz (the short form a2\_6-3\_quiz\_fast grades items 1, 3, 4 and 5 at 5 points each; bonus item 2; none left off). Item 1, the inverse of $y=3^x$: C, $y=\log_3 x$ (graded, 5 points; Example 1 continued, Try It 1 with the added line, Practice 1 and 4, IXL 8RK; feeds target 7). Item 3, $\log_8 64=a$ in exponential form: D, $8^a=64$ (graded, 5 points; Example 2 Part B, Try It 2b, Practice 2, IXL 8RK; feeds target 9's first move). Item 4, select all the logarithmic expressions evaluated correctly: A and E ($\ln1=0$ and $\log_5\frac1{125}=-3$ are right; $\log_2 9=3$ is false because $2^3=8$; $\log\frac1{100}=-2$, not $\frac12$; $\log_3(-1)$ is undefined) (graded, 5 points: 2 for A, 2 for E, 1 more for exactly A and E, minus 1 for each wrong letter circled, never below 0; it is Target LQ4, the orchestrator's Ruling 14; Example 3 and Try It 3, Example 4's box and Part C, Practice 7, IXL GBR). Item 5, $\log(2x+4)=2$: 48 (graded, 5 points; Example 5 Part B, Try It 5a, Practice 5 and 6, IXL BXU; feeds target 9). Bonus (5 points): item 2, the best estimate of $\ln16$: B, 2.77 (Example 4, Try It 4, Practice 3, IXL TDF; the other choices are $\log16\approx1.20$ and $\log_2 16=4$, and 3.23 matches no slip I could find). Left off the form: none (a retake uses the packet's Practice items; the Form B twins of targets 7 and 9 are the topic retest, Ruling 16). IXL replacement: SmartScore 70 or above on 8RK, BXU and GBR.}
+\topictarget{6}{Target question 7 (Topic 6 Form A item 7): the inverse of $y=4^x$: D, $y=\log_4 x$ (Example 1 continued, Try It 1 and its added switch-$x$-and-$y$ line, Practice 1 and 4, IXL 8RK). Target question 9 (Topic 6 Form A item 9): solve $\log_4(5x+9)=3$: 11 (Example 2 Part B and Try It 2b for $\log_4$ to $4^3=5x+9$; Example 5 Part B and Try It 5a for the linear equation, $5x+9=64$; Practice 2, 5 and 6; IXL 8RK and BXU). Target LQ4 (Lesson Quiz item 4, supplementary, the orchestrator's Ruling 14: the packet must answer its essential question, ``how are they evaluated?''): select all evaluated correctly: A and E (Example 3 and Try It 3, Example 4's box and Part C, Practice 7, IXL GBR). Form B twins: item 7, $y=(1/3)^x$: C; item 9, $\log_3(2x-3)=-1$: 1.667. Example 4 is kept so that targets 11, 12 and 13 in 6-4 and 6-5 find $\log$ and $\ln$ already met.}
 
 \end{document}

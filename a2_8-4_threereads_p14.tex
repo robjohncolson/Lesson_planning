@@ -1,0 +1,136 @@
+% Algebra 2 Lesson 8-4: Practice & Problem Solving item 14 (the modulus and the Distance Formula) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_8-4_TE.tex, lines 591-604; PDF page 60, printed 427), Practice 14: Construct
+% Arguments, DOK 3 in the item analysis, filed under Example 3 (find the modulus), which the 8-4 packet keeps for
+% Topic 8 target question 17 (Form A item 17, the modulus of a Pythagorean-triple number). The lesson's other DOK 3
+% item, Practice 36 (the capital A, Example 5), is not used: it has three parts, and it rests on the midpoint and the
+% distance between two complex numbers (Example 5 is cut; Example 2 was restored Nov 19 by Ruling 18).
+% Nov 17 2026 rule: a Three Reads works on ONE question and ends in a claim. P14 is one question ("Show that ..."),
+% kept verbatim on page 1, but it is a task, not a claim, so a debate is added.
+% Nov 18 2026 rule (Robert; model a2_4-5_threereads_p13.tex): the steps collect evidence and never answer the
+% claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made rule in (c);
+% "Test your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): Kai tried three numbers (3 + 4i, -6 + 8i, 5 - 12i, from three quadrants) and both
+% methods agreed each time, so he says that shows it. Rosa says three numbers are not every number and an untried
+% number could break it. Each is partly defensible: Kai's cases are real evidence, and his method (the same steps
+% each time) is how the pattern is found; Rosa is right that cases alone never cover every a + bi. The debate turns
+% on what counts as "showing" (enough cases versus all cases), not on a computation: both agree the values match.
+% Steps (all added wording; the content of Step 3 is the TE's answer with the letters a and b): Steps 1-2 are the
+% three cases, Step 3 is the same two methods on a + bi, Step 4 is the i^2 slip. No step says whether three cases
+% are enough, and no step names Kai's or Rosa's side; Step 3 gives Rosa's side a general argument and gives Kai
+% the observation that it is his own steps with letters.
+% Test (added): Kai's new claim |z + w| = |z| + |w|. Case 1 (3 + 4i, 6 + 8i) holds (15 and 15); Case 2 (3 + 4i,
+% 5 - 12i) fails (8 sqrt 2, about 11.3, against 18). Mixed: one case agrees, the next, built from the same kind of
+% numbers, does not; one agreeing case never shows "always".
+% Picture: Kai's three numbers as points in the complex plane and one unlabeled-value point, a + bi ?, in the
+% quadrant he did not try; no segments, no lengths, no moduli (setup only).
+% Protected numbers (8-4 Lesson Quiz, Topic 8 Form A and Form B items 12 and 16-19) are not printed on either page.
+%% Dec 5 fade (teacher request, same rules as 2-3 / 2-4): the work-page skeletons and hints that repeat this
+%% lesson's packet examples are cut from the student sheet and listed in the key ('Moved from the student sheet').
+%% House layout, the three reads, the sentence starters and the set-up frames no example models are unchanged.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.40\colsum}
+\setlength{\wM}{0.37\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.2in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 8-4, Problem 14: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 3: find the modulus of a complex number. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain what counts as showing that a statement is true using the words \emph{modulus}, \emph{conjugate}, \emph{Distance Formula}, \emph{origin}, \emph{example} and \emph{always}.}\par}
+% The picture: Kai's three numbers and one number nobody tried. No segments, no lengths.
+\begin{center}
+\begin{tikzpicture}[x=0.23cm, y=0.23cm, font=\footnotesize]
+  \draw[->, thick] (-10,0) -- (10.5,0) node[right] {real};
+  \draw[->, thick] (0,-14.5) -- (0,11) node[above] {imaginary};
+  \foreach \x in {-8,-4,4,8} {\draw (\x,0.5) -- (\x,-0.5); \node[below=1pt, font=\scriptsize] at (\x,-0.5) {$\x$};}
+  \foreach \y in {-12,-8,-4,4,8} {\draw (0.5,\y) -- (-0.5,\y); \node[left=1pt, font=\scriptsize] at (-0.5,\y) {$\y$};}
+  \fill (3,4) circle (2.4pt) node[right=3pt] {$3+4i$};
+  \fill (-6,8) circle (2.4pt) node[left=3pt] {$-6+8i$};
+  \fill (5,-12) circle (2.4pt) node[right=3pt] {$5-12i$};
+  \draw[thick, fill=white] (-5,-8) circle (2.4pt);
+  \node[font=\footnotesize, anchor=east] at (-6.2,-8) {$a+bi\;?$};
+  \node[font=\scriptsize\itshape, anchor=west] at (13,-5) {dots: Kai's numbers};
+  \node[font=\scriptsize\itshape, anchor=west] at (13,-7.5) {open circle: another};
+  \node[font=\scriptsize\itshape, anchor=west] at (13,-10) {number, $a+bi$};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+\textit{Construct Arguments} Show that finding the modulus of a complex number $a+bi$ gives you the same result as using the Distance Formula to find the distance between $(a,b)$ and the origin.\par\vspace{5pt}
+Kai says: ``I tried $3+4i$, $-6+8i$ and $5-12i$, in three different quadrants. Both ways gave the same answer every time. That shows it.''\par\vspace{4pt}
+Rosa says: ``Three numbers are not every number. A number you did not try could still break it.''\par\vspace{5pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{5pt}
+{\mdseries\scriptsize\textit{Words:} modulus (m\'odulo) of $z$ = $\sqrt{z\cdot\bar z}$, where $\bar z$ is the conjugate (conjugado) of $z$; Distance Formula = f\'ormula de la distancia; origin (origen) = the point $(0,0)$; example = one number you try.}\par\vspace{4pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 14: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} Take Kai's first number, $z=3+4i$. Find its modulus with $|z|=\sqrt{z\,\bar z}$, then find the distance from the point $(3,4)$ to the origin.}{\vspace{3pt}\small
+$z\,\bar z=$ \blank[1cm], \ $|z|=$ \blank[0.9cm] \hfill $d=$ \blank[0.9cm]\par\vspace{4pt}
+\textbf{Step 2.} Do the same for Kai's other two numbers.\par\vspace{3pt}
+$-6+8i$: \ $z\,\bar z=$ \blank[1.2cm], \ $|z|=$ \blank[1cm] \hfill point $(\blank[0.7cm],\blank[0.7cm])$, \ $d=\blank[1cm]$\par\vspace{4pt}
+$5-12i$: \ $z\,\bar z=$ \blank[1.2cm], \ $|z|=$ \blank[1cm] \hfill point $(\blank[0.7cm],\blank[0.7cm])$, \ $d=\blank[1cm]$\par\vspace{4pt}
+\textbf{Step 3.} Now use letters. Multiply $(a+bi)(a-bi)$ (warm-up part C) and use $i^2=-1$.\par\vspace{3pt}
+$|a+bi|=$ \blank[2.6cm] \hfill $d$ from $(a,b)$ to $(0,0)$: \ \blank[2.6cm]\par\vspace{4pt}
+Same or different under the two square roots? \blank[2.4cm] \hfill Work: \blank[6cm]\par\vspace{4pt}
+\textbf{Step 4.} Where did you use $i^2=-1$ in Step 3? Suppose a student wrote $(bi)^2=b^2$ instead. Then $a^2-(bi)^2$ would become \blank[2cm]; for $3+4i$ that gives \blank[1.6cm]. Can its square root be a real length? \blank[2cm]\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Kai or Rosa? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Kai (use your numbers from Steps 1--4): \hrulefill\par\vspace{6pt}
+b) Evidence for Rosa: \hrulefill\par\vspace{6pt}
+c) \textbf{My rule:} Checking examples shows that a statement is \emph{always} true when \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right here, because \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{How many examples does your rule need, and what kind? Could a statement pass your rule and still be false?}): \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Kai tries a new claim: the modulus of a sum is the sum of the moduli, $|z+w|=|z|+|w|$. Use $|z|=\sqrt{z\,\bar z}$ and a calculator (round to the nearest tenth).}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}\noindent\begin{tabular}{|l|*{4}{>{\raggedright\arraybackslash}p{2.6cm}|}}
+\hline
+Case & $z+w$ & $|z+w|$ & $|z|+|w|$ & Equal? \\ \hline
+\rule{0pt}{18pt}1: $z=3+4i$, $w=6+8i$ & & & & \\ \hline
+\rule{0pt}{18pt}2: $z=3+4i$, $w=5-12i$ & & & & \\ \hline
+\end{tabular}}\par\vspace{5pt}
+Did the answer change from Case 1 to Case 2? \blank[3.6cm]\quad Does your rule still work? \hrulefill\par\vspace{10pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{5pt}\textbf{Claim:} \hrulefill\par\vspace{5pt}\textbf{Evidence:} \hrulefill\par\vspace{5pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can find a modulus two ways: with $\sqrt{z\,\bar z}$ and with the Distance Formula. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for what counts as showing a statement is always true, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

@@ -1,0 +1,135 @@
+% Algebra 2 Lesson 6-6: Practice & Problem Solving item 46 (the Performance Task: the memory model
+% f(t) = t_0 - 15 log(t + 1.1)) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_6-6_TE.tex), Practice 46: Performance Task, DOK 3 in the item analysis, filed under
+% Example 5 (solve logarithmic equations), which the 6-6 packet teaches. The other DOK 3 item, 43 (n = k log A, the
+% biologist), is also filed under Example 5; its steps compute the answer directly, so a debate on it is settled by one
+% computed case. Lesson Quiz 3A/3B are DOK 3 but are quiz items, not Practice items.
+% Chain: Target LQ4 (Lesson Quiz item 4) -> quiz item 4 -> Example 5 (kept); this sheet's Part B is the exponential-form
+% move of Lesson 6-3 on a log equation, the second half of what Example 5 asks students to do.
+% Nov 17 rule: one question, ending in a claim. P46 is a two-part task (Part A, Part B), so page 1 carries the stem and
+% the ONE added claim question, and the lettered parts live on page 2 as steps (Bonnevie's note).
+% Nov 18 rule (Robert; model a2_2-2_threereads_p11.tex, a2_4-5_threereads_p13.tex): the steps collect evidence and
+% never answer the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made
+% rule in (c); "Test your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): the TE itself notes (its note under Practice 46) that the model gives
+% f(0) = t_0 - 15 log 1.1, not t_0. Kenji says t_0 is the initial score the problem names, so use the graph's starting score and be done.
+% Rosa says the model has to give the graph's starting score at t = 0, so t_0 needs adjusting, and that changes how
+% long it takes to reach a score. Each is partly defensible: Kenji follows the problem's own definition and the TE
+% answer, and the mismatch is too small to see on the graph; Rosa is right that the formula and the graphed point
+% disagree, and for one of the two scores the disagreement moves the answer. No step settles it: Step 2 shows the
+% mismatch (for Rosa), Step 3 is the TE's Part B (Kenji's version), Step 4 is Rosa's version (it shows the answers
+% differ, not which reading the problem means).
+% Test (added): the score 90 instead of 65, same arithmetic as Steps 3 and 4. The two versions differ by under a
+% week at 90 and by more than 8 months at 65: a rule built on the first case flips on the second.
+% Picture: the TE's "Human Memory" graph, redrawn (setup only; the page-2 steps never ask the student to draw it).
+%% Dec 5 fade (teacher request, same rules as 2-3 / 2-4): the work-page skeletons and hints that repeat this
+%% lesson's packet examples are cut from the student sheet and listed in the key ('Moved from the student sheet').
+%% House layout, the three reads, the sentence starters and the set-up frames no example models are unchanged.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\usetikzlibrary{arrows.meta}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.46in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 6-6, Problem 46: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 5 (logarithmic equations) and Lesson 6-3 (exponential form). Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain which starting score to use in a logarithmic model, using the words \emph{model}, \emph{initial score}, \emph{exponential form} and \emph{rule}.}\par}
+% The picture: the TE's Human Memory graph. The curve passes through the labeled point, as in the TE.
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=11cm, height=4.8cm, axis lines=left, grid=both, grid style={gray!35},
+  xmin=0, xmax=41, ymin=0, ymax=100, xtick={0,8,16,24,32,40}, minor xtick={4,12,...,36}, ytick={0,20,...,100}, minor ytick={10,30,...,90},
+  tick label style={font=\scriptsize}, label style={font=\footnotesize}, title style={font=\footnotesize\bfseries},
+  title={Human Memory}, xlabel={Time (months)}, ylabel={Memory Score $f(t)$}, ylabel style={yshift=-2pt},
+  axis line style={thick}, clip mode=individual]
+  \addplot[red, very thick, domain=0:40, samples=60, -{Stealth[length=2.2mm]}] {94.62 - 15*log10(x + 1.1)};
+  \fill[red] (axis cs:0,94) circle (2.4pt);
+  \node[anchor=west, font=\scriptsize, fill=white, inner sep=1pt] at (axis cs:1.5,96.5) {$(0,\,94)$};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+\textit{Performance Task} A professor did an experiment on time and memory. The model $f(t)=t_0-15\log(t+1.1)$ gives a student's memory score after $t$ months, where $t_0$ is the student's initial memory score.\par\vspace{3pt}
+{\itshape The graph shows one student's memory scores.}\par\vspace{6pt}
+Kenji says: ``The problem says $t_0$ is the initial memory score. So I use the score where the graph starts, and I'm done.''\par\vspace{4pt}
+Rosa says: ``Put $t=0$ into the model. It has to give the graph's starting score, so $t_0$ needs adjusting. And that changes how long it takes to reach a score.''\par\vspace{5pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{5pt}
+{\mdseries\footnotesize\textit{Words:} professor = profesor; experiment = experimento; initial = inicial (at the start); memory score = how much a person remembers, as a number.}\par\vspace{4pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{left=0.4in,right=0.4in,top=0.35in,bottom=0.35in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 46: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{1pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1 (Part A).} Write a model for a student with the given initial memory score. Read the starting score from the graph on page 1, and use the problem's words: $t_0$ is the initial memory score.}{\vspace{3pt}\small
+$f(t)=$ \blank[6cm] \hfill {\footnotesize (use $\log$, the base-10 logarithm)}\par\vspace{5pt}
+\textbf{Step 2.} Put $t=0$ into your model from Step 1. \ $f(0)=$ \blank[1.8cm] \ (nearest hundredth) \qquad The graph's starting score minus $f(0)$: \ \blank[1.8cm]\par}
+
+\partbox{\small\textbf{Step 3 (Part B).} After about how many years will the student have a memory score of 65? Use your model from Step 1 and solve $f(t)=65$ for $t$.}{\vspace{3pt}\small
+\textit{Work:}\par\vspace{0.3in}
+$t\approx$ \blank[2cm] months \quad $=$ \blank[2cm] years \hfill ``About'' how many years? \blank[2cm]\par}
+
+\partbox{\small\textbf{Step 4 (Rosa's way).} Find the $t_0$ that makes $f(0)$ equal the graph's starting score (nearest hundredth). Then solve $f(t)=65$ again with that $t_0$, using the same steps as Step 3.}{\vspace{3pt}\small
+$t_0=$ \blank[2cm] \hfill $t\approx$ \blank[2cm] months \quad $=$ \blank[2cm] years \hfill ``About'' how many years? \blank[2cm]\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Kenji or Rosa? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Kenji (use your numbers from Steps 1--4): \hrulefill\par\vspace{6pt}
+b) Evidence for Rosa: \hrulefill\par\vspace{6pt}
+c) \textbf{My rule:} Using the graph's starting score as $t_0$ is good enough when \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right for Part B, because \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{How big a difference counts as ``good enough''? Would your rule give the same answer for a different score?}): \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Find the months until the score is 90, with each version of $t_0$ (same steps as Steps 3 and 4).}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}\begin{tabular}{|l|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}p{3.8cm}|}
+\hline
+& $t_0$ from Step 1 & $t_0$ from Step 4 & Gap between the two \\ \hline
+\rule{0pt}{19pt}Months until the score is 90 & & & \\ \hline
+\end{tabular}}\par\vspace{5pt}
+Is the gap bigger or smaller than at 65? \blank[2.6cm] \quad Did your rule's answer change? \blank[2.4cm]\par\vspace{9pt}
+Does your rule still work? \hrulefill\par\vspace{9pt}\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{5pt}\textbf{Claim:} \hrulefill\par\vspace{5pt}\textbf{Evidence:} \hrulefill\par\vspace{5pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can solve a logarithmic equation by writing it in exponential form. & 1 \quad 2 \quad 3 \\ \hline
+I can say when a small mismatch in a model matters and when it does not. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when to use the graph's starting score, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

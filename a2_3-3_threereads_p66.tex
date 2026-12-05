@@ -1,0 +1,130 @@
+% Algebra 2 Lesson 3-3: Practice & Problem Solving item 66 (the shipping boxes) as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_3-3_TE.tex), Practice 66: Reason, DOK 3 in the item analysis, filed under
+% Example 2 (cut); the move is Example 5's Binomial Theorem with Row 3 (TE Practice 54, (x + 3)^3, says
+% SEE EXAMPLES 4 and 5), so it goes with the kept Example 5 (the 3-1 P15 precedent).
+% Nov 17 2026 rule: a Three Reads works on ONE question and ends in a claim; P66 has four lettered parts
+% and no claim, so the stem is the TE's (verbatim for the medium box; parts a and c give the large and small
+% boxes) and the lettered parts appear only as steps on page 2.
+% Nov 18 2026 rule (Robert, after 2-2): the steps collect evidence and never answer the claim; the claim is
+% a two-person debate set up on page 1; the claim box is (a)-(e) with a student-made rule in (c); a short
+% check after it tests the rule with a mixed result; then Draft 2.
+% Debate (added, not in the TE; rebuilt Nov 18 after Grok Bot's audit): Maya says the small box holds
+% s^3 - 8 cubic units, (s - 2)^3 = s^3 - 8, because both sides match at s = 0 and s = 2; Theo says two values
+% are not enough. Step 1 (TE a-b, the large box) shows cubing each part fails for (s + 3)^3, evidence for
+% Theo that does not decide Maya's small-box claim; Step 2 (added) evaluates both sides at s = 0 and 2, which
+% match, evidence for Maya. The check (TE c-d plus s = 3: 1 vs 19) tests the student's rule.
+% Answer: Theo is right as an identity; Maya's equation is true only at s = 0 and s = 2, and neither is a
+% real small box (s > 2). (s - 2)^3 - (s^3 - 8) = -6s(s - 2).
+% Picture: the TE's three DORM boxes, redrawn as a setup (edges labeled with the stem's lengths; no volumes).
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 1's method cue 'with Row 3 of Pascal's
+% Triangle' and its 'Row 3: _' frame, and the test's 'with Row 3 (use b = -2)' cue, repeat packet Example 5A
+% (Steps 2-3) and are cut. The Volume / Expanded answers, Maya's test values, the three reads, the
+% sentence starters, the Decide box, the rest of the test and the self-check are unchanged.
+% Pre-fade backup: school/backups/3-3_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+% one box drawn in oblique view: #1 x, #2 y, #3 side (cm), #4 label, #5 edge label
+\newcommand{\shipbox}[5]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \pgfmathsetmacro{\d}{0.45*#3}
+  \fill[brown!25] (0,0) rectangle (#3,#3);
+  \fill[brown!15] (0,#3) -- (\d,#3+\d) -- (#3+\d,#3+\d) -- (#3,#3) -- cycle;
+  \fill[brown!35] (#3,0) -- (#3+\d,\d) -- (#3+\d,#3+\d) -- (#3,#3) -- cycle;
+  \draw[thick, brown!60!black] (0,0) rectangle (#3,#3) (0,#3) -- (\d,#3+\d) -- (#3+\d,#3+\d) -- (#3,#3)
+    (#3+\d,#3+\d) -- (#3+\d,\d) -- (#3,0);
+  \node[below] at (#3/2,0) {#5};
+  \node[left] at (0,#3/2) {#5};
+  \node[right, xshift=1.5mm] at (#3+\d/2,\d/2+0.1) {#5};
+  \node[font=\footnotesize\bfseries] at (#3/2,#3/2) {#4};
+  \end{scope}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.48in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 3-3, Problem 66: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 5: the Binomial Theorem and Pascal's Triangle. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain when two expressions for a volume are equal using the words \emph{binomial}, \emph{expand}, \emph{term}, \emph{identity} and \emph{for every value}.}\par}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+\shipbox{0}{0}{1.4}{small}{$s-2$}
+\shipbox{4.4}{0}{2.0}{medium}{$s$}
+\shipbox{9.2}{0}{2.8}{large}{$s+3$}
+\node[font=\scriptsize\itshape, anchor=north west] at (0,-0.55) {not to scale};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+A medium-sized shipping box with side length $s$ units has a volume of $s^3$ cubic units. A large shipping box has side lengths that are 3 units longer than the medium shipping box. A small shipping box has side lengths that are 2 units shorter than the medium shipping box.\par\vspace{6pt}
+Maya: ``The small box holds $s^3-8$ cubic units: $(s-2)^3=s^3-8$. I tried $s=0$ and $s=2$, and both sides match.''\par\vspace{3pt}
+Theo: ``Two values aren't enough. $(s-2)^3$ is not $s^3-8$.''\par\vspace{6pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\footnotesize\textit{Words:} shipping box = a cardboard box for mailing things; side length = the length of one edge; cubic units = how volume is measured; holds = has room for.}\par\vspace{5pt}
+{\itshape The work page breaks this into steps.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\clearpage
+% ======================================================== page 2: evidence, the debate, the check
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{4pt}}
+{\Large\bfseries Problem 66: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Medium box: side $s$, volume $s^3$. Large box: each side 3 units longer. Small box: each side 2 units shorter. Maya: $(s-2)^3=s^3-8$, because both sides match at $s=0$ and $s=2$. Theo: two values aren't enough.}\par
+\vspace{4pt}
+
+\partbox{\small\textbf{Step 1. The large box.} Write a binomial expression for the volume of the large box. Then expand it. Is the expansion the same as cubing each part, $s^3+3^3$?}{%
+\small Volume \blank[2.6cm] \qquad Expanded: \blank[7.4cm]\par\vspace{9pt}
+Same as $s^3+27$? \blank[1.4cm] \ How do you know? \hrulefill\par\vspace{2pt}}
+
+\partbox{\small\textbf{Step 2. Maya's test.} Work out both sides of Maya's equation at $s=0$ and at $s=2$.}{%
+\small $s=0$: \ $(s-2)^3=\blank[1.4cm]$ \quad $s^3-8=\blank[1.4cm]$ \qquad\qquad $s=2$: \ $(s-2)^3=\blank[1.4cm]$ \quad $s^3-8=\blank[1.4cm]$\par\vspace{2pt}}
+
+\partbox{\small\textbf{Who do you agree with?} Draft 1 (alone).}{%
+\small\textbf{(a)} Evidence for Maya (use your numbers from the steps): \hrulefill\par\vspace{10pt}
+\textbf{(b)} Evidence for Theo: \hrulefill\par\vspace{10pt}
+\textbf{(c)} My rule: \ Two expressions for a volume are equal when \hrulefill\par\vspace{10pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\textbf{(d)} Using my rule, \blank[1.8cm] is right because \hrulefill\par\vspace{10pt}
+\textbf{(e)} The other person would be right if \hrulefill\par\vspace{7pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{How many values are enough? Would your rule accept a wrong shortcut?}):\par\vspace{10pt}\rule{\linewidth}{0.4pt}\par\vspace{1pt}}
+
+\partbox{\small\textbf{Test your rule.} Expand $(s-2)^3$. Then test $s=3$, a small box that could really exist. Does your rule from (c) still give the same answer?}{\vspace{5pt}
+\small $(s-2)^3=\blank[6.4cm]$\par\vspace{11pt}
+$s=3$: \ $(s-2)^3=\blank[1.4cm]$ \quad $s^3-8=\blank[1.4cm]$ \qquad Equal? \blank[1.2cm]\par\vspace{2pt}
+\textit{Work:}\par\vspace*{0.5in}
+My rule \blank[3cm] (still works / needs a change) because \hrulefill\par\vspace{4pt}}
+
+\partbox{\small\textbf{Draft 2} (stronger and clearer). Revise your rule if needed; final claim.}{%
+\small\textbf{Rule:} \hrulefill\par\vspace{10pt}\textbf{Claim:} \hrulefill\par\vspace{10pt}\textbf{Evidence:} \hrulefill\par\vspace{10pt}\textbf{Reasoning:} \hrulefill\par\vspace{1pt}}
+
+{\footnotesize\renewcommand{\arraystretch}{1.05}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can expand a power of a binomial with Pascal's Triangle. & 1 \quad 2 \quad 3 \\ \hline
+I used evidence for both sides before deciding. & 1 \quad 2 \quad 3 \\ \hline
+I can make a rule for when two expressions are equal and test it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

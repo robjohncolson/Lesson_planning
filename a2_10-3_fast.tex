@@ -1,0 +1,611 @@
+% Algebra 2 Lesson 10-3 packet: Vectors
+% (enVision A2 2024 TE, a2_10-3_TE.tex, printed pages 498A-507B)
+% 2026-11-18 overnight build (Topics 5-12). No old packet or Oct 31 quiz exists for 10-3. Plan: RUN/plans/10-3.md.
+% The chain, worked backward from the target questions:
+%   TARGET 3 (Topic 10 Form A item 3, both Precalculus and SAT; fill-in, no letter): vectors v = <1, 6> and
+%      w = <0, -4>; "What are the component form, magnitude and direction of v + w? Round to the nearest tenth of a
+%      unit." Key <1, 2>; magnitude 2.2; direction 63.4 degrees (sqrt 5 = 2.236; tan^-1(2/1) = 63.43, measured from
+%      the positive x-axis). (Form B twin: v = <2, 8>, w = <0, -2>; <2, 6>; 6.3; 71.6. Its numbers are protected.)
+%   TARGET 5 (Topic 10 Form A item 5, both; fill-in with a figure): a plane set to head due east is pushed south by a
+%      crosswind; A(10, 70) at 9 A.M., C(310, 10) at 10 A.M.; legs 300 and 60. Key 11.3 degrees south of east
+%      (tan^-1(60/300)); 305.9 mph (sqrt(300^2 + 60^2)). (Form B twin: A(30, 140), C(430, 30), legs 400 and 110;
+%      15.4 degrees; 414.8 mph. Protected.)
+%   Other Form A items mapped to 10-3 (protected numbers, NOT targets): item 9 (the matrix
+%      [[0, -1], [1, 0]]; key D, rotation 90 degrees counterclockwise; taught by Example 6 and Try It 6, restored by Ruling 18 point 2 on Nov 19) and item 10 (2a for a = <4, 6>;
+%      key B, C, D; Example 5 teaches it incidentally). Their Form B twins are protected too.
+%   Savvas Lesson Quiz items that feed the targets: item 2 (v = <1, 6>, w = <0, -4>: the magnitude of v + w, D, 2.2;
+%      target 3's own vectors, Savvas's design) feeds target 3; item 1 (initial (2.1, 2.1), terminal (4.5, 7.8):
+%      <2.4, 5.7>; 6.2; 67.2 degrees) feeds both (components from two points, then magnitude and direction); item 5
+%      (plane due north, west crosswind, A(20, 20), C(-30, 520): B, 5.7 degrees west of north at about 502.5 mph) is
+%      target 5's task rotated; item 3 (select all about -4r: A, B, E) is the bonus; item 4 (v - w = <9, -12>) feeds no
+%      target and is left off.
+%   Kept: Example 1 (A and B: the plane, components from two points, direction by tan^-1 and magnitude by the distance
+%      formula: target 5, quiz items 1 and 5; Part B's magnitude is target 3's second box), Example 2 (add vectors by
+%      the Parallelogram Rule and by components: target 3, quiz item 2) and Example 5 (multiply by a scalar; A is the
+%      only Example that writes a direction as tan^-1(y/x) from the positive x-axis, the form target 3 and quiz item 1
+%      use; B is the one case outside Quadrant I that the orchestrator's Ruling 7 asks for; it is also quiz item 3's
+%      move). Example 5 is kept for the targets and Ruling 7, not for the bonus. Example 6 (rotate <7, 9> 180 degrees, reflect
+%      <6, 2> across the x-axis with matrices) is restored by Ruling 18 point 2 (Robert, Nov 19) for Form A item 9, not a target; no Lesson Quiz item uses it.
+%   Cut: Example 3 (boat from engine and current speeds; no target or form item gives a vector as a magnitude and an
+%      angle; its sum-magnitude-direction steps are in Example 2's added lines and Example 1B), Example 4 (subtraction:
+%      only quiz item 4, left off).
+%   Added, not in the TE (each says so in its teacher note): the inverse-tangent bridge box (Ruling 7; between
+%      Example 1 A and B), two lines after Example 2's algebraic sum (the magnitude and direction of v + w and the
+%      comparison |v + w| with |v| + |w|), the language glosses, the frames and check lines, Try It 5's adapted
+%      numbers, Try It 6's adapted matrices and its frames, Example 6's gloss and blanks, and every Practice item. Example 5B's Study Tip is printed as a fill-in frame.
+%   Short-form quiz (a2_10-3_quiz_fast.tex): graded items 1 (10 points), 2 (5) and 5 (5); bonus item 3 (5); item 4
+%      left off (Example 4 cut). IXL replacement: 84G and JZF (IXL has no vector skill).
+%   MC slots: quiz 2 D, quiz 5 B, quiz 3 A, B, E, Form A item 10 B, C, D, Form B item 10 A, B, C; targets 3 and 5
+%      and quiz 1 are fill-in. Practice 2b is keyed C and Practice 4 is keyed A, C and E. No Practice choice repeats a
+%      quiz or target choice word for word under the same letter.
+%   Collisions: TE Try It 5 uses the scalars -4 and 2 in the same task as quiz item 3 (-4r) and Form A item 10 (2a),
+%      so it is ADAPTED to -6t and 3t (t = <-5, -7> kept). TE Try It 6 multiplies EF = <5, 10> by Form B item 9's matrix (6a) and Form A item 9's (6b), with their keyed answers, so it is ADAPTED to [[0, 1], [1, 0]] (reflection across y = x) and [[0, 1], [-1, 0]] (rotation 90 degrees clockwise: item 9's choice C content, the mirror case; flagged). TE Try Its 1 and 2 collide with nothing. TE Examples stay
+%      as printed.
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box;
+% room to write; one packet, no day sections; IXL last; quiz and test boxes in a teacher appendix.
+% The DOK 3 is Practice 16 (forces of 15 and 22 and the Law of Cosines, DOK 3 under Example 2) on its own sheet
+% (a2_10-3_threereads_p16.pdf), with an added Amara / Joaquin debate; see that file's header.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1 (components,
+% magnitude, direction, the direction box), Example 2 (parallelogram rule, component sum), Example 5A
+% (scalar frame) and Example 6A (product expansion). Subsequent parts scaffold only the new move: Example
+% 2's magnitude and direction, 5B's magnitude/direction frames and 6B's expansion fade. Try It 6 loses its
+% product and mapping frames; Practice checks, quadrant blanks and the leg labels move to walk-aloud notes.
+% Language-goal words: vector, component, magnitude, direction, scalar, transformation.
+% Key sentences (teacher addition, not TE):
+%   1. A vector has both a magnitude and a direction.
+%   2. For the components, I subtract the initial point from the terminal point.
+%   3. To add vectors, I add their components.
+%   4. A scalar stretches or shrinks a vector; a negative scalar also reverses it.
+%   5. A transformation matrix times a vector gives the image vector.
+% Pre-fade backup: school/backups/10-3_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill; curves under the grid labels
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!45}, minor grid style={gray!25},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top=false, clip mode=individual,
+  xlabel={}, ylabel={}}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+\newcommand{\tred}{red!70!black}
+\newcommand{\Dg}[1]{$#1^\circ$}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A vector has both a magnitude and a direction.''
+``For the components, I subtract the initial point from the terminal point.''
+``To add vectors, I add their components.''
+``A scalar stretches or shrinks a vector; a negative scalar also reverses it.''
+``A transformation matrix times a vector gives the image vector.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 10-3}{Vectors}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). The learning goal uses no
+% protected number; the language goal's model sentence uses 30 degrees, which is in no target, quiz or Form A / B item.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How does including a direction with a quantity affect how you carry out operations on quantities?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can add vectors and multiply a vector by a scalar, and find the magnitude and the direction of the result, even when the vector points outside Quadrant I.}{I can describe a vector using the words \emph{component form}, \emph{magnitude}, \emph{direction}, \emph{initial point} and \emph{terminal point}, and give a direction in a sentence like ``The vector points about \Dg{30} east of north.''}
+
+% R12 Opener: TE page 498B, Step 1 (Critique & Explain), verbatim: the stem, the two paths and Parts A-C. The map is
+% redrawn from the TE (decoration omitted); added: the language gloss.
+\wspart{Explore}{Critique \& Explain}
+Olivia and Benito are taking part in a scavenger hunt. They are given a map that shows the start and finish line. They are also given a list of directions on how to get to the finish line. They get to choose how they want to follow the directions, so they took different paths.\quad {\footnotesize\itshape scavenger hunt = \emph{b\'usqueda del tesoro}; block = \emph{cuadra}}\par\vspace{2pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-12.5, xmax=2.5, ymin=-6.5, ymax=6.5, x=0.48cm, y=0.31cm,
+  xtick={-12,...,2}, xticklabels={$-12$,,$-10$,,$-8$,,$-6$,,$-4$,,$-2$,,,,$2$},
+  ytick={-6,...,6}, yticklabels={$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$}]
+\node[circle, fill=red!80!black, inner sep=1.6pt] at (axis cs:0,0) {};
+\node[pl, text=red!80!black, anchor=south east] at (axis cs:-0.15,0.2) {Start};
+\node[circle, fill=red!80!black, inner sep=1.6pt] at (axis cs:-11,-2) {};
+\node[pl, text=red!80!black, anchor=north] at (axis cs:-11,-2.25) {Finish};
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape One square = one city block.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}
+\textbf{Olivia's path:}\par
+5 blocks south\par 7 blocks west\par 3 blocks north\par 4 blocks west\par\vspace{8pt}
+\textbf{Benito's path:}\par
+7 blocks west\par 3 blocks north\par 4 blocks west\par 5 blocks south
+\end{minipage}\par\vspace{6pt}
+\textbf{A.} Will both Olivia and Benito reach the finish line? Explain.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{B.} Create a different set of directions that would get someone to the finish line.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{C.} \textit{Communicate Precisely} Does the order of the distance-and-direction steps change where you end up? Explain.\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: both lists have the same four steps in a different order; the finish is 11 blocks west and 2 blocks south of the start; every step has a distance and a direction. Wonder: is there a shorter way? Does the order ever matter? What if the finish moved to the other side of the start?
+\textbf{TE answers.} A: yes; both paths go a total of 11 blocks west and 2 blocks south. B: another order could be 3 blocks north, 4 blocks west, 5 blocks south, 7 blocks west. C: when distance and direction are paired, the order of a set of directions does not matter.
+\textbf{TE questions.} Before: What do you notice about the steps of Olivia's path compared to Benito's? (The same steps in a different order.) During: How important is the direction compared to the distance? (Equally important: the right distance in the wrong direction, or the wrong distance in the right direction, does not reach the finish.) What is the end result of 5 blocks south and 3 blocks north? (2 blocks south.) Early finishers: How can you calculate the shortest distance from start to finish? (The hypotenuse of a right triangle with legs 2 and 11: about 11.2 blocks, against the 19 blocks both students walked.) After: How can you model the directions mathematically? (A coordinate system: north-south is the $y$-axis, east-west the $x$-axis.) How could you change the directions if the finish line moved to the same position on the other side of the start? (Change each direction to its opposite.) Habits of Mind (Look for Relationships): a student decides he could reach the finish in fewer blocks; a possible path? (Sample: 2 blocks south, 11 blocks west.)
+\textbf{Added.} The map is redrawn from the TE (trees and houses omitted; grid labels as in the TE) with Start at $(0,0)$ and Finish at $(-11,-2)$; the Spanish gloss. The TE's digital-preview line is not printed.
+\textbf{Bridge.} Each step is a distance with a direction. Adding the steps gives one change of position, $\langle-11,-2\rangle$, a vector.}
+
+\studentbreak
+
+% TE CONCEPT Vectors box, verbatim; carries the language goal's words (TE ELL table: Spanish).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\begin{minipage}[t]{0.62\linewidth}\vspace{0pt}
+\textbf{CONCEPT \ Vectors}\par\vspace{2pt}
+A \textbf{vector}, written as $\vec a$, is a quantity with both direction and magnitude.\par\vspace{2pt}
+The \textbf{direction} of a vector goes from the \textbf{initial point} to the \textbf{terminal point}.\par\vspace{2pt}
+The \textbf{magnitude} is the length of the vector and is written as $|\vec a|$.\par\vspace{2pt}
+A vector can be used to determine the position of one point in space relative to another.\par\vspace{2pt}
+{\footnotesize \emph{forma del componente, magnitud, direcci\'on, punto de inicio, punto terminal}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.34\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\draw[->, very thick] (0,0) -- (3.0,1.5);
+\fill (0,0) circle (1.6pt); \fill (3.0,1.5) circle (1.6pt);
+\node[pl, anchor=north west] at (-0.1,-0.1) {initial point};
+\node[pl, anchor=south east] at (3.1,1.65) {terminal point};
+\node[pl, anchor=south east] at (1.3,0.8) {$\vec a$};
+\node[pl, anchor=north west] at (1.5,0.65) {magnitude $=|\vec a|$};
+\end{tikzpicture}
+\end{minipage}}}\par
+
+\tnote{TE CONCEPT questions. How is a vector different from a line or a ray? (A vector has a specific initial point and terminal point.) Why is the magnitude always a positive number? (It is the length, an absolute value.) The TE's ``always positive'' leaves out the zero vector, whose magnitude is 0 (TE note). How do you know the direction of the vector? (The arrow shows it.) TE content, verbatim; the Spanish words are the TE's ELL table (write the accent in direcci\'on).}
+
+\wspart{Example 1}{Represent Vector Quantities}
+A plane is flying due north, but it is pushed off course by a crosswind blowing east. At 1 P.M. the plane is at the point $(10,10)$, and at 2 P.M. the plane is at $(100,410)$.\quad {\footnotesize\itshape crosswind = \emph{viento cruzado}; due north = \emph{directamente al norte}}\par\vspace{2pt}
+\textbf{A.} Find the speed of the wind and the speed of the plane due to its engine. How can you represent the change in the plane's location as a vector written in component and matrix form?\par\vspace{4pt}
+\begin{minipage}[t]{0.68\textwidth}\vspace{0pt}
+The wind is responsible for the eastward change. Subtract the $x$-coordinates: \ $100-10=\ans{1cm}{$90$}$. \ The plane travels \ans{1cm}{$90$} mi east in 1 hour, so the wind speed is \ans{1cm}{$90$} mph.\par\vspace{6pt}
+The plane's engine is responsible for the northward change. Subtract the $y$-coordinates: \ $410-10=\ans{1cm}{$400$}$. \ The plane travels \ans{1cm}{$400$} mi north in 1 hour, so the speed of the plane due to its engine is \ans{1cm}{$400$} mph.\par\vspace{6pt}
+The \textbf{component form} $\langle x,y\rangle$ gives the horizontal and vertical change of position from the initial point to the terminal point.\par\vspace{4pt}
+$\overrightarrow{AC}=\langle\ \ans{1cm}{$90$}\ ,\ \ans{1cm}{$400$}\ \rangle$ \ in component form, \quad $\overrightarrow{AC}=\begin{bmatrix}\ans{1cm}{$90$}\\ \ans{1cm}{$400$}\end{bmatrix}$ \ in matrix form.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.28\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (0,3.6); \coordinate (C) at (1.1,3.6);
+\draw[thick, blue!60!black, ->] (A) -- (B);
+\draw[thick, blue!60!black, ->] (B) -- (C);
+\draw[very thick, red!80!black, ->] (A) -- (C);
+\draw (0,3.4) -- (0.2,3.4) -- (0.2,3.6);
+\fill (A) circle (1.4pt); \fill (B) circle (1.4pt); \fill (C) circle (1.4pt);
+\node[pl, anchor=north] at (0,-0.1) {$A(10,10)$};
+\node[pl, anchor=east] at (-0.1,3.6) {$B$};
+\node[pl, anchor=south west] at (1.0,3.7) {$C(100,410)$};
+\teacheronly{\node[pl, text=\tred, anchor=east] at (-0.1,1.8) {$400$};
+\node[pl, text=\tred, anchor=south] at (0.55,3.7) {$90$};}
+\end{tikzpicture}\par
+{\footnotesize\itshape Not to scale.}
+\end{minipage}
+
+\tnote{TE answer (Part A): wind speed 90 mph; speed due to the engine 400 mph; $\langle90,400\rangle$ or $\begin{bmatrix}90\\400\end{bmatrix}$. TE: because the plane's path has both distance and direction, it is a vector. TE questions (Part A): How does the component form differ from standard coordinate pairs? (A pair gives the $x$- and $y$-values of a point; the components give the change in $x$ and $y$.) What do you notice about the path of the plane? (It has both distance and direction: a vector.) \textbf{This is target question 5 (Topic 10 Form A item 5) in a different position}: the plane is set due east and pushed south (Form A item 5) and due north pushed west (Lesson Quiz item 5); no numbers are shared with either. The TE figure labels the legs 400 and 90; those labels are Part A's answers, so they print only in the teacher copy (red). ELL (TE): crosswind is a wind that blows across; vectors have magnitude and direction (force and velocity do; temperature, length and mass are magnitude only).}
+
+\vfill
+
+% Added bridge box (orchestrator's Ruling 7): inverse tangent on the legs of a right triangle, then the quadrant adjustment.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\begin{minipage}[t]{0.74\linewidth}\vspace{0pt}\raggedright
+\textbf{Finding a direction.} \ In a right triangle, $\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}$, so $\theta=\tan^{-1}\!\left(\dfrac{\text{opposite}}{\text{adjacent}}\right)$. Put your calculator in \textbf{degree} mode. \ Check: \mbox{$\tan^{-1}(1)=\ans{1.2cm}{$45$}^\circ$}.\par\vspace{2pt}
+\textbf{Measure from an axis.} \ The leg that lies along the axis you start from is the \emph{adjacent} leg. (For ``\Dg{20} east of north'' you start at north, so the north leg is adjacent.)\par\vspace{2pt}
+\textbf{Quadrants.} \ Your calculator's $\tan^{-1}$ only gives angles between $-90^\circ$ and $90^\circ$. To measure a direction from the positive $x$-axis, find $\tan^{-1}(y/x)$ and then adjust:\par\vspace{0pt}
+{\renewcommand{\arraystretch}{1.2}\begin{tabular}{@{}l l@{}}
+Quadrant I ($x>0$, $y>0$): & add \ans{1.2cm}{$0$}$^\circ$ \\
+Quadrant II or III ($x<0$): & add \ans{1.2cm}{$180$}$^\circ$ \\
+Quadrant IV ($x>0$, $y<0$): & add \ans{1.2cm}{$360$}$^\circ$ \ (or keep the negative angle)
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.22\linewidth}\vspace{4pt}\centering
+\begin{tikzpicture}[scale=0.8]
+\coordinate (P) at (0,0); \coordinate (Q) at (2.2,0); \coordinate (R) at (2.2,1.4);
+\draw[thick] (P) -- (Q) -- (R) -- cycle;
+\draw (2.0,0) -- (2.0,0.2) -- (2.2,0.2);
+\draw (0.6,0) arc (0:32:0.6);
+\node[pl] at (0.8,0.17) {$\theta$};
+\node[pl, anchor=north] at (1.1,0) {adjacent};
+\node[pl, anchor=west] at (2.25,0.7) {opposite};
+\node[pl, anchor=south east] at (1.0,0.75) {hypotenuse};
+\end{tikzpicture}
+\end{minipage}}}\par
+
+\tnote{Added, not in the TE (orchestrator's Ruling 7: ``a small labeled bridge''; Topic 7 builds trigonometry on the unit circle, so students have not used $\tan^{-1}$ on a right triangle's legs). The first two lines restate the TE's Example 1B callout (``remember $\tan\theta=\frac{opposite}{adjacent}$''); the quadrant table is the TE's Example 4 Common Error (``make sure your angle is in the correct quadrant; the outputs of $\tan^{-1}$ are $-90^\circ<\theta<90^\circ$'') made into a rule. The TE's Concept Summary prints $\theta=\tan^{-1}(y/x)$ with no adjustment (TE note). The method is true for every item of this lesson: target 3 and quiz item 1 are Quadrant I vectors (no adjustment; measured from the positive $x$-axis); target 5 and quiz item 5 measure from the east or north leg, which is adjacent; Practice 2 is Quadrant II and quiz item 3's statement E is Quadrant III (add 180). $\tan^{-1}(1)=45^\circ$ is not a target or quiz value.}
+
+\studentbreak
+
+\textbf{B.} How can you describe the direction the plane is heading? How fast is the plane moving over the ground?\par\vspace{4pt}
+\begin{minipage}[t]{0.66\textwidth}\vspace{0pt}
+The direction of the vector can be defined using an angle $\theta$. Use the ``Finding a direction'' box to decide which leg is adjacent.\par\vspace{6pt}
+$\theta=\tan^{-1}\!\left(\dfrac{\nans{1.1cm}{$90$}}{\ans{1.1cm}{$400$}}\right)\approx\ans{1.4cm}{$12.7$}^\circ$\par\vspace{30pt}
+Calculate the magnitude of $\overrightarrow{AC}$ using the distance formula.\par\vspace{12pt}
+$|\overrightarrow{AC}|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}=\sqrt{\ \ans{1.1cm}{$90$}^2+\ans{1.1cm}{$400$}^2}=\ans{1.4cm}{$410$}$ mph\par\vspace{30pt}
+The plane is traveling about \ans{1.4cm}{$12.7$}$^\circ$ \ \ans{1.6cm}{east} \ of \ \ans{1.6cm}{north} \ at a speed of \ans{1.4cm}{$410$} mph.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\coordinate (A) at (0,0); \coordinate (B) at (0,3.6); \coordinate (C) at (1.5,3.6);
+\draw[thick, blue!60!black, ->] (A) -- (B);
+\draw[thick, blue!60!black, ->] (B) -- (C);
+\draw[very thick, red!80!black, ->] (A) -- (C);
+\draw (0,3.4) -- (0.2,3.4) -- (0.2,3.6);
+\draw (0,0.9) arc (90:68:0.9);
+\node[pl] at (0.25,1.15) {$\theta$};
+\node[pl, anchor=north] at (0,-0.1) {$A$};
+\node[pl, anchor=south east] at (-0.1,3.7) {$B$};
+\node[pl, anchor=south west] at (1.55,3.7) {$C$};
+\node[pl, anchor=east] at (-0.1,1.8) {\ans{0.9cm}{$400$}};
+\node[pl, anchor=south] at (0.75,3.7) {\ans{0.8cm}{$90$}};
+\end{tikzpicture}\par
+{\footnotesize\itshape Not to scale. Label each leg.}
+\end{minipage}
+
+\tnote{TE answer (Part B): $\theta=\tan^{-1}\frac{90}{400}\approx12.7^\circ$; $|\overrightarrow{AC}|=\sqrt{90^2+400^2}=410$ mph; about $12.7^\circ$ east of north at 410 mph. TE callouts: remember $\tan\theta=\frac{opposite}{adjacent}$; Study Tip: you could also use the Pythagorean Theorem for the magnitude. TE questions (Part B): How is the component form useful for the direction? (Its coordinates are the two legs of the right triangle formed with the vector.) How is the direction defined and expressed? (As an angle, by the inverse tangent.) How is the magnitude determined? (The two legs form a right angle, so the Pythagorean Theorem gives the length.) The student copy asks for the legs again (they are the same values as Part A's differences, so each is a blank), and for the direction as a number, a side word and an axis word (the frame is added). Added: the sentence that points to the Finding a direction box (the TE says only ``The direction of the vector can be defined using an angle''). The magnitude step is target question 3's second box (target 3's magnitude is the distance formula on a sum's components).}
+
+\pagequote{A vector has both a magnitude and a direction. For the components, I subtract the initial point from the terminal point.}
+\wspart{Try It 1}{Find components, magnitude and direction}
+A vector has an initial point at $(8,2)$ and a terminal point at $(5,6)$. What is the vector in component form, and what are its magnitude and direction?\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Component form: \ $\langle\ \ans{1cm}{$-3$}\ ,\ \ans{1cm}{$4$}\ \rangle$\par\vspace{16pt}
+Magnitude: \ans{1.6cm}{$5$}\par\vspace{16pt}
+Direction: \ans{1.4cm}{$36.9$}$^\circ$ \ \ans{1.6cm}{west} \ of \ \ans{1.6cm}{north}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{4.9in}
+\end{minipage}
+
+\tnote{TE answer: $\langle-3,4\rangle$; magnitude $=5$; direction $36.9^\circ$ west of north ($\tan^{-1}\frac34$, the north leg of 4 is adjacent). Added (not in the TE): the frame, and the standard angle $126.9^\circ$ ($\tan^{-1}\frac{4}{-3}=-53.1^\circ$, plus 180 because $x<0$), which students meet in Practice 2. This is a Quadrant II vector, a second case outside Quadrant I. It collides with no protected item.}
+
+\studentbreak
+
+\wspart{Example 2}{Understand Vector Addition}
+\pagequote{To add vectors, I add their components.}
+How can you add vectors $\vec v=\langle4,8\rangle$ and $\vec w=\langle3,-6\rangle$ graphically and algebraically?\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+To add two vectors graphically, draw both vectors with an initial point at the origin. Create a parallelogram by drawing a copy of one of the vectors using the terminal point of the other vector as its initial point.\par\vspace{6pt}
+\textbf{Parallelogram Rule:} if two vectors represent adjacent sides of a parallelogram, then their sum is the diagonal of the parallelogram with the same initial point.\par\vspace{4pt}On the grid, draw a copy of $\vec w$ starting at the terminal point of $\vec v$, and a copy of $\vec v$ starting at the terminal point of $\vec w$ (dashed). Draw $\vec v+\vec w$ from the origin to the fourth corner.\par\vspace{8pt}
+Fourth point: \ $D=(\ \ans{0.9cm}{$7$}\ ,\ \ans{0.9cm}{$2$}\ )$\par\vspace{8pt}
+Algebraically, add the components:\par\vspace{4pt}
+$\vec v+\vec w=\langle4+3,\ 8+(-6)\rangle=\langle\ \ans{0.9cm}{$7$}\ ,\ \ans{0.9cm}{$2$}\ \rangle$\par\vspace{8pt}
+Do both methods give the same vector? \ans{1.4cm}{yes}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-0.5, xmax=12.5, ymin=-7.5, ymax=10.5, x=0.4cm, y=0.3cm,
+  xtick={0,...,12}, xticklabels={,,$2$,,$4$,,$6$,,$8$,,$10$,,$12$},
+  ytick={-7,...,10}, yticklabels={,$-6$,,$-4$,,$-2$,,,,$2$,,$4$,,$6$,,$8$,,$10$}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\draw[very thick, red!80!black, ->] (axis cs:0,0) -- (axis cs:4,8);
+\node[pl, text=red!80!black, anchor=east] at (axis cs:1.9,5.5) {$\vec v$};
+\draw[very thick, blue!70!black, ->] (axis cs:0,0) -- (axis cs:3,-6);
+\node[pl, text=blue!70!black, anchor=west] at (axis cs:1.7,-4.5) {$\vec w$};
+\ifdefined\teachernotes
+\draw[thick, dashed, blue!70!black, ->] (axis cs:4,8) -- (axis cs:7,2);
+\draw[thick, dashed, red!80!black, ->] (axis cs:3,-6) -- (axis cs:7,2);
+\draw[very thick, green!50!black, ->] (axis cs:0,0) -- (axis cs:7,2);
+\node[pl, text=green!50!black, anchor=north west] at (axis cs:4.6,1.2) {$\vec v+\vec w$};
+\node[pl, text=\tred, anchor=west] at (axis cs:7.2,2) {$D(7,2)$};
+\fi
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape Draw the parallelogram and $\vec v+\vec w$.}
+\end{minipage}\par\vspace{8pt}
+\textbf{Magnitude and direction of the sum.} \ Use the components of $\vec v+\vec w$ from the algebraic sum.\par\vspace{6pt}
+$|\vec v+\vec w|\approx\ans{1.2cm}{$7.3$}$ \qquad Direction: \ $\theta\approx\ans{1.2cm}{$15.9$}^\circ$\par\vspace{10pt}
+$|\vec v|=\sqrt{\ans{0.9cm}{$80$}}$, \quad $|\vec w|=\sqrt{\ans{0.9cm}{$45$}}$, \quad $|\vec v|+|\vec w|\approx\ans{1.2cm}{$15.7$}$ \quad (round only at the end)\par\vspace{6pt}
+Is $|\vec v+\vec w|$ equal to $|\vec v|+|\vec w|$? \ \ans{1.4cm}{no}
+
+\tnote{TE answer: $\vec v+\vec w=\overrightarrow{AD}=\langle7,2\rangle$, the fourth point $D(7,2)$ of the parallelogram (the Parallelogram Rule: the sum is the diagonal with the same initial point). TE Common Error: keep track of the $x$- and $y$-terms; add the $x$-terms together and the $y$-terms together. TE questions: What do you notice about the graph? (The sum has the same initial point as the two vectors and lies between them.) How do you find the component form graphically? (The initial point is the origin, so the components are the coordinates of the terminal point.) Algebraically? (Add the $x$-components, add the $y$-components.) Elicit: How do you begin graphically? (Draw both vectors from the origin.) The dashed copies, $\vec v+\vec w$ and $D(7,2)$ are drawn only in the teacher copy (the student draws them). The Parallelogram Rule line is the TE's sentence, lightly compressed. \textbf{Added, not in the TE:} the drawing instruction ``On the grid, draw a copy of $\vec w$ \dots'' (the TE shows the finished graph) and the ``Fourth point'' and ``Do both methods'' frames. \textbf{Added, not in the TE:} the two lines under the grid. They finish target question 3's pipeline (the sum's magnitude by the Pythagorean Theorem, $\sqrt{53}\approx7.3$, and its direction $\tan^{-1}\frac27\approx15.9^\circ$, Quadrant I) and make the TE's own point from Example 3's Look For Relationships and Additional Example 2: $|\vec v|+|\vec w|=\sqrt{80}+\sqrt{45}\approx15.7$ ($8.944+6.708=15.652$) is not $|\vec v+\vec w|$, so ``the magnitude of the sum is not the same as the sum of the magnitudes.'' That is the slip behind quiz item 2's choice A. Example 2's numbers are the TE's; they share nothing with $\langle1,6\rangle$ and $\langle0,-4\rangle$.}
+\tnote{\textbf{Example 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): use the distance formula and $\tan^{-1}$ as in Example 1B: $|\vec v+\vec w|=\sqrt{7^2+2^2}=\sqrt{53}\approx7.3$; $\theta=\tan^{-1}\frac27\approx15.9^\circ$.}
+
+\wspart{Try It 2}{Add the vectors}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} If $\overrightarrow{MN}=\langle9,12\rangle$ and $\overrightarrow{NO}=\langle2,7\rangle$, what is $\overrightarrow{MN}+\overrightarrow{NO}$?\par\vspace{10pt}
+$\overrightarrow{MN}+\overrightarrow{NO}=\langle\ \ans{1cm}{$11$}\ ,\ \ans{1cm}{$19$}\ \rangle$\par\vspace{8pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} If $\vec v=\langle-3,4\rangle$ and $\vec w=\langle5,-8\rangle$, what is $\vec v+\vec w$?\par\vspace{10pt}
+$\vec v+\vec w=\langle\ \ans{1cm}{$2$}\ ,\ \ans{1cm}{$-4$}\ \rangle$\par\vspace{8pt}
+\workbox{\linewidth}{2.15in}
+\end{minipage}
+
+\tnote{TE answers: a. $\langle11,19\rangle$. b. $\langle2,-4\rangle$. TE Elicit: How do you begin to add graphically? (Draw both vectors from the origin.) Neither Try It reuses a protected vector. The frames are added.}
+
+\studentbreak
+
+\wspart{Example 5}{Multiply a Vector by a Scalar}
+\pagequote{A scalar stretches or shrinks a vector; a negative scalar also reverses it.}
+Multiply each vector by the given scalar. How do the magnitude and direction of the product compare to the original vector? \quad {\footnotesize\itshape scalar = \emph{escalar}; product = \emph{producto}}\par\vspace{4pt}
+\textbf{A.} $\vec r=\langle9,3\rangle$; scalar $=5$\par\vspace{2pt}
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+To multiply a vector by a scalar, multiply each of the components of the vector by the scalar:\par\vspace{4pt}
+$5\cdot\vec r=5\cdot\langle9,3\rangle=\langle5\cdot9,\ 5\cdot3\rangle=\langle\ \ans{1cm}{$45$}\ ,\ \ans{1cm}{$15$}\ \rangle$\par\vspace{8pt}
+Check the magnitudes algebraically:\par\vspace{4pt}
+$5|\vec r|=5\sqrt{9^2+3^2}=5\sqrt{\ \ans{0.9cm}{$90$}\ }\approx\ans{1.2cm}{$47.4$}$\par\vspace{8pt}
+$|5\vec r|=\sqrt{\ \ans{0.9cm}{$45$}^2+\ans{0.9cm}{$15$}^2}=\sqrt{\ \ans{1.1cm}{$2250$}\ }\approx\ans{1.2cm}{$47.4$}$\par\vspace{8pt}
+Check the directions:\par\vspace{4pt}
+$\theta_r=\tan^{-1}\!\left(\dfrac{3}{9}\right)\approx\ans{1.2cm}{$18.4$}^\circ$\par\vspace{8pt}
+$\theta_{5r}=\tan^{-1}\!\left(\dfrac{\nans{0.8cm}{$15$}}{\ans{0.8cm}{$45$}}\right)\approx\ans{1.2cm}{$18.4$}^\circ$\par\vspace{8pt}
+$5\vec r$ has the \ans{1.6cm}{same} direction and \ans{0.8cm}{$5$} times the magnitude of $\vec r$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-1.5, xmax=51, ymin=-1.5, ymax=16.5, x=0.125cm, y=0.28cm,
+  xtick={0,5,...,50}, ytick={0,5,...,15}, minor y tick num=4]
+\node[pl, anchor=north east] at (axis cs:-0.2,-0.2) {$O$};
+\draw[very thick, blue!70!black, ->] (axis cs:0,0) -- (axis cs:9,3);
+\node[pl, text=blue!70!black, anchor=south] at (axis cs:6,3.4) {$\vec r$};
+\ifdefined\teachernotes
+\draw[thick, dashed, red!80!black, ->] (axis cs:9,3) -- (axis cs:45,15);
+\node[pl, text=\tred, anchor=south] at (axis cs:38,15.5) {$5\vec r$};
+\fi
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape Draw $5\vec r$ on the grid.}
+\end{minipage}
+
+\tnote{TE answer (A): $5\vec r=\langle45,15\rangle$; $5|\vec r|=5\sqrt{90}\approx47.4$ and $|5\vec r|=\sqrt{2250}\approx47.4$; $\theta_r=\tan^{-1}\frac39\approx18.4^\circ$ and $\theta_{5r}=\tan^{-1}\frac{15}{45}\approx18.4^\circ$; the product has the same direction and 5 times the magnitude. TE questions: How is the magnitude affected by a positive scalar? (Increased or decreased by a factor equal to the scalar.) The direction? (It stays the same.) TE Use Structure: what do you know about matrices and dilations that applies? (Multiplying each entry by a scalar.) Part A is the form target question 3 and quiz item 1 use for direction: $\tan^{-1}(y/x)$ from the positive $x$-axis. The dashed $5\vec r$ is drawn only in the teacher copy. Form A item 10 (the scalar product $2\vec a$, not a target) is taught incidentally by this Example; no number here is item 10's.}
+
+\vspace{6pt}
+\textbf{B.} $\vec s=\langle4,5\rangle$; scalar $=-3$\par\vspace{2pt}
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+$-3\vec s=\langle\ \ans{1.2cm}{$-12$}\ ,\ \ans{1.2cm}{$-15$}\ \rangle$\par\vspace{8pt}
+Compare the magnitudes: \ $|\vec s|\approx\ans{1.1cm}{$6.4$}$, \quad $|-3\vec s|\approx\ans{1.2cm}{$19.2$}$\par\vspace{8pt}
+Compare the directions: \ $\theta_s\approx\ans{1.2cm}{$51.3$}^\circ$; \ the calculator gives \ans{1.2cm}{$51.3$}$^\circ$ for $-3\vec s$.\par\vspace{8pt}
+Quadrant of $-3\vec s$: \ans{1.4cm}{III} \quad so add \ans{1.1cm}{$180$}$^\circ$: \ $\theta_{-3s}\approx\ans{1.3cm}{$231.3$}^\circ$\par\vspace{8pt}
+$-3\vec s$ has the \ans{1.8cm}{opposite} direction and \ans{0.8cm}{$3$} times the magnitude of $\vec s$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-14.5, xmax=6.5, ymin=-18.5, ymax=8.5, x=0.27cm, y=0.17cm,
+  xtick={-14,-12,...,6}, xticklabels={,$-12$,,$-8$,,$-4$,,,,$4$,},
+  ytick={-18,-16,...,8}, yticklabels={,$-16$,,$-12$,,$-8$,,$-4$,,,,$4$,,$8$}]
+\node[pl, anchor=north east] at (axis cs:-0.3,-0.4) {$O$};
+\draw[very thick, blue!70!black, ->] (axis cs:0,0) -- (axis cs:4,5);
+\node[pl, text=blue!70!black, anchor=west] at (axis cs:2.2,6.2) {$\vec s$};
+\ifdefined\teachernotes
+\draw[thick, dashed, red!80!black, ->] (axis cs:0,0) -- (axis cs:-12,-15);
+\node[pl, text=\tred, anchor=east] at (axis cs:-6.2,-8.6) {$-3\vec s$};
+\fi
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape Draw $-3\vec s$ on the grid.}
+\end{minipage}
+
+\tnote{TE answer (B): $-3\vec s=\langle-12,-15\rangle$; $|-3||\vec s|=3\sqrt{41}\approx19.2$ and $|-3\vec s|=\sqrt{369}\approx19.2$ ($|\vec s|=\sqrt{41}\approx6.4$); $\theta_s=\tan^{-1}\frac54\approx51.3^\circ$ and $\theta_{-3s}\approx231.3^\circ$; the product has the opposite direction and 3 times the magnitude. TE Study Tip: the product is in the third quadrant, so its direction is $180^\circ$ greater than the inverse tangent of its components. \textbf{Printed error:} the TE prints $\theta_{-3s}=\tan^{-1}\frac{-15}{-12}\approx231.3^\circ$, but $\tan^{-1}\frac{-15}{-12}=\tan^{-1}1.25=51.3^\circ$; the printed line omits the $+180^\circ$ the Study Tip supplies ($51.3+180=231.3$). The answer 231.3 is right, so the student copy has a blank for the calculator value and one for the adjusted angle (the Study Tip becomes the ``quadrant, add'' line). TE questions: How is the magnitude affected by a negative scalar? (By the absolute value of the scalar.) The direction? (Opposite, or differing by $180^\circ$.) \textbf{Lesson Quiz item 3 asks this same question about $-4\vec r$} (bonus; A, B, E). The dashed $-3\vec s$ is drawn only in the teacher copy.}
+\tnote{\textbf{Example 5B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): same frame as Part A: $-3\cdot\langle4,5\rangle=\langle-3\cdot4,-3\cdot5\rangle$; $|\vec s|=\sqrt{41}\approx6.4$, $|-3||\vec s|\approx19.2$, $|-3\vec s|=\sqrt{369}\approx19.2$; $\tan^{-1}\frac54$ and $\tan^{-1}\frac{-15}{-12}$ both give $51.3^\circ$.}
+
+\studentbreak
+
+\wspart{Try It 5}{Multiply by a scalar}
+Let $\vec t=\langle-5,-7\rangle$. Find the components, magnitude and direction of each product. Round to the nearest tenth.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $-6\vec t$\par\vspace{8pt}
+Components: \ $\langle\ \ans{1cm}{$30$}\ ,\ \ans{1cm}{$42$}\ \rangle$\par\vspace{8pt}
+Magnitude: \ans{1.6cm}{$51.6$}\par\vspace{8pt}
+Direction: \ans{1.6cm}{$54.5$}$^\circ$\par\vspace{8pt}
+\workbox{\linewidth}{1.8in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $3\vec t$\par\vspace{8pt}
+Components: \ $\langle\ \ans{1cm}{$-15$}\ ,\ \ans{1cm}{$-21$}\ \rangle$\par\vspace{8pt}
+Magnitude: \ans{1.6cm}{$25.8$}\par\vspace{8pt}
+Direction: \ans{1.6cm}{$234.5$}$^\circ$\par\vspace{8pt}
+\workbox{\linewidth}{1.8in}
+\end{minipage}
+
+\tnote{Adapted from the TE's Try It 5 (the TE prints the scalars $-4$ and $2$; $-4$ is Lesson Quiz item 3's scalar and $2$ is Form A item 10's, in the same scalar-product task, so both are protected; $\vec t=\langle-5,-7\rangle$ is kept). Answers: a. $-6\vec t=\langle30,42\rangle$, $|-6\vec t|=6\sqrt{74}\approx51.6$, direction $\tan^{-1}\frac{42}{30}\approx54.5^\circ$ (Quadrant I, no adjustment). b. $3\vec t=\langle-15,-21\rangle$, $|3\vec t|=3\sqrt{74}\approx25.8$, direction $\tan^{-1}\frac{-21}{-15}\approx54.5^\circ$, plus $180^\circ$ for Quadrant III: $234.5^\circ$ (or $-125.5^\circ$). Part b lands in Quadrant III, the case Ruling 7 asks for. Part a is Quadrant I: $\vec t$ itself is in Quadrant III (direction $234.5^\circ$), and the negative scalar $-6$ turns it $180^\circ$ to $54.5^\circ$, so no adjustment is needed there. The TE's printed version: $-4\vec t=\langle20,28\rangle$, magnitude $34.4$, direction $54.5^\circ$; $2\vec t$ printed $\langle-10,14\rangle$, which should be $\langle-10,-14\rangle$ (its printed direction $-125.5^\circ$ and magnitude $17.2$ fit $-14$). The TE's Habits of Mind (Example 4 and 5): multiply by $\frac13$ and subtract from the original; the difference has $\frac23$ the magnitude and the same direction.}
+
+\wspart{Example 6}{Use Matrices to Transform a Vector}
+How can you use matrix multiplication to transform each vector by the given transformation?\par\vspace{1pt}
+\begin{minipage}[t]{0.485\textwidth}\vspace{0pt}\raggedright
+\textbf{A.} Rotate $\overrightarrow{AB}=\langle7,9\rangle$ \Dg{180} around the origin using matrices.\par\vspace{2pt}
+The matrix used to rotate a vector \Dg{180} around the origin will change each point $(x,y)$ to $(\,\ans{0.8cm}{$-x$}\,,\,\ans{0.8cm}{$-y$}\,)$. The matrix that does this is $T=\bigl[\begin{smallmatrix}-1&0\\0&-1\end{smallmatrix}\bigr]$.\par\vspace{3pt}
+{\renewcommand{\arraystretch}{1.2}$T\cdot\overrightarrow{AB}=\begin{bmatrix}-1&0\\0&-1\end{bmatrix}\begin{bmatrix}7\\9\end{bmatrix}=\begin{bmatrix}\ans{1.9cm}{$-7+0$}\\ \ans{1.9cm}{$0+(-9)$}\end{bmatrix}=\begin{bmatrix}\ans{1cm}{$-7$}\\ \ans{1cm}{$-9$}\end{bmatrix}$}\par\vspace{2pt}
+Notice that the effect of multiplying $\bigl[\begin{smallmatrix}7\\9\end{smallmatrix}\bigr]$ by the matrix $\bigl[\begin{smallmatrix}-1&0\\0&-1\end{smallmatrix}\bigr]$ is to multiply each component of the vector by \ans{1cm}{$-1$}. This results in another vector \ans{1.6cm}{equal} in magnitude, but with \ans{2cm}{opposite} direction.\par\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-10, xmax=10, ymin=-10, ymax=10, x=0.225cm, y=0.225cm,
+  xtick={-10,-8,...,10}, xticklabels={,$-8$,,$-4$,,,,$4$,,$8$,},
+  ytick={-10,-8,...,10}, yticklabels={,$-8$,,$-4$,,,,$4$,,$8$,}]
+\draw[very thick, blue!70!black, ->] (axis cs:0,0) -- (axis cs:7,9);
+\node[pl, anchor=north west] at (axis cs:0.2,-0.2) {$A$};
+\node[pl, anchor=west] at (axis cs:7.3,9) {$B$};
+\draw[thick, blue!70!black, ->] (axis cs:2.6,0) arc[start angle=0, end angle=180, radius=0.585cm];
+\node[pl, anchor=south east] at (axis cs:-2.2,3.3) {\Dg{180}};
+\ifdefined\teachernotes
+\draw[thick, dashed, \tred, ->] (axis cs:0,0) -- (axis cs:-7,-9);
+\node[pl, text=\tred, anchor=east] at (axis cs:-7.3,-9) {$B_1$};
+\fi
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape Draw the image of $\overrightarrow{AB}$.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\vspace{0pt}\raggedright
+\textbf{B.} Reflect $\overrightarrow{CD}=\langle6,2\rangle$ across the $x$-axis using matrices.\par\vspace{2pt}
+The matrix that will reflect a vector across the $x$-axis will change each point $(x,y)$ to $(\,\ans{0.8cm}{$x$}\,,\,\ans{0.8cm}{$-y$}\,)$. The matrix that does this is $T=\bigl[\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr]$.\par\vspace{3pt}
+{\renewcommand{\arraystretch}{1.2}$T\cdot\overrightarrow{CD}=\begin{bmatrix}1&0\\0&-1\end{bmatrix}\begin{bmatrix}6\\2\end{bmatrix}=\begin{bmatrix}\ans{1cm}{$6$}\\ \ans{1cm}{$-2$}\end{bmatrix}$}\par\vspace{2pt}
+Notice that the effect of multiplying $\bigl[\begin{smallmatrix}6\\2\end{smallmatrix}\bigr]$ by the matrix $\bigl[\begin{smallmatrix}1&0\\0&-1\end{smallmatrix}\bigr]$ is to multiply the \ans{1.8cm}{second} component of the vector by \ans{1cm}{$-1$}. This results in another vector \ans{1.6cm}{equal} in magnitude, but reflected over the $x$-axis.\par\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-3.5, xmax=7.5, ymin=-5.5, ymax=5.5, x=0.42cm, y=0.42cm,
+  xtick={-3,...,7}, xticklabels={,$-2$,,,,,,$4$,,,},
+  ytick={-5,...,5}, yticklabels={,,,$-2$,,,,$2$,,,}]
+\draw[very thick, red!80!black, ->] (axis cs:0,0) -- (axis cs:6,2);
+\node[pl, anchor=north east] at (axis cs:-0.2,-0.2) {$C$};
+\node[pl, anchor=west] at (axis cs:6.2,2) {$D$};
+\ifdefined\teachernotes
+\draw[thick, dashed, \tred, ->] (axis cs:0,0) -- (axis cs:6,-2);
+\node[pl, text=\tred, anchor=west] at (axis cs:6.2,-2) {$D_1$};
+\fi
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape Draw the image of $\overrightarrow{CD}$.}\par\vspace{2pt}
+{\footnotesize\raggedright\itshape rotate = \emph{rotar}; reflect = \emph{reflejar}; image = \emph{imagen}}
+\end{minipage}
+
+\tnote{TE answer (A): $\langle-7,-9\rangle$, the image $\overrightarrow{AB_1}$. TE callout: ``The magnitude of the image is the same and the direction is the opposite of the direction of the original vector.'' TE questions (Part A): How does rotating a vector $180^\circ$ affect the component form? (It changes the sign of both components.) How does the matrix indicate that both components change signs? (The matrix has $-1$ on the main diagonal.) Habits of Mind (Communicate Precisely): How can a matrix and a vector be multiplied? (A vector can also be written as a $2\times1$ matrix, which allows multiplication on the left by a $2\times2$ matrix.) \textbf{Printed error:} the TE's ``Notice'' sentence prints the row matrix $[7\ 9]$ and ``the each''; the packet prints the column vector (the one the line above multiplies) and ``each''. \textbf{Added, not in the TE:} the blanks in place of the TE's printed rule $(-x,-y)$, products and image; the closing sentence's blanks (the TE prints ``equal in magnitude, but with opposite direction''; accept ``the same'' for ``equal''; the word ``equal'' is a blank in both parts and so are both ``$-1$''s, so that no printed sentence on the page answers another blank, pilot rule 18); the gloss; ``Draw the image'' under the graph. The graph is redrawn from the TE (page 504, labels $-8$, $-4$, $4$, $8$) as setup only: the dashed image and $B_1$ print only in the teacher copy. Why this Example is here: Ruling 18 point 2 (Robert, Nov 19) restores it so that Topic 10 Form A item 9 is taught (item 9 is not a target).}
+\tnote{\textbf{Example 6B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): expand the product as in Part A: $\left[\begin{smallmatrix}6+0\\0+(-2)\end{smallmatrix}\right]$.}
+
+\tnote{TE answer (B): $\langle6,-2\rangle$. TE callout: ``The magnitude of the image is the same, but the direction of the vector is changed by a reflection across the $x$-axis.'' TE LOOK FOR RELATIONSHIPS: Recall what you know about the effects of these transformations from Geometry. How does a reflection affect magnitude and direction? TE questions (Part B): How does a reflection across the $x$-axis affect the component form? (The $x$-component remains unchanged, while the sign of the $y$-component is changed.) How does the matrix show it? (A 1 in the first row and a $-1$ in the second row of the main diagonal.) \textbf{Printed error:} the TE's ``Notice'' sentence prints the row matrix $[6\ 2]$; the column vector is printed. \textbf{Overlap flag} (a TE Example, kept as printed, Ruling 17): Part B's matrix $\begin{bmatrix}1&0\\0&-1\end{bmatrix}$ is 10-2 Lesson Quiz item 5's keyed matrix (left off 10-2's short form) and the content of Form A and Form B item 9's choice A (reflection across the $x$-axis). Do not give students the TE's Elicit rule (Try It 6: ``The component changes sign if there is a $-1$ in the same row of the matrix''): it is false for a $90^\circ$ rotation, where the components also trade places (TE note), which is exactly Form A item 9 and Try It 6. The method to stress is to multiply, or to see where $(1,0)$ and $(0,1)$ go. Added, not in the TE: the blanks; the dashed image $D_1$ prints only in the teacher copy.}
+
+\studentbreak
+
+\wspart{Try It 6}{Transform a vector with a matrix}
+\pagequote{A transformation matrix times a vector gives the image vector.}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{a.} Let $\overrightarrow{EF}=\langle5,10\rangle$. How is $\overrightarrow{EF}$ transformed when it is multiplied by the matrix $\begin{bmatrix}0&1\\1&0\end{bmatrix}$?\par\vspace{8pt}
+$\overrightarrow{EF}$ is\par\vspace{10pt}
+\ans{0.98\linewidth}{reflected across the line $y=x$}\par\vspace{6pt}
+\workbox{\linewidth}{1.8in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{b.} How is $\overrightarrow{EF}$ transformed when it is multiplied by the matrix $\begin{bmatrix}0&1\\-1&0\end{bmatrix}$?\par\vspace{8pt}
+$\overrightarrow{EF}$ is\par\vspace{10pt}
+\ans{0.98\linewidth}{rotated $90^\circ$ clockwise about the origin}\par\vspace{6pt}
+\workbox{\linewidth}{1.8in}
+\end{minipage}
+
+\tnote{\textbf{Adapted} from the TE's Try It 6 (Ruling 17; Ruling 18 point 2). The TE prints $\overrightarrow{EF}=\langle5,10\rangle$ with the matrix $\begin{bmatrix}-1&0\\0&1\end{bmatrix}$ (6a, TE answer: reflected across the $y$-axis) and $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$ (6b, TE answer: rotated $90^\circ$ counterclockwise about the origin). Those two matrices are Form B item 9's matrix (key B, reflection across the $y$-axis) and Form A item 9's matrix (key D), each with its keyed answer, so a student who remembers the TE's Try It could answer item 9 without solving: both matrices change. $\overrightarrow{EF}=\langle5,10\rangle$ is kept (no protected item uses it). Answers: a. $\langle10,5\rangle$, $(x,y)\to(y,x)$: reflected across the line $y=x$ ($(1,0)$ goes to $(0,1)$ and $(0,1)$ to $(1,0)$; determinant $-1$). b. $\langle10,-5\rangle$, $(x,y)\to(y,-x)$: rotated $90^\circ$ clockwise about the origin ($(1,0)$ goes to $(0,-1)$ and $(0,1)$ to $(1,0)$; determinant $1$; the direction of $\overrightarrow{EF}$, $63.4^\circ$, becomes $63.4^\circ-90^\circ\approx-26.6^\circ$). Both images keep the magnitude $|\overrightarrow{EF}|=5\sqrt5\approx11.2$. \textbf{Flag (K6):} 6b's answer is the content of Form A item 9's choice C (rotation $90^\circ$ clockwise), the mirror case of item 9's matrix; a student must still multiply (or see where $(1,0)$ goes) to answer item 9, so it is not a reuse. Reflection across $y=x$ is in no choice list of item 9. The TE's Elicit rule (``the component changes sign if there is a $-1$ in the same row of the matrix'') is not given to students: it fails here, where the components trade places (TE note). No magnitude or direction line is printed for $\overrightarrow{EF}$: $\langle5,10\rangle=5\langle1,2\rangle$ has target question 3's direction $63.4^\circ$ (as $\tan^{-1}2$). Added, not in the TE: the image frame, the $(x,y)\to$ frame and the sentence line. Values checked against every protected item of Topic 10 (protected\_values\_T10): no match.}
+\tnote{\textbf{Try It 6, steps to walk aloud} (removed from the student copy in the Dec 5 fade): multiply as in Example 6: a. $\left[\begin{smallmatrix}10\\5\end{smallmatrix}\right]$, $(x,y)\to(y,x)$; b. $\left[\begin{smallmatrix}10\\-5\end{smallmatrix}\right]$, $(x,y)\to(y,-x)$.}
+
+\wspart{Practice}{Get ready for the quiz and the test}
+\textbf{1.} Let $\vec v=\langle2,9\rangle$ and $\vec w=\langle4,-5\rangle$. What are the component form, magnitude, and direction of $\vec v+\vec w$? Round the magnitude and direction to the nearest tenth.\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+component form: \ $\langle\ \ans{1cm}{$6$}\ ,\ \ans{1cm}{$4$}\ \rangle$\par\vspace{10pt}
+magnitude: \ans{1.6cm}{$7.2$}\par\vspace{10pt}
+direction: \ans{1.6cm}{$33.7$}$^\circ$\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.8in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 3, Topic 10 Form A item 3, $\langle1,6\rangle+\langle0,-4\rangle$: $\langle1,2\rangle$; 2.2; 63.4, and Lesson Quiz item 2, the magnitude of the same sum: D). Answer: $\vec v+\vec w=\langle6,4\rangle$; $|\vec v+\vec w|=\sqrt{52}\approx7.2$; direction $\tan^{-1}\frac46\approx33.7^\circ$ (Quadrant I, no adjustment). Usual slips give different values: adding the magnitudes, $\sqrt{85}+\sqrt{41}\approx15.6$ (quiz item 2's choice A move); swapping the ratio, $\tan^{-1}\frac64\approx56.3^\circ$; adding only one pair of components. The check line is added. Numbers checked: none of Form A item 3's or Form B item 3's ($\langle2,8\rangle$, $\langle0,-2\rangle$) or quiz items 1 and 2's.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $|\vec v+\vec w|$ can never be more than $|\vec v|+|\vec w|$; look at the signs of the two components to find the quadrant.}
+
+\studentbreak
+\textbf{2.} A vector has an initial point at $(6.5,1.2)$ and a terminal point at $(3.1,4.4)$.\par\vspace{4pt}
+\textbf{a.} Write the vector in component form and find its magnitude, to the nearest tenth.\par\vspace{4pt}
+$\langle\ \ans{1.3cm}{$-3.4$}\ ,\ \ans{1.3cm}{$3.2$}\ \rangle$ \qquad magnitude: \ans{1.6cm}{$4.7$}\par\vspace{8pt}
+\textbf{b.} What is its direction, to the nearest tenth of a degree?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} $-43.3^\circ$ & \textbf{B.} $43.3^\circ$ & \textbf{C.} $136.7^\circ$ & \textbf{D.} $316.7^\circ$ \\
+\end{tabular}}\par\vspace{4pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Answer: \ans{0.8cm}{C}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.0in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 1, initial $(2.1,2.1)$, terminal $(4.5,7.8)$: $\langle2.4,5.7\rangle$; 6.2; 67.2, and adds the quadrant trap that target question 3 never tests). Answer \textbf{a. $\langle-3.4,3.2\rangle$; $\sqrt{21.8}\approx4.7$; b. C, $136.7^\circ$}: $x<0$ and $y>0$ is Quadrant II; the calculator gives $\tan^{-1}\frac{3.2}{-3.4}=-43.26^\circ$; add 180: $136.74\approx136.7$. Distractors: A is the calculator value with no quadrant adjustment (the TE's Example 4 Common Error); B drops the negative sign ($\tan^{-1}\frac{3.2}{3.4}$); D subtracts initial minus terminal ($\langle3.4,-3.2\rangle$, Quadrant IV, $\tan^{-1}\frac{-3.2}{3.4}+360=316.7$). The answer is C: quiz item 1 and the targets are fill-in, quiz item 2 is D, quiz item 5 is B. No choice repeats a quiz or target choice. Numbers checked: none of quiz items 1, 2, 5 or Forms A and B.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): sketch the arrow from $(6.5,1.2)$; it points into Quadrant II.}
+
+\vfill
+\textbf{3.} A plane is set to fly due south, but a crosswind blowing west pushes it off course. At 3 P.M. the plane is at point $A(45,460)$, and at 4 P.M. it is at point $C(-25,40)$, as shown in the diagram. In what direction and at what speed is the plane traveling? Round to the nearest tenth.\par\vspace{6pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\coordinate (A) at (1.6,3.6); \coordinate (B) at (1.6,0); \coordinate (C) at (0,0);
+\draw[thick, blue!60!black, ->] (A) -- (B);
+\draw[thick, blue!60!black, ->] (B) -- (C);
+\draw[very thick, red!80!black, ->] (A) -- (C);
+\draw (1.6,0.2) -- (1.4,0.2) -- (1.4,0);
+\fill (A) circle (1.4pt); \fill (B) circle (1.4pt); \fill (C) circle (1.4pt);
+\node[pl, anchor=south] at (1.6,3.7) {$A(45,460)$};
+\node[pl, anchor=north east] at (0,-0.1) {$C(-25,40)$};
+\end{tikzpicture}\par
+{\footnotesize\itshape Not to scale.}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+direction: \ \ans{1.4cm}{$9.5$}$^\circ$ \ \ans{1.6cm}{west} \ of \ \ans{1.6cm}{south}\par\vspace{10pt}
+speed: \ans{1.6cm}{$425.8$} mph\par\vspace{8pt}
+\end{minipage}\par\vspace{6pt}
+\workbox{\textwidth}{1.75in}
+
+\tnote{Not a TE item (it parallels target question 5, Topic 10 Form A item 5, $A(10,70)$, $C(310,10)$: 11.3 degrees south of east, 305.9 mph, and Lesson Quiz item 5, due north with a west crosswind: B). Added: the figure (redrawn in the style of the TE's figures; the legs are blanks so students do the subtractions, one step harder than target 5's figure, which labels the legs) and the check line. Answer: west leg $-25-45=-70$ (70 west); south leg $40-460=-420$ (420 south); measured from south, the south leg is adjacent: $\tan^{-1}\frac{70}{420}\approx9.5^\circ$ west of south; speed $\sqrt{420^2+70^2}=\sqrt{181300}\approx425.8$ mph. Usual slips give different values: $80.5^\circ$ ($\tan^{-1}\frac{420}{70}$, the angle from the wrong axis: quiz item 5's choices C and D); $420.5$ mph (the sign slip $-25+45=20$: quiz item 5's choices A and C); 490 mph (legs added). Numbers checked: none of Form A item 5's, Form B item 5's or quiz item 5's.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): label the legs on the diagram (420 south, 70 west); which leg is along the course? If the sideways leg is shorter, the angle is less than $45^\circ$.}
+
+\studentbreak
+\textbf{4.} The vector $\vec u=\langle-8,6\rangle$ is multiplied by the scalar $-\dfrac{1}{2}$. Which statements about the scalar product $-\dfrac{1}{2}\vec u$ are true? Select all that apply.\par\vspace{4pt}
+\textbf{A.} The magnitude of $-\dfrac{1}{2}\vec u$ is half the magnitude of $\vec u$.\par\vspace{6pt}
+\textbf{B.} The component form of $-\dfrac{1}{2}\vec u$ is $\langle-4,3\rangle$.\par\vspace{6pt}
+\textbf{C.} The vector $-\dfrac{1}{2}\vec u$ is in the fourth quadrant.\par\vspace{6pt}
+\textbf{D.} The direction of $-\dfrac{1}{2}\vec u$ is $180^\circ$ greater than the inverse tangent of its components.\par\vspace{6pt}
+\textbf{E.} The direction of $-\dfrac{1}{2}\vec u$ is the opposite of the direction of $\vec u$.\par\vspace{10pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+I select: \ans{3cm}{A, C and E}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.6in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Lesson Quiz item 3, the bonus: $-4\vec r$ for $\vec r=\langle2,3\rangle$: A, B, E; it is also the skill of Form A item 10, $2\vec a$ for $\vec a=\langle4,6\rangle$: B, C, D, not a target). Answer \textbf{A, C, E}: $-\frac12\vec u=\langle4,-3\rangle$; $|\vec u|=10$ and $|-\frac12\vec u|=5$ (A true); B is false ($\langle-4,3\rangle$ is $+\frac12\vec u$: the scalar's negative sign was dropped); $\langle4,-3\rangle$ is in Quadrant IV (C true); D is false: $\tan^{-1}\frac{-3}{4}=-36.9^\circ$, and $-36.9+180=143.1^\circ$ is the direction of $\vec u$ itself, not of $-\frac12\vec u$ (which is $323.1^\circ$, or $-36.9^\circ$); the $+180$ rule is for Quadrants II and III only (quiz item 3's E is true because $-4\vec r$ is in Quadrant III); E is true ($323.1=143.1+180$). Slips: choosing B (the scalar's sign applied to one component); choosing D (copying quiz item 3's rule without checking the quadrant); missing A (``a scalar makes it longer'': a scalar between $-1$ and $1$ shrinks it; the TE's own Additional Practice 12 assumes $z>0$). The key set A, C, E differs from quiz item 3's A, B, E, Form A item 10's B, C, D and Form B item 10's A, B, C; no statement repeats a quiz or Form A / B statement under the same letter. Numbers checked: none of quiz item 3's ($\langle2,3\rangle$, $-4$), Form A item 10's ($\langle4,6\rangle$, 2) or Form B item 10's ($\langle1,2\rangle$, $-2$).}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): find $-\frac12\vec u=\langle4,-3\rangle$ first; it is in Quadrant IV.}
+
+\vspace{4pt}
+\noindent\textbf{Problem 16: Three Reads.} This lesson's Three Reads problem, ``Which angle goes in the Law of Cosines?'', is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{84G} & $\bigstar$ & Trigonometric ratios: find an angle measure & \texttt{HNV} & & Trigonometric ratios: word problems \\
+\texttt{JZF} & $\bigstar$ & Pythagorean Theorem and its converse & \texttt{72T} & & Multiply a matrix by a scalar \\
+\texttt{7P5} & & Identify transformation matrices & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{84G $\bigstar$}{Trigonometric ratios: find an angle measure}{See the Feeds note below.}
+\ixlrow{HNV}{Trigonometric ratios: word problems}{See the Feeds note below.}
+\ixlrow{JZF $\bigstar$}{Pythagorean Theorem and its converse}{See the Feeds note below.}
+\ixlrow{72T}{Multiply a matrix by a scalar}{See the Feeds note below.}
+\ixlrow{7P5}{Identify transformation matrices}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: 84G, the direction by $\tan^{-1}$ of a leg ratio (the bridge box, Example 1B, targets 3 and 5, quiz items 1 and 5, Practice 1-3); JZF, the magnitude by the Pythagorean Theorem (Example 1B and 2, targets 3 and 5, quiz items 1, 2 and 5, Practice 1-3); HNV (unstarred), the plane problems (Example 1, target 5, quiz item 5, Practice 3); 72T (unstarred), multiplying a vector written as a column matrix by a scalar, component by component (Example 5; the TE writes vectors as matrices); 7P5 (unstarred, added Nov 19 under Ruling 18), naming the rotation or reflection a $2\times2$ matrix performs (practice for Example 6 and Try It 6, and for Form A item 9, protected, not a target). The two stars are the short-form quiz's IXL replacement. IXL Algebra 2 has no vector skill: no IXL skill covers adding vectors, the Parallelogram Rule or the direction of a scalar product (Examples 2 and 5), so the IXL replacement covers only the right-triangle moves. Codes and names checked in data/ixl-algebra2-skills.json (HH.7, HH.1, HH.9, UU.4, UU.16).}
+
+% Teacher appendix: the quiz and Topic 10 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 10-3 short-form quiz (a2\_10-3\_quiz\_fast) grades Savvas items 1 (10 points), 2 (5) and 5 (5), with item 3 as a 5-point bonus; item 4 is left off. Item 1: initial point $(2.1,2.1)$, terminal point $(4.5,7.8)$; $\langle2.4,5.7\rangle$, magnitude 6.2, direction 67.2 degrees (Example 1 A and B, the bridge box, Example 5A for the angle from the positive $x$-axis, Try It 1, Practice 2; feeds target questions 3 and 5). Item 2: $\vec v=\langle1,6\rangle$, $\vec w=\langle0,-4\rangle$; the magnitude of $\vec v+\vec w$: D, 2.2 (Example 2 and its added magnitude lines, Practice 1; target question 3's own vectors, Savvas's design). Item 5: plane due north, west crosswind, $A(20,20)$, $C(-30,520)$: B, about 5.7 degrees west of north at about 502.5 mph (Example 1, Practice 3; target question 5's task rotated). Bonus item 3: $-4\vec r$, $\vec r=\langle2,3\rangle$, select all: A, B, E (Example 5 A and B, Try It 5, Practice 4). Left off the form: item 4, $\vec v-\vec w$ for $\vec v=\langle3,-2\rangle$, $\vec w=\langle-6,10\rangle$: $\langle9,-12\rangle$ (Example 4, cut: no target subtracts vectors; the quiz key gives the answer for a retake). IXL replacement: 84G and JZF (IXL has no vector skill).}
+\topictarget{10}{Target question 3 (Topic 10 Form A item 3, both Precalculus and SAT; fill-in): $\vec v=\langle1,6\rangle$, $\vec w=\langle0,-4\rangle$; component form, magnitude and direction of $\vec v+\vec w$, to the nearest tenth: $\langle1,2\rangle$; 2.2; 63.4 degrees (Example 2 and its added lines for the sum, its magnitude and its direction; Example 1B for the distance formula and $\tan^{-1}$; Example 5A and the bridge box for the direction from the positive $x$-axis; Practice 1; IXL 84G, JZF). Lesson Quiz item 2 uses these same vectors. Target question 5 (Topic 10 Form A item 5, both; fill-in with a figure): a plane set due east is pushed south; $A(10,70)$ at 9 A.M., $C(310,10)$ at 10 A.M.; legs 300 and 60: 11.3 degrees south of east; 305.9 mph (Example 1 A and B, Try It 1, the bridge box's ``the leg along the axis you start from is adjacent,'' Practice 3; IXL 84G, JZF, HNV). Other Form A items mapped to 10-3, protected and not targets: item 9 (matrix $\begin{bmatrix}0&-1\\1&0\end{bmatrix}$, key D, rotation 90 degrees counterclockwise; not a target, taught since Ruling 18 (Nov 19) by Example 6, a vector times a $2\times2$ transformation matrix, and Try It 6, adapted because the TE's Try It 6b is this item's own matrix and 6a is Form B item 9's; Try It 6b's answer, rotated 90 degrees clockwise, is this item's choice C, the mirror case) and item 10 ($2\vec a$, key B, C, D; Example 5 teaches it incidentally).}
+
+\end{document}

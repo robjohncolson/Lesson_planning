@@ -1,0 +1,52 @@
+% Algebra 2 Lesson 7-5, Problem 25 Three Reads: TEACHER KEY (Nov 18 2026, with the two-page student sheet
+% a2_7-5_threereads_p25.tex; Nov 18 debate format, model a2_4-5_threereads_p13_key.tex).
+\input{fast-packet-template}
+\geometry{left=0.4in,right=0.4in,top=0.3in,bottom=0.3in}% Dec 5: room for the moved frames, one page
+\begin{document}
+\enlargethispage{3\baselineskip}% Dec 5: room for the moved frames
+\setlength{\parskip}{1pt}
+\newcommand{\keyhead}[1]{\par\vspace{2pt}{\normalsize\bfseries #1}\par}
+\fontsize{9.4}{11.2}\selectfont
+{\Large\bfseries Lesson 7-5, Problem 25: Three Reads}\hfill{\Large\bfseries Teacher Key}\par
+{\small Savvas enVision Algebra 2 (2024), Lesson 7-5 Practice \& Problem Solving item 25: Performance Task, DOK 3 in the TE item analysis, filed under Example 5 (secant; cut from the packet, no target question needs it). The other DOK 3 item, Practice 14 (even and odd trigonometric functions), is a classification that one evaluation of $f(-x)$ settles, so it was not used. The stem and $L(\theta)=\frac{4}{\sin\theta}+\frac{6}{\cos\theta}$ are the TE's, verbatim; Part B prints word for word on page 1 and Part A word for word as Step 1 (both labels italic, as the TE sets them). \textbf{Added, not in the TE:} Kai and Rosa and the debate question (``Who do you agree with \dots? Make a claim and support it with math.''), the picture (the TE's, redrawn as setup only, no television length), the word gloss, the language goal, Steps 1--4 and their slots (Step 1 is Part A; the ``none'' option and the highest-point blank in Step 4 are added), the Decide box (a)--(e), the 14.5-ft test and Draft 2. Routines: Three Reads (MLR 6) on page 1, Stronger and Clearer Each Time (MLR 1) on the claim. Materials: a graphing calculator or Desmos in degree mode.}\par
+
+\keyhead{TE answer (verbatim)}
+Part A: $L(\theta)=4\csc\theta+6\sec\theta$. \quad Part B: 14 ft.
+
+\keyhead{Steps, worked (computed with sympy and scipy)}
+\begin{itemize}[leftmargin=1.6em, itemsep=1pt, topsep=1pt]
+\item[1.] $\csc\theta=\frac{1}{\sin\theta}$, $\sec\theta=\frac{1}{\cos\theta}$, so $L(\theta)=4\csc\theta+6\sec\theta$ (the TE's Part A).
+\item[2.] $L(20^\circ)\approx18.08$, $L(45^\circ)\approx14.14$, $L(70^\circ)\approx21.80$. The space is largest at the angles away from the middle and smallest near the middle: evidence for both students.
+\item[3.] $\sin\theta=0$ at $0^\circ$, $\cos\theta=0$ at $90^\circ$, so $L$ is undefined there. $L(1^\circ)\approx235.20$, $L(89^\circ)\approx347.79$: $L$ grows without bound near each end (vertical asymptotes at $0^\circ$ and $90^\circ$). A very long television fits \emph{at} a nearly flat or nearly upright angle: Rosa's observation.
+\item[4.] Lowest point about $(41.14^\circ,\ 14.05)$ (exact: $L_{\min}=(4^{2/3}+6^{2/3})^{3/2}\approx14.047$, at $\tan^3\theta=\frac46$). Highest point: none (asymptotes at both ends). The step reports both and does not say which one answers ``the greatest length the television could have.''
+\end{itemize}
+
+\keyhead{Sample Draft 1 (a)--(e)}
+(a) For Kai: the television is turned through every angle from nearly $0^\circ$ to nearly $90^\circ$, and the smallest space, about $14.05$ ft near $41^\circ$, is the tightest spot. (b) For Rosa: $L$ is huge near both ends (235.20 and 347.79 at $1^\circ$ and $89^\circ$), so a long television fits at those angles, and ``greatest'' sounds like ``highest.'' (c) A television of length $T$ gets around the whole corner when \emph{$T$ is no longer than $L(\theta)$ at every angle from $0^\circ$ to $90^\circ$} (Kai's rule), or \emph{when $T$ is no longer than $L(\theta)$ at some angle} (Rosa's rule). (d) By ``every angle,'' Kai is right: $T\le$ the lowest point, 14.05 ft, so 14 ft. (e) Rosa would be right if the television only had to fit at one angle that the movers could choose, never turning (for example, carried in one position).
+
+\keyhead{Test your rule: a 14.5-ft television (same calculator work as Step 2)}
+\begin{tabular}{|l|c|c|l|}
+\hline
+Angle & $L(\theta)$ & fits? ($14.5\le L$) & flip? \\ \hline
+$30^\circ$ & 14.93 & yes & \textbf{yes}: fits at $30^\circ$, \\
+$40^\circ$ & 14.06 ($14.0553$) & \textbf{no} & jams at $40^\circ$ \\ \hline
+\end{tabular}\par
+Mixed: the same television fits at one angle and jams at another on the same trip, so it does \emph{not} make it around the corner. This flips Rosa's rule (``fits at some angle'': yes at $30^\circ$, but the television is stuck by $40^\circ$) and passes Kai's (14.5 exceeds the lowest point 14.05). Students whose rule is ``check the middle, $45^\circ$'' are surprised: $L(45^\circ)\approx14.14$ already fails 14.5, but a 14.1-ft television passes at $45^\circ$ and jams at $41^\circ$ ($L\approx14.047$). Use this for the ``Does your rule still work?'' discussion.
+
+\keyhead{Defensible rules and the verdict each gives}
+\begin{itemize}[leftmargin=1.6em, itemsep=0pt, topsep=1pt]
+\item \emph{``$T\le$ the smallest value of $L$.''} Kai. Verdict: 14 ft ($14<14.047$). Test: passes. Rounding: to the nearest foot 14.047 is 14, and a 14-ft television does fit; had the lowest point been 14.6, rounding to 15 would give a television that does \emph{not} fit, so for a ``fits'' question round down.
+\item \emph{``$T\le L(\theta)$ at some angle.''} Rosa. Verdict: no greatest length (there is no highest point), and the 14.5-ft television jams. Test: flips; the rule must be revised to ``at every angle.''
+\item \emph{``$T\le L(45^\circ)\approx14.14$''} (symmetry guess). Verdict: 14 ft by rounding, but a 14.1-ft television jams at $41^\circ$. Test: students find the middle angle is not the tightest because the widths differ (4 ft and 6 ft; the tightest angle satisfies $\tan^3\theta=\frac46$).
+\end{itemize}
+Grade (c)--(e), the test row and Draft 2 on whether the rule is stated, applied in (d) and flipped honestly in (e) and the test, not on which side the student takes. A student who sides with Rosa and, after the test, revises to ``every angle'' has done the DOK 3 work. \emph{Wrong method that changes the answer:} reading ``greatest'' as the highest point of the graph finds no answer. (Physical simplification: the TE treats the television as a line segment with no thickness.)
+
+{\footnotesize\textbf{Moved from the student sheet (Dec 5 fade; walk aloud if students stall).} Step 1: $\csc\theta=\frac{1}{\blank}$, $\sec\theta=\frac{1}{\blank}$, so $L(\theta)=\blank\csc\theta+\blank\sec\theta$. Prompt: look back at the reciprocal functions in the packet (Lesson 7-2).}\par
+
+\keyhead{What the three reads should surface}
+\textbf{Read 1 (context):} moving a television around a right-angle corner between two hallways of different widths. \textbf{Read 2 (the question):} the greatest length that gets around the corner, and what ``greatest'' means when the television turns through many angles. \textbf{Read 3 (information):} 6 ft and 4 ft widths; $L(\theta)=\frac{4}{\sin\theta}+\frac{6}{\cos\theta}$ is the space at one angle; $0^\circ<\theta<90^\circ$; ``to the nearest foot''; a graphing calculator.
+
+\keyhead{DOK note}
+Steps 1--4 alone are DOK 1--2 (rewrite with $\csc$ and $\sec$, evaluate, read two points off a graph). The DOK 3 is (c), where students write their own criterion for when a television of length $T$ gets around the corner, (e), and the test, where the 14.5-ft television fits at one angle and jams at another. Item 25 is the TE's Performance Task; it ties to Examples 1--2 (a ratio is undefined where its denominator is 0, and the graph has vertical asymptotes there) and to 7-2's reciprocals.
+
+\end{document}

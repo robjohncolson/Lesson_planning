@@ -1,0 +1,161 @@
+% Algebra 2 Lesson 10-3: Practice & Problem Solving item 16 (net force of 15 and 22 kg, the Law of Cosines)
+% as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_10-3_TE.tex, Practice 16), "Higher Order Thinking", DOK 3 in the TE's own
+% practice listing (the Lesson Quiz Item Analysis lists only quiz items 1-5, all DOK 1-2). It is the lesson's only
+% DOK 3 item. It goes with Example 2 (vector addition by the parallelogram rule: the sum v is the diagonal), which
+% the 10-3 packet keeps. Chain: Target question 3 (Topic 10 Form A item 3, v + w) and Lesson Quiz item 2 use
+% vector addition; this sheet extends Example 2's parallelogram to a magnitude found by the Law of Cosines
+% (lesson 8-2). It is not a target question and uses none of the protected numbers (15, 22, 100, 80, 60, 120
+% appear in no Lesson Quiz item and no Form A or Form B item mapped to 10-3).
+% Nov 17 rule: a Three Reads works on ONE question and ends in a claim. P16 is a task ("Use the Law of Cosines to
+% find the magnitude of v ..."), kept verbatim on page 1, so a debate is added.
+% Nov 18 rule (Robert; models a2_2-2_threereads_p11 and a2_4-5_threereads_p13): the steps collect evidence and never
+% answer the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made rule
+% in (c); "Test your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): which angle goes in the Law of Cosines? Amara puts in the angle between the two
+% forces at P (the printed 100 degrees); Joaquin puts in the angle across from v in the triangle (80 degrees).
+% Each is partly defensible: Joaquin has the triangle form of the Law of Cosines; Amara is right that the angle
+% between the forces controls the size of the total, and her angle is the right one in the vector form of the
+% formula, which has a plus sign (cos 100 = -cos 80). The debate turns on what counts as "the angle" and on the
+% sign. No step says which is right: Steps 2 and 3 give two numbers, Step 4 shows the two cosines are opposites.
+% Test (added; same arithmetic as Steps 2 and 3): the same forces, now 60 degrees apart. The angle at P is 60 and
+% the angle across from v is 120; |v| is 19.5 with 60 in the formula and 32.2 with 120. A rule such as "use the
+% smaller angle" is right in case 1 and wrong in case 2 (19.5 is less than the 22 force alone although the forces
+% push mostly together), so it flips.
+% Picture (page 1, setup only): the TE's parallelogram of forces with its printed labels (22, 15, 15, 22, 100
+% degrees at P, 80 degrees at the lower-right vertex) and the red resultant v with no length. Nothing page 2 asks
+% the student to produce is drawn.
+% Layout (brief, from Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question + "Make a
+% claim and support it with math." bold; Steps and the test have fill-in slots.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\usetikzlibrary{calc}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.42in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 10-3, Problem 16: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 2: adding two vectors with the parallelogram rule. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain which angle goes in the Law of Cosines using the words \emph{force}, \emph{magnitude}, \emph{angle between}, \emph{across from} and \emph{Law of Cosines}.}\par}
+% The picture: the TE's parallelogram of forces. The resultant v has no length. 15 and 22 kg are drawn to scale.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, scale=1.15, every node/.append style={transform shape}]
+  \coordinate (P) at (0,0);
+  \coordinate (Q) at (15:2.4);
+  \coordinate (R) at (115:3.52);
+  \coordinate (S) at ($(Q)+(R)$);
+  \draw[dashed, gray!70!black] (R) -- (S);
+  \draw[dashed, gray!70!black] (Q) -- (S);
+  \draw[->, very thick, blue!70!black] (P) -- (Q);
+  \draw[->, very thick, blue!70!black] (P) -- (R);
+  \draw[->, very thick, red!75!black] (P) -- (S);
+  \fill (P) circle (1.6pt);
+  \node[below left, font=\small\bfseries] at (P) {$P$};
+  \node[font=\small\bfseries, blue!70!black] at ($(Q)!0.5!(P)+(-80:0.28)$) {15};
+  \node[font=\small\bfseries, blue!70!black] at ($(R)!0.5!(P)+(25:-0.30)$) {22};
+  \node[font=\small\bfseries, red!75!black] at ($(P)!0.55!(S)+(0.34,-0.10)$) {$\vec v$};
+  \node[font=\small\bfseries, red!75!black] at ($(R)!0.5!(S)+(0,0.28)$) {15};
+  \node[font=\small\bfseries, red!75!black] at ($(Q)!0.5!(S)+(0.34,0)$) {22};
+  \draw[thick] (15:0.62) arc (15:115:0.62);
+  \node[font=\scriptsize, fill=white, inner sep=0.5pt] at (96:1.2) {$100^\circ$};
+  \draw[thick] ($(Q)+(115:0.5)$) arc (115:195:0.5);
+  \node[font=\footnotesize] at ($(Q)+(155:0.92)$) {$80^\circ$};
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+The sum of two vector forces acting on an object gives the total net force on the object. Use the Law of Cosines to find the magnitude of $\vec v$ when two forces of 15 kg and 22 kg act on a point $P$ in the plane.\par\vspace{6pt}
+Amara says: ``Use $100^\circ$. That is the angle between the two forces, right where they push on $P$. The angle between the forces is what decides how big the total is.''\par\vspace{3pt}
+Joaquin says: ``Use $80^\circ$. The vector $\vec v$ is one side of a triangle with sides 15 and 22, and the Law of Cosines uses the angle across from the side you want. Across from $\vec v$ is $80^\circ$.''\par\vspace{4pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{4pt}
+{\mdseries\footnotesize\textit{Words:} net force = fuerza neta (the total push on an object); magnitude = magnitud (how big a vector is); across from = enfrente de (not touching); kg is the unit used for these forces here.}\par\vspace{3pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in, top=0.3in, bottom=0.25in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 16: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{1pt}
+
+\noindent\fbox{\parbox[c]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{\small
+\begin{minipage}[c]{0.70\linewidth}
+\textbf{Reference: the Law of Cosines.} In a triangle with sides $a$, $b$ and $c$, let $C$ be the angle across from side $c$ (it sits between sides $a$ and $b$). Then
+\[ c^2=a^2+b^2-2ab\cos C. \]
+Put your calculator in \textbf{degree} mode.
+\end{minipage}\hfill
+\begin{minipage}[c]{0.27\linewidth}\centering
+\begin{tikzpicture}[font=\footnotesize, scale=0.85]
+  \coordinate (A) at (0,0); \coordinate (B) at (3.2,0); \coordinate (T) at (1.3,1.5);
+  \draw[thick] (A) -- (B) -- (T) -- cycle;
+  \node[below] at ($(A)!0.5!(B)$) {$c$};
+  \node[right] at ($(B)!0.5!(T)+(0.02,0.04)$) {$a$};
+  \node[left] at ($(A)!0.5!(T)+(-0.02,0.04)$) {$b$};
+  \node[below, font=\small] at ($(T)+(0,-0.12)$) {$C$};
+\end{tikzpicture}
+\end{minipage}}}\par\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} On page 1, shade the triangle that has $\vec v$ as one side.}{\small\vspace{2pt}
+Its other two sides are 15 and \blank[1.1cm]. \hfill The angle of the triangle across from $\vec v$ is \blank[1.1cm]$^\circ$. \hfill The two forces make an angle of \blank[1.1cm]$^\circ$ at $P$.\par\vspace{4pt}
+\textbf{Step 2. Joaquin's way.} Put the angle Joaquin chose into the formula. (Use $a=15$, $b=22$ and $c=|\vec v|$.)\par\vspace{5pt}
+\hspace*{0.5em}$|\vec v|^2=15^2+22^2-2(15)(22)\cos\bigl(\blank[1.0cm]^\circ\bigr)=\blank[2.0cm]$ \hfill $|\vec v|\approx\blank[1.8cm]$ kg \hspace*{0.5em}\par\vspace{7pt}
+\textbf{Step 3. Amara's way.} Use the same formula with the angle Amara chose.\par\vspace{5pt}
+\hspace*{0.5em}$|\vec v|^2=15^2+22^2-2(15)(22)\cos\bigl(\blank[1.0cm]^\circ\bigr)=\blank[2.0cm]$ \hfill $|\vec v|\approx\blank[1.8cm]$ kg \hspace*{0.5em}\par\vspace{7pt}
+\textbf{Step 4.} Find $\cos 80^\circ\approx\blank[1.8cm]$ and $\cos 100^\circ\approx\blank[1.8cm]$ (3 decimal places). What do you notice? \hrulefill\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Amara or Joaquin? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Amara (use your numbers from Steps 1--4): \hrulefill\par\vspace{6pt}
+b) Evidence for Joaquin: \hrulefill\par\vspace{6pt}
+c) \textbf{My rule:} To find $|\vec v|$ with the Law of Cosines, use the angle \hrulefill\par\vspace{6pt}\hspace*{1em}when \hrulefill\par\vspace{6pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{6pt}
+e) The other person would be right if \hrulefill\par\vspace{6pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Would your rule still tell you which angle to use if the two forces were pushing closer together? Does it depend on the forces being more or less than $90^\circ$ apart?}): \hrulefill\par\vspace{5pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Keep the forces 15 and 22, but now they push $60^\circ$ apart at $P$. Use the same formula as Steps 2 and 3 with each angle. Fill in both cases.}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\begin{tabular}{|l|c|c|c|c|}
+\hline
+ & Angle at $P$ & Angle across from $\vec v$ & $|\vec v|$ with the angle at $P$ & $|\vec v|$ with the angle across \\ \hline
+\rule{0pt}{18pt}Case 1: Steps 2 and 3 & \blank[1.2cm]$^\circ$ & \blank[1.2cm]$^\circ$ & \blank[1.6cm] kg & \blank[1.6cm] kg \\ \hline
+\rule{0pt}{18pt}Case 2: $60^\circ$ apart & $60^\circ$ & \blank[1.2cm]$^\circ$ & \blank[1.6cm] kg & \blank[1.6cm] kg \\ \hline
+\end{tabular}}\par\vspace{5pt}
+In Case 2 the forces push mostly the same way, so the total force should be greater than the larger force alone (22 kg). Which of your two Case 2 lengths is greater than 22? \blank[3.4cm]\par\vspace{4pt}
+Did the result change? \blank[3.2cm] \ (Did your rule from (c) pick a sensible angle in one case but not in the other?)\quad Does your rule still work? \hrulefill\par\vspace{5pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{4pt}\textbf{Claim:} \hrulefill\par\vspace{4pt}\textbf{Evidence:} \hrulefill\par\vspace{4pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{-2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can find the angle across from a side of a triangle and use the Law of Cosines to find that side. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for which angle to use, and tested it on a second case. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

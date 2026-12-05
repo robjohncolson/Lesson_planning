@@ -1,0 +1,138 @@
+% Algebra 2 Lesson 6-4: Practice & Problem Solving item 28 (sales revenue and advertising costs: the inverse
+% of R = 12 log(a + 1) + 25) as a Three Reads task.
+% Chain: Topic 6 Form A items 11 and 12 (targets) -> Lesson Quiz items 2, 3, 4 -> TE Examples 1-4 -> packet.
+% This item rests on Example 4 (use a logarithmic function as a model; Part B solves for the input), kept in the
+% packet because graded quiz item 4 (feeds target 12: the inverse of a log function) needs it. Example 1 supplies
+% the domain/range swap used in Step 3.
+% Source: enVision A2 2024 TE (a2_6-4_TE.tex), Practice 28, DOK 3 in the printed item analysis, "SEE EXAMPLE 4".
+% The printed 6-4 Item Analysis is off by two item numbers (it cites an Example 5 and items 7-8 that do not
+% exist); taken literally its only DOK 3 is Practice 28 (plan section 7, K1). Read with the offset it would be
+% Practice 30 (the earthquake formula), which no 6-4 Example teaches. Practice 28 is used, as the plan says.
+% Rule (WORKER_BRIEF): the stem is the TE's, verbatim, in plain type. The TE item is two questions, not a claim,
+% so ONE claim question is added as a debate; the TE's two questions are Steps 1 and 4 on page 2.
+% Debate (added, not in the TE; the 6-4 TE names only Raynard): Keiko says the inverse gives the advertising
+% cost a for ANY revenue R the company names; Tomas says there are revenues R it cannot give a cost for. As a
+% function the inverse a = 10^((R - 25)/12) - 1 accepts every real R (Example 1: a log's range is all real
+% numbers, so the inverse's domain is all real numbers), so Keiko is right about the formula; but for R < 25 it
+% returns a negative a, and R = 25 returns a = 0 (no advertising at all), so Tomas is right about the
+% situation. The debate turns on what counts as "an advertising cost": any output of the formula, or an amount
+% a company can actually spend.
+% Steps (collect your evidence; none settles it): Step 1 the inverse (TE question 1); Step 2 two revenues
+% above 25 (R = 49 and 61 give a = 99 and 999 and check back: evidence for Keiko, but both R were chosen above
+% 25); Step 3 the domain and range of the original and of the inverse (neutral: "a > -1" lets in values
+% between -1 and 0, which hints at Tomas without saying whether they are costs); Step 4 which equation is easier
+% (TE question 2).
+% Test (added): R = 31 (a = 2.162, a cost), R = 25 (a = 0, a boundary: "a > 0" and "a >= 0" rules disagree),
+% R = 19 (a = -0.684, a number but not a cost). Mixed: one case for each side and one boundary case.
+% Wrong method that reverses the answer: trying only revenues above 25 (49, 61, 31) and concluding "it always
+% works"; or the calculator slip 10^(R-25)/12 - 1 (about 8.3 x 10^22 at R = 49).
+% No protected number appears: the sheet uses R = 12 log(a + 1) + 25 (the TE's); quiz item 4 is
+% R = 3 log(a + 2) + 15. The word gloss is one line on page 1. Added sentences are listed on the key.
+%% Dec 5 fade (teacher request, same rules as 2-3 / 2-4): the work-page skeletons and hints that repeat this
+%% lesson's packet examples are cut from the student sheet and listed in the key ('Moved from the student sheet').
+%% House layout, the three reads, the sentence starters and the set-up frames no example models are unchanged.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.75in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 6-4, Problem 28: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 4: a logarithmic function as a model. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain when the inverse of a logarithmic function gives an answer that makes sense, using the words \emph{inverse}, \emph{logarithm}, \emph{exponential form}, \emph{domain} and \emph{range}.}\par}
+% The picture: the situation only (the model on an arrow from advertising to revenue, and a dashed question
+% arrow back). No values, no graph, no domain marks.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize, >=stealth]
+  \node[draw, rounded corners, fill=orange!10, minimum width=3.9cm, minimum height=1.1cm, align=center] (ad) at (-5.5,0) {\textbf{Advertising costs, $a$}};
+  \node[draw, rounded corners, fill=blue!7, minimum width=3.9cm, minimum height=1.1cm, align=center] (rev) at (5.5,0) {\textbf{Sales revenue, $R$}};
+  \draw[->, very thick] (ad.east) -- node[fill=white, draw, rounded corners, inner sep=4pt] {$R=12\log(a+1)+25$} (rev.west);
+  \draw[->, thick, dashed] (rev.south) .. controls ++(0,-1.5) and ++(0,-1.5) .. (ad.south)
+    node[pos=0.5, below=1pt, font=\footnotesize\itshape] {the inverse: revenue in, advertising cost out?};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+A company uses this function to relate sales revenue $R$ and advertising cost $a$. What is the equation of the inverse function? Which equation is easier to use to find $a$ for a given value of $R$?\par\vspace{8pt}
+Keiko says: ``Once we have the inverse, it gives the advertising cost $a$ for any revenue $R$ the company names.''\par\vspace{4pt}
+Tomas says: ``No. There are revenues $R$ that the inverse cannot give an advertising cost for.''\par\vspace{6pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\mdseries\footnotesize\textit{Words:} revenue = money a company takes in (ingresos); advertising = paying to tell people about a product (publicidad); inverse = the function that undoes another (inversa); cost = money you pay (costo).}\par\vspace{4pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in, top=0.35in, bottom=0.3in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 28: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1. Find the inverse} of $R=12\log(a+1)+25$. Solve for $a$ one step at a time. (Here $\log$ means base 10, and $\log y=c$ means $10^{c}=y$.)}{\vspace{3pt}\small
+\textit{Work:}\par\vspace{0.3in}
+Solve for $a$: \quad $a=$ \blank[6cm]\par}
+
+\partbox{\small\textbf{Step 2.} Use your inverse for $R=49$ and for $R=61$. Then put each $a$ back into $R=12\log(a+1)+25$ to check.}{\vspace{3pt}\small
+$R=49$: \ $a=$ \blank[2cm]\quad check: $R=$ \blank[1.4cm]\par\vspace{6pt}
+$R=61$: \ $a=$ \blank[2cm]\quad check: $R=$ \blank[1.4cm]\par}
+
+\partbox{\small\textbf{Step 3. Key features} (Example 1). The domain of $R=12\log(a+1)+25$ (the $a$ values the formula can use) is $a>$ \blank[1.2cm]; its range (the $R$ values it can give) is \blank[3cm]. An inverse swaps domain and range.}{\vspace{3pt}\small
+So the inverse can use $R$ values in \blank[3cm] \quad and it gives $a$ values with \blank[2.4cm]\par\vspace{5pt}
+\textbf{Step 4.} Which equation is easier to use to find $a$ when you know $R$? \blank[3.4cm] \quad Why? \hrulefill\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Keiko or Tomas? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Keiko (use your numbers from Steps 1--4): \hrulefill\par\vspace{6pt}
+b) Evidence for Tomas: \hrulefill\par\vspace{6pt}
+c) \textbf{My rule:} The inverse gives an advertising cost when \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{8pt}
+e) The other person would be right if \hrulefill\par\vspace{5pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule say which values of $R$ are allowed? Try one $R$ your rule allows and one it does not.}): \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Use your inverse from Step 1 for three new revenues. Then say what your rule from (c) says about each one.}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.25}\begin{tabular}{|c|>{\raggedright\arraybackslash}p{3.1cm}|>{\raggedright\arraybackslash}p{4cm}|>{\raggedright\arraybackslash}p{9.8cm}|}
+\hline
+$R$ & Divide step & $a$ from your inverse & Is it an advertising cost, by my rule? Keiko or Tomas? \\ \hline
+\rule{0pt}{15pt}31 & & & \\ \hline
+\rule{0pt}{15pt}25 & & & \\ \hline
+\rule{0pt}{15pt}19 & & & \\ \hline
+\end{tabular}}\par\vspace{6pt}
+Did your answer change as $R$ got smaller? Where? \blank[4.2cm]\quad Does your rule still work? \hrulefill\par\vspace{8pt}\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{6pt}\textbf{Claim:} \hrulefill\par\vspace{6pt}\textbf{Evidence:} \hrulefill\par\vspace{6pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can find the inverse of a logarithmic function by writing it in exponential form. & 1 \quad 2 \quad 3 \\ \hline
+I can say which inputs a formula can use and decide when its answer makes sense. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when the inverse gives an advertising cost, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

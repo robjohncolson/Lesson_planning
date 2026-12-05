@@ -1,0 +1,493 @@
+% Algebra 2 Lesson 11-6 packet: Introduction to Hypothesis Testing
+% (enVision A2 2024 TE, a2_11-6_TE.tex, printed pages 569A-576B)
+% 2026-11-18 overnight build (Topics 5-12). Plan: overnight_T5-12/plans/11-6.md (accepted as written by the
+% orchestrator; the 18 rules of RUN/WORKER_BRIEF.md "Learned from the pilot" win where the plan differs).
+% CHAIN: target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet.
+% TARGET QUESTION (Topic 11 Assessment, Form A): Target question 11 (Topic 11 Form A item 11), the battery data.
+%   A: 3.1, 3.3, 3.6, 3.2, 3.1 (original battery); B: 3.5, 3.4, 3.7, 3.9, 4.0 (new battery). Part A, the difference of the
+%   sample means to the nearest hundredth: 0.44 h (fill-in). Part B, a simulation sorted the data into two new groups 1000
+%   times; the difference of the means was normally distributed with mean -0.011 and SD 0.203; does the simulation allow you
+%   to reject the null hypothesis that there is no difference in battery life? Choices stacked: yes / no.
+%   KEY (orchestrator ruling 8): Part B YES (the top box): 0.44 lies beyond -0.011 + 2(0.203) = 0.395 (z = 2.22).
+%   The TE's PRINTED key is "no" (suspected printed error, named beside the key in \topictarget). Form B twin (protected):
+%   A = new battery 4.3, 4.7, 3.9, 4.1, 4.3; B = original 3.3, 4.2, 3.9, 3.7, 3.2; simulation mean 0.014, SD 0.283; printed key
+%   0.60 and "no"; computed yes (cutoff 0.580). No other Form A item is mapped to 11-6.
+%   Needs: Example 2 (difference of sample means; regrouping) for Part A; Example 3 (a randomization distribution and a
+%   decision) for Part B; Example 1 for the words null hypothesis and reject; PLUS an ADDED box, "The 2-standard-deviation rule"
+%   (the TE states the idea in 11-4 and 11-5 but 11-6 decides Example 3 by eye; ruling 8).
+% FEEDING SAVVAS LESSON QUIZ ITEMS (a2_11-6_quiz_fast): item 2 (Stacy's phone minutes, the difference of the sample means,
+%   18.7) 5 points, feeds Part A (Example 2, Practice 2); item 3 (fill in New Group 2: 75, 87, 95, 98, 103, 120, 127, then the new
+%   difference 9) 5 points, the one randomization that Part B summarizes (Example 2's regrouping, Try It 2, Practice 3); item 4
+%   (200 randomizations, mean -0.2, SD 9.1: D, phone use decreased) 5 points, Part B's own decision (Example 3 + the added box,
+%   Practice 4 and 5); item 1 (footballs, the null hypothesis: A, H0: p = 13) 5 points, the words Part B uses (Example 1, Try It 1,
+%   Practice 1); item 5 (SUV mileage claim, 37.8 +/- 2.1: m > 39.9) is the 5-point BONUS (Example 4, Try It 4, Practice 6). Nothing
+%   is left off. Total graded 20.
+% EXAMPLES KEPT: 1, 2, 3 and 4 (all four), plus the added 2-SD box between Try It 3 and Example 4. Example 4 is the bonus item's
+%   Example, but it is kept for two other reasons as well: ruling 8 asks this packet to name which center a range of reasonable
+%   means uses (11-5 centers on the population mean in one place and the sample result in another), and Example 4 is the
+%   Example of the lesson's only DOK 3 item (Practice 21, the bread label, a2_11-6_threereads_p21). CUT: none (TE Additional
+%   Examples are not printed).
+% ADDED (not in the TE): the box "The 2-standard-deviation rule" (rule, centers, and its use on Example 3's data: all 252
+%   regroupings of Example 2's ten values have mean 0 and SD about 0.9, computed for this packet); Example 3 reading frame;
+%   Example 4's "which center" blank and Try It 4's sigma line; the group labels on Example 2's mean blanks; Practice 1 to 6
+%   (all new). Examples are not worked in the student copy: every step is an \ans blank.
+% PROTECTED NUMBERS (no Try It or Practice reuses them): every Lesson Quiz item (quiz 1: 13 psi, 12.5 psi; quiz 2 to 4: Before
+%   103, 127, 87, 124, 95, 136, 130, After 83, 94, 120, 105, 75, 98, 96, 114.6, 18.7, New Group 1 and 2, 9, -0.2, 9.1, 200 runs;
+%   quiz 5: 37.8, 2.1, 35.7, 39.9); Form A item 11 (3.1 ... 4.0, 0.44, -0.011, 0.203, 1000 runs); Form B item 11 (4.3 ... 3.2,
+%   0.60, 0.014, 0.283). The four TE Try Its share none of them and stay as printed.
+% MC SLOTS: target 11 Part B yes (top box); quiz item 1 A; quiz item 4 D. Practice 1 is keyed C; Practice 2 C (target Part A and
+%   quiz 2 are fill-ins); Practice 4 is keyed no (the bottom box, not the ruled yes; it is the printed key's slot, see the
+%   teacher note); Practice 5 A; Practice 6 tiles "<" and the 2nd number (quiz 5: ">" and the 3rd). No Practice choice repeats a
+%   quiz or target choice word for word under the same letter.
+% IXL: RLB and MNM starred (the quiz's IXL replacement); BKR and JVK unstarred.
+% DOK 3: Practice 21 (the bread label, Example 4, DOK 3) is on its own sheet, a2_11-6_threereads_p21.pdf.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1 (four steps to
+% the hypotheses), Example 2 (means, difference, one regrouping), Example 3 (simulation histogram), the
+% 2-standard-deviation box and Example 4 (margin, range, compare). Try Its lose their symbol, mean,
+% margin and range frames; Practice frames and checks move to walk-aloud notes.
+% Language-goal words: hypothesis, null, alternative, simulation, reject, margin of error.
+% Key sentences (teacher addition, not TE):
+%   1. The null hypothesis says nothing changed; the alternative says something did.
+%   2. If chance alone could give the difference, I do not reject the null hypothesis.
+%   3. A difference outside mean $\pm$ 2 SD is too big to be chance alone.
+%   4. A claim outside the range of reasonable values makes me reject it.
+% Pre-fade backup: school/backups/11-6_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``The null hypothesis says nothing changed; the alternative says something did.''
+``If chance alone could give the difference, I do not reject the null hypothesis.''
+``A difference outside mean $\pm$ 2 SD is too big to be chance alone.''
+``A claim outside the range of reasonable values makes me reject it.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 11-6}{Introduction to Hypothesis Testing}
+
+% Essential question: verbatim from the TE (lesson overview). The goals name no protected number and no keyed answer
+% sentence; the language frame offers both outcomes ("is / is not", "reject / do not reject").
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How do you formulate and test a hypothesis using statistics?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can write a null hypothesis and an alternative hypothesis, find the difference of two sample means, and decide whether a difference is too large to be due to chance alone, using a simulation or a margin of error.}{I can explain a decision with the words \emph{null hypothesis}, \emph{alternative hypothesis}, \emph{sample mean}, \emph{randomize}, \emph{standard deviation} and \emph{reject}. \emph{Frame:} ``The difference is / is not too large to be due to chance, so I reject / do not reject the null hypothesis.'' \emph{(hip\'otesis nula, hip\'otesis alternativa)}}
+
+% R12 Opener: TE page 569B, Step 1 (Explore & Reason), verbatim: the stem, the two coin tables and Parts A to C.
+% The TE labels both tables "Coin 1"; the second is printed "Coin 2" (see the teacher note).
+\wspart{Explore}{Explore \& Reason}
+The tables below each show the results of flipping a coin 30 times.\par\vspace{1pt}
+{\footnotesize\itshape flip = throw into the air (\emph{lanzar}); heads = \emph{cara}; tails = \emph{cruz}; fair coin = a coin with equal chances of heads and tails (\emph{moneda justa}).}\par\vspace{6pt}
+\setlength{\tabcolsep}{8pt}\renewcommand{\arraystretch}{1.1}
+\begin{minipage}[t]{0.48\textwidth}\centering\textbf{Coin 1}\par\vspace{3pt}
+\begin{tabular}{|*{6}{c|}}\hline
+H&H&H&H&H&T\\\hline
+H&T&T&H&H&T\\\hline
+T&T&H&H&T&H\\\hline
+H&H&T&T&T&H\\\hline
+H&T&T&H&T&H\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\centering\textbf{Coin 2}\par\vspace{3pt}
+\begin{tabular}{|*{6}{c|}}\hline
+T&T&H&T&H&H\\\hline
+H&T&T&T&H&T\\\hline
+T&T&H&T&T&T\\\hline
+H&T&T&T&T&T\\\hline
+T&T&T&H&T&T\\\hline
+\end{tabular}
+\end{minipage}\par\vspace{8pt}
+\renewcommand{\arraystretch}{1}
+\textbf{A.} How many heads and how many tails resulted from flipping each coin 30 times?\par\vspace{6pt}
+Coin 1: \ans{1.2cm}{17} heads, \ans{1.2cm}{13} tails \qquad\qquad Coin 2: \ans{1.2cm}{8} heads, \ans{1.2cm}{22} tails\par\vspace{8pt}
+\textbf{B.} How many heads and how many tails would you expect from flipping a fair coin 30 times? \ans{1.2cm}{15} heads, \ans{1.2cm}{15} tails. \ Is either of these coins close to what you would expect?\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{C.} \textit{Construct Arguments} Can you conclude with certainty that either of the coins is fair? Can you conclude that either of the coins is unfair?\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{14pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{14pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: Coin 2 has far more tails than heads; Coin 1 is close to half and half; both tables have 30 flips; a fair coin should give about 15 of each. Wonder: how far from 15 is too far? Would 300 flips show the same thing? Could a fair coin give 8 heads?
+\textbf{TE answers.} A: Coin 1, 17 heads and 13 tails; Coin 2, 8 heads and 22 tails (the TE calls this sample student work). B: 15 heads and 15 tails; the results of flipping Coin 1 are close to the expected results. C: No; but the results of flipping Coin 2 are unusual enough to warrant further investigation.
+\textbf{TE questions.} Before: What do you notice about the tables? (Each has 30 items, H or T; Coin 2 seems to have more T than H.) During: How can you find how many heads and tails to expect from a fair coin? (The chance of heads is 0.5, so half of 30 each.) Early finishers: flip a coin 30 times, then a different coin 30 times; how do your results compare with the tables? (The TE says both are similar to Coin 1.) After: What would raise your certainty that a coin is fair? (More flips.) What would make you believe a coin is unfair? (Far more heads than tails or far more tails than heads.) Habits of Mind (Reason): if you got exactly 15 heads and 15 tails, could you say for certain the coin was fair? (No; the sample is small and may not represent the population.)
+\textbf{Printed error.} The TE prints ``Coin 1'' above both tables; its digital preview and answer key call the second table Coin 2. This packet prints ``Coin 2'' so that the Part A answers make sense. \textbf{Link for the teacher (not printed):} for a fair coin, $P(X\le 8)\approx0.0081$ in 30 flips (scipy); 8 heads is unusual, 17 heads ($P(X\le17)\approx0.82$) is not. That is the question of Example 3: is the result unusual?}
+
+\studentbreak
+
+\wspart{Example 1}{Write Hypotheses}
+\pagequote{The null hypothesis says nothing changed; the alternative says something did.}
+A car has been getting 34.6 miles per gallon. With a fuel additive, the car gets 35.3 miles per gallon. What hypotheses would you test to determine whether the increase in mileage is due to the additive?\par\vspace{2pt}
+{\footnotesize\itshape additive = something added to a product (\emph{aditivo}); mileage = miles per gallon; hypothesis = \emph{hip\'otesis}; parameter = \emph{par\'ametro}.}\par\vspace{6pt}
+The first step in determining whether the additive is effective is to formulate hypotheses to test using statistical methods.\par\vspace{6pt}
+\textbf{Step 1} \ Determine what your question means in terms of a parameter.\par\vspace{3pt}
+The additive works if a car gets a \ans{1.8cm}{higher} mean gas mileage when using the additive than the mean gas mileage when not using the additive.\par\vspace{7pt}
+\textbf{Step 2} \ State this information about the parameter mathematically.\par\vspace{3pt}
+Let $\mu$ represent the mean gas mileage for the car with the additive. You want to know if $\mu\ \ans{0.8cm}{$>$}\ \ans{1.2cm}{34.6}$. This is a hypothesis, a possible explanation for what you observe.\par\vspace{7pt}
+\textbf{Step 3} \ State what would happen if this hypothesis is not true.\par\vspace{3pt}
+If the fuel additive does not cause an increase in gas mileage, then $\mu=\ans{1.2cm}{34.6}$. This is also a hypothesis.\par\vspace{4pt}
+{\small\textbf{Communicate Precisely.} Exactly one of the hypotheses can be true. Data from an experiment will provide evidence to help you argue for which hypothesis is more likely true.}\par\vspace{7pt}
+\textbf{Step 4} \ Write the null hypothesis and alternative hypothesis.\par\vspace{3pt}
+The hypothesis that there is no increase with the additive is the \ans{2cm}{null} hypothesis and is denoted $H_0$. The hypothesis that includes only the possibility of a difference is the \ans{2.6cm}{alternative} hypothesis and is denoted $H_a$.\par\vspace{8pt}
+The hypotheses used to determine whether the fuel additive causes an increase in gas mileage are:\par\vspace{6pt}
+\hspace{1.5cm}$H_0:\ \mu=\ans{1.4cm}{34.6}$ \qquad\qquad $H_a:\ \mu\ \ans{0.8cm}{$>$}\ \ans{1.4cm}{34.6}$
+
+\tnote{TE answer: $H_0:\mu=34.6$; $H_a:\mu>34.6$. TE questions: What do you know? (The mileage before and with the additive.) What is a hypothesis? (An explanation of occurrences.) Why must one of the hypotheses be true? (Either the additive increases the mean mileage or it stays the same: the two hypotheses cover both cases.) Why do the names make sense? (The null hypothesis includes the possibility of no change; the alternative includes a difference, an alternative to the quantities of interest.) The TE's Step 1 to 4 sentences that state a blank's answer (``the additive works if a car gets a higher mean gas mileage'', ``the hypothesis that there is no increase ... is the null hypothesis'', ``Ha is mu > 34.6 because ...'') are turned into blanks in the student copy; Step 4's last pair of lines is the TE's closing statement. Printed note (TE): the TE writes $H_0:\mu=34.6$ as the complement of $\mu>34.6$, which also includes values below 34.6; TE Practice 12 and the Reteach sheet write $H_0:\mu\ge18$ and $H_0:\mu\ge2.3$. Accept $=$ or $\ge$/$\le$ in every null hypothesis. ELL (TE): discuss random and randomize; the additive is ``added ingredient, preservative''.}
+
+\wspart{Try It 1}{Write the hypotheses}
+A soccer goalie saved 46.4\% of her opponents' tiebreaker attempts. After her coach adjusted her position in the goal, she saved 47.3\% of the attempts. Write the null hypothesis and alternative hypothesis for a statistical study to evaluate the population parameter $P$, the proportion of tiebreaker goals she saves after working with her coach.\par\vspace{4pt}
+{\footnotesize\itshape tiebreaker = a shot that decides a tied game; goalie = \emph{portero}.}\par\vspace{8pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+$H_0$: \ans{3.2cm}{$P=0.464$}\par\vspace{12pt}
+$H_a$: \ans{3.2cm}{$P>0.464$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}
+
+\tnote{TE answer: $H_0:P=0.464$; $H_a:P>0.464$. TE Elicit Evidence: how do you find the null hypothesis? (The one that includes the possibility of no change; the other is the alternative.) Habits of Mind: the quantity of interest is 46.4\%, because the benchmark is the proportion before the treatment. $H_0:P\le0.464$ is also correct. The TE prints the proportion with a capital $P$. Not collided: no protected item uses 46.4\% or 47.3\%.}
+\tnote{\textbf{Try It 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): as in Example 1 Step 4: $H_0$ uses $=$ and the old value 0.464; $H_a$ uses $>$ and the same value.}
+
+\studentbreak
+
+\wspart{Example 2}{Examine Data from an Experiment}
+\pagequote{If chance alone could give the difference, I do not reject the null hypothesis.}
+A car company performed an experiment to determine whether the fuel additive from Example 1 increases a particular type of car's gas mileage. The company recorded the gas mileage of ten identical cars all driven under the same conditions with and without the use of the fuel additive.\par\vspace{4pt}
+{\footnotesize\itshape identical = exactly alike (\emph{id\'entico}); variation = how much values differ (\emph{variaci\'on}); randomize = sort by chance, without a pattern (\emph{aleatorizar}).}\par\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|*{5}{c|}}\hline
+Without Additive & 34.1 & 33.8 & 36.7 & 35.1 & 33.1\\\hline
+With Additive & 34.8 & 32.9 & 36.1 & 36.0 & 36.8\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.68in}
+\end{minipage}\par\vspace{5pt}
+How can you use the data to compare the effectiveness of the additive? Let $\mu_1$ be the mean gas mileage with the additive and let $\mu_2$ be the mean without it. If there were no difference in the gas mileages with or without the additive, the means would be equal and their difference $\mu_1-\mu_2$ would be \ans{0.8cm}{0}. If the additive increases gas mileage, the difference of the means would be \ans{2.6cm}{greater than 0}.\par\vspace{8pt}
+\hspace{1.2cm}$H_0:\ \mu_1-\mu_2=\ans{0.8cm}{0}$ \qquad\qquad $H_A:\ \mu_1-\mu_2\ \ans{0.8cm}{$>$}\ \ans{0.8cm}{0}$\par\vspace{5pt}
+Sample means: \ with the additive, $\bar{x}=\ans{1.6cm}{35.32}$ \qquad without the additive, $\bar{x}=\ans{1.6cm}{34.56}$\par\vspace{2pt}
+{\footnotesize\itshape Recall that $\bar{x}$ represents the sample mean. Note that the hypotheses use the population mean $\mu$.}\par\vspace{5pt}
+The difference of the sample means is \ \ans{1.4cm}{35.32} $-$ \ans{1.4cm}{34.56} $=$ \ans{1.4cm}{0.76}. \ The average gas mileage with the additive was \ans{1.2cm}{0.76} miles per gallon greater than the average without it. But is this due to the additive, or to random variation?\par\vspace{6pt}
+It is extremely unlikely that all ten cars will have exactly the same gas mileage, even if the additive has no effect. By chance alone, the cars with the higher gas mileage could have landed in one group.\par\vspace{6pt}
+One way to test the hypotheses is to randomly assign the data to two new groups many times and look at the differences of the means. The table shows one such assignment. {\footnotesize\itshape (Use technology or draw slips of paper from a container to sort the data into two new groups at random.)}\par\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|l|*{5}{c|}}\hline
+New Group 1 & 34.8 & 33.8 & 36.7 & 36.1 & 33.1\\\hline
+New Group 2 & 34.1 & 35.1 & 36.0 & 32.9 & 36.8\\\hline
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.68in}
+\end{minipage}\par\vspace{6pt}
+Mean, New Group 1: \ans{1.5cm}{34.9} \quad Mean, New Group 2: \ans{1.5cm}{34.98} \quad Difference (larger $-$ smaller): \ans{1.3cm}{0.08}\par\vspace{5pt}
+Compare this new difference with the original difference of the sample means.\par\vspace{11pt}
+\rule{\linewidth}{0.4pt}\par\vspace{5pt}
+Can you decide after one regrouping whether to reject the null hypothesis? Why or why not?\par\vspace{11pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: the original sample means differ by 0.76 (35.32 with, 34.56 without); the regrouped means are 34.9 and 34.98, with difference 0.08, which is closer to 0 than 0.76; many more resamples are needed before possibly rejecting the null hypothesis (Example 3). TE questions: How are the sample means different from the population mean? (The sample means are the means of the items in the samples; the population mean is the mean of the whole population.) What do you notice in the diagram? (The additive mileage is greater in 3 cases and less in 2.) How are the new groups different from the original samples? (The original samples are separated by a parameter; the new groups are random.) Why randomize many times? (A few regroupings may not represent the situation and may lead you to reject the null hypothesis wrongly.) Habits of Mind: if the new random groups give a greater difference, what do you conjecture? (The original difference was likely due to natural variation.)
+\textbf{Printed errors, corrected on the student page.} (1) The TE prints $\bar{x}_1=34.56$ and $\bar{x}_2=35.32$, although $\mu_1$ is defined as the WITH-additive group (whose mean is 35.32); this packet labels the two mean blanks by group (with / without) and prints no subscripts. No number changes; the difference 0.76 is right. (2) The TE sentence ``If there is a difference in mileage, there is likely to be large variability in the distribution of differences'' is loose: a real effect puts the observed difference far out in the tail of the randomization distribution; it does not widen that distribution. It is left out of the student copy. Compressed (no number changed): the TE's ``look at the variability of the differences of the means'' prints as ``look at the differences of the means''; its two sentences on chance grouping (``There will always be some amount of variation. It is possible that by chance alone the cars with the higher gas mileage were grouped together and the cars with the lower gas mileage were grouped together.'') print as one; and ``greater than 0'' is one blank, so the printed 0 does not answer the blank before it (rule 18). The TE's ``closer to 0 than the original difference'' and ``many more resamples are needed'' are turned into the two questions at the bottom (rule 18). \textbf{Convention.} The TE reports the new difference as the positive gap (0.08, 1.64, and quiz item 3's 9), so the student copy says ``subtract the smaller from the larger'' for regroupings (added words); the signed difference with minus original appears in the histogram of Example 3. ELL (TE): random versus randomize (``A \_\_\_ sample is based on chance'': random; ``you had to \_\_\_ the data'': randomize); additive = added ingredient. Computed (scipy / itertools, verify\_packet.py): the exact randomization distribution of these ten values (all 252 splits) has mean 0 and SD $\approx0.9098$.}
+
+\studentbreak
+
+\wspart{Try It 2}{Regroup and compare}
+In one particular randomization one group has these data values: 34.1, 36.7, 35.1, 36.1, 36.8.\par\vspace{5pt}
+\textbf{a.} Identify the data values for the other group.\par\vspace{7pt}
+\ans{1.3cm}{33.8} \ \ans{1.3cm}{33.1} \ \ans{1.3cm}{34.8} \ \ans{1.3cm}{32.9} \ \ans{1.3cm}{36.0}\par\vspace{7pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{b.} Calculate the difference of the means for the two groups.\par\vspace{6pt}
+Difference \emph{(smaller from larger)}: \ans{1.6cm}{1.64}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.6in}
+\end{minipage}
+
+\tnote{TE answers: a. 33.8, 33.1, 34.8, 32.9, 36.0. b. 1.64 (the means are 35.76 and 34.12). TE Common Error: some students subtract the corresponding data values when finding the difference of the means; have them find and circle the mean of each group first, then subtract the two means. Not collided: the data are Example 2's, and no protected item uses 1.64.}
+\tnote{\textbf{Try It 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): b. find each group's mean first, as in Example 2: 35.76 and 34.12.}
+
+\wspart{Example 3}{Use Simulation Results to Test Hypotheses}
+How can continued randomization of the gas mileage data be used to test the hypotheses in Example 2? If you randomize the data many times, you can create a distribution that you can use to evaluate the hypotheses. Follow these steps.\par\vspace{4pt}
+\textbf{1.} Pool all data values into a single set. \quad \textbf{2.} Create two new groups of data values at random from the pool. Each data value must be used exactly \ans{1.2cm}{once}. \quad \textbf{3.} Calculate the difference of the means for the new groups. \quad \textbf{4.} Repeat.\par\vspace{4pt}
+With the ten cars of Example 2, each new group has \ans{0.8cm}{5} values.\par\vspace{6pt}
+The histogram shows the result of 200 randomizations. The dashed line marks the original difference of the sample means.\par\vspace{4pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\begin{tikzpicture}
+\begin{axis}[width=9.4cm,height=4.7cm,xmin=-3,xmax=3,ymin=0,ymax=90,xtick={-3,-2,-1,0,1,2,3},ytick={0,20,...,80},
+xlabel={Difference of Means},ylabel={Frequency},tick label style={font=\scriptsize},label style={font=\small},
+ymajorgrids,grid style={gray!35},clip mode=individual]
+\addplot[draw=none] coordinates {(-3,0) (3,0)};
+\draw[fill=gray!20] (axis cs:-3,0) rectangle (axis cs:-2,4);
+\draw[fill=gray!20] (axis cs:-2,0) rectangle (axis cs:-1,26);
+\draw[fill=gray!20] (axis cs:-1,0) rectangle (axis cs:0,71);
+\draw[fill=gray!20] (axis cs:0,0) rectangle (axis cs:1,74);
+\draw[fill=gray!20] (axis cs:1,0) rectangle (axis cs:2,22);
+\draw[fill=gray!20] (axis cs:2,0) rectangle (axis cs:3,3);
+\node[font=\scriptsize,above] at (axis cs:-2.5,4) {4};
+\node[font=\scriptsize,above] at (axis cs:-1.5,26) {26};
+\node[font=\scriptsize,above] at (axis cs:-0.5,71) {71};
+\node[font=\scriptsize,above] at (axis cs:0.5,74) {74};
+\node[font=\scriptsize,above] at (axis cs:1.5,22) {22};
+\node[font=\scriptsize,above] at (axis cs:2.5,3) {3};
+\draw[very thick,dashed] (axis cs:0.76,0) -- (axis cs:0.76,86);
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\raggedright
+The dashed line is at \ans{1.2cm}{0.76}.\par\vspace{8pt}
+Bars to the right of 1: \ans{0.9cm}{22} $+$ \ans{0.9cm}{3} $=$ \ans{0.9cm}{25} of the 200.\par\vspace{8pt}
+Part of the 0-to-1 bar is also to the right of the line. So the differences were greater than the dashed line almost a \ans{1.8cm}{quarter} of the time.
+\end{minipage}\par\vspace{5pt}
+Is the original difference unusual among the 200 randomizations? Use the histogram to explain.\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{7pt}
+Decision: we \ans{1.8cm}{cannot} reject the null hypothesis, because \hrulefill\par\vspace{7pt}
+{\small\textbf{Common Error.} The first experiment used a very small sample. It is hard to get reliable results from a small sample. Repeat the experiment with more trials.}
+
+\tnote{TE answer: the initial difference could reasonably be attributed to the variability inherent in random sampling; this small experiment does not give convincing evidence that the additive improved the mileage; we cannot reject the null hypothesis. The TE sentences that state the blanks (``greater than 0.76 almost a quarter of the time'', the callout ``In this distribution, the original difference of sample means is not that unusual'', and the closing ``we cannot reject the null hypothesis'') are in this note and not on the student page. TE questions: How could you create two new random groups? (Use technology to number the values and sort the numbers randomly.) Would larger samples make you reject the null hypothesis? (Possibly; you would have to do more testing.) Histogram (TE page 572, checked): bars 4, 26, 71, 74, 22, 3 on unit bins from $-3$ to 3 (200 randomizations, total checked), dashed line (red in the TE) at about 0.76. Reading it: the bars right of 1 hold $22+3=25$ of 200 ($12.5\%$); the part of the 0-to-1 bar to the right of 0.76 adds about 18, so about 43 of 200; the TE says ``almost a quarter''; the exact randomization distribution of all 252 splits gives $P(\text{difference}\ge0.76)\approx0.218$ (verify\_packet.py). Accept any answer that says the line sits in the thick middle of the distribution. Added (not in the TE): the line ``With the ten cars of Example 2, each new group has \_\_\_ values'' (answer 5), the reading frame beside the histogram, and the full ``because'' line. The last line of the student page is the TE's Common Error callout, printed after the decision so it does not answer it.}
+
+\studentbreak
+
+\wspart{Try It 3}{Use a simulation}
+The fuel additive was tested again, resulting in the data displayed below. Use a simulation to randomly assign the data into two new groups. Find the difference of the means of the original sample and the new groups you just created. How do they differ? Explain what additional information you need to be able to test the hypotheses from Example 2.\par\vspace{6pt}
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.25}\small
+\begin{tabular}{|l|*{10}{c|}}\hline
+Without Additive & 34.1 & 32.8 & 33.8 & 30.9 & 36.7 & 33.4 & 35.1 & 32.1 & 30.4 & 33.1\\\hline
+With Additive & 34.8 & 35.1 & 32.9 & 35.3 & 36.1 & 36.9 & 36.0 & 37.2 & 36.3 & 36.8\\\hline
+\end{tabular}}\par\vspace{8pt}
+Original difference (with $-$ without) $=\ans{1.3cm}{2.5}$\par\vspace{10pt}
+One random regrouping (slips of paper, or technology). Write each new group below.\par\vspace{4pt}
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1}
+\begin{tabular}{|l|*{10}{p{1.15cm}|}}\hline
+New Group 1 \rule[-8pt]{0pt}{24pt} & & & & & & & & & & \\\hline
+New Group 2 \rule[-8pt]{0pt}{24pt} & & & & & & & & & & \\\hline
+\end{tabular}}\par\vspace{6pt}
+New difference: \rule{1.6cm}{0.4pt}\par\vspace{8pt}
+How do the new difference and the original difference differ?\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+Explain what additional information you need to test the hypotheses from Example 2.\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer (verbatim): the difference in means in the original groups is 2.5. Check students' simulations. Sample: it is clear that 2.5 is greater than the difference in means of most samples generated at random; the null hypothesis can be rejected, and the alternative hypothesis is supported; the difference between the mean gas mileage with and without the additive is unlikely to be due to chance. Checked: without 33.24 and with 35.74, difference 2.5 (verify\_packet.py). A 20\,000-run simulation of these twenty values gives mean $\approx0$ and SD $\approx0.91$, so 2.5 is about 2.8 standard deviations out: reject, which agrees with the TE. ``Use a simulation'': in class one regrouping with slips of paper or a random-digit list (the TE's Use Appropriate Tools note); technology optional. The grid has room for ten values per group; the means and new difference are open lines because every student's regrouping differs. TE Elicit Evidence: students should be more confident here than in the original experiment (a larger sample). The additional information needed is the whole distribution of differences from many randomizations and a rule for ``unusual'' (the next box). TE Try It 3 is kept as printed; no protected item shares these data.}
+\tnote{\textbf{Try It 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): find each mean first, as in Example 2: without $\bar x=33.24$, with $\bar x=35.74$; then the two new group means.}
+
+\vspace{6pt}
+\pagequote{A difference outside mean $\pm$ 2 SD is too big to be chance alone.}
+% Added (not in the 11-6 TE): the 2-standard-deviation rule, taken from 11-4 and 11-5 (ruling 8).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{The 2-standard-deviation rule.} \ {\footnotesize\itshape (Review from Lessons 11-4 and 11-5.)}\par\vspace{4pt}
+\textbf{1.} If the null hypothesis is true, the differences from many randomizations pile up in a normal shape. In a normal distribution, about \ans{1cm}{95}\% of the values are within 2 standard deviations of the mean.\par\vspace{5pt}
+\textbf{2. The rule.} Find the range that chance alone gives: from (simulation mean $-$ 2 SD) to (simulation mean $+$ 2 SD). If the observed difference is \emph{outside} the range, it is too different to be chance: reject $H_0$. If it is \emph{inside}, it could be chance: do not reject $H_0$. The same test with a z-score: reject when $\dfrac{\text{observed}-\text{mean}}{\text{SD}}$ is more than 2 or less than $-2$.\par\vspace{5pt}
+\textbf{3. Which center?} For a simulation, center the range on the simulation's mean (what chance gives when $H_0$ is true), not on your observed difference. Example 4 (next) centers its range on the sample mean and asks whether the claim falls inside. Both ask the same question: is the gap between what you observed and what $H_0$ says more than 2 standard deviations (the margin of error)? So both give the same verdict.\par\vspace{5pt}
+\textbf{4. Try it on Example 3.} All 252 ways to regroup Example 2's ten cars give differences with mean 0 and standard deviation about 0.9.\par\vspace{4pt}
+Range: \ans{1.3cm}{$-1.8$} to \ans{1.3cm}{1.8} \qquad Is the original difference, \ans{1cm}{0.76}, inside the range? \ans{1.5cm}{inside}\par\vspace{4pt}
+So we \ans{2.2cm}{do not reject} the null hypothesis.}}\par
+
+\tnote{Added, not in the 11-6 TE (orchestrator ruling 8: ``bring the 2-SD rule into the packet explicitly, labeled with where the TE states it''). Sources: Lesson 11-4, Concept: The Empirical Rule (printed page 553): about 95\% of the data fall within 2 standard deviations of the mean; Lesson 11-5, Concept: Margin of Error (printed page 565): 95\% of sample results fall within two standard deviations; the z-score is 11-4's. Part 1's blank is that 95\%. Parts 2 and 3 print in full (a blank there would be answered by the sentence in front of it; rule 18). \textbf{Centers (ruling 8).} A simulation's range is centered on the simulation's mean, because the randomization distribution shows what the differences look like when $H_0$ is true; it is not centered on the observed difference. Centering on the observed difference instead (observed $\pm\,2$ SD) gives the same verdict, because both checks ask whether the gap between the observed value and the null value is more than 2 SD. 11-6 Example 4 centers on the sample mean (as the TE prints) and asks whether the claim is inside; 11-5 Example 4 and target 10 center on the population mean. Part 4 numbers are computed for this packet from the TE's data (verify\_packet.py): all $\binom{10}{5}=252$ regroupings of Example 2's ten values give mean 0 and SD $\approx0.9098$ (the box says about 0.9); range $-1.8$ to 1.8; 0.76 is inside (z $\approx0.84$); the TE's 200-run histogram has midpoint SD $\approx0.97$, the same verdict. \textbf{This box is exactly the move of Target question 11 Part B and of quiz item 4:} $-0.011+2(0.203)=0.395<0.44$, so yes (ruling 8; the TE prints no); $-0.2+2(9.1)=18.0<18.7$, so D. The z-test statement holds for all of them: target $z\approx2.22$, Form B $z\approx2.07$, quiz item 4 $z\approx2.08$, Example 3 $z\approx0.84$, Try It 3 $z\approx2.8$. If 11-4 or 11-5 was skipped, this is the only place students meet the rule.}
+
+\studentbreak
+
+\wspart{Example 4}{Evaluate a Report Based on Data}
+\pagequote{A claim outside the range of reasonable values makes me reject it.}
+Best Bet Mac \& Cheese reports that the average price for a box of their product is \$1.45. A marketing company selects a national sample of 100 retail prices. The standard deviation of prices nationally is \$0.20 and the mean of the prices of the sample is \$1.65. Does this study provide strong evidence that Best Bet's claim is false?\par\vspace{2pt}
+{\footnotesize\itshape claim = a statement that something is true (\emph{afirmaci\'on}); margin of error = \emph{margen de error}; national = across the whole country.}\par\vspace{6pt}
+\textbf{Step 1} \ Write the null hypothesis and alternative hypothesis for this study.\par\vspace{3pt}
+\hspace{1.2cm}$H_0:\ \mu=\ans{1.4cm}{1.45}$ \qquad\qquad $H_A:\ \mu\ \ans{1cm}{$\neq$}\ \ans{1.4cm}{1.45}$\par\vspace{7pt}
+\textbf{Step 2} \ Calculate the margin of error for the new sample. Use the formula $m=\dfrac{2\sigma}{\sqrt{n}}$, where $\sigma$ is the population standard deviation and $n$ is the number of prices sampled.\par\vspace{4pt}
+\hspace{1.2cm}$m=\dfrac{\raisebox{4pt}{$2(\ans{1.2cm}{0.20})$}}{\sqrt{\rule{0pt}{2.1ex}\ans{1.2cm}{100}}}=\ans{1.2cm}{0.04}$\par\vspace{7pt}
+\textbf{Step 3} \ Use the sample statistic and margin of error to predict a range of reasonable values estimating the population parameter: sample mean $\pm$ margin of error.\par\vspace{4pt}
+\hspace{1.2cm}$\ans{1.2cm}{1.65}\pm\ans{1.2cm}{0.04}=\ans{1.2cm}{1.61}$ to \ans{1.2cm}{1.69}\par\vspace{7pt}
+\textbf{Step 4} \ Compare the claim to the predicted interval.\par\vspace{4pt}
+The claim, \$\ans{1.2cm}{1.45}, falls \ans{2cm}{outside} the range of reasonable values. This evidence suggests you should \ans{1.8cm}{reject} the null hypothesis.\par\vspace{5pt}
+{\footnotesize\itshape Note: this range is centered on the sample mean. The simulation range in the box on the previous page was centered on the simulation's mean.}\par\vspace{5pt}
+{\small\textbf{Study Tip.} You can use margin of error to find the range of reasonable means for a study. If the mean in a claim is within that range, then the data do not disprove the claim.}
+
+\tnote{TE answer: yes; reject the null hypothesis because 1.45 is outside the predicted interval 1.61 to 1.69. $m=\frac{2(0.20)}{\sqrt{100}}=0.04$; $1.65\pm0.04$ gives 1.61 to 1.69. TE callouts: the Study Tip is printed in full (it states the rule without the answer). TE questions: which value makes the hypotheses and which tests them? (The claimed price makes the hypotheses; the sample is what tests them.) How does the margin of error help? (It gives the range of reasonable means; if the claimed mean is outside, you may reject $H_0$.) Printed note: the TE illustration prints a bar over $\sigma$; the text uses $\sigma$ for the population standard deviation, as printed here. Step 3 prints the TE's formula sentence without its numbers ($\sigma=\$0.20$, $n=100$ are in the stem). \textbf{Added:} the step labels and blanks, and the italic line after Step 4, ``this range is centered on the sample mean'' (printed, not a blank, because Step 3 already prints ``sample mean $\pm$ margin of error''); it ties to the box ``Which center?'': the simulation range is centered on the simulation's mean, this range on the sample mean, and both give the same verdict (the gap $|1.65-1.45|=0.20$ is more than the margin 0.04). Additional Example 4 (TV prices, TE extra) is not printed.}
+
+\wspart{Try It 4}{Is the revised claim supported?}
+Best Bet revises their claim and reports an average retail price of \$1.60. A second marketing study sampled 300 prices for Best Bet Mac \& Cheese finding a mean price of \$1.64. \emph{(Use $\sigma=\$0.20$ from Example 4.)}\par\vspace{8pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\textbf{a.} What is the margin of error for the new sample?\par\vspace{6pt}
+$m\approx\ans{1.2cm}{0.02}$\par\vspace{8pt}
+\textbf{b.} Is Best Bet's revised claim supported by this new study? Explain why or why not.\par\vspace{8pt}
+Supported? \ans{1.6cm}{no} \ Why? \hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.75in}
+\end{minipage}
+
+\tnote{TE answers: a. 0.02. b. new interval of reasonable values \$1.62 to \$1.66; no, Best Bet's claim is still not within the range of predicted values and is not supported by the study. Computed: $\frac{2(0.20)}{\sqrt{300}}\approx0.0231$, rounded to 0.02 as the TE does; unrounded range 1.617 to 1.663; \$1.60 is outside either way. TE Elicit Evidence: without calculating, expect the revised claim to be more likely true (it is closer to the study mean). The TE does not restate $\sigma$ in Try It 4; the italic line is added. Claim-centered check, same verdict: $|1.64-1.60|=0.04>0.02$.}
+\tnote{\textbf{Try It 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): a. $m=\frac{2(0.20)}{\sqrt{300}}\approx0.0231\approx0.02$; b. range $1.64\pm0.02$: 1.62 to 1.66, so \$1.60 is outside.}
+
+\studentbreak
+
+% Practice (R5): parallels of target question 11 (Practice 2, 3, 4 and 5), quiz items 1 to 5. All new numbers.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Write the hypotheses.} Mai's mean time for the 50-meter freestyle was 31.4 seconds. After a new training plan, her mean time is 30.2 seconds. A study will test whether the plan lowers her time.\par\vspace{4pt}
+\textbf{a.} Select the null hypothesis $H_0$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{18pt}\textbf{A.} $H_0:\mu=30.2$ & \textbf{B.} $H_0:\mu<31.4$ & \textbf{C.} $H_0:\mu=31.4$ & \textbf{D.} $H_0:\mu>30.2$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+Answer to a: \ans{1cm}{C}\par\vspace{10pt}
+\textbf{b.} Write the alternative hypothesis.\par\vspace{6pt}
+$H_a$: \ans{3.2cm}{$\mu<31.4$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 1, the footballs: A, $H_0:p=13$). Answer \textbf{a. C}; \textbf{b. $H_a:\mu<31.4$} (a lower time is the improvement). Slips: A uses the after value 30.2 (quiz item 1's choice B slip); B writes the alternative as the null; D uses the after value with the wrong direction. In b, $>$ is the slip of copying Example 1's direction (there, more was better). If a student writes the null with $\ge$ (as the TE's Practice 12 does), the alternative is the same $\mu<31.4$. Slot C: not quiz item 1's A; quiz item 1's choices (p, 13, 12.5) appear nowhere. The Check line is added; it holds for quiz item 1 (the benchmark is 13, the value before the game), Example 1 and Try It 1; in Example 4 the benchmark is the company's claimed value, 1.45, not a value before a change. Numbers 31.4 and 30.2 are not protected.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the null says nothing changed: the benchmark is the value before the change, 31.4.}
+
+\vspace{8pt}
+\textbf{2. Difference of the sample means.} A gardener tests whether a new plant food makes plants grow more. Growth in one week (cm):\par\vspace{4pt}
+{\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.2}\small
+\begin{tabular}{|l|*{5}{c|}}\hline
+Original food & 8.0 & 8.6 & 8.1 & 9.1 & 8.5\\\hline
+New food & 9.0 & 8.4 & 9.7 & 8.8 & 9.2\\\hline
+\end{tabular}}\par\vspace{6pt}
+What is the difference of the sample means (new minus original)?\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $-0.56$ & \textbf{B.} $0.50$ & \textbf{C.} $0.56$ & \textbf{D.} $2.80$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+Answer: \ans{1cm}{C}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels Target question 11 Part A, the battery data: 0.44 h, a fill-in, and quiz item 2, Stacy's minutes: 18.7, a fill-in; neither has an answer letter). Answer \textbf{C}: the means are 8.46 and 9.02, and $9.02-8.46=0.56$. Slips: A subtracts in the wrong order ($-0.56$; Form B of item 11 swaps which row is the new battery, so order matters); B subtracts the medians ($9.0-8.5=0.5$); D subtracts the sums ($45.1-42.3=2.8$) and forgets to divide by 5. The Check line is added and holds for every target and quiz item (a mean of any group is between that group's smallest and largest values); it catches D. The order words ``new minus original'' are in the stem because the quiz item 2 and the target print their own orders. Numbers checked: none of the protected items' data.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): means: original 8.46, new 9.02; a mean must be between the smallest and largest values in its row.}
+
+\vspace{8pt}
+\textbf{3. Regroup.} The gardener randomly sorted all ten values from Practice 2 into two new groups. New Group 1: 8.1, 8.4, 8.8, 9.1, 9.7.\par\vspace{4pt}
+\textbf{a.} Fill in New Group 2 in order from least to greatest.\par\vspace{6pt}
+\ans{1.3cm}{8.0} \ \ans{1.3cm}{8.5} \ \ans{1.3cm}{8.6} \ \ans{1.3cm}{9.0} \ \ans{1.3cm}{9.2}\par\vspace{8pt}
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+\textbf{b.} Find the new difference \emph{(larger $-$ smaller)}. \ans{1.4cm}{0.16}\par\vspace{6pt}
+\textbf{c.} Is it closer to 0 than the original difference? \ans{1.2cm}{yes}\par\vspace{6pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 3, Stacy's regrouping: New Group 2 and the new difference 9; fill-ins). Answers: a. 8.0, 8.5, 8.6, 9.0, 9.2 (the ten values sorted are 8.0, 8.1, 8.4, 8.5, 8.6, 8.8, 9.0, 9.1, 9.2, 9.7). b. means 8.82 and 8.66, difference 0.16. c. yes, 0.16 is closer to 0 than 0.56 (Example 2's comparison). Slips: reusing the original two groups (0.56 again); leaving out a value or using a value twice (the Check line's sums are 87.4 for all ten, 44.1 and 43.3 for the groups). The Check line is added. Numbers checked: none of quiz item 3's.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): each of the ten values is used once; sum of all ten 87.4 = 44.1 + 43.3.}
+
+\studentbreak
+
+\textbf{4. Reject or not? (a simulation).} Use your answer to Practice 2. The gardener used a simulation to randomize the data, sorting it into two new groups 800 times. The difference of the means was normally distributed with mean $-0.005$ and standard deviation 0.33. Does the simulation allow you to reject the null hypothesis that the new food makes no difference?\par\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\raggedright Answer \emph{(yes or no)}: \ans{1.2cm}{no}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.9in}
+\end{minipage}
+
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): mean $\pm$ 2(SD): $-0.665$ to 0.655; the Practice 2 difference 0.56 is inside.}
+\tnote{Not a TE item (it parallels Target question 11 Part B: yes, the top box by ruling 8; printed ``no''). Answer \textbf{no}: the range is $-0.005\pm2(0.33)$, that is $-0.665$ to 0.655, and 0.56 is inside ($z\approx1.71$), so the difference could be chance and you cannot reject the null hypothesis. Slips: comparing with 1 SD (cutoff $0.325$) says yes; ``0.56 is bigger than the mean, so yes'' (any positive difference rejects); centering the range on 0.56 and asking whether it contains 0.56 (observed $\pm\,0.66$ gives $-0.10$ to 1.22, which always contains 0.56, so the student says yes). The stem says 800 randomizations (the target says 1000; the count does not matter to the decision). The contrast with the target ($z\approx2.22$, reject) is the point: a positive difference is not always enough. Realism: the exact randomization distribution of these ten values has SD $\approx0.332$, so the printed 0.33 is what a real simulation gives (exact $P(\text{difference}\ge0.56)\approx0.056$). The frame is added. \textbf{Slot:} the answer ``no'' is the bottom box; the target's ruled key is the top box, ``yes''. It is the printed key's slot, so if ruling 8 were ever reversed this item would have to become a reject case keyed yes (a smaller SD).}
+
+\vspace{8pt}
+\textbf{5. Which conclusion?} Students took a typing test before and after using a typing app for a month. The mean speed was 38.2 words per minute before and 44.6 words per minute after. A simulation randomized the scores 500 times; the difference of the means (after minus before) was approximately normally distributed with a mean of 0.1 and a standard deviation of 2.8. Which of the following conclusions is most appropriate?\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} Typing speed increased. & \textbf{B.} Typing speed did not change. \\[4pt]
+\textbf{C.} Typing speed decreased and then increased. & \textbf{D.} Typing speed decreased. \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+Answer: \ans{1cm}{A}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.85in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 4, Stacy's phone use: D, and Target question 11 Part B). Answer \textbf{A}: the difference is $44.6-38.2=6.4$; mean $+\,2$ SD $=0.1+2(2.8)=5.7$; 6.4 is outside the range ($-5.5$ to 5.7), $z=\frac{6.3}{2.8}=2.25$: reject $H_0$, and the after scores are higher. Slips: B uses 3 SD (cutoff 8.5) or eyeballs ``6.4 is only a little more than $2.8\times2$''; D gets the sign backward (before minus after $=-6.4$); C is the quiz's ``changed twice'' distractor type. Slot A: not quiz item 4's D; quiz item 4's choices are about phone use, and no choice repeats one word for word under the same letter. The Check line is added and holds for the target (2.22) and quiz item 4 (2.08).}
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): how many SDs is the observed difference from the simulation mean? $\frac{\text{observed}-\text{mean}}{\text{SD}}\approx2.25$.}
+
+\vspace{8pt}
+\textbf{6. The claim.} A cereal company claims that a serving of its cereal has at most $m$ grams of sugar. A national sample finds that the sugar in a serving is $11.6\pm0.8$ grams. Write an inequality to represent the values of $m$ that would lead to a conclusion that the company's claim is false.\par\vspace{4pt}
+\fbox{\ $>$ \quad $<$ \qquad\qquad 11.6 \quad 10.8 \quad 12.4 \quad 0.8 \ }\ \ {\footnotesize\itshape Choose one symbol and one number from the box.}\par\vspace{6pt}
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+$m\ \ans{0.8cm}{$<$}\ \ans{1.4cm}{10.8}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.35\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.85in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 5, the bonus: the SUV claim ``at least $m$'', $37.8\pm2.1$: $m>39.9$; the tiles are printed as a word bank and blanks, and the sentence ``Choose one symbol and one number from the box'' is added). Answer \textbf{$m<10.8$}: the range of reasonable means is $11.6\pm0.8$, 10.8 to 12.4 (centered on the sample result, as in Example 4); ``at most $m$'' is false when every reasonable mean is above $m$, that is, when $m<10.8$. Slips: $m>12.4$ copies the quiz's ``at least'' direction (``at most 13 g'' would still be true); $m<11.6$ uses the sample mean and ignores the margin; $m<0.8$ uses the margin alone. Slots: ``$<$'' and the second number; the quiz's are ``$>$'' and the third. The Check line is added and holds for the quiz item (a value above 39.9 makes ``at least $m$'' fail). Numbers checked: none of quiz item 5's.}
+\tnote{\textbf{Practice 6, steps to walk aloud} (removed from the student copy in the Dec 5 fade): range of reasonable means 10.8 to 12.4; test the inequality with one allowed and one excluded value of $m$.}
+
+\vfill\noindent\textbf{Problem 21: Three Reads.} This lesson's Three Reads problem, the bread label, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c >{\raggedright\arraybackslash}X l c >{\raggedright\arraybackslash}X@{}}
+\texttt{RLB} & $\bigstar$ & Analyze the results of an experiment using simulations & \texttt{BKR} & & Experiment design \\
+\texttt{MNM} & $\bigstar$ & Interpret confidence intervals for population means & \texttt{JVK} & & Find confidence intervals for population means \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{RLB $\bigstar$}{Analyze the results of an experiment using simulations}{See the Feeds note below.}
+\ixlrow{BKR}{Experiment design}{See the Feeds note below.}
+\ixlrow{MNM $\bigstar$}{Interpret confidence intervals for population means}{See the Feeds note below.}
+\ixlrow{JVK}{Find confidence intervals for population means}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: RLB (starred) Target question 11 Parts A and B, quiz items 2, 3 and 4 (Examples 2 and 3, Try It 2 and 3, the 2-SD box, Practice 2 to 5); MNM (starred) the range of reasonable means, quiz item 5 and the DOK 3 sheet (Example 4, Practice 6); BKR (unstarred) the with / without comparison of Examples 1 and 2 and quiz item 1; JVK (unstarred) Example 4, Try It 4 and quiz item 5. No IXL skill matches ``write the null and alternative hypotheses'' (Example 1, quiz item 1). The two stars are the short-form quiz's IXL replacement. IXL's interval skills may use a critical value such as 1.96 where the TE uses 2; tell students the TE rounds it to 2. Codes and names checked against data/ixl-algebra2-skills.json.}
+
+% Teacher appendix: the quiz and Topic 11 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 11-6 short-form quiz (a2\_11-6\_quiz\_fast) grades Savvas items 1, 2, 3 and 4, 5 points each: item 1, footballs inflated to 13 psi, mean 12.5 psi after, select the null hypothesis: A, $H_0:p=13$ (B is the after value) (Example 1, Try It 1, Practice 1); item 2, Stacy's phone minutes, the difference of the sample means to the nearest tenth: 18.7 (means $\approx114.57$ and $\approx95.86$) (Example 2, Practice 2, IXL RLB; feeds Target question 11 Part A); item 3, New Group 1 given, fill in New Group 2: 75, 87, 95, 98, 103, 120, 127, new difference 9 (Example 2's regrouping, Try It 2, Practice 3; the randomization that Part B summarizes); item 4, 200 randomizations, mean $-0.2$, SD 9.1: D, phone use decreased ($18.7>-0.2+2(9.1)=18.0$, $z\approx2.08$) (Example 3, the 2-SD box, Practice 4 and 5; feeds Part B). Bonus (5 points): item 5, SUV claim ``at least $m$'', $37.8\pm2.1$: $m>39.9$ (Example 4, Try It 4, Practice 6, IXL MNM). Left off the form: none. Item 2's printed alternative hypothesis uses $x$ for the mean after; printed as Savvas has it. IXL replacement on the quiz: RLB and MNM.}
+\topictarget{11}{Question 11 on the Topic 11 test (Form A item 11), the battery data: Part A, 0.44 h (original mean 3.26, new mean 3.70) (Example 2, Try It 2, Practice 2, IXL RLB). Part B, mean $-0.011$, SD 0.203, 1000 randomizations: the key is \textbf{yes} (ruling 8: $0.44>-0.011+2(0.203)=0.395$, $z\approx2.22$, upper tail about 0.013); the TE's \textbf{printed key is ``no''} (a suspected printed error, the same on Form B: 0.60 against a cutoff of 0.580, $z\approx2.07$). The 11-6 Lesson Quiz item 4 ($z\approx2.08$) is keyed as a rejection, and the exact randomization SD of the battery data is 0.2018, so 0.203 is not the cause (Example 3, the added box ``The 2-standard-deviation rule'', Practice 4 and 5, IXL RLB). Regrade Part B by hand on a retest.}
+
+\end{document}

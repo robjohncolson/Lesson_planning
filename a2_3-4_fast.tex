@@ -1,252 +1,371 @@
-% Algebra 2 Lesson 3-4 fast-track packet: Dividing Polynomials (enVision A2, Example 2 and Example 5 only)
-% Source: a2_3-4_TE.tex (2024 TE, printed pages 142A-149B). Savvas quiz items 2 and 5 graded, item 3 bonus (proposal); items 1 and 4 are full Savvas quiz only.
+% Algebra 2 Lesson 3-4 packet: Dividing Polynomials
+% (enVision A2 2024 TE, a2_3-4_TE.tex, printed pages 142A-149B)
+% 2026-11-18 rebuild in the 2-2 to 2-7 / 3-1 / 3-3 format; the Oct 30 packet (Examples 2 and 5, worked) is in
+% _backup_pre_topic34_rebuild\a2_3-4_fast.tex. The teacher quiz is Robert's Oct 31 short form
+% (a2_3-4_quiz_fast.tex): it grades Savvas items 2 (Morgan's synthetic division of x^4 + x^3 - 6x^2 - 4x + 8
+% by x - 2: B, 2, 6, 0, -8; x^3 + 3x^2 - 4) and 5 (x + 2 is a factor of 2x^3 + 5x^2 + 5x + 6, select the two
+% factors: A and E, (x + 2)(2x^2 + x + 3)), 10 points each; item 3 (verify the Remainder Theorem for
+% 2x^3 - x^2 + 4x + 5 divided by x + 2: -23; -23; Yes) is a 5-point bonus; items 1 (long division of
+% x^3 + x^2 - 2x + 14 by x + 3: x^2 - 2x + 4 + 2/(x + 3)) and 4 (remainder of x^4 - 5x^2 - 6x - 10 by x - 3:
+% B, 8) are left off. Its key says item 2 and item 5 are taught by Examples 2 and 5A and item 3 by Example 5
+% ("Example 3 is cut"). Its IXL replacement is D6D, CHC and VXE. The key corrects no Savvas key.
+% The packet also works back from the district Topic 3 form (C:\Users\rober\Downloads\topic3Assess.pdf;
+% a2_topics3-4_district_map.md):
+%   Q1 (Savvas Topic item 1): the remainder when 2x^4 + x^3 - 8x - 1 is divided by x - 2; A -23, B 23, C -3,
+%      D 3; key B (23). Synthetic division with the 0 placeholder for the missing x^2 term: 2, 5, 10, 12 | 23.
+%      Dropping the placeholder gives 2, 5, 2 | 3 (choice D). Examples 2 (the remainder is the last entry of
+%      the bottom row) and 5 (Method 1 and Method 2 give the same number: the Remainder Theorem; 5B has a
+%      missing term).
+%   Q9 (Savvas Topic item 10): use synthetic division to divide 2x^4 - 3x^3 + 2x^2 - 8x - 1 by x - 1, drag
+%      tiles; key 2x^3 - x^2 + x - 7 - 8/(x - 1). Example 2 (Step 4 writes quotient + remainder/(x - a)).
+% The Savvas Lesson Quiz items that feed them: item 2 (synthetic division, read the quotient) feeds Q9;
+% items 3 (remainder = P(-2)) and 4 (a remainder, left off the short form) feed Q1. Item 5 (Factor Theorem)
+% feeds no district Q (the district dropped Savvas Topic item 5) but is graded on the short form.
+% Kept: Example 2 (synthetic division by x - a: Q9, Q1, quiz item 2) and Example 5 (the Factor Theorem by
+% synthetic and by direct substitution: quiz item 5, and quiz item 3's "remainder = P(a)" in Methods 1 and
+% 2; 5B's missing x^4 term is Q1's placeholder trap). This follows Robert's quiz key and the item map's
+% currentKept (data/a2-topic-assessments.json, topics["3"].lessons["3-4"]: 2 and 5).
+% Cut: Example 1 (long division: owns no district Q; quiz item 1 only, left off), Example 3 (relate P(a)
+% to the remainder: district Q1 is tagged Ex 2-3, but Example 2 already gives Q1's remainder and Example 5
+% computes it both ways; its general argument P(a) = Q(a)(a - a) + r is carried in the Remainder and
+% Factor Theorem box with blanks, as 3-3 carried its identities box), and Example 4 (the turtle model,
+% Remainder Theorem in context: owns no district Q; quiz item 4 only, left off). The item map's why says
+% the district's dropping item 5 could re-rank the pair to 2 + 3; see the ROBERT note in the report.
+% Teacher rules (Nov 16-17): examples NOT worked in the student copy (\ans); essential question in the
+% goals box; room to write; 4 pages; IXL last; quiz and test boxes in a teacher appendix; no Practice item
+% reuses a quiz or district item's numbers (Q1 2x^4 + x^3 - 8x - 1 by x - 2; Q9 2x^4 - 3x^3 + 2x^2 - 8x - 1
+% by x - 1; Form B x^4 - 8x^2 + 10x + 22 by x + 3 and x^4 - 5x^3 + 2x^2 + 6x + 6 by x - 2; quiz items 1-5),
+% and an MC answer never sits in a district or quiz item's slots (Q1 B, quiz items 2 and 4 B, quiz item 5
+% A and E): Practice 1's answer is C; Practice 3's answers are C and F, with "not a factor" at D, not F.
+% The DOK 3 is Practice 38 (the x^n - 1 performance task) on its own sheet (a2_3-4_threereads_p38.pdf):
+% Parts A-C become steps, and one debate is added (is x + 1 also a factor of every x^n - 1?). The wrong
+% methods (a = 1 for x + 1; dropping the 0 placeholders; trusting x^2 - 1 alone) each give a different
+% answer from the right one (only when n is even).
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchor: Example 2 (Steps 1-4 with the synthetic-division grid) and Example 5A (Method 1 and Method 2 with the conclusion line).
+% Try It 2 loses the 'a = _ / Is a term missing?' frame, the empty synthetic-division grid, the
+% Quotient / Remainder / fraction frames and the Check frame (work box + answer line). Example 5B keeps its
+% new moves (x + 3 = x - (-3), the non-factor conclusion and the Remainder Theorem note); 'Is a term missing?'
+% is cut and its Method 1 grid and Method 2 rows (5A's moves) become cue lines with open space (red work in
+% the teacher copy). Try It 5 loses the grids, the Remainder / Factor? frames, the P(x) = _ and Check frames
+% (work boxes + answer lines). Practice 1 loses its a / missing-term / Check frame and grid (work box;
+% choices kept). Practice 2 loses the grid and the Check line (its fill-in quotient is the item's own).
+% Practice 3 loses the grid (work box; choices and the 'how does it show' question kept).
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): pages 1--3 end with that page's sentence(s) in quotes, no
+% label; page 4 ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. The dividend equals the divisor times the quotient, plus the remainder.  (page 1, Explore)
+%   2. When I divide P(x) by x-a, the remainder is P(a).  (page 2, Example 2 / the theorem box)
+%   3. If the remainder is 0, then x-a is a factor.  (page 3, Example 5 / Try It 5)
+% Pre-fade backup: school/backups/3-4_prefade_2026-12-04/.
 \input{fast-packet-template}
-% synthetic-division tables: a | coefficients, one centered math column per coefficient
-\newcolumntype{C}{>{\centering\arraybackslash$}p{0.95cm}<{$}}
-\newcolumntype{A}{>{$}r<{$}}
-\newcommand{\sdstrut}{\rule[-8pt]{0pt}{28pt}}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+% synthetic-division cell: empty for students, the red entry for the teacher
+\newcommand{\sd}[1]{\teacheronly{\textcolor{red!70!black}{#1}}}
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% synthetic-division tables: a | coefficients, one centered math column per entry (1.05 cm fits -157)
+\newcolumntype{C}{>{\centering\arraybackslash$}p{1.05cm}<{$}}
+\newcolumntype{A}{>{\centering\arraybackslash$}p{0.9cm}<{$}}
+\newcommand{\sdstrut}{\rule[-7pt]{0pt}{24pt}}
+% taller rows for the Try It frames (students work these alone; Grok audit Nov 18)
+\newcommand{\sdstrutT}{\rule[-10pt]{0pt}{31pt}}
+% algebra tiles: x = 1.5 cm, 1 = 0.5 cm
+\tikzset{xsq/.style={draw, thick, fill=gray!40}, xrect/.style={draw, thick, fill=gray!15}, unit/.style={draw, thick, fill=white}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``The dividend equals the divisor times the quotient, plus the remainder.''
+``When I divide $P(x)$ by $x-a$, the remainder is $P(a)$.''
+``If the remainder is 0, then $x-a$ is a factor.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 3-4}{Dividing Polynomials}
-\goals{I can divide a polynomial by a linear binomial with synthetic division and use the remainder to tell whether the binomial is a factor.}{I can explain whether a binomial is a factor of a polynomial using the words divisor, quotient, remainder and factor.}
 
-\quiztarget{You will (1) divide by $x+3$ with long division (full Savvas quiz only), (2) finish a synthetic division by $x-2$ and read the quotient, (3) find the remainder for $x+2$ two ways and see they match (bonus), (4) find a remainder when a term is missing (full Savvas quiz only), and (5) use a remainder of $0$ to write $P(x)$ as a product of two factors.}
-\topictarget{3}{Question 1 asks for a remainder (Example 2). Question 5 asks for $P(x)$ as a product of factors (Example 5). Question 10 asks you to finish a synthetic division (Example 2).}
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). Goals rewritten Nov 18.
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you divide polynomials?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can divide a polynomial by $x-a$ with synthetic division, read the quotient and the remainder, and use the remainder to tell whether $x-a$ is a factor.}{I can explain a division using the words \emph{dividend}, \emph{divisor}, \emph{quotient}, \emph{remainder} and \emph{factor}.}
 
-\wspart{Example 2}{Use Synthetic Division to Divide by $x-a$}
-What is $(2x^3-7x^2-4)$ divided by $(x-3)$? Use synthetic division.
-
-\textbf{The idea:} \textbf{synthetic division} divides a polynomial by a linear expression $x-a$ (leading coefficient 1). You write only $a$, the \textbf{zero of the divisor}, and the coefficients of the dividend.
-
-\begin{minipage}[t]{0.52\textwidth}
-\vspace{0pt}
-\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=4.2em, itemsep=3pt]
-\item The divisor $x-3$ is $0$ when $x=3$, so $a=3$. Write the dividend as $2x^3-7x^2+0x-4$: the coefficients are $2,\,-7,\,0,\,-4$. (Use $0$ for the missing $x$ term.)
-\item Bring down the first coefficient, $2$. Multiply $a$ by it: $3\cdot2=6$. Add to the next coefficient: $-7+6=-1$.
-\item Repeat until every column is done:\\ $3\cdot(-1)=-3$, \ $0+(-3)=-3$;\\ $3\cdot(-3)=-9$, \ $-4+(-9)=-13$.
-\item Read the last row: $2,\,-1,\,-3$ are the coefficients of the \textbf{quotient}, one degree lower than the dividend (cubic $\div$ linear = quadratic). The last number, $-13$, is the \textbf{remainder}.
-\end{enumerate}
+% R12 Opener: TE page 142B, Step 1 Explore (Critique & Explain), the print version (plus signs; the digital
+% part A prints 3x^2 - 7x - 4). The TE's tile photo is redrawn: x^2 tiles dark, x tiles light, 1 tiles white.
+\wspart{Explore}{Critique \& Explain}
+Santiago tried factoring $(x+2)$ out of $(3x^2+7x+4)$. Using algebra tiles, he made the following arrangement, with 2 tiles left over.\par\vspace{2pt}
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}[font=\small]
+\foreach \i in {0,1,2} { \draw[xsq] (1.5*\i,1) rectangle ++(1.5,1.5); \node at (1.5*\i+0.75,1.75) {$x^2$}; }
+\draw[xrect] (4.5,1) rectangle ++(0.5,1.5); \node at (4.75,1.75) {$x$};
+\foreach \r in {0,1} {
+  \foreach \i in {0,1,2} { \draw[xrect] (1.5*\i,0.5*\r) rectangle ++(1.5,0.5); \node[font=\footnotesize] at (1.5*\i+0.75,0.5*\r+0.25) {$x$}; }
+  \draw[unit] (4.5,0.5*\r) rectangle ++(0.5,0.5); \node[font=\footnotesize] at (4.75,0.5*\r+0.25) {$1$};
+}
+\foreach \r in {0,1} { \draw[unit] (5.5,0.5*\r) rectangle ++(0.5,0.5); \node[font=\footnotesize] at (5.75,0.5*\r+0.25) {$1$}; }
+\node[font=\scriptsize, anchor=north west] at (0,-0.05) {dark $=x^2$ \quad light $=x$ \quad white $=1$};
+\end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.44\textwidth}
+\begin{minipage}[t]{0.57\textwidth}
 \vspace{0pt}
-\small Step 2\par
-\begin{tabular}{A|CCCC}
-3 & 2 & -7 & 0 & -4 \\
-  &   & 6  &   &    \\ \cline{2-5}
-  & 2 & -1 &   &    \\
-\end{tabular}
-
-\vspace{2pt}
-Steps 3 and 4\par
-\begin{tabular}{A|CCCC}
-3 & 2 & -7 & 0  & -4 \\
-  &   & 6  & -3 & -9 \\ \cline{2-5}
-  & 2 & -1 & -3 & \multicolumn{1}{|c}{$\boldsymbol{-13}$} \\[-6pt]
-  & \multicolumn{3}{c}{\scriptsize$\underbrace{\hspace{3.1cm}}_{\text{quotient coefficients}}$} & \multicolumn{1}{c}{\scriptsize remainder} \\
-\end{tabular}
+\textbf{A.} \textit{Reason} Can you tell whether $(x+2)$ is a factor of $(3x^2+7x+4)$? Explain your reasoning.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\textbf{B.} Write an expression for $(3x^2+7x+4)$ in terms of $(x+2)$.\par\vspace{8pt}
+$3x^2+7x+4=\ans{4.6cm}{$(x+2)(3x+1)+2$}$
 \end{minipage}
-
-\vspace{0pt}
-\textbf{Answer:} $\dfrac{2x^3-7x^2-4}{x-3}=2x^2-x-3-\dfrac{13}{x-3}$, \ so \ $2x^3-7x^2-4=(2x^2-x-3)(x-3)-13$.
-
-\textbf{Check} (quotient $\times$ divisor $+$ remainder): $(2x^2-x-3)(x-3)=2x^3-7x^2+9$; \ $9-13=-4$. \checkmark
-
-{\small Synthetic division works only when the divisor is $x-a$; for $x^2+5$ or $2x+3$, use long division.}
-
-\textbf{Say it:} To divide by $x-3$ I use $a=\blank[1cm]$. The last row gives the \blank[2.2cm] $2x^2-x-3$ and the \blank[2.2cm] $-13$. The \blank[2cm] $x-3$ is not a factor, because \dots
-\lines[1]
-
-\newpage
-\wspart{Try It 2}{Use synthetic division}
-Use synthetic division to divide $(3x^3-5x+10)$ by $(x-1)$.
-
-\begin{minipage}[t]{0.50\textwidth}
-\vspace{0pt}
-$a=\blank[1.2cm]$ \qquad Is a term missing? \blank[1.6cm]
-
-Coefficients: \blank[4.6cm]
 
 \vspace{8pt}
-\begin{tabular}{A|CCCC}
-\sdstrut\phantom{-1} & & & & \\
-\sdstrut & & & & \\ \cline{2-5}
-\sdstrut & & & & \\
-\end{tabular}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
+\begin{minipage}[t]{0.40\textwidth}
 \vspace{0pt}
-Quotient: \blank[4.2cm]
-
-\vspace{6pt}
-Remainder: \blank[3.8cm]
-
-\vspace{6pt}
-$\dfrac{3x^3-5x+10}{x-1}=$ \blank[3.4cm]
-
-\vspace{6pt}
-Check: quotient $\times$ divisor $+$ remainder:
-\lines[2]
+\textbf{C.} Use algebra tiles to show $(2x^2+7x+6)$ divided by $(x+2)$.\par\vspace{6pt}
+$2x^2+7x+6=(\ans{1.6cm}{$x+2$})(\ans{1.6cm}{$2x+3$})$\par\vspace{6pt}
+Tiles left over: \ans{1.2cm}{none}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}
+\vspace{0pt}
+\fbox{\parbox[t][1.9in][t]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\itshape Sketch your tiles:}}
 \end{minipage}
 
+\vfill
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vspace{12pt}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: two 1 tiles do not fit in the rectangle; the rectangle is $x+2$ tall and $3x+1$ wide; it holds $3x^2+7x+2$, two less than $3x^2+7x+4$. Wonder: is there a way to divide without tiles? What do we do with the leftover tiles? Can every polynomial be made into a rectangle?
+\textbf{TE questions.} Before: What is different about Santiago's arrangement compared to other arrangements you have seen? (There are 2 tiles that are not part of the arrangement.) During: What two factors do the tiles in the rectangle represent? What is their product? ($x+2$ and $3x+1$; $3x^2+7x+2$.) How does this product compare to Santiago's original expression? (The constant term is 2 less.) Early finishers: write $3x^2+14x+18$ in terms of $x+3$. ($(x+3)(3x+5)+3$.) After: How did you write the quotient of $2x^2+7x+6$ and $x+2$? (Two $x^2$ tiles, 7 $x$ tiles and 6 unit tiles make a rectangle with $x+2$ on one side and $2x+3$ on the other, with no tiles left over.) Habits of Mind: if the remainder is zero, what can you say about the dividend? (The divisor is a factor of the dividend.)
+\textbf{Answers.} A: No; if $x+2$ were a factor, no tiles would be outside the rectangle; here there is a remainder of 2. B: $(x+2)(3x+1)+2$ (the TE prints $+\frac{2}{x+2}$ here and in the early-finisher answer; the remainder is the number 2, as its own erratum note says). C: $(x+2)(2x+3)$, no tiles left over. The ``Tiles left over'' line and the label key are added, not in the TE.
+\textbf{Bridge.} Leftover tiles are the remainder; none left over means a factor. That is the Factor Theorem in Example 5.}
+
+\pagequote{The dividend equals the divisor times the quotient, plus the remainder.}
+\studentbreak
+
+\wspart{Example 2}{Use Synthetic Division to Divide by $x-a$}
+What is $(2x^3-7x^2-4)$ divided by $(x-3)$? Use synthetic division.\par\vspace{2pt}
+\textbf{Synthetic division} is a shortcut for dividing a polynomial by a linear expression in the form $x-a$. The leading coefficient of the divisor must be 1, and $a$ is the zero of the divisor.\par\vspace{4pt}
+\begin{minipage}[t]{0.56\textwidth}
+\vspace{0pt}
+\textbf{Step 1} To change from long division format to synthetic division format, write only $a$ and the coefficients of the dividend.\par\vspace{6pt}
+$a=\ans{1cm}{$3$}$ \qquad $2x^3-7x^2+\ans{1cm}{$0x$}-4$\par\vspace{6pt}
+Coefficients: \ans{3.4cm}{$2,\ -7,\ 0,\ -4$}\par\vspace{8pt}
+\textbf{Step 2} Bring down the first coefficient. Multiply $a$ by the first coefficient. Add the result to the second coefficient.\par\vspace{4pt}
+\textbf{Step 3} Repeat those two steps (multiply by $a$, then add down) until all the columns are complete.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{4pt}\centering
+{\small Steps 2 and 3}\par\vspace{2pt}
+\begin{tabular}{A|CCCC}
+\sdstrut\sd{3} & \sd{2} & \sd{-7} & \sd{0} & \sd{-4} \\
+\sdstrut & & \sd{6} & \sd{-3} & \sd{-9} \\ \cline{2-5}
+\sdstrut & \sd{2} & \sd{-1} & \sd{-3} & \sd{-13} \\
+\end{tabular}\par\vspace{2pt}
+{\footnotesize\itshape multiply by $a$ on the diagonal; add down}
+\end{minipage}
+
+\vspace{8pt}
+\textbf{Step 4} Use the numbers in the last row to write the quotient and remainder.\par\vspace{6pt}
+Quotient: \ans{3.2cm}{$2x^2-x-3$} \qquad Remainder: \ans{1.4cm}{$-13$}\par\vspace{6pt}
+Since the dividend is cubic and the divisor is linear, the quotient is \ans{2.4cm}{quadratic}.\par\vspace{8pt}
+So, \ $\dfrac{2x^3-7x^2-4}{x-3}=\ans{5.4cm}{$2x^2-x-3-\dfrac{13}{x-3}$}$\par\vspace{8pt}
+\textit{Check} (quotient $\times$ divisor $+$ remainder): \ $2x^3-7x^2-4=\ans{5.4cm}{$(2x^2-x-3)(x-3)-13$}$
+
+\tnote{TE answer: $2x^2-x-3-\frac{13}{x-3}$; Use Structure: $2x^3-7x^2-4=(2x^2-x-3)(x-3)-13$ (the TE callout drops the exponent on $-7x^2$). Table: bring down 2; $3\cdot2=6$, $-7+6=-1$; $3\cdot(-1)=-3$, $0+(-3)=-3$; $3\cdot(-3)=-9$, $-4+(-9)=-13$. TE Common Error: keep track of all positive and negative signs when multiplying. TE questions: When would you use synthetic division, and why is it useful? (To divide by a linear factor; it keeps the coefficients organized and is more efficient.) Why do you reverse the sign of the constant term in the divisor? (The divisor is $x-a$, so the subtraction reverses the sign.) ELL: What does ``bring down the coefficient'' mean? (Copy it below the line.) Could you use synthetic division to divide by $2x+3$? (No; the leading coefficient of the divisor must be 1.) Habits of Mind: which method would you use to divide by $x^2+5$? (Long division: the first term is $x^2$, not $x$.) The ``Coefficients'' line and the ``multiply on the diagonal; add down'' line are added, not in the TE. District Q9 is this move with $a=1$ ($2x^4-3x^3+2x^2-8x-1$: $2x^3-x^2+x-7-\frac{8}{x-1}$); district Q1's remainder is this table's last entry ($2x^4+x^3-8x-1$ by $x-2$: 23).}
+
+\wspart{Try It 2}{Use synthetic division}
+Use synthetic division to divide $(3x^3-5x+10)$ by $(x-1)$.\par\vspace{2pt}
+\workbox{\linewidth}{1.35in}\par\vspace{6pt}
+Answer: $\dfrac{3x^3-5x+10}{x-1}=\blank[5cm]$
+
+\tnote{TE answer: $3x^2+3x-2+\frac{8}{x-1}$. TE Common Error (Try It 2): students multiply the zero of the divisor, 1, by $-5$ and place the result under the second coefficient (they skip the 0 for the missing $x^2$ term). Have them redo it with long division and compare the columns. Check: $(3x^2+3x-2)(x-1)+8=3x^3-5x+10$. The $a$ and ``Is a term missing?'' lines are added scaffolds.}
+
+\tnote{\textbf{Try It 2, steps to walk aloud (removed from the student copy: the $a=\underline{\ \ }$ / `Is a term missing?' line, the empty synthetic-division grid, the Quotient, Remainder and fraction lines, and the Check line).} 1. $a=1$; the $x^2$ term is missing, so write 0: coefficients $3, 0, -5, 10$ (Step 1). 2. Bring down, multiply by $a$, add down: bottom row $3, 3, -2 \mid 8$. 3. Quotient $3x^2+3x-2$, remainder 8: $3x^2+3x-2+\frac{8}{x-1}$. 4. Check: $(3x^2+3x-2)(x-1)+8$.}
 \vspace{4pt}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
 \textbf{Remainder Theorem and Factor Theorem}\\[2pt]
 The \textbf{Remainder Theorem} states that if a polynomial $P(x)$ is divided by $x-a$, the remainder is $P(a)$.\\[2pt]
-The \textbf{Factor Theorem} states that the expression $x-a$ is a factor of a polynomial $P(x)$ if and only if $P(a)=0$.\\[2pt]
-{\small Why: dividing gives $P(x)=Q(x)(x-a)+r$. Put in $x=a$: $P(a)=Q(a)\cdot 0+r=r$. So the remainder is $0$ exactly when $P(a)=0$.}}}
+The \textbf{Factor Theorem} states that the expression $x-a$ is a factor of a polynomial $P(x)$ if and only if $P(a)=0$.\\[4pt]
+\textit{Why:} dividing gives $P(x)=Q(x)(x-a)+r$. \ Put in $x=a$: \ $P(a)=Q(a)(\ans{1.1cm}{$a-a$})+r=Q(a)(\ans{0.7cm}{$0$})+r=\ans{0.7cm}{$r$}$.}}
+
+\tnote{TE concept box (page 145), verbatim; the ``Why'' line is the end of TE Example 3 (cut), with blanks (the TE prints $Q(x)(a-a)$; it means $Q(a)$). TE question: How do the Remainder Theorem and the Factor Theorem compare? (The Factor Theorem is the special case of the Remainder Theorem when the remainder is zero.) District Q1 is the Remainder Theorem: the remainder of $2x^4+x^3-8x-1$ divided by $x-2$ is $P(2)=32+8-16-1=23$.}
+
+\pagequote{When I divide $P(x)$ by $x-a$, the remainder is $P(a)$.}
+\studentbreak
 
 \wspart{Example 5}{Check Whether $x-a$ Is a Factor of $P(x)$}
-How can you use the Factor Theorem to determine whether the given binomial is a factor of $P(x)$? If it is a factor, write the polynomial in factored form.
-
-\textbf{A.} $P(x)=x^4-8x^3+16x^2-23x-6$; binomial: $x-6$. \quad The binomial $x-6$ is a factor of $P(x)$ if $6$ is a zero of $P(x)$.
-
+How can you use the Factor Theorem to check whether the binomial is a factor of $P(x)$? If it is a factor, write the polynomial in factored form.\par\vspace{4pt}
+\textbf{A.} $P(x)=x^4-8x^3+16x^2-23x-6$; \ binomial: $x-6$\par\vspace{2pt}
+The binomial $x-6$ is a factor of $P(x)$ if \ans{0.8cm}{$6$} is a zero of $P(x)$.\par\vspace{4pt}
 \begin{minipage}[t]{0.48\textwidth}
 \vspace{0pt}
-\textbf{Method 1} Synthetic substitution ($a=6$).\par
+\textbf{Method 1} Use synthetic substitution.\par\vspace{3pt}
 \begin{tabular}{A|CCCCC}
-6 & 1 & -8 & 16  & -23 & -6 \\
-  &   & 6  & -12 & 24  & 6  \\ \cline{2-6}
-  & 1 & -2 & 4   & 1   & \multicolumn{1}{|c}{$\boldsymbol{0}$} \\
+\sdstrut\sd{6} & \sd{1} & \sd{-8} & \sd{16} & \sd{-23} & \sd{-6} \\
+\sdstrut & & \sd{6} & \sd{-12} & \sd{24} & \sd{6} \\ \cline{2-6}
+\sdstrut & \sd{1} & \sd{-2} & \sd{4} & \sd{1} & \sd{0} \\
 \end{tabular}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.48\textwidth}
 \vspace{0pt}
-\textbf{Method 2} Direct substitution.\par
-$P(6)=6^4-8(6^3)+16(6^2)-23(6)-6$\\
-$\phantom{P(6)}=1{,}296-1{,}728+576-138-6$\\
-$\phantom{P(6)}=0$
+\textbf{Method 2} Use direct substitution.\par\vspace{4pt}
+$P(\ans{0.8cm}{$6$})=\ans{5.2cm}{$6^4-8(6^3)+16(6^2)-23(6)-6$}$\par\vspace{8pt}
+$\phantom{P(6)}=\ans{5.2cm}{$1{,}296-1{,}728+576-138-6$}$\par\vspace{8pt}
+$\phantom{P(6)}=\ans{1cm}{$0$}$
 \end{minipage}
 
-\vspace{4pt}
-Because $P(6)=0$, the Factor Theorem says $x-6$ \textbf{is} a factor. The last row gives the other factor:\\
-\hspace*{2em}$P(x)=(x^3-2x^2+4x+1)(x-6)$.
+\vspace{6pt}
+Because $P(\ans{0.8cm}{$6$})=\ans{0.8cm}{$0$}$, $x-6$ \ans{1.6cm}{is} a factor of $P(x)$: \ $P(x)=(\ans{3.6cm}{$x^3-2x^2+4x+1$})(x-6)$.\par\vspace{10pt}
 
-\newpage
-\textbf{B.} $P(x)=x^5-5x^3+9x^2-x+3$; binomial: $x+3$. \quad Write $x+3=x-(-3)$, so $a=-3$. There is no $x^4$ term: use $0$.
-
-\begin{minipage}[t]{0.50\textwidth}
+\textbf{B.} $P(x)=x^5-5x^3+9x^2-x+3$; \ binomial: $x+3$\par\vspace{2pt}
+$x+3=x-(\ans{1cm}{$-3$})$, so $a=\ans{1cm}{$-3$}$.\par\vspace{4pt}
+\begin{minipage}[t]{0.48\textwidth}
 \vspace{0pt}
-\textbf{Method 1} Synthetic substitution ($a=-3$).\par
-\setlength{\tabcolsep}{4pt}%
-\begin{tabular}{A|CCCCCC}
--3 & 1 & 0  & -5 & 9   & -1 & 3   \\
-   &   & -3 & 9  & -12 & 9  & -24 \\ \cline{2-7}
-   & 1 & -3 & 4  & -3  & 8  & \multicolumn{1}{|c}{$\boldsymbol{-21}$} \\
-\end{tabular}
+\textbf{Method 1} (\emph{as in 5A}):\par\vspace{58pt}
+\teacheronly{\vspace{-56pt}\textcolor{red!70!black}{$-3\mid 1,\ 0,\ -5,\ 9,\ -1,\ 3$; \ add $-3,\ 9,\ -12,\ 9,\ -24$; \ bottom row $1,\ -3,\ 4,\ -3,\ 8\mid -21$}\par\vspace{40pt}}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.46\textwidth}
+\begin{minipage}[t]{0.48\textwidth}
 \vspace{0pt}
-\textbf{Method 2} Direct substitution.\par
-$P(-3)=(-3)^5-5(-3)^3+9(-3)^2-(-3)+3$\\
-$\phantom{P(-3)}=-243+135+81+3+3$\\
-$\phantom{P(-3)}=-21$
+\textbf{Method 2} (\emph{as in 5A}):\par\vspace{58pt}
+\teacheronly{\vspace{-56pt}\textcolor{red!70!black}{$P(-3)=(-3)^5-5(-3)^3+9(-3)^2-(-3)+3=-243+135+81+3+3=-21$}\par\vspace{40pt}}
 \end{minipage}
 
-\vspace{4pt}
-Because $P(-3)=-21\neq0$, $-3$ is not a zero of $P(x)$, so $x+3$ is \textbf{not} a factor of $P(x)$. Both methods give the same number, $-21$: that is the Remainder Theorem.
+\vspace{6pt}
+Because $P(\ans{0.8cm}{$-3$})=\ans{1cm}{$-21$}$, $\ans{0.8cm}{$-3$}$ \ans{1.4cm}{is not} a zero of $P(x)$, so $x+3$ \ans{1.8cm}{is not} a factor of $P(x)$.\par\vspace{4pt}
+{\footnotesize\itshape Method 1 and Method 2 give the same number: the remainder is $P(a)$. That is the Remainder Theorem.}
 
-\textbf{Say it:} $x-6$ is a \blank[2cm] of $P(x)$ because the \blank[2.2cm] is $0$. $x+3$ is not a factor because $P(\blank[1cm])=\blank[1cm]$, and \dots
-\lines[2]
+\tnote{\textbf{Example 5B, steps to walk aloud (removed from the student copy: `Is a term missing?' (yes, $x^4$: use 0), the Method 1 grid and the Method 2 substitution rows).} 1. $a=-3$; write 0 for the missing $x^4$ term: $1, 0, -5, 9, -1, 3$. 2. Method 1: bring down, multiply by $-3$, add down; the last number, $-21$, is the remainder. 3. Method 2: $P(-3)=-243+135+81+3+3=-21$. 4. Same number both ways, not 0: not a factor.}
+\tnote{TE answers: A. $P(x)=(x^3-2x^2+4x+1)(x-6)$. B. $x+3$ is not a factor of $P(x)$; $P(-3)=-21$. TE Common Error (B): when using synthetic division, remember to include 0 as the coefficient for any missing terms (without it the table is $1, -5, 9, -1, 3$ and gives the wrong remainder). TE question: How does understanding the Factor Theorem help to determine whether $x-a$ is a factor? (If $P(a)=0$, or there is no remainder, the binomial is a factor; if $P(a)\neq0$, it is not.) Why is the binomial not a factor if the remainder is not 0? (The divisor does not divide evenly into the dividend.) Habits of Mind: is $x-2$ a factor of $x^5+x^4-6x^3+2x^2-11x+15$? (No; the remainder is 1.) The TE prints Method 2's substitution lines ($P(6)=6^4-\cdots$, $P(-3)=(-3)^5-\cdots$) and ``$-3$ is not a zero''; here they are blanks so the page does not hand over the sign step. The ``$x+3=x-(\,)$'' and ``Is a term missing?'' lines and the italic Remainder Theorem line are added (the last is TE Example 3's point, carried here). Quiz item 5 is A's move with $x+2$; quiz item 3 is B's Method 1 = Method 2 with $x+2$; district Q1's trap is B's missing term.}
 
 \wspart{Try It 5}{Is the binomial a factor?}
-Use the Factor Theorem to determine whether the given binomial is a factor of $P(x)$.
-
+Use the Factor Theorem to check whether the binomial is a factor of $P(x)$.\par\vspace{2pt}
 \begin{minipage}[t]{0.47\textwidth}
 \vspace{0pt}
-\textbf{a.} $P(x)=x^3-10x^2+28x-16$;\\ binomial: $x-4$
-
-$a=\blank[1.2cm]$
-
-\begin{tabular}{A|CCCC}
-\sdstrut\phantom{-1} & & & & \\
-\sdstrut & & & & \\ \cline{2-5}
-\sdstrut & & & & \\
-\end{tabular}
-
-\vspace{4pt}
-Remainder: \blank[1.4cm] \quad Factor? \blank[1.4cm]
-
-If it is a factor, $P(x)=$
-\lines[1]
+\textbf{a.} $P(x)=x^3-10x^2+28x-16$; \ binomial: $x-4$\par\vspace{4pt}
+\workbox{\linewidth}{1.45in}\par\vspace{6pt}
+Answer: \blank[5.4cm]
 \end{minipage}\hfill
 \begin{minipage}[t]{0.50\textwidth}
 \vspace{0pt}
-\textbf{b.} $P(x)=2x^4+9x^3-2x^2+6x-40$;\\ binomial: $x+5$
-
-$a=\blank[1.2cm]$
-
-\begin{tabular}{A|CCCCC}
-\sdstrut\phantom{-1} & & & & & \\
-\sdstrut & & & & & \\ \cline{2-6}
-\sdstrut & & & & & \\
-\end{tabular}
-
-\vspace{4pt}
-Remainder: \blank[1.4cm] \quad Factor? \blank[1.4cm]
-
-Check one answer with direct substitution, $P(a)$:
-\lines[1]
+\textbf{b.} $P(x)=2x^4+9x^3-2x^2+6x-40$; \ binomial: $x+5$\par\vspace{4pt}
+\workbox{\linewidth}{1.45in}\par\vspace{6pt}
+Answer: \blank[5.4cm]
 \end{minipage}
 
-Explain your answer to part b. Use the words \emph{remainder} and \emph{factor}.\lines[2]
+\tnote{TE answers: a. The remainder is 0, so $x-4$ is a factor: $P(x)=(x-4)(x^2-6x+4)$. b. The remainder is 5, not 0, so $x+5$ is not a factor. Check b: $P(-5)=1250-1125-50-30-40=5$. Watch b: $a=-5$, not 5 (TE Common Error, Do You Understand 7: students substitute 9 instead of $-9$ for $x+9$). The Remainder / Factor? / check lines are added scaffolds.}
 
-\newpage
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
+\tnote{\textbf{Try It 5, steps to walk aloud (removed from the student copy: the synthetic-division grids, the Remainder \underline{\ \ } / Factor? \underline{\ \ } lines, a's $P(x)=\underline{\ \ }$ and b's Check $P(\underline{\ \ })=\underline{\ \ }$).} 1. Name $a$ (a: 4; b: $-5$, since $x+5=x-(-5)$). 2. Synthetic substitution as in 5A. 3. Remainder 0 means factor: a. $(x-4)(x^2-6x+4)$; b. remainder 5, not a factor (check $P(-5)=5$).}
 
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{D6D $\bigstar$}{Divide polynomials using synthetic division}{Quiz 2: Example 2 (also Quiz 1, full Savvas quiz only, with $a=-3$)}
-\ixlrow{CHC $\bigstar$}{Evaluate polynomials using synthetic division}{Quiz 3 (bonus): remainder $=P(a)$, Example 5; Quiz 4 (full Savvas quiz only)}
-\ixlrow{VXE $\bigstar$}{Factor theorem}{Quiz 5: remainder $0$ means a factor, Example 5}
-\ixlrow{8GN}{Multiply polynomials}{Warm-up: check a division (quotient $\times$ divisor $+$ remainder)}
-\ixlrow{NCY}{Factor a polynomial given a root}{Optional: the Exit question; Lesson 3-5}
-\bottomrule
-\end{tabularx}
+\pagequote{If the remainder is 0, then $x-a$ is a factor.}
+\studentbreak
 
-% DOK 3 (spec R3): Practice & Problem Solving 34 (Reason, DOK 3, Example 2), verbatim from the TE.
-\wspart{Exit question}{The DVD stand (DOK 3)}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-Dajuan wants to determine the length and height of his DVD stand. The function \mbox{$f(x)=x^3+14x^2+57x+72$} represents the volume of the DVD stand, where the width is $x+3$ units. What are possible dimensions for the length and height of the DVD stand? Explain.
-
-\vspace{4pt}
-\begin{minipage}[t]{0.48\textwidth}
+% Practice (R5): parallels of district Q1 (with quiz items 3 and 4), district Q9 (with quiz item 2) and quiz
+% item 5, with new numbers. Each one is built so the usual slip gives a printed distractor or a wrong form.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Remainder.} What is the remainder when $P(x)=2x^4+3x^3-6x+1$ is divided by $x+1$?\par\vspace{3pt}
+\begin{minipage}[t]{0.40\textwidth}
 \vspace{0pt}
-$a=\blank[1.2cm]$\par
-\begin{tabular}{A|CCCC}
-\sdstrut\phantom{-1} & & & & \\
-\sdstrut & & & & \\ \cline{2-5}
-\sdstrut & & & & \\
-\end{tabular}
+{\renewcommand{\arraystretch}{1.4}\begin{tabular}{@{}l@{\qquad}l@{}}
+\textbf{A.} $-6$ & \textbf{B.} $0$ \\
+\textbf{C.} $6$ & \textbf{D.} $8$ \\
+\end{tabular}}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
+\begin{minipage}[t]{0.57\textwidth}
 \vspace{0pt}
-Quotient: \blank[4cm]
-
-\vspace{6pt}
-Factor the quotient: \blank[3.4cm]
-
-\vspace{6pt}
-Length and height: \blank[1.8cm] and \blank[1.8cm]
+\workbox{\linewidth}{1.0in}
 \end{minipage}
 
-\vspace{4pt}
-Explain: $x+3$ is a \blank[1.8cm] of $f(x)$ because the \blank[2cm] is \blank[1cm], so \dots
-\lines[2]\vspace{4pt}}}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the $a=\underline{\ \ }$ / `Is a term missing?' line, the Check $P(\underline{\ \ })=\underline{\ \ }$ line and the synthetic-division grid).} 1. $x+1=x-(-1)$: $a=-1$. 2. The $x^2$ term is missing: $2, 3, 0, -6, 1$. 3. Bottom row $2, 1, -1, -5\mid 6$: C. 4. Check $P(-1)=6$.}
+\tnote{Not a TE item (it parallels district Q1, the remainder of $2x^4+x^3-8x-1$ by $x-2$: 23, B, and quiz items 3 and 4). Answer \textbf{C, 6}: $a=-1$, coefficients $2, 3, 0, -6, 1$; bottom row $2, 1, -1, -5 \mid 6$; check $P(-1)=2-3+6+1=6$. Distractors: B (0) uses $a=+1$ (that is $P(1)=2+3-6+1=0$, which also looks like ``a factor''); D (8) drops the 0 for the missing $x^2$ term ($2, 3, -6, 1$ gives $2, 1, -7 \mid 8$), the same slip as Q1's D; A ($-6$) is the sign of the answer, like Q1's $-23$. The answer avoids slot B (Q1, quiz items 2 and 4), and no choice repeats a Q1 or quiz-item-4 choice under the same letter.}
 
-\vspace{6pt}
-\textbf{Before the quiz, finish these sentences.}
+\vfill
+\textbf{2. Synthetic division.} Use synthetic division to divide $3x^4-7x^3-13x-19$ by $x-3$. Fill in the quotient.\par\vspace{3pt}
+\begin{minipage}[t]{0.48\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{1.0in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.50\textwidth}
 
-To divide by $x+2$ with synthetic division, I use $a=\blank[1.2cm]$, because $x+2=x-(\blank[1cm])$.
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the synthetic-division grid and the line `Check: (quotient)$(x-3)$+(remainder) should give back the dividend. Does it?').} 1. $a=3$; write 0 for the missing $x^2$ term: $3, -7, 0, -13, -19$. 2. Bottom row $3, 2, 6, 5\mid -4$. 3. Check by multiplying back.}\vspace{4pt}
+$\ans{0.8cm}{$3$}\,x^3+\ans{0.8cm}{$2$}\,x^2+\ans{0.8cm}{$6$}\,x+\ans{0.8cm}{$5$}+\dfrac{\rule[-3pt]{0pt}{18pt}\fbox{\makebox[0.8cm]{\rule{0pt}{11pt}\teacheronly{\textcolor{red!70!black}{$-4$}}}}}{x-3}$
+\end{minipage}
 
-If a term is missing from the dividend, I write \blank[1.2cm] as its coefficient.
+\tnote{Not a TE item (it parallels district Q9, $2x^4-3x^3+2x^2-8x-1$ by $x-1$, and quiz item 2, Morgan's table). Answer: $3x^3+2x^2+6x+5-\frac{4}{x-3}$ (coefficients $3, -7, 0, -13, -19$; bottom row $3, 2, 6, 5 \mid -4$). The negative remainder is written $+\frac{-4}{x-3}$, that is $-\frac{4}{x-3}$, the form of Q9's $-\frac{8}{x-1}$. Slips: dropping the 0 for $x^2$ gives $3x^2+2x-7-\frac{40}{x-3}$ (one degree too low, like quiz item 2's C); using $a=-3$ gives $3x^3-16x^2+48x-157+\frac{452}{x-3}$. Check: $(3x^3+2x^2+6x+5)(x-3)-4=3x^4-7x^3-13x-19$.}
 
-When $P(x)$ is divided by $x-a$, the \blank[2.4cm] equals $P(a)$.
+\vfill
+\textbf{3. Select two.} If $x+4$ is a factor of $P(x)=3x^3+10x^2-3x+20$, select the two factors whose product is $P(x)$.\par\vspace{3pt}
+\begin{minipage}[t]{0.40\textwidth}
+\vspace{0pt}
+{\renewcommand{\arraystretch}{1.4}\begin{tabular}{@{}l@{\qquad}l@{}}
+\textbf{A.} $(x-4)$ & \textbf{B.} $(3x^2+2x+5)$ \\
+\textbf{C.} $(x+4)$ & \textbf{D.} not a factor \\
+\textbf{E.} $(3x^2-2x-5)$ & \textbf{F.} $(3x^2-2x+5)$ \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}
+\vspace{0pt}
+\workbox{\linewidth}{1.0in}
+\end{minipage}\par\vspace{6pt}
+How does your table show that $x+4$ is a factor? \hrulefill\par\vspace{18pt}
+\rule{\textwidth}{0.4pt}
 
-The binomial $x-a$ is a \blank[2cm] of $P(x)$ exactly when the remainder is \blank[1.2cm].
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the synthetic-division grid).} 1. $a=-4$: $3, 10, -3, 20$. 2. Bottom row $3, -2, 5\mid 0$: remainder 0, so $x+4$ is a factor. 3. The other factor is $3x^2-2x+5$: C and F.}
+\tnote{Not a TE item (it parallels quiz item 5, $x+2$ and $2x^3+5x^2+5x+6$: A, E). Answer \textbf{C and F}: $a=-4$, coefficients $3, 10, -3, 20$; bottom row $3, -2, 5 \mid 0$, so $P(x)=(x+4)(3x^2-2x+5)$. Distractors: A has the wrong sign in the binomial; B flips the signs that $a=-4$ makes; D is the $a=+4$ slip (bottom row $3, 22, 85 \mid 360$, not 0, so ``not a factor''); E changes the sign of the constant. The answers avoid quiz item 5's slots (A, E) and Q1's slot (B), ``not a factor'' is not at F (where quiz item 5 has it), and no choice repeats a quiz choice under the same letter.}
+
+\vfill\noindent\textbf{Problem 38: Three Reads.} This lesson's Three Reads problem, dividing $x^n-1$ by $x-1$, is on its own sheet.
+
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{D6D} & $\bigstar$ & Divide polynomials using synthetic division & \texttt{8GN} & & Multiply polynomials \\
+\texttt{CHC} & $\bigstar$ & Evaluate polynomials using synthetic division & \texttt{NCY} & & Factor a polynomial given a root \\
+\texttt{VXE} & $\bigstar$ & Factor theorem & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{D6D $\bigstar$}{Divide polynomials using synthetic division}{district Q9 and Q1 and quiz item 2 (Example 2, Try It 2, Practice 2)}
+\ixlrow{8GN}{Multiply polynomials}{the check, quotient $\times$ divisor $+$ remainder}
+\ixlrow{CHC $\bigstar$}{Evaluate polynomials using synthetic division}{district Q1 and bonus quiz item 3 (the remainder is $P(a)$: Example 5 Methods 1 and 2, Practice 1)}
+\ixlrow{NCY}{Factor a polynomial given a root}{writing the product after a remainder of 0 (Example 5A, Practice 3) and the bridge to 3-5}
+\ixlrow{VXE $\bigstar$}{Factor theorem}{quiz item 5 (Example 5A, Try It 5, Practice 3)}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: D6D district Q9 and Q1 and quiz item 2 (Example 2, Try It 2, Practice 2); CHC district Q1 and bonus quiz item 3 (the remainder is $P(a)$: Example 5 Methods 1 and 2, Practice 1); VXE quiz item 5 (Example 5A, Try It 5, Practice 3); 8GN (unstarred) the check, quotient $\times$ divisor $+$ remainder; NCY (unstarred) writing the product after a remainder of 0 (Example 5A, Practice 3) and the bridge to 3-5. The three stars are the short-form quiz's IXL replacement (D6D, CHC, VXE).}
+
+% Teacher appendix: the quiz and Topic 3 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 3-4 short-form quiz (a2\_3-4\_quiz\_fast, Oct 31) grades Savvas items 2 and 5, 10 points each: item 2, Morgan's synthetic division of $x^4+x^3-6x^2-4x+8$ by $x-2$: B, $2, 6, 0, -8$; $x^3+3x^2-4$ (Example 2, Try It 2, Practice 2; district Q9); item 5, $x+2$ is a factor of $2x^3+5x^2+5x+6$, select the two factors: A $(x+2)$ and E $(2x^2+x+3)$ (Example 5A, Try It 5a, Practice 3). Bonus (5 points): item 3, verify the Remainder Theorem for $P(x)=2x^3-x^2+4x+5$ divided by $x+2$: $-23$; $-23$; Yes (Example 5 Methods 1 and 2, the theorem box, Practice 1; district Q1). Left off the form: item 1, long division of $x^3+x^2-2x+14$ by $x+3$: $x^2-2x+4+\frac{2}{x+3}$ (Example 1, cut); item 4, the remainder when $x^4-5x^2-6x-10$ is divided by $x-3$: B, 8 (Example 4, cut; it is district Q1's twin, rehearsed by Practice 1). The quiz key's ``taught by'' lines match this packet (items 2 and 5 by Examples 2 and 5A, item 3 by Example 5; Example 3 cut). IXL replacement on the quiz: D6D, CHC and VXE.}
+\topictarget{3}{Question 1 on the district test (Savvas 1): the remainder when $2x^4+x^3-8x-1$ is divided by $x-2$: B, 23 (bottom row $2, 5, 10, 12 \mid 23$, or $P(2)=32+8-16-1$; D, 3, drops the 0 for $x^2$) (Example 2's last entry, Example 5's Methods 1 and 2, the theorem box, Practice 1). Question 9 (Savvas 10): use synthetic division to divide $2x^4-3x^3+2x^2-8x-1$ by $x-1$ (drag tiles): $2x^3-x^2+x-7-\frac{8}{x-1}$ (bottom row $2, -1, 1, -7 \mid -8$) (Example 2, Try It 2, Practice 2). Savvas item 5 (Factor Theorem) is not on the district form.}
 
 \end{document}

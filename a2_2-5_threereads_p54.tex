@@ -1,0 +1,151 @@
+% Algebra 2 Lesson 2-5: Practice & Problem Solving item 54 (Ariel's patio, Performance Task) as a Three
+% Reads task.
+% Source: enVision A2 2024 TE (a2_2-5_TE.tex), Practice 54: Assessment Practice, Performance Task, DOK 3 in
+% the item analysis, filed under Example 4 (complete the square in a real-world problem).
+% Chosen Nov 17 2026 over the lesson's other DOK 3 items (14, 15: the geometric model and an error in
+% (b/2)^2, Example 2; 16: why not complete the square for 0 = x^2 - 4, Example 3) because it is the only
+% one with a context and a picture, and its solve step is the Example 2B / Example 3 move behind district
+% Q8: x^2 + 24x = 140, (x + 12)^2 = 284. Parts A and B (TE, verbatim apart from "he wants" for the printed
+% "he want") are setup and computation, so part C (added, not in the TE) is a claim / support question,
+% run with Stronger and Clearer Each Time: a friend says to double the length and the width.
+% Format as 2-2 / 2-3 / 2-4: two student pages, the key in its own file (a2_2-5_threereads_p54_key.tex).
+% Picture redrawn from the TE illustration (top view of a brick patio, round table, four chairs, shrubs,
+% 14 ft along the bottom and 10 ft on the right); nothing about x is drawn.
+% Nov 17, after the 2-1 co-teach in G with Ms. Bonnevie (a Three Reads works on ONE question and must end
+% in a claim): Explore Reasoning removed; page 1 shows the situation and one claim question, which
+% replaces the "28 by 20" Part C (that took one multiplication): a friend says adding 5 ft to the length
+% and the width doubles the patio (19 x 15 = 285, not 280, so not exactly; the exact amount is 4.85 ft).
+% The TE's Parts A and B are the steps on the work page.
+% Nov 18 2026 (Robert's DOK 3 rule; model a2_2-2_threereads_p11.tex): Step 1 ("... Same?") answered the claim,
+% so the claim was DOK 2. Step 1 now only collects the three areas (one-line frame); Step 3 loses its
+% "Check" line. Only the debate question is bold, and the test has a fill-in frame (Grok's 2-2 audit). The claim is now the Keisha-vs-Mateo debate (exactly double vs. close enough to build):
+% students write their own rule for "doubles" (c), apply it (d), say when the other side is right (e),
+% then test the rule on the rounded Part B dimensions: 18.85 x 14.85 = 279.92, a little LESS than 280
+% (mixed: an exact rule rejects the "right" answer too; an at-least rule accepts 5 ft and rejects it).
+% The Keisha/Mateo lines, the friend's claim and the test are added, not from the TE.
+% Dec 4 fade (teacher; packet rule carried to the Three Reads): Step 3's method cue '(complete the square)'
+% repeated packet Examples 2B and 3 and is cut (now just 'Work:'); it is in the key ('Moved from the
+% student sheet'). Step 1 and Step 2 frames collect the situation's numbers and set-up, which no 2-5
+% Example models, so they stay; the three reads, the sentence starters, the Decide box, the test and the
+% self-check are unchanged. Pre-fade backup: school/backups/2-5_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+\usetikzlibrary{calc}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}\newlength{\wT}\newlength{\wF}
+\newlength{\exploreH}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.31\colsum}
+\setlength{\wM}{0.43\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\wT}{\dimexpr\colsum/3\relax}
+\setlength{\wF}{\dimexpr\textwidth-2\tabcolsep-2\arrayrulewidth\relax}
+\setlength{\writeH}{1.4in}
+\setlength{\exploreH}{1.45in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 2-5, Problem 54: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 2 and 3: completing the square. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain each step of completing the square using the words \emph{perfect square trinomial}, \emph{both sides}, \emph{square root} and \emph{plus or minus ($\pm$)}.}\par}
+\begin{center}
+\begin{tikzpicture}[x=0.36cm, y=0.36cm, font=\small]
+  % house wall along the top
+  \fill[gray!35] (-1,10) rectangle (15,11.2); \node[font=\scriptsize] at (7,10.6) {house};
+  % brick patio 14 by 10
+  \fill[red!25!orange!25] (0,0) rectangle (14,10);
+  \foreach \yy in {1,2,...,9} \draw[red!35!brown!40, thin] (0,\yy) -- (14,\yy);
+  \foreach \yy in {0,2,...,8} {\foreach \xx in {2,4,...,12} \draw[red!35!brown!40, thin] (\xx,\yy) -- (\xx,\yy+1);}
+  \foreach \yy in {1,3,...,9} {\foreach \xx in {1,3,...,13} \draw[red!35!brown!40, thin] (\xx,\yy) -- (\xx,\yy+1);}
+  \draw[thick] (0,0) rectangle (14,10);
+  % table and four chairs
+  \fill[brown!55] (7,5) circle (1.5); \draw (7,5) circle (1.5);
+  \foreach \a in {0,90,180,270} \fill[brown!80!black] ($(7,5)+(\a:2.4)$) circle (0.6);
+  % shrubs and pots
+  \foreach \p in {(1.3,8.7),(12.7,8.7)} \fill[green!45!black!70] \p circle (1.2);
+  \foreach \p in {(1,1),(13,1)} {\fill[green!55!black!60] \p circle (0.6); \draw[brown] \p circle (0.7);}
+  % dimensions
+  \draw[<->, thick, red!70!black] (0,-0.9) -- node[below, black] {14 ft} (14,-0.9);
+  \draw[<->, thick, red!70!black] (14.9,0) -- node[right, black] {10 ft} (14.9,10);
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+Ariel wants to double the size of his patio so he has room to build a sukkah for the Jewish harvest festival. His patio is a rectangle, and he wants to increase the length and width by the same amount. {\itshape (The patio is 14\,ft long and 10\,ft wide.)}\par\vspace{10pt}
+Ariel's friend says, ``Just add 5 feet to the length and 5 feet to the width. That doubles the patio.''\par\vspace{4pt}
+Keisha says: ``The friend is wrong. Double means exactly twice the area, and 5 feet is just a guess.''\par\vspace{2pt}
+Mateo says: ``The friend is right. Nobody lays bricks to a hundredth of a foot. 5 feet is close enough.''\par\vspace{4pt}
+\textbf{Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\clearpage
+% ======================================================== page 2: work and answers
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 54: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape The patio is 14\,ft by 10\,ft now. Ariel adds the same number of feet, $x$, to the length and to the width.}\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1.} Find three areas: the patio now, the area Ariel wants, and the patio if he adds 5\,ft to the length and 5\,ft to the width.}{\vspace{6pt}
+Now: \blank[1.6cm]\,ft$^2$\hfill Ariel wants: \blank[1.6cm]\,ft$^2$\hfill Add 5\,ft: \ \blank[1.2cm]\,ft by \blank[1.2cm]\,ft $=$ \blank[1.6cm]\,ft$^2$\par}
+
+\partbox{\small\textbf{Step 2 (Part A).} Write a function (an equation) to find the number of feet Ariel needs to add to the length and width. Explain your reasoning.}{%
+\small
+New length: \blank[2cm] \quad New width: \blank[2cm] \quad Equation: \hrulefill\par\vspace{9pt}
+Reasoning: \hrulefill\par}
+
+\partbox{\small\textbf{Step 3 (Part B).} To the nearest hundredth, what are the new dimensions of the patio?}{%
+\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\small
+\textit{Work:}\par\vspace*{0.92in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\linewidth}\vspace{0pt}\small
+$x\approx\blank[2cm]$\,ft\par\vspace{7pt}
+New patio $\approx\blank[1.4cm]$\,ft by \blank[1.4cm]\,ft\par\vspace{3pt}
+{\footnotesize\itshape Which solution does not make sense here, and why?}\par\vspace{10pt}
+\hrulefill
+\end{minipage}}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): Keisha (``not exactly twice'') or Mateo (``close enough'')?}{%
+\small\textbf{Draft 1} (alone):\par\vspace{2pt}
+a) Evidence for Keisha (use your numbers from Steps 1--3): \hrulefill\par\vspace{10pt}
+b) Evidence for Mateo: \hrulefill\par\vspace{10pt}
+c) \textbf{My rule:} Adding the same amount doubles the patio when \hrulefill\par\vspace{10pt}\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+d) Using my rule, I agree with \blank[2.2cm] because \hrulefill\par\vspace{10pt}
+e) The other person would be right if \hrulefill\par\vspace{6pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Would your rule pass a patio a bit too big? Too small?}):\par\vspace{10pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Multiply out your Step 3 patio (use a calculator). Compare it and the 5-foot patio with 280.}{\vspace{8pt}
+Step 3 patio: \ area $=\blank[1.8cm]$\,ft$^2$, \ vs.\ 280: \blank[2cm]\hfill 5\,ft: \ area $=\blank[1.6cm]$\,ft$^2$, \ vs.\ 280: \blank[2cm]\par\vspace{10pt}
+Did the answer change? \blank[3.2cm]\quad Does your rule still work? \hrulefill\par\vspace{6pt}
+\small\textbf{Draft 2} (revise your rule if you need to): \textbf{Claim:} \hrulefill\par\vspace{8pt}\textbf{Evidence:} \hrulefill\par\vspace{8pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.1}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can write an equation from a word problem about area. & 1 \quad 2 \quad 3 \\ \hline
+I can solve an equation by completing the square. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for ``doubles'' and tested it with numbers. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

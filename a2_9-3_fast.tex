@@ -1,0 +1,501 @@
+% Algebra 2 Lesson 9-3 packet: Ellipses
+% (enVision A2 2024 TE, a2_9-3_TE.tex, printed pages 460A-468B; plan: overnight_T5-12/plans/9-3.md)
+% Overnight rebuild, Nov 18 2026 (Topics 5-12). No old packet or Oct 31 quiz exists for 9-3.
+% THE CHAIN. Target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet.
+%   Target question 11 (Topic 9 Form A item 11): "Identify the center, foci, and vertices of the ellipse
+%      represented by x^2 - 2x + 4y^2 + 16y + 1 = 0." Boxes + foci MC: center (1, -2); vertices (-3, -2) and
+%      (5, -2); foci D, (1 +- 2sqrt3, -2). Slot D. (Form B twin: 25x^2 - 100x + y^2 - 2y + 76 = 0: C.)
+%      The printed key and the computed key agree. Tag: both (Precalculus and SAT).
+%   Other Form A items mapped to 9-3 (protected numbers, NOT targets): item 9 (select all, A and D, on
+%      (x - 5)^2/9 + (y + 2)^2/16 = 1) and item 10 (graph (x - 3)^2/1 + (y - 2)^2/9 = 1); Form B twins
+%      (x + 6)^2/36 + (y + 8)^2/4 = 1 and (x + 1)^2/16 + (y - 6)^2/4 = 1. Both are Example 5 tasks, so Example 5,
+%      Try It 5 and Practice 2 teach them anyway.
+%   Savvas Lesson Quiz items that feed target 11: item 5 (the same task: 4x^2 - 16x + y^2 - 6y + 21 = 0; center
+%      (2, 3), vertices (2, 1), (2, 5), co-vertices (1, 3), (3, 3), foci B), item 3 (read center, vertices,
+%      co-vertices and foci from (x - 3)^2/25 + (y + 1)^2/49 = 1: B) and item 1 (which ellipse has a vertical
+%      major axis: C). Item 4 (graph (x + 5)^2/9 + (y + 2)^2/4 = 1) is the bonus; item 2 (whispering gallery) is
+%      left off the form (its Examples 3 and 4 are cut; its printed room length, 100 m, should be 10 m).
+%   Examples kept: Example 1 (COMPRESSED: its 11 squaring lines are walked on the board by the teacher and printed
+%      in the teacher note; students fill the set-up and the result; it gives c^2 = a^2 - b^2, the two standard
+%      forms and what a and b mean: quiz items 1, 3, 5 and target 11 rest on it) and Example 5 (translated
+%      ellipse from general form: group, factor out the coefficient, complete the square twice, divide to 1, then
+%      center, a, b, vertices, co-vertices, c, foci: target 11, quiz items 1, 3, 4, 5, Form A items 9 and 10).
+%      Try It 1 and Try It 5a, 5b with them.
+%   Examples cut: Example 2 (graph an ellipse at the origin: every move it shows, larger denominator gives the
+%      major axis, c from a and b, is shown again, translated, in Example 5), Example 3 (equation from axis
+%      lengths or from foci and co-vertices: only the left-off quiz item 2 needs it) and Example 4 (whispering
+%      gallery: only quiz item 2). Lean packet, per the orchestrator's ruling on Topic 9.
+%   Added, not in the TE: the reminder box on completing the square with a coefficient and on dividing by the
+%      right side (between Try It 1 and Example 5; target 11's usual failure point); the Example 1 frames for the
+%      compressed lines and the added line c^2 = a^2 - b^2; the frames in Try It 1; the Practice page (three new
+%      items). The Concept box and the Concept Summary table are TE text.
+%   Practice (all new): 1 parallels target 11 and quiz item 5 (keyed A); 2 parallels quiz item 3 (keyed C);
+%      3 parallels quiz item 1 (keyed B). MC slots: target 11 D; quiz items 1 C, 3 B, 5 B.
+%   No Try It or Practice item reuses the numbers of a protected item (all Lesson Quiz items, Form A and B items
+%      9, 10 and 11). The TE's Example 5 "y^2 - 2y" is a fragment of Form B item 11's equation (the Example stays
+%      as printed; flagged in its note). The DOK 3 sheet is Practice 13 (a2_9-3_threereads_p13.pdf).
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchors: Example 1 (the derivation, a, b, c) and
+% Example 5 (complete the square, divide to get 1, features). Try It 1 loses its a / c / b^2 skeleton;
+% Try It 5 loses its standard-form and major-axis lines; Example 5 loses the repeated c^2 = a^2 - b^2.
+% Practice check cues move to the teacher copy. Removed steps are \tnote{} walk-aloud notes.
+% Language-goal words: center, major axis, minor axis, vertices, co-vertices, foci.
+% Key sentences (teacher addition, not TE):
+%   1. For every point on an ellipse, the distances to the two foci add up to the same number.
+%   2. For the foci, $c^2=a^2-b^2$.
+%   3. I complete the square, then divide so the right side is 1.
+%   4. The larger denominator tells me which way the major axis goes.
+% Pre-fade backup: school/backups/9-3_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\usetikzlibrary{arrows.meta,calc}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill, printed over the curves
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+% a blank grid with half-unit lines: \egrid{xmin}{xmax}{ymin}{ymax} (integers; set x= and y= on the picture)
+\newcommand{\egrid}[4]{%
+\draw[gray!22] (#1,#3) grid[step=0.5] (#2,#4);
+\draw[gray!55] (#1,#3) grid[step=1] (#2,#4);
+\draw[thick,<->] ($(#1,0)+(-0.45,0)$)--($(#2,0)+(0.45,0)$) node[right,font=\small]{$x$};
+\draw[thick,<->] ($(0,#3)+(0,-0.45)$)--($(0,#4)+(0,0.45)$) node[above,font=\small]{$y$};
+\foreach \gx in {#1,...,#2}{\ifnum\gx=0\else\node[pl,anchor=north] at (\gx,-0.04) {$\gx$};\fi}
+\foreach \gy in {#3,...,#4}{\ifnum\gy=0\else\node[pl,anchor=east] at (-0.04,\gy) {$\gy$};\fi}
+\node[pl,anchor=north east] at (-0.04,-0.04) {$O$};}
+% a red teacher-copy point
+\newcommand{\tpt}[3][above]{\teacheronly{\fill[\tred] (#2) circle (2.2pt); \if\relax\detokenize{#3}\relax\else\node[font=\scriptsize,text=\tred,#1,inner sep=1.5pt] at (#2) {#3};\fi}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``For every point on an ellipse, the distances to the two foci add up to the same number.''
+``For the foci, $c^2=a^2-b^2$.''
+``I complete the square, then divide so the right side is 1.''
+``The larger denominator tells me which way the major axis goes.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 9-3}{Ellipses}
+
+% Essential question: verbatim from the TE (lesson overview; Concept Summary 1). The goals quote no protected
+% number: Example 5's equation (kept TE Example) is the only instance used anywhere in the front matter.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How does the equation of an ellipse relate to the features of its graph?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can complete the square to write the equation of an ellipse in standard form, then find its center, vertices, co-vertices and foci.}{I can describe an ellipse using the words \emph{center}, \emph{major axis}, \emph{minor axis}, \emph{vertices}, \emph{co-vertices} and \emph{foci}, in sentences like ``When the right side is 1, the larger denominator is under the \blank[1.1cm] term, so the major axis is \blank[2cm].''}
+
+% R12 Opener: TE page 460B, Step 1 (Model & Discuss), verbatim: the stem, Parts A-C. The TE's illustration is
+% redrawn (no scale); the sketches are on blank axes (the TE's sample graphs are teacher-only).
+\wspart{Explore}{Model \& Discuss}
+A dog's harness can be attached to a 40 ft tether. The tether slides freely through the harness, so the area the dog can run in depends on the length of the tether. The ends of the tether can be anchored at the same point or at two different points.\par\vspace{2pt}
+{\footnotesize\itshape tether = cuerda; harness = arn\'es; anchor = ancla (un punto fijo); ellipse = elipse.}\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[scale=0.7]
+% left scene: both ends at one anchor
+\fill[green!10,rounded corners=4pt] (-0.3,-2.1) rectangle (5.3,1.1);
+\draw[rounded corners=4pt,green!40!black!50] (-0.3,-2.1) rectangle (5.3,1.1);
+\node[draw,circle,fill=white,inner sep=2pt] (a1) at (0.7,0.2) {};
+\node[font=\scriptsize,anchor=south] at ([yshift=2pt]a1.north) {Anchor};
+\fill[gray!55] (3.5,-1.0) ellipse (0.5 and 0.28);
+\fill[gray!55] (4.05,-0.88) circle (0.2);
+\fill[white] (4.14,-0.85) circle (0.04);
+\node[draw,circle,fill=white,inner sep=1.2pt] (h1) at (3.5,-0.72) {};
+\draw[thick,blue!60!black] (a1) .. controls (2.0,0.15) .. (h1);
+\draw[thick,blue!60!black] (a1) .. controls (2.0,-0.1) .. (h1);
+\node[font=\scriptsize] at (2.9,-1.6) {harness};
+\draw[->,gray] (3.0,-1.5) -- (3.46,-0.78);
+% right scene: ends at different points
+\fill[green!10,rounded corners=4pt] (5.9,-2.1) rectangle (13.1,1.1);
+\draw[rounded corners=4pt,green!40!black!50] (5.9,-2.1) rectangle (13.1,1.1);
+\node[draw,circle,fill=white,inner sep=2pt] (a2) at (6.7,0.2) {};
+\node[font=\scriptsize,anchor=south] at ([yshift=2pt]a2.north) {Anchor};
+\node[draw,circle,fill=white,inner sep=2pt] (a3) at (12.3,0.2) {};
+\node[font=\scriptsize,anchor=south] at ([yshift=2pt]a3.north) {Anchor};
+\fill[gray!55] (9.0,-1.0) ellipse (0.5 and 0.28);
+\fill[gray!55] (9.55,-0.88) circle (0.2);
+\fill[white] (9.64,-0.85) circle (0.04);
+\node[draw,circle,fill=white,inner sep=1.2pt] (h2) at (9.0,-0.72) {};
+\draw[thick,blue!60!black] (a2) -- (h2);
+\draw[thick,blue!60!black] (h2) -- (a3);
+\node[font=\scriptsize] at (8.4,-1.6) {harness};
+\draw[->,gray] (8.5,-1.5) -- (8.96,-0.78);
+\end{tikzpicture}
+\end{center}\par\vspace{-2pt}
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+\textbf{A.} Sketch a graph of the area a dog can run if the two ends of the tether are attached at the same point. What is the relationship between the length of the tether and the shape you graphed?\par\vspace{8pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick,<->] (-2.0,0)--(2.0,0) node[right,font=\small]{$x$};
+\draw[thick,<->] (0,-1.4)--(0,1.4) node[above,font=\small]{$y$};
+\node[pl,anchor=north east] at (-0.04,-0.04) {$O$};
+\teacheronly{\draw[very thick,\tred] (0,0) circle (1.2);}
+\end{tikzpicture}
+\end{minipage}\par\vspace{2pt}
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}
+\textbf{B.} Sketch a graph of the area a dog can run if the two ends are attached at different points. How is the shape similar to and different from the first shape you graphed?\par\vspace{8pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick,<->] (-2.0,0)--(2.0,0) node[right,font=\small]{$x$};
+\draw[thick,<->] (0,-1.4)--(0,1.4) node[above,font=\small]{$y$};
+\node[pl,anchor=north east] at (-0.04,-0.04) {$O$};
+\teacheronly{\draw[very thick,\tred] (0,0) ellipse (1.2 and 0.8);}
+\end{tikzpicture}
+\end{minipage}\par\vspace{2pt}
+\textbf{C.} \textit{Reason} What is the relationship between the length of the tether and the distance from each dog to its anchor or anchors?\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the dog with one anchor can run in a circle; the dog with two anchors runs in a longer, flatter shape; the tether is the same length both times; the tether is always tight at the edge of the run. Wonder: what is the shape with two anchors called? What if the anchors are closer together? Farther apart? Is the distance from one anchor plus the distance to the other always the same?
+\textbf{TE answers.} A: the radius of the circle is half the length of the run line (the tether). B: both shapes are rounded and have a wide length of 40 feet; the second shape is shorter vertically. C: the sum of the distances between the dog and each anchor point is always the length of the run line. (TE sample graphs, red above: A a circle centered at the origin; B an ellipse with the same width and a smaller height.)
+\textbf{TE questions.} Before (whole class): What do you notice about the anchors in relation to the dogs? (One anchor: a more circular range; two anchors: a more limited distance the dog can travel.) During (small group): What do the tethers represent? (The farthest distance the dog can travel.) Early finishers: sketch the perimeters for an 80-ft and a 20-ft tether, one anchor and two; does changing the length change the relationship? (No; with the longer tether both shapes have a wide length of 80 ft, with the shorter one 20 ft.) After: How can the tether and the two anchor points relate to an ellipse? (The sum of the distances from any point on the ellipse to two fixed points is always constant.) Habits of Mind (Look for Relationships): How would the shape change if the anchors moved closer? Farther apart? (TE: farther apart, longer and narrower; closer, more circular. With the tether length fixed, the width stays 40 ft and the shape gets narrower vertically: the transcriber's note.) The figure is redrawn with no scale; the gloss line is added.
+\textbf{Bridge.} The two anchors are the foci; the tether length is the constant sum PF$_1$ + PF$_2$ in the box that follows.}
+
+% TE Concept box "Features of an Ellipse" (TE page 460): text, no answers.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{CONCEPT \ Features of an Ellipse} \ {\footnotesize (\emph{elipse}; \emph{focos}; \emph{v\'ertices}; \emph{co-v\'ertices})}\par\vspace{4pt}
+\begin{minipage}[c]{0.40\linewidth}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[thick] (0,0) ellipse (2.6 and 1.9);
+\draw[very thick,blue!70!black] (-2.6,0)--(2.6,0);
+\draw[very thick,red!70!black] (0,-1.9)--(0,1.9);
+\fill[blue!70!black] (-2.6,0) circle (2.2pt) node[left,font=\scriptsize]{vertex};
+\fill[blue!70!black] (2.6,0) circle (2.2pt) node[right,font=\scriptsize]{vertex};
+\fill[red!70!black] (0,1.9) circle (2.2pt) node[above,font=\scriptsize]{co-vertex};
+\fill[red!70!black] (0,-1.9) circle (2.2pt) node[below,font=\scriptsize]{co-vertex};
+\fill (0,0) circle (2pt);
+\node[font=\scriptsize,anchor=south east,inner sep=1pt] at (-0.05,0.06) {center};\fill (-1.77,0) circle (2pt) node[below,font=\scriptsize]{$F_1$};
+\fill (1.77,0) circle (2pt) node[above right,font=\scriptsize,inner sep=1pt]{$F_2$};
+\coordinate (P) at (-1.84,1.34);
+\fill (P) circle (2pt) node[above left,font=\scriptsize]{$P$};
+\draw[dashed] (P)--(-1.77,0);
+\draw[dashed] (P)--(1.77,0);
+\node[font=\scriptsize,text=blue!70!black,anchor=north west,inner sep=1pt] at (0.25,-0.05) {major axis};
+\node[font=\scriptsize,text=red!70!black,anchor=south west] at (0.06,1.2) {minor axis};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.57\linewidth}\small
+An \textbf{ellipse} is the set of points $P$ in a plane such that the sum of the distances from $P$ to two fixed points $F_1$ and $F_2$ is a constant. The fixed points are the \textbf{foci} (singular: ``focus''). \ $PF_1+PF_2=k$\par\vspace{3pt}
+The \textbf{major axis} is the segment passing through the foci with endpoints on the ellipse. The endpoints of the major axis are called the \textbf{vertices} (singular: ``vertex'') of the ellipse.\par\vspace{3pt}
+The \textbf{minor axis} is the segment perpendicular to the major axis at the center with endpoints on the ellipse. The endpoints of the minor axis are called the \textbf{co-vertices} of the ellipse.\par\vspace{3pt}
+The \textbf{center} of an ellipse is the midpoint of the major or minor axis.
+\end{minipage}}}\par
+
+\tnote{TE Concept box (TE page 460), as printed; the diagram is redrawn without a scale. TE questions: How do the foci represent the ellipse? (The sum of the distances from the foci to any point on the ellipse must be constant.) How do the vertices and co-vertices compare? (The vertices are the endpoints of the ellipse on the major axis; the co-vertices are the endpoints on the minor axis, which is perpendicular to the major axis.) This box is where quiz item 1's rule lives: the major axis is the segment through the foci, so ``foci on the $y$-axis'' means a vertical major axis (choice C), and ``vertices $(0,4)$ and $(30,4)$'' means a horizontal one (choice D).}
+
+\wspart{Example 1}{Derive the Equation of an Ellipse}
+\pagequote{For every point on an ellipse, the distances to the two foci add up to the same number. For the foci, $c^2=a^2-b^2$.}
+The graph of the ellipse passes through the points $(0,5)$ and $(0,-5)$ and has foci at $(0,-4)$ and $(0,4)$. Write the equation of the ellipse.\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\textbf{1. Add the distances.} \ The distance from vertex $(0,a)$ to $F_1(0,c)$ is \ans{1.2cm}{$a-c$}\ and to $F_2(0,-c)$ is \ans{1.2cm}{$a+c$}. The sum is \ans{1cm}{$2a$}, so $PF_1+PF_2=$ \ans{1cm}{$2a$} for any point $P(x,y)$ on the ellipse.\par\vspace{8pt}
+\textbf{2. Use the Distance Formula.}\par\vspace{6pt}
+\ans{5.2cm}{$\sqrt{(x-0)^2+(y-c)^2}$}\par\vspace{8pt}
+$+$ \ans{5.2cm}{$\sqrt{(x-0)^2+(y+c)^2}$}\par\vspace{8pt}
+$=$ \ans{1.4cm}{$2a$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\draw[thick,<->] (-3.6,0)--(3.6,0) node[right,font=\small]{$x$};
+\draw[thick,<->] (0,-4.2)--(0,4.2) node[above,font=\small]{$y$};
+\draw[thick] (0,0) ellipse (2.6 and 3.6);
+\fill[blue!70!black] (0,3.6) circle (2.2pt) node[above right,font=\scriptsize]{$(0,a)$};
+\fill[blue!70!black] (0,-3.6) circle (2.2pt) node[below right,font=\scriptsize]{$(0,-a)$};
+\fill[red!70!black] (0,2.5) circle (2.2pt) node[left,font=\scriptsize]{$F_1\,(0,c)$};
+\fill[red!70!black] (0,-2.5) circle (2.2pt) node[left,font=\scriptsize]{$F_2\,(0,-c)$};
+\coordinate (P) at (2.25,1.8);
+\fill (P) circle (2pt) node[right,font=\scriptsize]{$P(x,y)$};
+\draw[dashed] (P)--(0,2.5);
+\draw[dashed] (P)--(0,-2.5);
+\node[pl,anchor=north east] at (-0.04,-0.04) {$O$};
+\end{tikzpicture}
+\end{minipage}\par\vspace{16pt}
+\textbf{3. Simplify.} \ Isolate one square root, square both sides, simplify, and square again (your teacher will show the algebra steps). You get \ $a^2x^2+(\ans{1.4cm}{$a^2-c^2$})y^2=a^2(\ans{1.4cm}{$a^2-c^2$})$.\par\vspace{8pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\textbf{4. Use the right triangle} formed by a focus, the center and a co-vertex. \ Pythagorean Theorem: $b^2+c^2=$ \ans{0.9cm}{$a^2$}, so \ $a^2-c^2=$ \ans{0.9cm}{$b^2$}.\par\vspace{6pt}
+For the foci we use it the other way: \ $c^2=$ \ans{1.9cm}{$a^2-b^2$}.\par\vspace{8pt}
+\textbf{5. Substitute.} \ $a^2x^2+\ans{0.9cm}{$b^2$}\,y^2=a^2\,\ans{0.9cm}{$b^2$}$. \ Divide by $a^2b^2$:\par\vspace{2pt}
+\hspace{1em}$\dfrac{x^2}{\ans{0.9cm}{$b^2$}}+\dfrac{y^2}{\ans{0.9cm}{$a^2$}}=1$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.55cm,y=0.55cm]
+\draw[thick,<->] (-3.6,0)--(3.6,0) node[right,font=\small]{$x$};
+\draw[thick,<->] (0,-4.2)--(0,4.2) node[above,font=\small]{$y$};
+\draw[thick] (0,0) ellipse (2.6 and 3.6);
+\fill[red!70!black] (0,2.5) circle (2.2pt) node[left,font=\scriptsize]{$F_1$};
+\fill[red!70!black] (0,-2.5) circle (2.2pt) node[left,font=\scriptsize]{$F_2$};
+\fill (2.6,0) circle (2pt) node[below right,font=\scriptsize]{co-vertex};
+\draw[thick,red!70!black] (0,0)--(0,2.5) node[midway,left,font=\small]{$c$};
+\draw[thick,blue!70!black] (0,0)--(2.6,0) node[midway,below,font=\small]{$b$};
+\draw[thick,dashed,green!40!black] (0,2.5)--(2.6,0) node[midway,above right,font=\small]{$a$};
+\draw (0.35,0)--(0.35,0.35)--(0,0.35);
+\node[pl,anchor=north east] at (-0.04,-0.04) {$O$};
+\end{tikzpicture}
+\end{minipage}\par\vspace{14pt}
+\needspace{9\baselineskip}
+\textbf{6. Standard form.} \ Center at the origin, major axis vertical: \ $\dfrac{x^2}{\ans{0.9cm}{$b^2$}}+\dfrac{y^2}{\ans{0.9cm}{$a^2$}}=1$; \ major axis horizontal: \ $\dfrac{x^2}{\ans{0.9cm}{$a^2$}}+\dfrac{y^2}{\ans{0.9cm}{$b^2$}}=1$.\par\vspace{6pt}
+\textit{Communicate Precisely.} \ $a$ is the distance from the center to each \ans{2cm}{vertex}; \ $b$ is the distance from the center to each \ans{2.4cm}{co-vertex}.\par\vspace{8pt}
+\textbf{7. Use the numbers.} \ The vertices are $(0,\pm5)$, so $a=$ \ans{0.8cm}{$5$}; \ the foci are $(0,\pm4)$, so $c=$ \ans{0.8cm}{$4$}; \ $b^2=$ \ans{0.8cm}{$9$}, \ $b=$ \ans{0.8cm}{$3$}. \ The major axis is \ans{2cm}{vertical}.\par\vspace{6pt}
+Equation: \ \ans{4cm}{$\dfrac{x^2}{9}+\dfrac{y^2}{25}=1$}
+
+\tnote{TE answer: $\frac{x^2}{9}+\frac{y^2}{25}=1$ (major axis vertical, $a=5$, minor axis horizontal, $b=3$). COMPRESSED (the orchestrator's ruling: the teacher works the algebra on the board). The TE's squaring lines, which students do not fill in (step 3): $\sqrt{(x-0)^2+(y-c)^2}+\sqrt{(x-0)^2+(y+c)^2}=2a$; $\sqrt{x^2+(y-c)^2}=2a-\sqrt{x^2+(y+c)^2}$; $x^2+(y-c)^2=4a^2-4a\sqrt{x^2+(y+c)^2}+x^2+(y+c)^2$; $-2yc=4a^2-4a\sqrt{x^2+(y+c)^2}+2yc$; $4a\sqrt{x^2+(y+c)^2}=4a^2+4yc$; $a\sqrt{x^2+(y+c)^2}=a^2+yc$; $a^2(x^2+(y+c)^2)=(a^2+yc)^2$; $a^2x^2+a^2y^2+a^2c^2=a^4+y^2c^2$; $a^2x^2+(a^2-c^2)y^2=a^4-a^2c^2$; $a^2x^2+(a^2-c^2)y^2=a^2(a^2-c^2)$. Then the TE: observe the right triangle (the TE prints ``a focus, vertex, and co-vertex''; the diagram, and the sense, say focus, center and co-vertex, the triangle drawn here); $b^2+c^2=a^2$, or $b^2=a^2-c^2$; so $a^2x^2+b^2y^2=a^2b^2$ and $\frac{x^2}{b^2}+\frac{y^2}{a^2}=1$. TE callout: each co-vertex is equidistant from the foci, so $PF_1=PF_2=a$. TE Communicate Precisely: $a$ is the distance between the center and each vertex, $b$ the distance between the center and each co-vertex. TE questions: Why use the Distance Formula? (The definition: the sum of the distances from the foci to any point is constant, so use the formula twice and set the sum equal to the constant.) How do you know which form to use? ($\frac{x^2}{b^2}+\frac{y^2}{a^2}=1$ when the major axis is vertical; $\frac{x^2}{a^2}+\frac{y^2}{b^2}=1$ when it is horizontal.) What do $a$ and $b$ stand for? How could transformations relate the ellipse to the circle? (Same form as a circle with the $x^2$ and $y^2$ terms multiplied by a fraction: a vertical or horizontal stretch.) Not in the TE's Example 1 (added): the numbered step labels, the frames, the line $c^2=a^2-b^2$ (it is Example 5's form of the same relation, so quiz items 3 and 5 and target 11 can use it), and the figures' letters-only labels (the TE figure's tick marks show $x=\pm3$, which would give $b$ away). Overlap flag (TE Example kept as printed): Example 1 uses the 3-4-5 right triangle ($a=5$, $c=4$, $b=3$), as does left-off quiz item 2 ($c=3$, $b=4$, $a=5$: $\frac{x^2}{25}+\frac{y^2}{16}=1$); a different problem with a different answer.}
+
+\vspace{4pt}
+\wspart{Try It 1}{Write the equation}
+An ellipse has foci at $(-2,0)$ and $(2,0)$. The sum of the distances from the foci to any point on the ellipse is 8. What is the equation of the ellipse in standard form?\par\vspace{6pt}
+\workbox{\linewidth}{6.8cm}\par\vspace{8pt}
+Equation: \ \ans{3.8cm}{$\dfrac{x^2}{16}+\dfrac{y^2}{12}=1$}
+
+\tnote{TE answer: $\frac{x^2}{16}+\frac{y^2}{12}=1$. TE Elicit Evidence question: Why do you use the foci in the Distance Formula to find the equation of the ellipse? (To write the equation you use the Distance Formula to find the sum of the distances from the foci to any point on the ellipse and set that sum equal to a constant.) The $a$, $c$, $b^2$ frame and ``the major axis is'' line are added scaffolds (not in the TE). Overlap flag (TE Try It kept as printed): its answer uses 16 and 12, the $a^2$ and $c^2$ of target 11 ($\frac{(x-1)^2}{16}+\frac{(y+2)^2}{4}=1$, $c^2=12$) and of Form B item 10; a different problem with a different answer, so it is not adapted. Students see neither number: both are blanks.}
+\tnote{\textbf{Try It 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the sum of the distances is $2a$, so $a=4$; the foci are $(\pm2,0)$, so $c=2$; $b^2=a^2-c^2=16-4=12$; the major axis is horizontal; $\frac{x^2}{16}+\frac{y^2}{12}=1$.}
+
+\vspace{4pt}
+% Added reminder box (not in the TE): target 11's usual failure point.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Reminder (from Lesson 2-5).} \ Complete the square when the squared term has a coefficient, and divide to get 1 on the right side.\par\vspace{6pt}
+\textbf{Worked:} \ $3x^2+18x=3(x^2+6x)=3(x^2+6x+9)-3(9)=3(x+3)^2-27$.\par\vspace{2pt}
+Inside the parentheses you add 9, but the 3 in front means you really added $3(9)=27$. In an equation, add that same amount to \emph{both} sides.\par\vspace{12pt}
+\textbf{Your turn:} \ $5y^2-20y=5(y^2-4y+\ans{0.8cm}{$4$})-\ans{0.8cm}{$20$}=5(y-\ans{0.8cm}{$2$})^2-\ans{0.8cm}{$20$}$\par\vspace{10pt}
+\textbf{Dividing by the right side.} \ $6(x-7)^2+(y-4)^2=30$ \ becomes \ $\dfrac{(x-7)^2}{\ans{0.8cm}{$5$}}+\dfrac{(y-4)^2}{\ans{0.8cm}{$30$}}=1$, \ because $\dfrac{6(x-7)^2}{30}=\dfrac{(x-7)^2}{\ans{0.8cm}{$5$}}$.\par\vspace{10pt}
+\textbf{Simplifying a square root:} \ $\sqrt{18}=\sqrt{9\cdot2}=3\sqrt2$. \ Your turn: \ $\sqrt{20}=$ \ans{1.4cm}{$2\sqrt5$}, \ \ $\sqrt{50}=$ \ans{1.4cm}{$5\sqrt2$}}}\par
+
+\tnote{Added, not in the TE (the orchestrator's ruling: a worked completing-the-square bridge with a factored-out coefficient). Target 11, $x^2-2x+4y^2+16y+1=0$, fails most often at $4y^2+16y=4(y^2+4y+4)-16$: students add 4 to the right side instead of $4(4)=16$. Here: $5y^2-20y=5(y^2-4y+4)-20=5(y-2)^2-20$; $6(x-7)^2+(y-4)^2=30$ gives $\frac{(x-7)^2}{5}+\frac{(y-4)^2}{30}=1$ (the coefficient 6 divides into 30 to leave 5 under $x$; $y$ keeps 30); $\sqrt{20}=2\sqrt5$, $\sqrt{50}=5\sqrt2$. Optional IXL warm-up: 9MW Complete the square. The numbers avoid every protected item (no $4y^2+16y$, $4x^2-16x$, $25x^2-100x$, no centers, denominators or radicals of the quiz items or the Form A and B items).}
+
+\studentbreak
+\wspart{Example 5}{Graph a Translated Ellipse}
+\pagequote{I complete the square, then divide so the right side is 1. The larger denominator tells me which way the major axis goes.}
+The equation $2x^2-12x+y^2-2y+15=0$ represents an ellipse. Graph the ellipse. What are its key features?\par\vspace{4pt}
+\teacheronly{\textit{Group the variable terms and constants to use completing the square to rewrite the equation with perfect square factors.}\par}\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+\textbf{1. Group.} \ $2(\ans{1.9cm}{$x^2-6x$})+(\ans{1.9cm}{$y^2-2y$})=\ans{1.1cm}{$-15$}$\par\vspace{14pt}
+\textbf{2. Complete both squares.}\par\vspace{5pt}
+$2(x^2-6x+\ans{0.7cm}{$9$})+(y^2-2y+\ans{0.7cm}{$1$})=-15+\ans{1.1cm}{$2(9)$}+\ans{0.7cm}{$1$}$\par\vspace{14pt}
+\textbf{3. Factor.} \ $2(\ans{1.5cm}{$x-3$})^2+(\ans{1.5cm}{$y-1$})^2=\ans{0.8cm}{$4$}$\par\vspace{14pt}
+\textbf{4. Divide to get 1.} \ $\dfrac{\nans{1.6cm}{$(x-3)^2$}}{\ans{0.8cm}{$2$}}+\dfrac{\nans{1.6cm}{$(y-1)^2$}}{\ans{0.8cm}{$4$}}=1$\par\vspace{14pt}
+\textbf{5. Features.} \ Center $(h,k)=($\ans{0.8cm}{$3$}$,$\ans{0.8cm}{$1$}$)$.\par\vspace{11pt}
+The major axis is \ans{1.8cm}{vertical}\ since \ans{0.6cm}{$4$}\ $>$ \ans{0.6cm}{$2$}.\par\vspace{11pt}
+$a=$ \ans{1cm}{$2$}; \ vertices \ans{1.9cm}{$(3,-1)$} and \ans{1.9cm}{$(3,3)$}\par\vspace{11pt}
+$b=$ \ans{1cm}{$\sqrt2$}; \ co-vertices \ans{2.6cm}{$(3+\sqrt2,1)$} and \ans{2.6cm}{$(3-\sqrt2,1)$}\par\vspace{6pt}
+\hspace{2.2em}about \ans{1.7cm}{$(4.4,1)$} and \ans{1.7cm}{$(1.6,1)$}\par\vspace{11pt}
+$c=$ \ans{1cm}{$\sqrt2$}\par\vspace{11pt}
+Foci \ans{2.6cm}{$(3,1+\sqrt2)$} and \ans{2.6cm}{$(3,1-\sqrt2)$}\par\vspace{6pt}
+\hspace{2.2em}about \ans{1.7cm}{$(3,2.4)$} and \ans{1.7cm}{$(3,-0.4)$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.9cm,y=0.9cm]
+\egrid{-1}{6}{-2}{4}
+\teacheronly{
+\draw[very thick,\tred,domain=0:360,samples=120,smooth,variable=\t] plot ({3+sqrt(2)*cos(\t)},{1+2*sin(\t)});
+\draw[thick,blue!70!black] (3,-1)--(3,3);
+\draw[thick,\tred] (3-1.41421,1)--(3+1.41421,1);}
+\tpt[below right]{3,1}{$(3,1)$}
+\tpt[above right]{3,3}{$(3,3)$}
+\tpt[below right]{3,-1}{$(3,-1)$}
+\tpt[left]{1.58579,1}{}
+\tpt[right]{4.41421,1}{}
+\tpt[right]{3,2.41421}{}
+\tpt[right]{3,-0.41421}{}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\itshape Graph the ellipse. Mark the center, vertices, co-vertices and foci.}
+\end{minipage}\par\vspace{10pt}
+\textit{Explain.} Why do you add a constant to the $x$-terms and a constant to the $y$-terms?\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\textit{Explain.} How can you tell where the center of the ellipse is when it is not at the origin?\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: center $(3,1)$; vertices $(3,-1)$, $(3,3)$; co-vertices $(3+\sqrt2,1)$, $(3-\sqrt2,1)$, about $(4.4,1)$ and $(1.6,1)$; foci $(3,1+\sqrt2)$, $(3,1-\sqrt2)$, about $(3,2.4)$ and $(3,-0.4)$; $\frac{(x-3)^2}{2}+\frac{(y-1)^2}{4}=1$ (the red graph above is the TE's, window $x$ from $-1$ to $6.5$, $y$ from $-2.5$ to $4$, shown here on $-1$ to $6$ and $-2$ to $4$). TE COMMON ERROR, not printed on the student page because it gives step 2 away: lose track of the 2 after factoring; you must add $2(9)$ to both sides, not just 9 (the slip makes the right side $-15+9+1=-5$, which no ellipse has). TE callout (teacher copy only, because it states the answer to the first Explain question): group the variable terms and constants to use completing the square to rewrite the equation with perfect square factors. TE questions, printed as the two ``Explain'' lines under the graph: Why do you add constants to each quadratic expression with $x$- and $y$-variables? (To use completing the square to rewrite the equation with perfect square factors.) Why is the center of the ellipse not at the origin? (printed as ``How can you tell where the center is when it is not at the origin?'', so the question does not say it is off the origin; TE answer: after converting to standard form, $h$ and $k$ show the center is translated 3 units right and 1 unit up.) The numbered step labels, the frames and the two ``Explain'' lines' wording are added. Overlap flag: Example 5's $y^2-2y$ is a fragment of protected Form B item 11 ($25x^2-100x+y^2-2y+76=0$); the Example is kept as printed. The TE's closing sentence, the standard form with center $(h,k)$ for each axis, is in the Concept Summary table just below (the TE prints that table at the end of the lesson; it is moved here because the sentence belongs with Example 5's graph).}
+\tnote{\textbf{Example 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): for $c$, use $c^2=a^2-b^2$ from Example 1: $c^2=4-2=2$, so $c=\sqrt2$.}
+
+\vspace{6pt}
+% TE Concept Summary table (TE page 466): reference text, no answers.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{CONCEPT SUMMARY \ Ellipses} \ \small An ellipse is the set of points $P(x,y)$ in a plane such that the sum of the distances from $P$ to two fixed points, $F_1$ and $F_2$, is constant.\par\vspace{4pt}
+{\small\renewcommand{\arraystretch}{1.4}\begin{tabular}{@{}p{1.9cm}p{7.6cm}p{7.6cm}@{}}
+ & \textbf{Horizontal major axis} & \textbf{Vertical major axis} \\
+Equation & $\dfrac{(x-h)^2}{a^2}+\dfrac{(y-k)^2}{b^2}=1$ & $\dfrac{(x-h)^2}{b^2}+\dfrac{(y-k)^2}{a^2}=1$ \\
+Vertices & $(h\pm a,\,k)$ & $(h,\,k\pm a)$ \\
+Co-vertices & $(h,\,k\pm b)$ & $(h\pm b,\,k)$ \\
+Foci & $(h\pm c,\,k)$, where $a^2=c^2+b^2$ & $(h,\,k\pm c)$, where $a^2=c^2+b^2$ \\
+\end{tabular}}}}\par
+
+\tnote{TE Concept Summary (TE page 466), as printed (the two small ellipse sketches are not redrawn). TE question: How are the features affected by whether the major axis is horizontal or vertical? (Horizontal: $a$ affects the $x$-values of the vertices, $b$ the $y$-values of the co-vertices, $c$ the $x$-values of the foci; vertical: $a$ affects the $y$-values of the vertices, $b$ the $x$-values of the co-vertices, $c$ the $y$-values of the foci.) TE Common Error (Exercise 7): students may think $a=8$ and $b=2$ instead of $a^2=8$ and $b^2=2$ for $\frac{x^2}{2}+\frac{y^2}{8}=1$: the denominators are the squares. The table states the method and answers no blank on the page.}
+
+\studentbreak
+
+\wspart{Try It 5}{Graph each ellipse}
+Graph the ellipse. Label the coordinates of the center, vertices, co-vertices, and foci.\par\vspace{4pt}
+\begin{minipage}[t]{0.485\textwidth}\vspace{0pt}
+\textbf{a.} \ $10x^2+40x+2y^2+30=0$\par\vspace{4pt}
+\workbox{\linewidth}{4.6cm}\par\vspace{4pt}
+\centering
+\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+\egrid{-5}{5}{-5}{5}
+\teacheronly{
+\draw[very thick,\tred,domain=0:360,samples=120,smooth,variable=\t] plot ({-2+cos(\t)},{sqrt(5)*sin(\t)});}
+\tpt[below left]{-2,0}{}
+\tpt[left]{-2,2.23607}{}
+\tpt[left]{-2,-2.23607}{}
+\tpt[below left]{-3,0}{}
+\tpt[below right]{-1,0}{}
+\tpt[right]{-2,2}{}
+\tpt[right]{-2,-2}{}
+\end{tikzpicture}\par\vspace{2pt}
+\raggedright\footnotesize
+center \ans{1.7cm}{$(-2,0)$}; \ vertices \ans{1.9cm}{$(-2,\sqrt5)$}, \ans{2cm}{$(-2,-\sqrt5)$}\par\vspace{3pt}
+co-vertices \ans{1.7cm}{$(-3,0)$}, \ans{1.7cm}{$(-1,0)$}\par\vspace{3pt}
+foci \ans{1.7cm}{$(-2,2)$}, \ans{1.7cm}{$(-2,-2)$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.485\textwidth}\vspace{0pt}
+\textbf{b.} \ $x^2+3y^2-8x+6y+10=0$\par\vspace{4pt}
+\workbox{\linewidth}{4.6cm}\par\vspace{4pt}
+\centering
+\begin{tikzpicture}[x=0.6cm,y=0.6cm]
+\egrid{-2}{8}{-5}{5}
+\teacheronly{
+\draw[very thick,\tred,domain=0:360,samples=120,smooth,variable=\t] plot ({4+3*cos(\t)},{-1+sqrt(3)*sin(\t)});}
+\tpt[below left]{4,-1}{}
+\tpt[left]{1,-1}{}
+\tpt[right]{7,-1}{}
+\tpt[left]{4,0.73205}{}
+\tpt[left]{4,-2.73205}{}
+\tpt[above]{1.55051,-1}{}
+\tpt[above]{6.44949,-1}{}
+\end{tikzpicture}\par\vspace{2pt}
+\raggedright\footnotesize
+center \ans{1.7cm}{$(4,-1)$}; \ vertices \ans{1.7cm}{$(1,-1)$}, \ans{1.7cm}{$(7,-1)$}\par\vspace{3pt}
+co-vertices \ans{2.5cm}{$(4,-1+\sqrt3)$}, \ans{2.5cm}{$(4,-1-\sqrt3)$}\par\vspace{3pt}
+foci \ans{2.5cm}{$(4-\sqrt6,-1)$}, \ans{2.5cm}{$(4+\sqrt6,-1)$}
+\end{minipage}
+
+\tnote{TE answers: a. center $(-2,0)$, vertices $(-2,\sqrt5)$ and $(-2,-\sqrt5)$, co-vertices $(-3,0)$ and $(-1,0)$, foci $(-2,2)$ and $(-2,-2)$ ($10(x+2)^2+2y^2=-30+40=10$, so $\frac{(x+2)^2}{1}+\frac{y^2}{5}=1$; $c^2=5-1=4$). b. center $(4,-1)$, vertices $(1,-1)$ and $(7,-1)$, co-vertices $(4,-1\pm\sqrt3)$, foci $(4\pm\sqrt6,-1)$ ($(x-4)^2+3(y+1)^2=-10+16+3=9$, so $\frac{(x-4)^2}{9}+\frac{(y+1)^2}{3}=1$; $c^2=9-3=6$). Try It 5b is target 11's pattern (the coefficient on $y^2$, a horizontal result). Overlap flags (TE Try Its kept as printed; each is a different problem with a different answer): 5a's denominator 1 under $(x+2)^2$ echoes Form A item 10 ($(x-3)^2/1$); 5b's denominator 9 echoes quiz item 4 and Form A item 9; neither shares an equation, a center or a key. TE Common Error (5a): students may think the center is $(2,0)$ and that $(x+2)^2$ moves the graph 2 units right; review translations: $f(x+m)$ shifts $f$ left, $f(x-m)$ shifts it right. TE Habits of Mind (Generalize): after graphing, make a conjecture about how the coefficients of $x^2$ and $y^2$ predict the major axis. (TE: when the coefficient of $x^2$ is less than that of $y^2$, the major axis is horizontal: the smaller coefficient goes with the major axis, the opposite of the denominators; true here only after the equation is written with a right side of 1 and positive coefficients, which is how the Practice items are built.) The standard-form lines, the major-axis lines and the label blanks are added; the graphs are the TE's, blank in the student copy. No collision with a protected item.}
+\tnote{\textbf{Try It 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): complete the square and divide to get 1 as in Example 5: a. $\frac{(x+2)^2}{1}+\frac{y^2}{5}=1$, major axis vertical; b. $\frac{(x-4)^2}{9}+\frac{(y+1)^2}{3}=1$, major axis horizontal.}
+
+\vspace{6pt}
+% Practice: parallels of target 11 and quiz item 5 (Practice 1), quiz item 3 (Practice 2) and quiz item 1
+% (Practice 3), with new numbers. The usual slip lands on a printed choice.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Identify} the center, vertices, co-vertices, and foci of the ellipse represented by \ $x^2+8x+9y^2-18y-56=0$.\par\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+center: $($\ans{1cm}{$-4$}$,$\ans{1cm}{$1$}$)$\par\vspace{6pt}
+vertices: $($\ans{1.1cm}{$-13$}$,$\ans{1cm}{$1$}$)$ and $($\ans{1cm}{$5$}$,$\ans{1cm}{$1$}$)$\par\vspace{6pt}
+co-vertices: $($\ans{1cm}{$-4$}$,$\ans{1cm}{$-2$}$)$ and $($\ans{1cm}{$-4$}$,$\ans{1cm}{$4$}$)$\par\vspace{6pt}
+foci: \ choice \ans{0.8cm}{A}\par\vspace{5pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.7cm}
+\end{minipage}\par\vspace{0pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{16pt}\textbf{A.} $(-4\pm6\sqrt2,\,1)$ & \textbf{B.} $(4\pm6\sqrt2,\,-1)$ & \textbf{C.} $(-4\pm3\sqrt{10},\,1)$ & \textbf{D.} $(-4,\,1\pm6\sqrt2)$ \\
+\end{tabular}}\par
+
+\tnote{Not a TE item (it parallels target question 11, $x^2-2x+4y^2+16y+1=0$ (foci D), and quiz item 5, $4x^2-16x+y^2-6y+21=0$ (foci B)). Answer: center $(-4,1)$; vertices $(-13,1)$ and $(5,1)$; co-vertices $(-4,-2)$ and $(-4,4)$; foci \textbf{A}, $(-4\pm6\sqrt2,1)$. Work: $(x+4)^2-16+9(y-1)^2-9-56=0$, so $(x+4)^2+9(y-1)^2=81$, $\frac{(x+4)^2}{81}+\frac{(y-1)^2}{9}=1$; horizontal, $a=9$, $b=3$, $c^2=81-9=72$, $c=6\sqrt2$. The coefficient is on $y^2$ and the result is horizontal, as in target 11. Distractors: B reads $(x+4)$ as $h=4$ (the center sign slip); C uses $c^2=a^2+b^2=90$ (adds instead of subtracts); D takes the bigger coefficient, 9 on $y^2$, as a vertical major axis (the TE's Habits of Mind conjecture runs the other way). Slip when completing the square: adding 1 instead of $9(1)=9$ gives 73 on the right, so the denominators come out 73 and $\frac{73}{9}$ instead of 81 and 9, and the check line fails (the slip's vertex $(-4+\sqrt{73},1)$ gives $-8$, not 0, in the original equation). Check line: each of the four points gives 0 in the original equation (computed). Slot: key A; target 11 is D and quiz item 5 is B; no choice repeats a target or quiz choice under the same letter.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: put one vertex into the original equation; you should get 0.}
+
+\vspace{6pt}
+\textbf{2. Which of the following is true} about the graph of \ $\dfrac{(x+2)^2}{9}+\dfrac{(y-3)^2}{36}=1$?\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\rule{0pt}{18pt}\textbf{A.} The center is $(2,-3)$. & \textbf{B.} The vertices are $(-5,3)$ and $(1,3)$. \\[6pt]
+\textbf{C.} The foci are $(-2,3+3\sqrt3)$ and $(-2,3-3\sqrt3)$. & \textbf{D.} The co-vertices are $(-3,0)$ and $(3,0)$. \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+
+I choose: \ \ans{0.8cm}{C}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{4.3cm}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 3, $\frac{(x-3)^2}{25}+\frac{(y+1)^2}{49}=1$: B, and target 11's reading half). Answer \textbf{C}: center $(-2,3)$; $a=6$ vertical, $b=3$; vertices $(-2,-3)$ and $(-2,9)$; co-vertices $(-5,3)$ and $(1,3)$; $c^2=36-9=27$, $c=3\sqrt3$, so the foci are $(-2,3\pm3\sqrt3)$. Distractors: A has the center's signs flipped; B gives the co-vertices as the vertices (used the smaller denominator for $a$); D forgets the shift (co-vertices $\pm b$ from 0 instead of from $-2$, with the $y$-coordinate also left at 0). Slot: key C; quiz item 3 is B. No choice repeats a quiz item 3 choice under the same letter (quiz A is $(-3,1)$, C is $(-2,-1)$ and $(8,-1)$).}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): write the center first; the vertices and foci lie on the major axis, the co-vertices on the minor axis.}
+
+\vspace{6pt}
+\textbf{3. Which ellipse} has a major axis that is horizontal?\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.46\textwidth}@{\hspace{0.08\textwidth}}p{0.46\textwidth}@{}}
+\rule{0pt}{14pt}\textbf{A.} $5x^2+2y^2-10=0$ & \textbf{B.} $2x^2+9y^2-18=0$ \\[4pt]
+\textbf{C.} an ellipse with foci $(0,8)$ and $(0,-8)$ and co-vertices $(6,0)$ and $(-6,0)$ & \textbf{D.} $\dfrac{(x-2)^2}{14}+\dfrac{(y+5)^2}{40}=1$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+
+I choose: \ \ans{0.8cm}{B}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{4.1cm}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 1: C). Answer \textbf{B}: $2x^2+9y^2=18$ gives $\frac{x^2}{9}+\frac{y^2}{2}=1$, and 9 under $x^2$ is the larger denominator. Distractors: A is $\frac{x^2}{2}+\frac{y^2}{5}=1$, vertical (the slip: the bigger coefficient, 5, is on $x^2$, so ``horizontal''); C is vertical (the foci lie on the major axis, the $y$-axis; the slip: the co-vertices are on the $x$-axis, so ``horizontal''); D is vertical (40 under $y^2$; the slip: reading the $x$-term first or comparing the shifts 2 and $-5$). Slot: key B; quiz item 1 is C. No choice repeats a quiz item 1 choice under the same letter. Cross-topic note: choice C's foci $(0,\pm8)$ are also the foci of Topic 9 Form A item 13 (Lesson 9-4, a hyperbola; not a target); a different conic with a different answer, so not a reuse.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): for an equation, divide so the right side is 1, then compare the denominators.}
+
+\vspace{6pt}
+\textbf{Problem 13: Three Reads.} This lesson's Three Reads problem, the circle and ellipse area formulas, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{Z2U} & $\bigstar$ & Find the center, vertices, or co-vertices of an ellipse & \texttt{NWQ} & & Convert equations of ellipses from general to standard form \\
+\texttt{86P} & $\bigstar$ & Find the foci of an ellipse & \texttt{6W9} & & Write equations of ellipses in standard form using properties \\
+\texttt{S7E} & $\bigstar$ & Find properties of ellipses from equations in general form & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{Z2U $\bigstar$}{Find the center, vertices, or co-vertices of an ellipse}{See the Feeds note below.}
+\ixlrow{NWQ}{Convert equations of ellipses from general to standard form}{See the Feeds note below.}
+\ixlrow{86P $\bigstar$}{Find the foci of an ellipse}{See the Feeds note below.}
+\ixlrow{6W9}{Write equations of ellipses in standard form using properties}{See the Feeds note below.}
+\ixlrow{S7E $\bigstar$}{Find properties of ellipses from equations in general form}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: Z2U quiz items 1, 3 and 4 and Example 5's features (Practice 2 and 3); 86P target 11's foci, quiz items 3 and 5 (Example 1's $c$, Example 5, Practice 1 and 2); S7E target 11 and quiz item 5 (Example 5, Try It 5, Practice 1); NWQ (unstarred) Example 5's first half and the reminder box; 6W9 (unstarred) Example 1 and Try It 1. The three stars are the short-form quiz's IXL replacement. No IXL skill is named for the cut Examples. Codes and names checked in data/ixl-algebra2-skills.json (FF.1, FF.3, FF.7, FF.6, FF.5). 9MW (Complete the square) is an optional warm-up for the reminder box.}
+
+% Teacher appendix: the quiz and Topic 9 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 9-3 short-form quiz grades Savvas items 1 (5 points), 3 (5) and 5 (10); item 4 is the 5-point bonus; item 2 is left off. (1) Which ellipse has a vertical major axis: C (Concept box, Example 1, Example 5, Practice 3). (2) Whispering gallery: D, $\frac{x^2}{25}+\frac{y^2}{16}=1$; length of the room 10 m (the Savvas key prints 100 m: with $c=3$, $b=4$, $a=5$ the length is $2a=10$ m); left off (its Examples 3 and 4 are cut). (3) $\frac{(x-3)^2}{25}+\frac{(y+1)^2}{49}=1$: B, foci $(3,-1\pm2\sqrt6)$ (Example 5, Try It 5, Practice 2). (4) Graph $\frac{(x+5)^2}{9}+\frac{(y+2)^2}{4}=1$: center $(-5,-2)$, vertices $(-8,-2)$ and $(-2,-2)$, co-vertices $(-5,0)$ and $(-5,-4)$ (Example 5's graph, Try It 5a and 5b); bonus. (5) $4x^2-16x+y^2-6y+21=0$: center $(2,3)$; vertices $(2,1)$ and $(2,5)$; co-vertices $(1,3)$ and $(3,3)$; foci B, $(2,3\pm\sqrt3)$ (the reminder box, Example 5, Try It 5, Practice 1). The Savvas page prints ``foci::'' for item 5.}
+\topictarget{9}{Target question 11 (Topic 9 Form A item 11): $x^2-2x+4y^2+16y+1=0$: center $(1,-2)$; vertices $(-3,-2)$ and $(5,-2)$; foci D, $(1\pm2\sqrt3,-2)$ ($(x-1)^2+4(y+2)^2=16$, $\frac{(x-1)^2}{16}+\frac{(y+2)^2}{4}=1$, $a=4$, $b=2$, $c^2=12$). Taught by Example 1 ($c^2=a^2-b^2$), the reminder box (the move target 11 needs: in $4y^2+16y$ you add $4(4)=16$ to both sides, not 4), Example 5, Try It 5b (the coefficient on $y^2$, a horizontal result) and Practice 1. Also covered, not targets: Form A item 9 (select all: A and D, on $\frac{(x-5)^2}{9}+\frac{(y+2)^2}{16}=1$) and item 10 (graph of $\frac{(x-3)^2}{1}+\frac{(y-2)^2}{9}=1$), both Example 5 tasks (Concept Summary table, Try It 5).}
+
+\end{document}

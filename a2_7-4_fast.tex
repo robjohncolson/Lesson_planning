@@ -1,0 +1,630 @@
+% Algebra 2 Lesson 7-4 packet: Translating Trigonometric Functions
+% (enVision A2 2024 TE, a2_7-4_TE.tex, printed pages 373A-380B)
+% 2026-11-18 overnight build (Topics 5-12). There is no old packet or quiz for 7-4. The chain, worked backward from the
+% target questions (RUN/plans/7-4.md):
+%   TARGET 7 (Topic 7 Form A item 7, Precalculus; tile item, no letter slot): "Write a trigonometric function that models the
+%      average high temperatures shown in the graph." Graph of a cosine wave (maximum 15 at x = 0, 24, 48; minimum 2.5 at
+%      x = 12, 36; the x-axis is "Hours"); tiles y = [ ][ ] + [ ], key y = 6.25 cos((pi/12)x) + 8.75. (Form B twin: average
+%      rainfall, key y = 2.5 cos((pi/6)x) + 3.5; its numbers are protected.)
+%   TARGET 10 (Topic 7 Form A item 10, both; key A, slot A): "What is the phase shift of the graph of y = -sin(x + pi/4) + 2?"
+%      A. pi/4 units left  B. 2 units left  C. pi/4 units right  D. 2 units right. (Form B twin: y = -sin(x - pi) - 3, key C;
+%      protected.)
+%   Other Form A item mapped to 7-4 (protected numbers, not a target, ruling 4): 8 (cosine, period 8pi, amplitude 2, local
+%      maximum f(0) = -1: midline y = -3; Form B: 2.5, 6, 3.5). It is taught anyway: Example 3A (maximum = amplitude + shift),
+%      Try It 4 and Practice 4.
+%   Savvas Lesson Quiz items that feed them: item 3 (model the average low temperatures from a scatterplot: D), item 2 (cosine
+%      with a maximum at f(0): midline -6) and item 5 (select all key features of 2cos[(1/2)(x + pi/4)] + 5: B, C, F) feed
+%      target 7; item 4 (phase shift of -2sin((3/2)x - pi/2) - 4: B), item 1 (shift of (1/2)sin(x - pi/2): B, E) and item 5
+%      feed target 10.
+%   Kept: Example 1 (phase shift and the sign of c: target 10, quiz items 1, 4 and 5; Part B's b(x - c) is what quiz item 4
+%      needs), the TE Concept Summary's key-features lines (MOVED before Example 3, labeled; Example 2, which names the four
+%      parameters, is cut), Example 3 (A and B: amplitude, period, phase shift, vertical shift, maximum and minimum; target 10
+%      is Example 3B's structure; quiz items 4 and 5; Form A 8 and quiz item 2 are Example 3A's max = amplitude + midline),
+%      Example 4 + Try It 4 (a sinusoid written from a graph; Try It 4 is the only TE place a cosine is written from a maximum
+%      on the y-axis, which is what target 7's tiles need: planner key decision K1), Example 5 (the model from a table: target
+%      7's amplitude, midline and b; quiz item 3).
+%   Cut: Example 2 (sketch 2 sin(x/2) + 3 in four stages) and Try It 2: no target and no quiz item asks for a sketch; its
+%      Common Error (phase shift right, not left) moved to Example 1's teacher note.
+%   Added, not in the TE (each says so in its teacher note): the box "Key features" (the Concept Summary's lines, moved, its worked instance adapted to 3sin[(1/3)(x - 3pi/2)] + 1 for gate G6, with
+%      the two added factoring / sign reminders), the check lines and frames, the glosses, the blank grid for Try It 5, the
+%      Habits-of-Mind prompt after Try It 4 (printed as a student question), the adapted Try Its 1a, 1b, 3a and 3b, and every
+%      Practice item.
+%   Short-form quiz (a2_7-4_quiz_fast.tex): graded items 3 (5 points), 4 (5) and 5 (10); bonus item 2 (5; Form A 8's twin; its
+%      Example 3 is kept for the graded items); item 1 left off. IXL replacement: 9S8 and 5XN.
+%   MC slots: target 10 A, quiz 4 B, quiz 3 D, quiz 5 B C F; Practice 1 (target 10, quiz 4) is keyed D; Practice 2 (quiz 4, target
+%      10) is keyed C; Practice 3 (quiz 5) is keyed A, D and E; Practice 5 (quiz 3) is keyed B; Practice 4 is a fill-in; Practice 6
+%      (target 7) is a tile item. No Practice choice repeats a target or quiz choice word for word under the same letter.
+%   Collisions: TE Try Its 1a (3cos(x + pi/4)), 1b (cos(3x + 3pi/4)), 3a ((1/2)sin(x - pi/3) - 4) and 3b (2cos(2x + pi/4) + 2)
+%      reuse Form A 10's phase shift pi/4 left or quiz item 4's pi/3 right, so they are ADAPTED (TE originals in each teacher
+%      note); TE Try It 4 (y = cos x - 2, maximum (0, -1)) shares only the value -1 at x = 0 with Form A 8 and stays as printed
+%      (flagged); TE Try It 5 (Philadelphia) shares pi/6 and c = 4 with quiz item 3's key (calendar numbers, real data) and stays
+%      as printed (flagged). TE Examples stay as printed.
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box; room to write;
+% one packet, no day sections; IXL last; quiz and Topic boxes in a teacher appendix.
+% The DOK 3 is Practice 28 (Marco maps the parent sine function onto itself, DOK 3 under Example 3) on its own sheet
+% (a2_7-4_threereads_p28.pdf), with an added Ines / Dario debate; see that file's header.
+% Dec 5 progressive-fade rebuild (teacher request, same rules as 2-3 / 2-4; page count kept at 9, no cuts):
+% Anchors: Example 1 (phase shift; 1B with b = 2 is a new move), the key-features box (formula box with its
+% worked 'Try it on'), Example 3 (3A's new move is max / min; its amplitude / period skeletons, modeled in the
+% box, become plain blanks; 3B's reflection is new), Example 4 (equation from a graph), Example 5 (model data).
+% Try It 1 loses the Phase shift / Period lines and the 'Factor out the 3' skeleton (sketch on the grid);
+% Try It 3 keeps its six feature answer lines (the TE prompt names them) and loses 'Factor out the 2';
+% Try It 4 loses the Amplitude / Midline frames; Try It 5 loses the plot cue, the d / a / b / c skeletons and
+% '(close to the average?)'. Practice 1-5 lose their solve / factor / period frames and checks (Answer + Why);
+% Practice 6 loses its x = 10 check. Every removed line is a \tnote (teacher PDF only), steps to walk aloud.
+% Quoted sentences (teacher addition, not TE), language-goal words phase shift, vertical shift, midline,
+% amplitude, period:
+%   1. A phase shift is a horizontal translation; it does not change the amplitude or the period.  (page 2)
+%   2. In y = a sin b(x - c) + d, c is the phase shift and d is the vertical shift.  (page 3, key-features box)
+%   3. The maximum is the midline plus the amplitude; the minimum is the midline minus the amplitude.  (page 4)
+%   4. To model data, I find the midline, the amplitude, the period, and then the phase shift.  (page 6, Ex 5)
+% Pre-fade backup: school/backups/7-4_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.6in}
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{6pt}{\ans{#1}{#2}}}
+% graphs: tick labels on a white fill; curves under the grid labels
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!45}, minor grid style={gray!25},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top=false, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+\newcommand{\tred}{red!70!black}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the last-page closer.
+% Dec 5 (Topics 6-8): \enlargethispage lets the quoted line sit in the bottom margin, so it never pushes
+% content to a new page (the page count stays what it was before the fade).
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A phase shift is a horizontal translation; it does not change the amplitude or the period.'' ``In $y=a\sin b(x-c)+d$, $c$ is the phase shift and $d$ is the vertical shift.'' ``The maximum is the midline plus the amplitude; the minimum is the midline minus the amplitude.'' ``To model data, I find the midline, the amplitude, the period, and then the phase shift.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\small\sayitbody}\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 7-4}{Translating Trigonometric Functions}
+
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you find and use translations of graphs of trigonometric functions?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find the amplitude, period, phase shift and vertical shift of a sine or cosine function from its equation, and I can write a sine or cosine model from a graph or a table of data.}{I can describe a translation using the words \emph{phase shift}, \emph{left}, \emph{right}, \emph{vertical shift}, \emph{up}, \emph{down}, \emph{midline}, \emph{amplitude} and \emph{period}, in sentences like ``The graph is shifted \underline{\hspace{0.8cm}} units left (or right) and \underline{\hspace{0.8cm}} units up (or down).''}
+
+% R12 Opener: TE page 373B, Step 1 (Critique & Explain), student-edition text: the stem and Parts A and B. The graph is redrawn
+% (red / blue in the TE; solid / dashed here so it reads in grayscale).
+\wspart{Explore}{Critique \& Explain}
+Sadie and Zhang use translations to relate the graphs of sine and cosine. Sadie claims that $\sin x=\cos\!\left(x-\dfrac{\pi}{2}\right)$. Zhang insists that $\cos x=\sin\!\left(x+\dfrac{\pi}{2}\right)$.\par\vspace{2pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-2.55, xmax=2.85, ymin=-1.55, ymax=1.55, x=2.4cm, y=1.2cm,
+  xtick={-2.5,-2,...,2.5}, xticklabel=\empty, ytick={-1,-0.5,0,0.5,1}, yticklabels={$-1$,,,,$1$}]
+\node[pl, anchor=north east] at (axis cs:-0.03,-0.03) {$O$};
+\addplot[very thick, black, domain=-2.5:2.5, samples=300, <->] {sin(180*x)};
+\addplot[very thick, black, dashed, domain=-2.5:2.5, samples=300, <->] {cos(180*x)};
+\node[pl, anchor=north west] at (axis cs:-2.0,-0.03) {$-2\pi$};
+\node[pl, anchor=north west] at (axis cs:2.0,-0.03) {$2\pi$};
+\node[pl, anchor=west] at (axis cs:0.85,1.33) {$g(x)=\sin x$ (solid)};
+\node[pl, anchor=east] at (axis cs:-0.85,1.33) {$f(x)=\cos x$ (dashed)};
+\end{axis}
+\end{tikzpicture}
+\end{center}\par\vspace{-4pt}
+\textbf{A.} Who is correct? How do you know?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\textbf{B.} \textit{Communicate Precisely} Victor says you can use $\sin0=\cos\dfrac{\pi}{2}$ to decide who is correct. Is Victor's idea helpful? Explain why or why not.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{\footnotesize\textbf{TE answers.} A: both are correct. Shifting the graph of $y=\cos x$ right $\frac\pi2$ units gives $y=\sin x$, so $\sin x=\cos(x-\frac\pi2)$; shifting $y=\sin x$ left $\frac\pi2$ units gives $y=\cos x$, so $\cos x=\sin(x+\frac\pi2)$. B: ``No; you can use this identity to show that Sadie's claim is correct, but it does not help you determine whether Zhang's claim is correct.''
+\textbf{Source note (suspected TE error).} The student edition prints $\sin0=\cos\frac\pi2$ (confirmed on the page image; the packet prints it as the student book does); the digital edition prints $\sin\pi=\cos\frac\pi2$, which fits the TE answer: Sadie's identity at $x=\pi$ is $\sin\pi=\cos\frac\pi2$. At $x=0$ Sadie's identity reads $\sin0=\cos(-\frac\pi2)$, which matches the printed form only after $\cos(-\frac\pi2)=\cos\frac\pi2$; and one input never proves an identity (both sides are 0 here), so say aloud that a single value is a check, not a proof.
+\textbf{TE questions.} Before: What do you notice about the graph of $f(x)$ compared to the graph of $g(x)$? (Same amplitude, period and midline; $f$ is $\frac\pi2$ units to the left of $g$.) During: How does adding or subtracting a positive constant to the input, $f(x+k)$, affect the output? (Adding $k$ moves the graph left $k$ units; subtracting moves it right.) Early finishers: write a sine or cosine translated vertically, one up and one down ($\sin x+3$ up 3; $\sin x-2$ down 2). After: How would you describe the relationship between the graphs of sine and cosine? (One is a horizontal translation of the other.) Habits of Mind (TE): is there a similar relationship between tangent and cotangent? (No: tangent increases everywhere and cotangent decreases everywhere, so no translation matches them.)
+\textbf{Added.} The graph is redrawn from the TE page (sine solid, cosine dashed, window $-\frac{5\pi}2$ to $\frac{5\pi}2$ by $-\frac32$ to $\frac32$); the answer lines. \textbf{Bridge.} Example 1 names the horizontal translation (phase shift) and its direction.}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the two graphs have the same shape; the cosine is at its maximum where the sine is at 0; the sine crosses the midline going up where the cosine has a maximum $\frac\pi2$ to its left; both have amplitude 1 and period $2\pi$. Wonder: does a cosine graph always sit $\frac\pi2$ from a sine graph? Is there a translation that works for tangent and cotangent? What does $f(x+k)$ do to a sine graph?}
+
+\studentbreak
+
+\wspart{Example 1}{Understand Phase Shift as a Horizontal Translation}
+\textbf{A.} How does changing the value of $c$ affect the graph of $f(x)=2\sin(x-c)$? \ Sketch the graphs. The graph of $y=2\sin x$ is printed.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-1.3, xmax=1.3, ymin=-2.6, ymax=2.6, x=3.2cm, y=0.9cm,
+  xtick={-1.25,-1,...,1.25}, xticklabel=\empty, extra x ticks={-1,1}, extra x tick labels={$-\pi$,$\pi$}, extra x tick style={tick label style={anchor=north east, font=\scriptsize, fill=white, inner sep=0.5pt}},
+  ytick={-2.5,-2,...,2.5}, yticklabels={,$-2$,,$-1$,,,,$1$,,$2$,}]
+\node[pl, anchor=north east] at (axis cs:-0.02,-0.05) {$O$};
+\addplot[very thick, black, domain=-1.25:1.25, samples=200] {2*sin(180*x)};
+\ifdefined\teachernotes
+\addplot[very thick, \tred, dashed, domain=-1.25:1.25, samples=200] {2*sin(180*(x+0.5))};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\itshape Sketch $f(x)=2\sin\!\left(x+\frac{\pi}{2}\right)$}\par\vspace{4pt}
+\raggedright Shifted \ans{1.0cm}{$\frac{\pi}{2}$} units \ans{1.2cm}{left}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-1.3, xmax=1.3, ymin=-2.6, ymax=2.6, x=3.2cm, y=0.9cm,
+  xtick={-1.25,-1,...,1.25}, xticklabel=\empty, extra x ticks={-1,1}, extra x tick labels={$-\pi$,$\pi$}, extra x tick style={tick label style={anchor=north east, font=\scriptsize, fill=white, inner sep=0.5pt}},
+  ytick={-2.5,-2,...,2.5}, yticklabels={,$-2$,,$-1$,,,,$1$,,$2$,}]
+\node[pl, anchor=north east] at (axis cs:-0.02,-0.05) {$O$};
+\addplot[very thick, black, domain=-1.25:1.25, samples=200] {2*sin(180*x)};
+\ifdefined\teachernotes
+\addplot[very thick, \tred, dashed, domain=-1.25:1.25, samples=200] {2*sin(180*(x-0.16667))};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\itshape Sketch $f(x)=2\sin\!\left(x-\frac{\pi}{6}\right)$}\par\vspace{4pt}
+\raggedright Shifted \ans{1.0cm}{$\frac{\pi}{6}$} units \ans{1.2cm}{right}
+\end{minipage}\par\vspace{8pt}
+For each graph, the amplitude is \ans{0.8cm}{$2$} and the period is \ans{1cm}{$2\pi$}.\par\vspace{8pt}
+Changing $c$ translates the graph \ans{1.2cm}{left} or \ans{1.4cm}{right}. It does not change the \ans{2cm}{amplitude} or the \ans{1.4cm}{period}.\par\vspace{8pt}
+A horizontal translation of a periodic function is called a \ans{3cm}{phase shift}. \quad {\footnotesize (\emph{cambio de fase})}
+
+\tnote{TE answer (A): changing $c$ translates the graph left or right; the amplitude (2) and period ($2\pi$) do not change; a horizontal translation of a periodic function is a phase shift. The four graphs are redrawn from TE page 374 as grids to sketch on (the parent printed in black; the red dashed shifted curve prints only in this copy; the TE's colored brackets are not reprinted). TE questions: How does the sign of $c$ affect the direction of translation? (If $c$ is positive the graph shifts right; if negative, left.) How is the period of the function affected by $c$? (It is not.) TE Look for Relationships: adding or subtracting a constant from $x$, $f(x-c)$, shifts the graph horizontally; from $y$, vertically. Additional Example 1 (oral): compare the phase shifts of $\frac12\sin(x-\frac\pi4)$ and $\frac12\sin(x+\pi)$ ($\frac\pi4$ right; $\pi$ left; the larger $|c|$ is, the farther the shift). \textbf{Try It 2's Common Error (Example 2 is cut, so it is kept here):} students think the phase shift of $\cos(x-\frac\pi2)$ is left because they see a minus sign; $c$ is subtracted from $x$, so a positive $c$ is a shift to the right. \textbf{Target 10 and quiz items 1, 4 and 5} turn on this sign: $x+k$ means $c=-k$, a shift LEFT. The frames (``Shifted \_\_ units \_\_'', the three sentences) are added.}
+
+\vspace{6pt}
+\textbf{B.} How does changing the value of $c$ affect the graph of $g(x)=\sin2(x-c)$? \ Sketch the graphs. The graph of $y=\sin2x$ is printed.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-1.55, xmax=1.55, ymin=-1.6, ymax=1.6, x=2.6cm, y=1.3cm,
+  xtick={-1.5,-1.25,...,1.5}, xticklabel=\empty, extra x ticks={-1,1}, extra x tick labels={$-\pi$,$\pi$}, extra x tick style={tick label style={anchor=north west, font=\scriptsize, fill=white, inner sep=0.5pt}},
+  ytick={-1.5,-1,...,1.5}, yticklabels={,$-1$,,,,$1$,}]
+\node[pl, anchor=north east] at (axis cs:-0.02,-0.05) {$O$};
+\addplot[very thick, black, domain=-1.5:1.4, samples=300] {sin(360*x)};
+\ifdefined\teachernotes
+\addplot[very thick, \tred, dashed, domain=-1.5:1.4, samples=300] {sin(360*(x+0.5))};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\itshape Sketch $g(x)=\sin2\!\left(x+\frac{\pi}{2}\right)$}\par\vspace{4pt}
+\raggedright Shifted \ans{1.0cm}{$\frac{\pi}{2}$} units \ans{1.2cm}{left}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-1.55, xmax=1.55, ymin=-1.6, ymax=1.6, x=2.6cm, y=1.3cm,
+  xtick={-1.5,-1.25,...,1.5}, xticklabel=\empty, extra x ticks={-1,1}, extra x tick labels={$-\pi$,$\pi$}, extra x tick style={tick label style={anchor=north west, font=\scriptsize, fill=white, inner sep=0.5pt}},
+  ytick={-1.5,-1,...,1.5}, yticklabels={,$-1$,,,,$1$,}]
+\node[pl, anchor=north east] at (axis cs:-0.02,-0.05) {$O$};
+\addplot[very thick, black, domain=-1.5:1.4, samples=300] {sin(360*x)};
+\ifdefined\teachernotes
+\addplot[very thick, \tred, dashed, domain=-1.5:1.4, samples=300] {sin(360*(x-0.16667))};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{2pt}
+{\footnotesize\itshape Sketch $g(x)=\sin2\!\left(x-\frac{\pi}{6}\right)$}\par\vspace{4pt}
+\raggedright Shifted \ans{1.0cm}{$\frac{\pi}{6}$} units \ans{1.2cm}{right}
+\end{minipage}\par\vspace{8pt}
+For these graphs, the amplitude is \ans{0.8cm}{$1$} and the period is \ans{0.8cm}{$\pi$}.\par\vspace{8pt}
+Changing $c$ shifts the graph \ans{1.2cm}{left} or \ans{1.4cm}{right}, as before. The amplitude and the period are \ans{1.6cm}{the same} for all three graphs.
+
+\tnote{TE answer (B): changing $c$ shifts the graph left or right; the amplitude (1) and period ($\pi$) are the same for all three graphs. TE COMMON ERROR: you may think the period of $y=\sin2x$ is twice the period of $y=\sin x$, or $4\pi$; it is half, $\pi$. TE question: why do you add or subtract $c$ from $x$ rather than from $2x$? (A horizontal translation changes only the input, the $x$-value; the 2 is the coefficient of $x$ and it affects the period.) Note for the room: $\sin2(x+\frac\pi2)=-\sin2x$ (a shift of half a period looks like a reflection; the TE figure says so), the idea behind the DOK 3 sheet. Quiz item 4 needs this factored form $b(x-c)$.}
+
+\pagequote{A phase shift is a horizontal translation; it does not change the amplitude or the period.}
+\studentbreak
+
+\wspart{Try It 1}{Sketch the graph}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{a.} $h(x)=3\cos\!\left(x+\dfrac{3\pi}{4}\right)$\par\vspace{4pt}
+\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-2.15, xmax=2.15, ymin=-4.3, ymax=4.3, x=1.95cm, y=1.1cm,
+  xtick={-2,-1.5,...,2}, xticklabel=\empty, extra x ticks={-1,1}, extra x tick labels={$-\pi$,$\pi$},
+  ytick={-4,-3,...,4}, yticklabels={,,$-2$,,,,$2$,,}]
+\node[pl, anchor=north east] at (axis cs:-0.03,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, \tred, domain=-2.1:2.1, samples=300] {3*cos(180*(x+0.75))};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{6pt}
+\raggedright
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{b.} $h(x)=\cos\!\left(3x+\dfrac{\pi}{2}\right)$\par\vspace{4pt}
+\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-1.1, xmax=1.1, ymin=-2.1, ymax=2.1, x=3.7cm, y=2.2cm,
+  xtick={-1,-0.8333,...,1}, xticklabel=\empty, extra x ticks={-1,1}, extra x tick labels={$-\pi$,$\pi$},
+  ytick={-2,-1.5,...,2}, yticklabels={,,$-1$,,,,,$1$,,}]
+\node[pl, anchor=north east] at (axis cs:-0.01,-0.05) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, \tred, domain=-1.05:1.05, samples=300] {cos(540*x+90)};
+\fi
+\end{axis}
+\end{tikzpicture}\par\vspace{6pt}
+\raggedright
+\end{minipage}
+
+\tnote{TE answers: graphs shown. \textbf{Adapted (both)} for gate G6: the TE's 1a is $3\cos(x+\frac\pi4)$ and its 1b is $\cos(3x+\frac{3\pi}4)=\cos3(x+\frac\pi4)$; both have phase shift $\frac\pi4$ LEFT, which is Form A item 10's key (A) and the argument $x+\frac\pi4$ of the target itself (quiz item 5's choice C says the same), so they are $3\cos(x+\frac{3\pi}4)$ (phase shift $\frac{3\pi}4$ left, period $2\pi$, maximum 3 at $-\frac{3\pi}4$ and $\frac{5\pi}4$, minimum $-3$ at $\frac\pi4$) and $\cos(3x+\frac\pi2)=\cos3(x+\frac\pi6)$ (phase shift $\frac\pi6$ left, period $\frac{2\pi}3$, maximum 1 at $-\frac\pi6+\frac{2k\pi}3$, minimum $-1$ at $\frac\pi6+\frac{2k\pi}3$). Overlap flagged: 1a's $\frac{3\pi}4$ is the size of quiz item 4's distractor D ($\frac{3\pi}4$ RIGHT), a different problem and direction. The grids are blank (the red curve prints only in this copy); 1a's window is $-2\pi$ to $2\pi$ by $-4$ to 4 as the TE's, 1b's is $-\pi$ to $\pi$ by $-2$ to 2 with ticks every $\frac\pi6$ (the TE's runs to $\pm\frac{5\pi}2$). The ``Factor out the 3'' frame is added (the TE's own Practice 10 is the error analysis: a student who does not factor says $\frac\pi2$ left; 1b has the same numbers as that TE item, which is not protected and not used elsewhere in the packet). Oral check for 1b: if the student writes $\frac\pi2$ left, ask where $\cos(3x+\frac\pi2)$ first equals $\cos0=1$: $3x+\frac\pi2=0$, so $x=-\frac\pi6$.}
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: the Phase shift / Period lines and the 'Factor out the 3' skeleton).} a. Phase shift $\frac{3\pi}{4}$ left, period $2\pi$, amplitude 3. b. Factor: $\cos3\left(x+\frac\pi6\right)$, so $\frac\pi6$ left, period $\frac{2\pi}{3}$.}
+
+\vspace{4pt}
+% Added (not a TE example): the TE Concept Summary's key-features lines, moved before Example 3 because Example 2, where the TE first names the parameters, is cut.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Key features.} \ For $y=a\sin b(x-c)+d$ and $y=a\cos b(x-c)+d$:\par\vspace{4pt}
+amplitude $=|a|$ \qquad period $=\dfrac{2\pi}{b}$ \qquad phase shift $=c$ \qquad vertical shift $=d$\par\vspace{4pt}
+{\footnotesize\itshape The form has $x-c$, so a plus sign inside means $c$ is negative: $x+k=x-(-k)$. If the inside is $bx-k$, factor out $b$ first: $bx-k=b\left(x-\frac{k}{b}\right)$.}\par\vspace{6pt}
+Try it on $y=3\sin\!\left[\dfrac13\!\left(x-\dfrac{3\pi}{2}\right)\right]+1$:\par\vspace{4pt}
+Amplitude $=|a|=|\ans{0.7cm}{$3$}|=\ans{0.7cm}{$3$}$ \qquad Period $=\dfrac{2\pi}{b}=\dfrac{2\pi}{\ans{0.9cm}{$\frac13$}}=\ans{1.0cm}{$6\pi$}$\par\vspace{6pt}
+Phase shift $=c=\ans{1.1cm}{$\frac{3\pi}{2}$}$: the graph is shifted \ans{1.1cm}{$\frac{3\pi}{2}$} units to the \ans{1.3cm}{right}\par\vspace{6pt}
+Vertical shift $=d=\ans{0.7cm}{$1$}$: the graph is shifted \ans{0.7cm}{$1$} unit(s) \ans{0.9cm}{up}}}\par\vspace{6pt}
+\workbox{\textwidth}{2.3in}
+
+\tnote{Added box, not a TE example: the lines are the TE Concept Summary (``Transformations of Trigonometric Functions'': $|a|$, $\frac{2\pi}b$, $c$, $d$, and its worked $y=2\sin[\frac12(x-\frac\pi2)]+1$), moved here because Example 2, where the TE's USE STRUCTURE callout first names the four parameters, is cut. The two italic lines are added: the sign line is the TE Common Error for Exercise 5 (students read $x-\frac\pi6$ as a left shift) turned around, and the factoring line is the TE Practice 10 error; both are true for every quiz item and target ($b>0$ in all of them), and the box states the METHOD, not a shortcut. \textbf{Instance adapted} (gate G6, audit round 1): the TE's worked line $y=2\sin[\frac12(x-\frac\pi2)]+1$ (amplitude 2, period $4\pi$, $\frac\pi2$ right, 1 up) has quiz item 5's $a=2$ and $b=\frac12$ and its keyed period $4\pi$ (choice B), and its shift, $\frac\pi2$ units right, is quiz item 1's keyed statement B; so the box uses $y=3\sin[\frac13(x-\frac{3\pi}2)]+1$: amplitude 3, period $\frac{2\pi}{1/3}=6\pi$, phase shift $\frac{3\pi}2$ right (a quarter period), vertical shift 1 up (maximum 4, minimum $-2$). Overlap: the amplitude 3 is quiz item 2's, one number in a different question. The work box under the box is added. Source note: the TE's Example 2 USE STRUCTURE callout prints ``$1/c$: frequency'' (should be $\frac{b}{2\pi}$); not used here.}
+
+\pagequote{In $y=a\sin b(x-c)+d$, $c$ is the phase shift and $d$ is the vertical shift.}
+\studentbreak
+
+\wspart{Example 3}{Analyze a Sine or Cosine Function}
+\textbf{A.} What are the key features of the graph of $f(x)=4\cos(3x)+1$?\par\vspace{6pt}
+\begin{minipage}[t]{0.34\textwidth}\vspace{0pt}
+Amplitude: \ans{0.9cm}{$4$}\par\vspace{10pt}
+Period: \ans{1.2cm}{$\frac{2\pi}{3}$}\par\vspace{10pt}
+Vertical shift: \ans{0.7cm}{$1$} unit(s) \ans{1.0cm}{up}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.64\textwidth}\vspace{0pt}
+In $y=a\cos[b(x-c)]+d$: \ $c=\ans{0.7cm}{$0$}$, so the phase shift is \ans{1.6cm}{none}\par\vspace{10pt}
+Maximum value $=$ amplitude $+$ vertical shift $=\ans{0.6cm}{$4$}+\ans{0.6cm}{$1$}=\ans{0.6cm}{$5$}$\par\vspace{10pt}
+Minimum value $=-$amplitude $+$ vertical shift $=-\ans{0.6cm}{$4$}+\ans{0.6cm}{$1$}=\ans{0.6cm}{$-3$}$
+\end{minipage}
+
+\tnote{TE answer (A): amplitude 4, period $\frac{2\pi}3$, vertical shift 1 (up), phase shift 0, maximum 5, minimum $-3$. TE callouts: the amplitude is the absolute value of the coefficient of cosine; to calculate the period, divide $2\pi$ by the coefficient of $x$; the graph of $y=4\cos3x$ has been shifted up 1 unit; ``Sketching the graph can help make sense of these parameters. The amplitude of $y=\cos x$ is 1. Notice that, for this function, the maximum value is $4+1$, or 5, and the minimum value is $-4+1$, or $-3$.'' The TE's sketch of $f$ (maxima 5 at $0,\pm\frac{2\pi}3$, minima $-3$) is not reprinted (room); the max / min lines are the TE's sentences as frames. TE question (USE APPROPRIATE TOOLS): why is it important to identify the key features of a function even if you intend to graph it on a calculator? (They let you sketch or check a graph without plotting points.) \textbf{Form A item 8 and quiz item 2} (a cosine with a local maximum $f(0)=-1$, or $-3$, find the midline) use this max / min relation backward: maximum $=$ midline $+$ amplitude, so midline $=$ maximum $-$ amplitude (Try It 4 and Practice 4).}
+\tnote{\textbf{Example 3A, steps to walk aloud (removed from the student copy: the 'Amplitude $=|\_\_|$' and 'Period $=2\pi\div$' skeletons (modeled in the key-features box)).} Amplitude $|4|=4$; period $2\pi\div3=\frac{2\pi}{3}$.}
+
+\vspace{6pt}
+\textbf{B.} What are the key features of the graph of $f(x)=-3\sin\!\left(x+\dfrac{\pi}{2}\right)-2$?\par\vspace{6pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\raggedright
+Amplitude $=|\ans{0.7cm}{$-3$}|=\ans{0.7cm}{$3$}$\par\vspace{8pt}
+Period $=\ans{1cm}{$2\pi$}$\par\vspace{8pt}
+Vertical shift: \ans{0.7cm}{$2$} units \ans{1.2cm}{down}\par\vspace{8pt}
+Phase shift: \ans{1.1cm}{$\frac{\pi}{2}$} units \ans{1.0cm}{left}\par\vspace{8pt}
+Since the coefficient of the sine function is negative, the graph is a reflection of the parent function over the \ans{1cm}{$x$}-axis.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}\centering
+\textit{Sketch the graph to check.}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-0.27, xmax=2.17, ymin=-7.2, ymax=3.2, x=4.2cm, y=0.41cm,
+  xtick={-0.25,-0.125,...,2.125}, xticklabel=\empty, extra x ticks={0.5,1,1.5,2}, extra x tick labels={$\frac{\pi}{2}$,$\pi$,$\frac{3\pi}{2}$,$2\pi$},
+  ytick={-7,-6,...,3}, yticklabel=\empty, extra y ticks={-6,-4,-2,2}, extra y tick labels={$-6$,$-4$,$-2$,$2$}]
+\node[pl, anchor=north east] at (axis cs:-0.01,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[very thick, \tred, domain=-0.25:2.12, samples=300] {-3*sin(180*(x+0.5))-2};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\par\vspace{6pt}
+Notice that the reflection and phase shift together produce a graph that could also be read as a sine graph with no reflection and a phase shift of $\dfrac{\pi}{2}$ units right. \ {\footnotesize\itshape Note: that is a second way to read the same graph. For the equation as written, $-3\sin\!\left(x+\frac{\pi}{2}\right)-2$, the phase shift is \ans{1.1cm}{$\frac{\pi}{2}$} units \ans{1.0cm}{left}.}
+
+\tnote{TE answer (B): amplitude 3, period $2\pi$, vertical shift 2 units down, phase shift $\frac\pi2$ units left. TE callout: since the coefficient of the sine function is negative, the graph is a reflection over the $x$-axis of the parent function. The TE's closing sentence is printed (it is TE text): the graph of $-3\sin(x+\frac\pi2)-2$ is also $3\sin(x-\frac\pi2)-2$ (computed: both give $-5,\,1,\,-5$ at $x=0,\pi,2\pi$), so it can be read as a sine with no reflection and a phase shift $\frac\pi2$ RIGHT. The added italic sentence re-asks the left shift of the EQUATION AS WRITTEN: this is exactly the trap in target 10's choice C (the negative in front does not flip the direction; $x+\frac\pi4$ is still $\frac\pi4$ LEFT). The sketch grid is blank (TE window $-\frac\pi4$ to $\frac{17\pi}8$ by $-7$ to 3, grid $\frac\pi8$; red curve teacher-only: minima $(0,-5)$ and $(2\pi,-5)$, maximum $(\pi,1)$). TE questions: why is the amplitude positive when the sign of $a$ is negative? (Amplitude is a height measure, $|a|$; it cannot be negative.) What does the negative coefficient mean? (A reflection over the $x$-axis.) \textbf{Target 10} ($y=-\sin(x+\frac\pi4)+2$) has this structure: a reflection, a phase shift from $x+c$, a vertical shift; Example 3B's own numbers ($-3$, $\frac\pi2$, $-2$) are not the target's.}
+
+\wspart{Try It 3}{Identify the key features}
+Identify the amplitude, period, phase shift, vertical shift, and the maximum and minimum values of each function.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{a.} $g(x)=\dfrac12\sin\!\left(x-\dfrac{2\pi}{3}\right)-4$\par\vspace{6pt}
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{@{}l l@{}}
+Amplitude & \ans{3.4cm}{$\frac12$}\\
+Period & \ans{3.4cm}{$2\pi$}\\
+Phase shift & \ans{3.4cm}{$\frac{2\pi}{3}$ units right}\\
+Vertical shift & \ans{3.4cm}{4 units down}\\
+Maximum value & \ans{3.4cm}{$-3.5$}\\
+Minimum value & \ans{3.4cm}{$-4.5$}\\
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{b.} $g(x)=2\cos\!\left(2x+\dfrac{2\pi}{3}\right)+2$\par\vspace{2pt}
+\renewcommand{\arraystretch}{1.75}
+\begin{tabular}{@{}l l@{}}
+Amplitude & \ans{3.4cm}{$2$}\\
+Period & \ans{3.4cm}{$\pi$}\\
+Phase shift & \ans{3.4cm}{$\frac{\pi}{3}$ units left}\\
+Vertical shift & \ans{3.4cm}{2 units up}\\
+Maximum value & \ans{3.4cm}{$4$}\\
+Minimum value & \ans{3.4cm}{$0$}\\
+\end{tabular}
+\end{minipage}\par\vspace{6pt}\workbox{\textwidth}{0.9in}
+
+\tnote{TE answers (as printed): a. $g(x)=\frac12\sin(x-\frac\pi3)-4$: amplitude $\frac12$; period $2\pi$; phase shift $\frac\pi3$ units to the right; vertical shift 4 units down; minimum $-4.5$; maximum $-3.5$. b. $g(x)=2\cos(2x+\frac\pi4)+2$: amplitude 2; period $\pi$; phase shift $\frac\pi8$ to the left; vertical shift 2 units up; minimum 0; maximum 4. \textbf{Adapted (both)} for gate G6 (criterion: adapt when the answer equals a protected key or two numbers are reused in the same roles): 3a's phase shift $\frac\pi3$ right is quiz item 4's key (B) and its $-4$ is the item's vertical shift, so it is $\frac12\sin(x-\frac{2\pi}3)-4$ here (phase shift $\frac{2\pi}3$ right, maximum $-3.5$, minimum $-4.5$; the one shared number, $-4$, is left); 3b reuses $+\frac\pi4$ inside and $+2$ outside, target 10's two numbers in the same roles (and a student who skips the factoring answers $\frac\pi4$ left, target 10's key), so it is $2\cos(2x+\frac{2\pi}3)+2=2\cos2(x+\frac\pi3)+2$ here (phase shift $\frac\pi3$ left, period $\pi$, maximum 4, minimum 0; the vertical shift +2 is the one number shared with target 10, whose answer does not turn on it; also flagged: the amplitude 2 is quiz item 5's, and the size $\frac\pi3$ of the shift is quiz item 4's key ($\frac\pi3$ RIGHT there, LEFT here), a different problem with a different answer). The ``Factor out the 2'' frame and the table layout are added. TE Habits of Mind (Examples 1-3, oral): does $y=f(x-a)$ shift the graph right $a$ units for trig functions too? (Yes: $y=\frac23\cos(x-\frac\pi2)+1$ is shifted right $\frac\pi2$.) RtI Support (oral): key features of $y=\frac12\sin(x-4)-3$ (amplitude $\frac12$; phase shift 4 right; vertical shift 3 down). TE Do You Understand 3 (oral, Felipe's error: $y=\frac12\cos[3(x+\frac\pi4)]-3$ is $\frac\pi4$ left, not right) and Practice 10 (forgot to factor out the 3: $\cos(3x+\frac\pi2)$ is $\frac\pi6$ left).}
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: the 'Factor out the 2' skeleton in b).} b. $2x+\frac{2\pi}{3}=2\left(x+\frac\pi3\right)$: phase shift $\frac\pi3$ left. Max and min: midline $\pm$ amplitude (Example 3A).}
+
+\pagequote{The maximum is the midline plus the amplitude; the minimum is the midline minus the amplitude.}
+\studentbreak
+
+\wspart{Example 4}{Write the Equation of a Translation}
+APPLICATION. An assembly-line machine stamps a company's logo on each product moving down the line. The graph shows the stamp's height $y$ from the machine's axle $x$ seconds after the machine turns on. Write an equation that models this motion. What does the $y$-intercept mean in this situation?\par\vspace{2pt}
+{\footnotesize\itshape assembly line = \emph{l\'inea de montaje}; stamp (verb) = to press a mark on something; axle = \emph{eje}}\par\vspace{4pt}
+\begin{minipage}[t]{0.60\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$ (seconds)}, ylabel={$y$ (height)}, xlabel style={at={(axis description cs:0.5,-0.04)}, anchor=north}, xmin=-3, xmax=13.4, ymin=-1.55, ymax=1.95, x=0.62cm, y=0.72cm,
+  xtick={-3,-2,...,13}, xticklabel=\empty, extra x ticks={-2,2,4,6,8,10,12}, extra x tick labels={$-2$,$2$,$4$,$6$,$8$,$10$,$12$},
+  ytick={-1.5,-1,...,1.5}, yticklabels={,$-1$,,,,$1$,}]
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.12) {$O$};
+\addplot[very thick, black, domain=0:13.3, samples=300, ->] {sin(deg(x-3))};
+\node[closed] at (axis cs:3,0) {};
+\node[pl, anchor=south east] at (axis cs:2.85,0.08) {$(3,0)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.37\textwidth}\vspace{0pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\footnotesize\textbf{Study Tip.} Because sine and cosine are simply phase shifts of each other, you can build the equation using either function.}}
+\end{minipage}\par\vspace{3pt}
+The sine function has a general form $f(x)=a\sin b(x-c)+d$.\par\vspace{5pt}
+The amplitude is \ans{0.7cm}{$1$}. You might describe this graph as reflected over the $x$-axis, but it is easier to use only a phase shift instead of both a phase shift and a reflection. \ $a=\ans{0.7cm}{$1$}$.\par\vspace{5pt}
+This graph contains the point $(3,0)$, where the corresponding point on $y=\sin x$ would be $(\ans{0.7cm}{$0$},\ans{0.7cm}{$0$})$. This is a horizontal shift of \ans{0.7cm}{$3$} to the \ans{1.2cm}{right}, so $c=\ans{0.7cm}{$3$}$.\par\vspace{5pt}
+The period is \ans{1cm}{$2\pi$}, so $b=\ans{0.7cm}{$1$}$.\par\vspace{5pt}
+The midline is the line $y=\ans{0.7cm}{$0$}$ (it is just like the midline of $y=\sin x$). So $d=\ans{0.7cm}{$0$}$.\par\vspace{5pt}
+So an equation for the graph is $g(x)=\ans{3.2cm}{$\sin(x-3)$}$.\par\vspace{5pt}
+At $x=0$, when the equipment is turned on, the equipment is \ans{1.3cm}{near} the midline of its cycle, moving \ans{1.3cm}{down}.
+
+\tnote{TE answer: $g(x)=\sin(x-3)$; at $x=0$, when the equipment is turned on, the equipment is near the midline of its cycle, moving down. TE questions: What do you notice about the graph of the stamp's height? (It is similar to $y=\sin x$: period $2\pi$, amplitude 1.) How could you determine that the period is $2\pi$ even though the $x$-axis is given in seconds? (The graph crosses the $x$-axis at 0 and at slightly more than 6; dividing 6 by $\pi$ gives about 2.) TE Study Tip printed in the box. \textbf{Suspected TE error:} the TE writes ``the midline is the $y$-axis''; the midline is the $x$-axis, the line $y=0$ (so $d=0$). The packet's frame says ``the line $y=\ldots$'' so the slip is not printed. The graph is redrawn from TE page 376 ($y=\sin(x-3)$ from $x=0$, window $-3$ to 13 by $-\frac32$ to $\frac32$; the point $(3,0)$ is given data); at $x=0$: $\sin(-3)\approx-0.14$ (just under the midline) and decreasing. The TE's stamping-arms illustration is not reprinted. ELL (TE): the word \emph{phase} is an adjective naming the type of shift (another word: horizontal); \emph{corresponding} points are the same place on the curve at different $x$-locations; \emph{stamp} is a verb here and the possessive \emph{stamp's} is a noun. The amplitude and ``tempted to reflect'' sentences are the TE's with blanks; the gloss line is added. \textbf{Target 7} needs this skill: writing a sinusoid's equation from its graph (amplitude, midline, period, shift).}
+
+\wspart{Try It 4}{Write an equation}
+Write an equation that models the function represented by the graph.\par\vspace{4pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xlabel={$x$}, ylabel={$y$}, xmin=-3.15, xmax=3.15, ymin=-4.2, ymax=1.2, x=1.5cm, y=0.46cm,
+  xtick={-3,-2.5,...,3}, xticklabel=\empty, extra x ticks={-2,-1,1,2}, extra x tick labels={$-2\pi$,$-\pi$,$\pi$,$2\pi$},
+  ytick={-4,-3,...,1}, yticklabel=\empty, extra y ticks={-2}, extra y tick labels={$-2$}]
+\node[pl, anchor=north east] at (axis cs:-0.04,-0.45) {$O$};
+\addplot[very thick, black, domain=-3.1:3.1, samples=300, <->] {cos(180*x)-2};
+\node[closed] at (axis cs:0,-1) {};
+\node[pl, anchor=south west] at (axis cs:0.08,-0.95) {$(0,-1)$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}
+$y=\ans{3.4cm}{$\cos(x)-2$}$\par\vspace{8pt}
+\workbox{\linewidth}{1.2in}
+\end{minipage}\par\vspace{4pt}
+\textit{Model with Mathematics.} How do you know whether you should use a sine or cosine function to model a periodic graph?\par\vspace{10pt}
+\rule{\linewidth}{0.4pt}\par\vspace{10pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answer: $y=\cos(x)-2$ (kept as printed; it shares only the value $-1$ at $x=0$ with Form A item 8's $f(0)=-1$; amplitude 1 vs 2, midline $-2$ vs $-3$, period $2\pi$ vs $8\pi$, so the answers differ; if the orchestrator rules it a collision the fallback is $y=\cos x+2$, maximum $(0,3)$, minimum $(\pm\pi,1)$). The graph is redrawn from TE page 376 (maxima $(0,-1)$ and $(\pm2\pi,-1)$, minima $(\pm\pi,-3)$, window $-3\pi$ to $3\pi$ by $-4$ to 1). TE Elicit Evidence: what key features can you identify? (Amplitude 1; shifted down 2; a cosine, or a sine that has been phase shifted; period $2\pi$.) The ``Amplitude / Midline'' frames are added. The closing question is the TE Habits of Mind for Examples 4 and 5 (Model with Mathematics), printed as a student prompt: ``You could use either function, but if there is a zero at the $y$-axis, it might make more sense to use sine, whereas if there is a relative maximum at the $y$-axis, you might prefer to use cosine.'' (A student who writes $y=\sin(x+\frac\pi2)-2$ is also correct.) \textbf{Target 7's graph has its maximum on the $y$-axis, so the cosine with $c=0$ is the model its tiles allow; this is the only TE place that writes one.}}
+\tnote{\textbf{Try It 4, steps to walk aloud (removed from the student copy: the Amplitude and Midline frames).} Amplitude 1, midline $y=-2$, period $2\pi$, maximum at $x=0$: $y=\cos x-2$.}
+
+\studentbreak
+
+\wspart{Example 5}{Find a Trigonometric Model}
+APPLICATION. The table shows the average high temperature by month for Washington, DC. How can these temperatures be modeled with a trigonometric graph? How does the midline function value compare with the average of the 12 temperatures?\par\vspace{4pt}
+{\footnotesize\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Month & Jan. & Feb. & Mar. & April & May & June & July & Aug. & Sept. & Oct. & Nov. & Dec. \\ \hline
+High ($^\circ$F) & 43 & 47 & 56 & 67 & 75 & 84 & 88 & 87 & 80 & 68 & 58 & 47 \\ \hline
+\end{tabular}}\par\vspace{6pt}
+\textbf{Formulate.} Assign numbers to represent the months of the year, and create a scatter plot to show the pattern of temperatures in the table repeating over a span of two years. Let $x=1$ for January, $x=2$ for February, and so on.\par\vspace{2pt}
+\begin{center}
+{\footnotesize\bfseries Washington, D.C. Average High Temperature ($^\circ$F)}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis lines=left, xlabel={Months}, ylabel={$^\circ$F}, xmin=0, xmax=24.6, ymin=30, ymax=100, x=0.4cm, y=0.052cm,
+  xtick={0,1,...,24}, xticklabel=\empty, extra x ticks={0,4,8,12,16,20,24}, extra x tick labels={$0$,$4$,$8$,$12$,$16$,$20$,$24$},
+  ytick={30,40,...,100}, yticklabel=\empty, extra y ticks={30,50,70,90}, extra y tick labels={$30$,$50$,$70$,$90$},
+  ylabel style={at={(axis description cs:-0.1,0.5)}, anchor=south}, xlabel style={at={(axis description cs:0.5,-0.12)}, anchor=north}]
+\addplot[only marks, mark=*, mark size=1.5pt, black] coordinates {(1,43) (2,47) (3,56) (4,67) (5,75) (6,84) (7,88) (8,87) (9,80) (10,68) (11,58) (12,47) (13,43) (14,47) (15,56) (16,67) (17,75) (18,84) (19,88) (20,87) (21,80) (22,68) (23,58) (24,47)};
+\end{axis}
+\end{tikzpicture}
+\end{center}\par\vspace{-4pt}
+The temperatures can be modeled by a function in the form $y=a\sin b(x-c)+d$.\par\vspace{6pt}
+\textbf{Compute.} Average the maximum and minimum temperatures to find the midline (vertical shift).\par\vspace{4pt}
+$\dfrac{\max+\min}{2}=\dfrac{\nans{0.8cm}{$88$}+\nans{0.8cm}{$43$}}{2}=\ans{1.0cm}{$65.5$}$, so the vertical shift is $d=\ans{1.0cm}{$65.5$}$.\par\vspace{8pt}
+Find the amplitude. \ $\dfrac{\max-\min}{2}=\dfrac{\nans{0.8cm}{$88$}-\nans{0.8cm}{$43$}}{2}=\ans{1.0cm}{$22.5$}$, so the amplitude is $a=\ans{1.0cm}{$22.5$}$.\par\vspace{8pt}
+The period is \ans{0.8cm}{$12$} months, so $b=\dfrac{2\pi}{\ans{0.8cm}{$12$}}=\ans{0.9cm}{$\frac{\pi}{6}$}$. \quad Estimate the phase shift: $c\approx\ans{0.8cm}{$4$}$\par\vspace{2pt}
+{\footnotesize\itshape Determine the phase shift by looking for the point where the graph crosses the midline. In the parent function, there is a zero exactly at the origin.}\par\vspace{6pt}
+$y=\ans{5.6cm}{$22.5\sin\!\left[\frac{\pi}{6}(x-4)\right]+65.5$}$\par\vspace{6pt}
+\textbf{Interpret.} The average of the 12 temperatures is \ans{1.4cm}{$66.7^\circ$F}, which is \ans{1.6cm}{close to} the midline value, \ans{1.4cm}{$65.5^\circ$F}. \quad {\footnotesize Work: add the 12 temperatures, then divide by 12.}\par\vspace{4pt}
+\workbox{\textwidth}{1.25in}
+
+\tnote{TE answer: $y=22.5\sin[\frac\pi6(x-4)]+65.5$; the average of the 12 temperatures, $66.7^\circ$F, is close to the midline value, $65.5^\circ$F (computed: sum 800, $\frac{800}{12}\approx66.67$). TE Formulate, Compute and Interpret as printed; the ``Estimate the phase shift'' callout is printed (it is the method, not an answer). The scatterplot is redrawn from TE page 377 (months 1 to 24, $x$ labels every 4 with grid 1; $y$ 30 to 100 with labels 30, 50, 70, 90 and grid 10). TE questions: What type of function could model this graph? (Either a sine or a cosine.) What can you identify? (A vertical shift, a phase shift and an increased amplitude.) How do you determine the phase shift? (Look for the point where the graph crosses the midline.) How do you determine the vertical shift? (Average the maximum and the minimum.) First step? (Create a scatterplot and compare it to the sine or cosine graph.) The data cross the midline 65.5 going up between $x=3$ (56) and $x=4$ (67), at about 3.9, hence $c\approx4$. Additional Example 5 (oral, rainfall: midline 9, amplitude 3, $y=3\sin[\frac\pi6(x-5)]+9$): the TE prints ``the period is $\frac\pi6$'' (suspected TE slip: the period is 12 months; $\frac\pi6$ is $b$). Overlap flagged: this TE example's $b=\frac\pi6$ and $c=4$ are shared with quiz item 3's key ($12.5\sin[\frac\pi6(x-4)]+17.5$); they are the calendar's numbers (12 months, midline crossing in April), not the item's (12.5 and 17.5 differ). \textbf{Target 7's graph has its maximum on the $y$-axis, so the cosine with $c=0$ is the model there (Try It 4); Example 5 writes a sine with $c=4$.} Student frames (max, min, the 12) are added.}
+
+\pagequote{To model data, I find the midline, the amplitude, the period, and then the phase shift.}
+\studentbreak
+\wspart{Try It 5}{Model the Philadelphia temperatures}
+Write a trigonometric function to model the average high temperatures for Philadelphia, Pennsylvania. How does the midline value compare with the average of the 12 temperatures?\par\vspace{4pt}
+{\footnotesize\renewcommand{\arraystretch}{1.3}\setlength{\tabcolsep}{4pt}\begin{tabular}{|l|c|c|c|c|c|c|c|c|c|c|c|c|}
+\hline
+Month & Jan. & Feb. & Mar. & April & May & June & July & Aug. & Sept. & Oct. & Nov. & Dec. \\ \hline
+High ($^\circ$F) & 40 & 44 & 53 & 64 & 74 & 83 & 87 & 85 & 78 & 67 & 56 & 45 \\ \hline
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis lines=left, xlabel={Months}, ylabel={$^\circ$F}, xmin=0, xmax=24.6, ymin=30, ymax=100, x=0.31cm, y=0.052cm,
+  xtick={0,1,...,24}, xticklabel=\empty, extra x ticks={0,4,8,12,16,20,24}, extra x tick labels={$0$,$4$,$8$,$12$,$16$,$20$,$24$},
+  ytick={30,40,...,100}, yticklabel=\empty, extra y ticks={30,50,70,90}, extra y tick labels={$30$,$50$,$70$,$90$},
+  ylabel style={at={(axis description cs:-0.13,0.5)}, anchor=south}, xlabel style={at={(axis description cs:0.5,-0.14)}, anchor=north}]
+\ifdefined\teachernotes
+\addplot[only marks, mark=*, mark size=1.4pt, \tred] coordinates {(1,40) (2,44) (3,53) (4,64) (5,74) (6,83) (7,87) (8,85) (9,78) (10,67) (11,56) (12,45) (13,40) (14,44) (15,53) (16,64) (17,74) (18,83) (19,87) (20,85) (21,78) (22,67) (23,56) (24,45)};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\raggedright
+$y=\ans{5.2cm}{$23.5\sin\!\left[\frac{\pi}{6}(x-4)\right]+63.5$}$\par\vspace{6pt}
+Average of the 12 temperatures: \ans{1.3cm}{$64.7^\circ$F}\par\vspace{4pt}
+Midline value: \ans{1.3cm}{$63.5^\circ$F}\par\vspace{4pt}
+\workbox{\linewidth}{1.4in}
+\end{minipage}
+
+\tnote{TE answer: $y=23.5\sin(\frac\pi6(x-4))+63.5$; the average of the 12 temperatures, $64.7^\circ$F, is close to the midline value, $63.5^\circ$F (computed: sum 776, $\frac{776}{12}\approx64.67$; the model at months 1 to 12 gives 40.0, 43.1, 51.8, 63.5, 75.2, 83.9, 87.0, 83.9, 75.2, 63.5, 51.8, 43.1, so the data stay within about 4.3 degrees of the model, the largest miss in November). Kept as printed (real city data must not be altered); flagged overlap with quiz item 3's key: $\frac\pi6$ and $c=4$ are the calendar's numbers, while $a$ and $d$ (23.5, 63.5) differ from 12.5 and 17.5. The blank plotting grid, the max / min frames and the work box are added (the red dots print only in this copy). No IXL skill models sinusoidal data from a table; 5XN (from graphs) is the nearest.}
+\tnote{\textbf{Try It 5, steps to walk aloud (removed from the student copy: the plot cue, the $d$ / $a$ / $b$ / $c$ skeletons and '(close to the average?)').} Plot two years. $d=\frac{87+40}{2}=63.5$, $a=\frac{87-40}{2}=23.5$, $b=\frac{2\pi}{12}=\frac\pi6$, $c\approx4$. Average 64.7, close to the midline 63.5.}
+
+\vspace{4pt}
+\wspart{Practice}{Get ready for the quiz and the test}
+\textbf{1. Phase shift.} What is the phase shift of the graph of $y=-4\cos\!\left(x+\dfrac{\pi}{6}\right)+1$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} $\dfrac{\pi}{6}$ units right & \textbf{B.} $1$ unit left & \textbf{C.} $1$ unit right & \textbf{D.} $\dfrac{\pi}{6}$ units left \\
+\end{tabular}}\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Answer: \ans{0.8cm}{D} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.45in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target 10, Topic 7 Form A item 10, $y=-\sin(x+\frac\pi4)+2$: A; and quiz item 4: B). Answer \textbf{D}: $x+\frac\pi6=x-(-\frac\pi6)$, so $c=-\frac\pi6$ and the phase shift is $\frac\pi6$ units LEFT; the $-4$ reflects and stretches, it does not move the graph sideways, and the $+1$ is the vertical shift. Slips: A is the sign slip (``plus means right''), or ``the negative in front flips the direction'' (Example 3B's interpretation sentence, misread); B is the vertical shift $+1$ read as a horizontal shift (``plus means left''); C the same, read as right. Check line (added): solving ``inside $=0$'' is the method for every quiz item and target (all have $b>0$): $x+\frac\pi6=0$; for quiz item 4, $\frac32x-\frac\pi2=0$ gives $\frac\pi3$ right. Slot D: not A (target 10), not B (quiz 4). No choice repeats a target 10 or quiz 4 choice under its letter (target 10: $\frac\pi4$ left, 2 left, $\frac\pi4$ right, 2 right; quiz 4: $\frac\pi2$ right, $\frac\pi3$ right, 4 left, $\frac{3\pi}4$ right). Numbers checked: none of Form A 10's ($\frac\pi4$, 2, $-\sin$) or Form B 10's ($\pi$, $-3$); the coefficient $-4$ is quiz item 4's vertical shift, here in a different role with a different answer (flagged).}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the 'Solve $x+\frac\pi6=0$' frame).} $x=-\frac\pi6$, so the graph moves $\frac\pi6$ left: D.}
+
+\vspace{10pt}
+\textbf{2. Phase shift with a coefficient.} What is the phase shift of the graph of $y=-5\cos\!\left(3x-\dfrac{\pi}{2}\right)-3$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} $\dfrac{3\pi}{2}$ units right & \textbf{B.} $3$ units right & \textbf{C.} $\dfrac{\pi}{6}$ units right & \textbf{D.} $\dfrac{\pi}{2}$ units right \\
+\end{tabular}}\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Answer: \ans{0.8cm}{C} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.35in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 4, $-2\sin(\frac32x-\frac\pi2)-4$: B; and target 10: A). Answer \textbf{C}: $3x-\frac\pi2=3(x-\frac\pi6)$, so $\frac\pi6$ units right. Slips: D did not factor out the 3 (the same slip as quiz item 4's A; TE Practice 10's error); A multiplied by 3 instead of dividing ($3\cdot\frac\pi2$; quiz 4's D slip); B is the vertical shift $-3$ read as a horizontal shift (``minus means right''; quiz 4's C slip). D's text ``$\frac\pi2$ units right'' is quiz item 4's choice A text, made by the same slip, under another letter (allowed). Slot C: not B (quiz 4), not A (target 10). No choice repeats a quiz 4 or target 10 choice under its letter (quiz 4: $\frac\pi2$ right, $\frac\pi3$ right, 4 left, $\frac{3\pi}4$ right; target 10: $\frac\pi4$ left, 2 left, $\frac\pi4$ right, 2 right). Numbers checked: the inside constant $-\frac\pi2$ is quiz item 4's and $d=-3$ is Form B 10's vertical shift, one number each in a different problem with a different answer ($\frac\pi6$, not $\frac\pi3$ or $\pi$); flagged. Changed in audit round 1 from the plan's $-5\cos(2x-\frac\pi3)-3$, whose not-factored distractor D, ``$\frac\pi3$ units right'', was quiz item 4's correct answer printed as a wrong choice.}
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the 'Factor out the 3' skeleton).} $3x-\frac\pi2=3\left(x-\frac\pi6\right)$: $\frac\pi6$ right, C.}
+
+\studentbreak
+\wspart{Practice}{More for the test}
+\textbf{3. Select all.} Select all the statements that describe the key features of the graph of $y=6\sin[2(x+\frac{\pi}{8})]-3$.\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\textbf{A.} amplitude $=6$ & \textbf{D.} period $=\pi$ \\
+\textbf{B.} phase shift is $\dfrac{\pi}{8}$ units right & \textbf{E.} phase shift is $\dfrac{\pi}{8}$ units left \\
+\textbf{C.} period $=4\pi$ & \textbf{F.} vertical shift is 3 units up \\
+\end{tabular}}\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Correct statements: \ans{3.0cm}{A, D, E}\par\vspace{6pt}Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.0in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 5, select all key features of $2\cos[\frac12(x+\frac\pi4)]+5$: B, C, F). Answer \textbf{A, D and E} (disjoint from quiz 5's keyed letters): amplitude $|6|=6$; period $\frac{2\pi}2=\pi$; $x+\frac\pi8$ means $c=-\frac\pi8$, a shift LEFT; the vertical shift is 3 units DOWN. Slips: B is the sign slip; C multiplies $2\pi$ by 2 instead of dividing (the TE Common Error of Example 1B); F is the sign slip on $d$. The columns are lettered A to F down the left column then the right (A B C | D E F), as on quiz item 5. The response frame is one long blank (not one per answer). Same-letter check vs quiz 5 (A amplitude $=5$, B period $=4\pi$, C phase shift $\frac\pi4$ left, D phase shift 5 left, E vertical shift $\frac\pi4$ up, F vertical shift 5 up): A ``amplitude $=6$'', B ``phase shift is $\frac\pi8$ units right'', C ``period $=4\pi$'' (the text equals quiz 5's B, under C), D, E, F: no word-for-word repeat under the same letter. Numbers checked: $b=2$ is quiz item 5's amplitude and $d=-3$ is Form B 10's vertical shift (and Form A 8's answer), each in a different role with a different answer; $4\pi$ appears only as distractor C (quiz 5's choice B text, under another letter); none of quiz 5's $\frac12$, $\frac\pi4$ or 5, and none of Form A 10's numbers.}
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the period skeleton).} Period $2\pi\div2=\pi$; amplitude 6; $x+\frac\pi8$ means $\frac\pi8$ left; vertical shift 3 down: A, D, E.}
+
+\vspace{10pt}
+\textbf{4. Midline.} Function $g$ is a cosine function with period $6\pi$, amplitude 5, and a local maximum at $g(0)=1$. What is the equation of the midline of the graph of $g$?\par\vspace{6pt}
+$y=\ans{1.6cm}{$-4$}$\par\vspace{6pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}\raggedright
+Why: \hrulefill\par\vspace{12pt}\hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.25in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 2, the 5-point bonus: cosine, period $8\pi$, amplitude 3, $f(0)=-3$: $y=-6$; and Form A item 8's skill, protected, numbers not reused). Answer \textbf{$y=-4$}: the maximum is the midline plus the amplitude, so the midline is $1-5=-4$. Slips: 6 (added the amplitude: $1+5$); $-9$ (subtracted twice the amplitude: that is the minimum value); an equation with $6\pi$ (used the period, which does not matter here). Check (added): minimum $=-4-5=-9$ and $1-(-9)=10=2\cdot5$. Numbers checked: none of quiz 2's ($8\pi$, 3, $-3$, $-6$) or Form A 8's ($8\pi$, 2, $-1$, $-3$) or Form B 8's ($8\pi$, 2.5, 6, 3.5).}
+\tnote{\textbf{Practice 4, steps to walk aloud (removed from the student copy: the min / max check).} Max $1=$ midline $+5$, so midline $y=-4$; min $-9$; max $-$ min $=10=2\times$ amplitude.}
+
+\vspace{10pt}
+\textbf{5. Model from a scatterplot.} The scatterplot shows the average water temperature ($^\circ$F) of a lake by month over two years. Which trigonometric function best models the temperatures? \quad {\footnotesize lake = \emph{lago}}\par\vspace{2pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}\centering
+{\footnotesize\bfseries Average Lake Temperature ($^\circ$F)}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis lines=left, xlabel={Months}, ylabel={$^\circ$F}, xmin=0, xmax=24.6, ymin=40, ymax=80, x=0.30cm, y=0.095cm,
+  xtick={0,1,...,24}, xticklabel=\empty, extra x ticks={0,4,8,12,16,20,24}, extra x tick labels={$0$,$4$,$8$,$12$,$16$,$20$,$24$},
+  ytick={40,45,...,80}, yticklabel=\empty, extra y ticks={40,50,60,70,80}, extra y tick labels={$40$,$50$,$60$,$70$,$80$},
+  ylabel style={at={(axis description cs:-0.13,0.5)}, anchor=south}, xlabel style={at={(axis description cs:0.5,-0.14)}, anchor=north}]
+\addplot[only marks, mark=*, mark size=1.4pt, black] coordinates {(1,51) (2,50) (3,51) (4,55) (5,60) (6,65) (7,69) (8,70) (9,69) (10,65) (11,60) (12,55) (13,51) (14,50) (15,51) (16,55) (17,60) (18,65) (19,69) (20,70) (21,69) (22,65) (23,60) (24,55)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\textwidth}\vspace{0pt}
+\textbf{A.} $y=10\sin\!\left(\dfrac{\pi}{6}x\right)+60$\par\vspace{5pt}
+\textbf{B.} $y=10\sin\!\left[\dfrac{\pi}{6}(x-5)\right]+60$\par\vspace{5pt}
+\textbf{C.} $y=60\sin\!\left[\dfrac{\pi}{6}(x-5)\right]+10$\par\vspace{5pt}
+\textbf{D.} $y=10\sin\!\left[\dfrac{\pi}{6}(x+5)\right]+60$
+\end{minipage}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Answer: \ans{0.8cm}{B} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 3, the average low temperatures from a scatterplot: D; and target 7). Answer \textbf{B}: midline $\frac{70+50}2=60$; amplitude $\frac{70-50}2=10$; $b=\frac{2\pi}{12}=\frac\pi6$; the data cross the midline going up at $x=5$, so $c=5$. (Plotted values are $10\sin[\frac\pi6(x-5)]+60$ rounded: months 1 to 12 are 51, 50, 51, 55, 60, 65, 69, 70, 69, 65, 60, 55; months 13 to 24 repeat.) Slips: A has no phase shift (quiz 3's C slip); C swaps $a$ and $d$ (quiz 3's B slip); D has the sign of $c$ wrong (quiz 3's A slip). Check line (added): values at $x=2$ are A 68.7, B 50, C $-50$, D 55; the check at $x=8$ would NOT separate B from C (both give 70), so use $x=2$. Slot B: not D (quiz 3). Same-letter check vs quiz 3 (A $12.5\sin[\frac\pi6(x+4)]+17.5$, B $17.5\sin(\frac\pi6x)+12.5$, C $12.5\sin(\frac\pi6x)+17.5$, D $12.5\sin[\frac\pi6(x-4)]+17.5$): all differ ($a$, $d$ and $c$ are different). Numbers: $\frac\pi6$ is forced by monthly data (shared with quiz 3 and Form B 7 only as the calendar's period).}
+\tnote{\textbf{Practice 5, steps to walk aloud (removed from the student copy: the check with $x=2$).} Midline 60, amplitude 10, period 12, crosses the midline going up at $x=5$: B; at $x=2$ the graph and B both give 50.}
+
+\studentbreak
+\wspart{Practice}{Write a model}
+\textbf{6. Write the model.} The graph shows the depth of the water, in feet, at one spot in a wave pool $x$ seconds after the wave machine starts. Write a trigonometric function that models the depth. \quad {\footnotesize wave pool = a swimming pool that makes waves; depth = \emph{profundidad}}\par\vspace{2pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\centering
+{\footnotesize\bfseries Wave Pool Depth (ft)}\par\vspace{2pt}
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis lines=left, xlabel={Seconds}, ylabel={ft}, xmin=0, xmax=41, ymin=0, ymax=10.4, x=0.205cm, y=0.46cm,
+  xtick={0,2.5,...,40}, xticklabel=\empty, extra x ticks={0,5,10,...,40}, extra x tick labels={$0$,$5$,$10$,$15$,$20$,$25$,$30$,$35$,$40$},
+  ytick={0,1,...,10}, yticklabel=\empty, extra y ticks={0,2,4,6,8,10}, extra y tick labels={$0$,$2$,$4$,$6$,$8$,$10$},
+  ylabel style={at={(axis description cs:-0.1,0.5)}, anchor=south}, xlabel style={at={(axis description cs:0.5,-0.14)}, anchor=north}]
+\addplot[only marks, mark=*, mark size=1.4pt, black] coordinates {(0,9.5) (2.5,8.33) (5,5.5) (7.5,2.67) (10,1.5) (12.5,2.67) (15,5.5) (17.5,8.33) (20,9.5) (22.5,8.33) (25,5.5) (27.5,2.67) (30,1.5) (32.5,2.67) (35,5.5) (37.5,8.33) (40,9.5)};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\raggedright Tiles: \ \fbox{$4$} \ \fbox{$-4$} \ \fbox{$8$} \ \fbox{$5.5$} \ \fbox{$-5.5$}\par\vspace{4pt}
+\fbox{$\cos\!\left(\frac{\pi}{10}x\right)$} \ \fbox{$\cos\!\left(\frac{\pi}{20}x\right)$} \ \fbox{$\sin\!\left(\frac{\pi}{10}x\right)$}\par\vspace{8pt}
+$y=\ans{0.9cm}{$4$}\;\ans{2.4cm}{$\cos\!\left(\frac{\pi}{10}x\right)$}+\ans{0.9cm}{$5.5$}$\par\vspace{6pt}
+{\footnotesize\itshape Write one tile in each blank.}\par\vspace{6pt}
+Why: \hrulefill
+\end{minipage}\par\vspace{4pt}
+\workbox{\textwidth}{2.9in}
+
+\tnote{Not a TE item (it parallels target 7, Topic 7 Form A item 7, the tile item with the temperature graph: $6.25\cos(\frac\pi{12}x)+8.75$; and quiz item 3). Answer \textbf{$y=4\cos(\frac\pi{10}x)+5.5$}: maximum 9.5 at $x=0$, minimum 1.5 at $x=10$; amplitude $\frac{9.5-1.5}2=4$; midline $\frac{9.5+1.5}2=5.5$; the period is 20 s (maximum to maximum), so $b=\frac{2\pi}{20}=\frac\pi{10}$; the maximum is on the $y$-axis, so a cosine with no phase shift. (Plotted every 2.5 s from $4\cos(\frac\pi{10}x)+5.5$: 9.5, 8.33, 5.5, 2.67, 1.5, 2.67, 5.5, 8.33, 9.5, \ldots, $x=0$ to 40.) Slips, each a printed tile: $-4$ (a reflection: a minimum at $x=0$); 8 (max $-$ min, forgot to halve); $\cos(\frac\pi{20}x)$ ($b=\frac{\pi}{\text{period}}$, forgot the 2); $\sin(\frac\pi{10}x)$ (wrong function: starts on the midline); $-5.5$ (sign of $d$); 5.5 and 4 swapped ($5.5\cos(\frac\pi{10}x)+4$: 9.5 at $x=0$ but $-1.5$ at $x=10$). Check line (added): at $x=10$ the correct function gives 1.5; the $-4$ tile 9.5; the 8 tile $-2.5$; $\cos(\frac\pi{20}x)$ 5.5; $\sin$ 5.5; the $-5.5$ tile $-9.5$; the swap $-1.5$ (x = 0 alone does not catch the $\frac\pi{20}$ slip). No letter slot (tile item). No tile repeats a target 7 tile ($6.25$, $-6.25$, $-8.75$, $8.75$, $\cos(\frac\pi{12}x)$, $\sin(\frac\pi{12}x)$). The sentence ``Write one tile in each blank.'' is added so the item works on paper (Pilot rule 5). Numbers checked: none of target 7's (period 24, maximum 15, minimum 2.5) or Form B 7's (period 12, maximum 6, minimum 1).}
+\tnote{\textbf{Practice 6, steps to walk aloud (removed from the student copy: the check at $x=10$).} Max 9.5, min 1.5: midline 5.5, amplitude 4, period 20 ($b=\frac{\pi}{10}$), max at 0 (cosine): $y=4\cos(\frac{\pi}{10}x)+5.5$; at $x=10$ it gives 1.5.}
+
+\vspace{8pt}\noindent\textbf{Problem 28: Three Reads.} This lesson's Three Reads problem, Marco's investigation of phase shifts of the parent sine function, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{9S8} & $\bigstar$ & Find properties of sine and cosine functions & \texttt{9D7} & & Graph translations of sine and cosine functions \\
+\texttt{5XN} & $\bigstar$ & Write equations of sine and cosine functions from graphs & \texttt{CWP} & & Write equations of sine and cosine functions using properties \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{9S8 $\bigstar$}{Find properties of sine and cosine functions}{see the IXL teacher note}
+\ixlrow{9D7}{Graph translations of sine and cosine functions}{see the IXL teacher note}
+\ixlrow{5XN $\bigstar$}{Write equations of sine and cosine functions from graphs}{see the IXL teacher note}
+\ixlrow{CWP}{Write equations of sine and cosine functions using properties}{see the IXL teacher note}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: 9S8 quiz items 4 and 5 and target 10 (amplitude, period, phase shift and vertical shift from an equation: Example 3, Try It 3, Practice 1 to 3); 5XN quiz item 3 and target 7 (an equation from a graph: Example 4, Try It 4, Practice 5 and 6); 9D7 (unstarred) Example 1, Try It 1 and target 10 (the direction of a translation); CWP (unstarred) the bonus quiz item 2, Practice 4 and Form A 8 (an equation from properties). The two stars are the short-form quiz's IXL replacement. No IXL skill models sinusoidal data from a table (Example 5, Try It 5); 5XN is the nearest. Codes and names copied from data/ixl-algebra2-skills.json (LL.11, LL.12, LL.13, LL.15).}
+
+% Teacher appendix: the quiz and Topic 7 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 7-4 short-form quiz (a2\_7-4\_quiz\_fast, Nov 18 rebuild) grades Savvas items 3 (5 points), 4 (5) and 5 (10), with item 2 as a 5-point bonus; item 1 is left off. Item 3, which function models the average low temperatures in the scatterplot: D, $y=12.5\sin[\frac\pi6(x-4)]+17.5$ (Example 5, Try It 5, Practice 5; IXL 5XN; feeds target 7). Item 4, the phase shift of $y=-2\sin(\frac32x-\frac\pi2)-4$: B, $\frac\pi3$ units right (Example 1B's factored form $b(x-c)$, Example 3B, Try It 3, Practice 1 and 2; IXL 9S8; feeds target 10). Item 5, select all the key features of $y=2\cos[\frac12(x+\frac\pi4)]+5$: B, C, F (Example 3, the Key features box, Try It 3, Practice 3; IXL 9S8; feeds targets 10 and 7). Bonus item 2, cosine with period $8\pi$, amplitude 3, $f(0)=-3$, midline: $y=-6$ (Example 3A's maximum $=$ amplitude $+$ vertical shift, Try It 4, Practice 4; IXL CWP; it is Form A 8's twin; its slip value $-9$, from subtracting twice the amplitude, equals Practice 4's check minimum: flagged, not a reuse, Ruling 17 point 7). Left off: item 1, select all the correct statements about $\frac12\sin x$ and $\frac12\sin(x-\frac\pi2)$: B, E (Example 1; the easiest item, DOK 1; its sign-of-$c$ skill is inside items 4 and 5). IXL replacement on the quiz: 9S8 and 5XN.}
+\topictarget{7}{Target question 7 (Topic 7 Form A item 7): the tile item, ``Write a trigonometric function that models the average high temperatures shown in the graph'': $y=6.25\cos(\frac\pi{12}x)+8.75$ (tiles 6.25, $\cos(\frac\pi{12}x)$, 8.75) (Example 5: midline $=\frac{\max+\min}2$, amplitude $=\frac{\max-\min}2$, $b=\frac{2\pi}{\text{period}}$; Example 4 and Try It 4: a cosine with no phase shift when the maximum is on the $y$-axis; Practice 6, which is built like the target; Practice 5; IXL 5XN). Target question 10 (Topic 7 Form A item 10): the phase shift of $y=-\sin(x+\frac\pi4)+2$: A, $\frac\pi4$ units left (Example 1, the sign of $c$ and the form $b(x-c)$; Example 3B, which has the same structure; the Key features box; Practice 1 to 3; IXL 9D7 and 9S8). Not targets, taught here: Form A item 6 (high tide 7.5 ft, low tide 3 ft, amplitude of a cosine model: 2.25; taught by Example 5, amplitude $=\frac{\max-\min}2$, and Try It 5; the Topic 7 ruling maps it to 7-3, whose packet does not teach it); Form A item 8 (midline of a cosine from its maximum and amplitude: $-3$; taught by Example 3A, Try It 4 and Practice 4). Form A item 17 (the frequency of $y=2\sin(\frac12x+2\pi)-3$: $\frac1{4\pi}$) is taught in 7-3 (period and frequency); here Example 1A and the Key features box add that the $+2\pi$ inside and the $-3$ leave the period alone. The Form B twins of items 6, 7, 8 and 10 are protected numbers.}
+
+\end{document}

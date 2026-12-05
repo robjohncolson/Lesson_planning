@@ -1,371 +1,745 @@
-% Algebra 2 Lesson 7-2 fast-track packet: Evaluating Trigonometric Functions
-% (enVision A2 2024 TE, Example 4 and Example 6 only; draft 2026-10-30, re-cut 2026-10-31 toward the
-% Topic 7 test: Example 6 teaches topic items 1, 3 and 16, Example 4 teaches item 4; PLC has not met on this lesson)
-% Bridge lesson: the special right triangles (45-45-90, 30-60-90) are the SAT-relevant core.
+% Algebra 2 Lesson 7-2 packet: Evaluating Trigonometric Functions
+% (enVision A2 2024 TE, a2_7-2_TE.tex, printed pages 354A-362B)
+% 2026-11-18 overnight rebuild for Topics 5-12; the Oct 31 packet (Examples 4 and 6, worked, with an Exit
+% question) is in _backup_pre_topic5-12_rebuild\a2_7-2_fast.tex. Plan: overnight_T5-12\plans\7-2.md.
+% THE CHAIN: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% Target questions (Topic 7 Form A; the orchestrator's ruling, decisions\orch_04_targets_T7.md):
+%   Target 1 (Form A item 1, both): sin(theta) = 12/13, find sec(theta): fill-in fraction boxes, key 13/5, no
+%      letter. No quadrant is named; the printed key takes the acute angle (cos = +5/13). Form B twin:
+%      sin = 24/25, find cos: 7/25. Needs Example 6 (the identity gives cos from sin) and Example 5
+%      (sec = 1/cos, the item's last move).
+%   Target 4 (Form A item 4, Precalculus): sin and cos of 4pi/3, tiles: sin -sqrt3/2, cos -1/2, no letter.
+%      Form B twin: 5pi/3 (its printed key, sin -1/2 and cos -sqrt3/2, is WRONG: correct is sin -sqrt3/2,
+%      cos 1/2). Needs Example 4 (special angles as reference angles), Example 3 (the 30-60-90 legs, which
+%      leg is 1/2) and Example 1 (how the reference angle 4pi/3 - pi = pi/3 is found).
+%   Target 16 (Form A item 16, both): cos(theta) if sin(theta) = -8/10 and theta is in Quadrant III: MC, key A
+%      (-6/10). Form B twin: Quadrant IV, key B. Needs Example 6B (same quadrant, same 3-4-5 shape).
+%   Form A item 3 (cot theta = 3, sin theta = 0.32; Form B: tan 2, cos 0.45) is mapped to 7-2 and is not a
+%      target (no quadrant named; targets 1 and 16 carry the skill). Ruling 18 point 2 (Robert, Nov 19): it is now
+%      taught by the added box before Practice 6 (cot theta = 4 in Quadrant III) and by Practice 6 (cot theta = 2/5,
+%      acute). No TE Example starts from tan or cot. Its numbers stay protected and are printed nowhere a student sees.
+% Savvas Lesson Quiz items that feed them (TE 362A; keys checked with sympy):
+%   Item 1 (sin and cos of 2pi/3, tiles: sin sqrt3/2, cos -1/2) feeds target 4: same item type, a pi/3
+%      reference angle, signs by quadrant. Example 4C is this very angle.
+%   Item 2 (sin(theta) if cos(theta) = 12/13 and theta in Quadrant IV: B, -5/13) feeds target 16 (identity,
+%      then the quadrant picks the sign) and target 1 (the identity step on the same 5-12-13 triangle).
+%   Item 3 (select all: tan(-4pi/3), cos(-7pi/4), cot(-11pi/3), sec(7pi/6), sin(13pi/6): A, D, E) feeds
+%      target 4 (values at special angles in any quadrant) with a coterminal step added. 5-point bonus.
+%   Item 4 (csc, cot, sec of 225 degrees, select all: A, C, E) feeds target 1's reciprocal step and target 4's
+%      special-angle values. Example 4A is the same angle in radians.
+%   Item 5 (two-way radio, radius 8, 30 degrees west of south: (-4, -4sqrt3)) needs Example 7, which is cut;
+%      no target needs it. It is left off the quiz form.
+% Examples kept (5 of 7): 1 (reference angles: target 4's first move, quiz items 1 and 3), 3 (special right
+%   triangles in the unit circle: target 4, quiz item 1), 4 (special angles as reference angles in any
+%   quadrant: the core of target 4, quiz items 1, 3 and 4), 5 (reciprocal identities: target 1's last move,
+%   quiz items 3 and 4), 6 (the Pythagorean Identity: targets 1 and 16, quiz item 2). The TE says Examples 3
+%   and 4 "are not necessarily expected to be addressed on high stakes assessments"; target 4 needs them.
+%   Examples 1 and 5 are added to the orchestrator's ruling (Examples 3, 4, 6) because only Example 1 shows the
+%   subtraction that finds a reference angle in Quadrant III and only Example 5 defines the reciprocals.
+% Examples cut: 2 (the sign table cos(pi - theta) = -x ... and the decimal values of 105 and 285 degrees: no
+%   target or graded quiz item needs it; its rule, "the quadrant of the terminal side gives the sign", is used
+%   with exact values in Examples 4 and 6B, and the warm-up builds the four symmetric points; 7-3's target 12
+%   needs sin(theta + pi) = -sin(theta), which the 7-3 packet carries as its own labeled bridge) and 7 (any
+%   circle centered at the origin: needed only by quiz item 5, which is left off).
+% Added, not in the TE (each is named in its teacher note): a gloss under the warm-up, the Study Tip from
+%   Example 4B moved up to Example 3, the Concept Summary's "(x, y)" reciprocal line in Example 5, the blank
+%   frames around every step, a hint line for Try It 6b and a one-sentence "why is the sign" prompt after
+%   Try It 6, the "no quadrant named" line above Practice 1, the whole Practice block (6 items; Practice 6 by
+%   Ruling 18), and the box "From a cotangent or tangent to the other ratios" before Practice 6 (Ruling 18 point 2).
+% Try Its adapted for gate G6 (each teacher note prints the TE original): 1b, 1c, 4a, 5a, 6b. Try Its 1a, 3, 4b,
+%   5b and 6a are as the TE prints them.
+% MC and select-all slots: target 16 is A; quiz item 2 is B; quiz item 4's key is A, C, E; quiz item 3's key is
+%   A, D, E. Practice 3 is keyed C; Practice 4 is B, D, F; Practice 5 is B, C. Target 1, target 4 and quiz
+%   item 1 have no letters. No Practice choice repeats a target or quiz choice word for word under its letter.
+% The DOK 3 is TE Practice 16 (Can a reference angle have a negative measure?), on its own sheet
+%   (a2_7-2_threereads_p16.pdf); the lesson's Item Analysis prints no DOK 3.
+% Teacher rules (Nov 16-18): Examples NOT worked in the student copy (\ans blanks); essential question in
+%   the goals box; protected numbers and keyed sentences stay out of the goals, headings, hints and check
+%   lines; room to write; one packet, as long as the Examples need; IXL last; quiz and test boxes in a
+%   teacher appendix.
+% Dec 5 progressive-fade rebuild (teacher request, same rules as 2-3 / 2-4; page count kept at 10, no cuts):
+% Anchors: Example 1 (reference angles), Example 3 (special right triangles), Example 4A (quadrant + reference
+% angle frame), Example 5 (reciprocal functions), Example 6A (Pythagorean Identity). Example 4B and 4C drop the
+% repeated 'Quadrant / reference angle' sentence and the tangent fraction skeleton (4B keeps its new rationalizing
+% step); Example 6B (sign from the quadrant) and the teacher-added cotangent box are new moves and stay.
+% Try It 1 loses the Quadrant lines; Try It 3 loses its sin/cos fraction skeletons (open box + answer lines);
+% Try It 4 loses its Quadrant / Reference angle / Terminal point frames (a work box sits beside each blank unit
+% circle); Try It 6 loses 'cos theta = __' in part a and the hint for b. Practice 1, 3, 6 lose their step frames,
+% the 'assume acute' note and the checks (Answer + Why); Practice 2 loses its check; Practice 5 loses its hint.
+% Every removed line is a \tnote (teacher PDF only) listing the steps to walk aloud.
+% Quoted sentences (teacher addition, not TE), language-goal words reference angle, quadrant, terminal point,
+% reciprocal:
+%   1. A reference angle is the acute angle between the terminal side and the x-axis.  (page 2, Example 1)
+%   2. The reference angle gives the size of the value; the quadrant gives its sign.  (page 4, Example 4)
+%   3. The reciprocal functions are csc = 1/sin, sec = 1/cos, and cot = 1/tan.  (page 5, Example 5)
+%   4. The terminal point is (cos theta, sin theta), so sin^2 + cos^2 = 1.  (page 6, Example 6A)
+% Pre-fade backup: school/backups/7-2_prefade_2026-12-04/.
 \input{fast-packet-template}
-% unit circle window for every figure in this packet (TE figures: unit circle O, arrowed x/y axes, ticks +/-1)
-% Window = TE range +/-1 plus 0.35 padding; grid every half unit (lines at -1, -0.5, 0, 0.5, 1).
-% The +/-1 tick labels are suppressed (ticks kept) and printed by \ucirc just outside the circle,
-% so no tick label sits on the circle where it crosses an axis.
-\pgfplotsset{ucircle/.style={sheetgrid,
-  xmin=-1.35, xmax=1.35, ymin=-1.35, ymax=1.35,
-  xtick={-1,1}, ytick={-1,1}, minor xtick={-0.5,0.5}, minor ytick={-0.5,0.5},
-  xticklabels={}, yticklabels={},
-  grid=both, minor grid style={gray!25}, major grid style={gray!45},
-  x=1.45cm, y=1.45cm, xlabel={$x$}, ylabel={$y$}, clip=false,
-  axis line style={thick, <->},
-  every axis x label/.style={at={(axis cs:1.35,0)}, anchor=west, font=\scriptsize},
-  every axis y label/.style={at={(axis cs:0,1.35)}, anchor=south, font=\scriptsize}}}
-\tikzset{utick/.style={font=\scriptsize, inner sep=1pt}}
-\newcommand{\ucirc}{\addplot[thick, domain=0:360, samples=120] ({cos(x)},{sin(x)});
-  \node[utick, anchor=north east] at (axis cs:-1,0) {$-1$};
-  \node[utick, anchor=north west] at (axis cs:1,0) {$1$};
-  \node[utick, anchor=south west] at (axis cs:0,1) {$1$};
-  \node[utick, anchor=north west] at (axis cs:0,-1) {$-1$};}
-% origin label; the optional argument holds node options (anchor, shifts) so O sits where no arc or ray is drawn
-\newcommand{\uO}[1][anchor=north east]{\node[font=\scriptsize, inner sep=0.8pt, #1] at (axis cs:0,0) {$O$};}
+\geometry{margin=0.6in}
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% Unit circle figures (TE: unit circle O, arrowed x and y axes, ticks at -1 and 1). Window +/-1.5, grid every
+% 0.5; use x=y=1.5cm or larger so a panel is at least 4.5 cm wide. The +/-1 labels sit just outside the circle.
+\tikzset{ut/.style={font=\scriptsize, inner sep=1pt}}
+\newcommand{\ucbase}{%
+\useasboundingbox (-1.6,-1.55) rectangle (1.75,1.7);
+\draw[gray!40, very thin] (-1.5,-1.5) grid[step=0.5] (1.5,1.5);
+\draw[thick, <->] (-1.5,0) -- (1.5,0);
+\draw[thick, <->] (0,-1.5) -- (0,1.5);
+\node[ut, anchor=west] at (1.5,0) {$x$};
+\node[ut, anchor=south] at (0,1.5) {$y$};
+\draw[thick] (0,0) circle (1);
+\node[ut, anchor=north east] at (-1,0) {$-1$};
+\node[ut, anchor=north west] at (1,0) {$1$};
+\node[ut, anchor=south west] at (0,1) {$1$};
+\node[ut, anchor=north west] at (0,-1) {$-1$};}
+% terminal side and point at angle #2 degrees (optional colour #1)
+\newcommand{\uray}[2][red]{\draw[very thick, #1] (0,0) -- (#2:1); \fill[#1] (#2:1) circle (1.6pt);}
+% angle arc from #2 to #3 degrees at radius #4 (optional colour #1), with an arrowhead
+\newcommand{\uarc}[4][red]{\draw[#1, ->] (#2:#4) arc[start angle=#2, end angle=#3, radius=#4];}
+% the reference angle: a blue arc from #1 to #2 degrees (no label in the student copy)
+\newcommand{\uref}[2]{\draw[blue, thick] (#1:0.55) arc[start angle=#1, end angle=#2, radius=0.55];}
+% origin label; the optional argument holds the anchor
+\newcommand{\uO}[1][anchor=north east]{\node[ut, #1] at (0,0) {$O$};}
+\newcommand{\ulab}[3]{\node[ut, fill=white, inner sep=0.5pt] at (#1:#2) {#3};}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the last-page closer.
+% Dec 5 (Topics 6-8): \enlargethispage lets the quoted line sit in the bottom margin, so it never pushes
+% content to a new page (the page count stays what it was before the fade).
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A reference angle is the acute angle between the terminal side and the $x$-axis.'' ``The reference angle gives the size of the value; the quadrant gives its sign.'' ``The reciprocal functions are $\csc\theta=\frac{1}{\sin\theta}$, $\sec\theta=\frac{1}{\cos\theta}$, and $\cot\theta=\frac{1}{\tan\theta}$.'' ``The terminal point is $(\cos\theta,\ \sin\theta)$, so $\sin^2\theta+\cos^2\theta=1$.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\enlargethispage{\dimexpr2\baselineskip+6pt\relax}\vfill\noindent{\small\sayitbody}\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 7-2}{Evaluating Trigonometric Functions}
-\goals{I can use special triangles, reference angles, and the Pythagorean identity to find the trigonometric values of an angle in any quadrant.}{I can explain how I found a trigonometric value using the words reference angle, quadrant, terminal point, and reciprocal.}
-\quiztarget{(1) Sine and cosine of a special angle such as $2\pi/3$ (Example 4). (2) Sine from cosine and the quadrant (Example 6). (4) Bonus: cosecant, cotangent and secant of $225^\circ$ (Example 4A, the reciprocal box, the Practice). (3) and (5): full Savvas quiz only.}
-\topictarget{7}{Question 1 asks for $\sec\theta$ from $\sin\theta$, Question 3 for $\sin\theta$ from $\cot\theta$, and Question 16 for $\cos\theta$ from $\sin\theta$ and the quadrant (Example 6). Question 4 asks for the sine and cosine of $4\pi/3$ (Example 4).}
 
-\wspart{Example 4}{Evaluate Trigonometric Functions with Special Angles as Reference Angles}
-\begin{minipage}[t]{0.5\textwidth}
-\vspace{0pt}
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=0pt]
-\item Find the \textbf{quadrant} of the terminal side.
-\item Find the \textbf{reference angle}: the acute angle between the terminal side and the $x$-axis.
-\item A special triangle (hypotenuse 1) gives the legs; the quadrant gives the signs. That is the \textbf{terminal point} $(x,y)=(\cos\theta,\sin\theta)$.
-\item $\sin\theta=y$, \ $\cos\theta=x$, \ $\tan\theta=\frac yx$.
-\end{enumerate}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.47\textwidth}
-\vspace{0pt}
-{\small\textbf{Special triangles, hypotenuse 1} (Example 3)}\par
-\begin{tikzpicture}[scale=2.1, font=\scriptsize]
-\draw[thick] (0,0) -- (0.707,0) -- (0.707,0.707) -- cycle;
-\draw (0.637,0) -- (0.637,0.07) -- (0.707,0.07);
-\node[above left] at (0.33,0.36) {$1$};
-\node[below] at (0.354,0) {$\frac{\sqrt2}{2}$};
-\node[right] at (0.707,0.354) {$\frac{\sqrt2}{2}$};
-\node at (0.2,0.06) {$45^\circ$};
-\begin{scope}[xshift=0.92cm]
-\draw[thick] (0,0) -- (0.866,0) -- (0.866,0.5) -- cycle;
-\draw (0.796,0) -- (0.796,0.07) -- (0.866,0.07);
-\node[above left] at (0.43,0.25) {$1$};
-\node[below] at (0.433,0) {$\frac{\sqrt3}{2}$};
-\node[right] at (0.866,0.25) {$\frac12$};
-\node at (0.3,0.05) {$30^\circ$};
-\draw (0.866,0.39) arc[start angle=270, end angle=210, radius=0.11];
-\node[anchor=south east, inner sep=1pt] at (0.84,0.5) {$60^\circ$};
-\end{scope}
+% Essential question: verbatim from the TE (lesson overview). The goals use a kept Example's numbers only.
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you use the unit circle to find values of trigonometric functions?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can use reference angles, special right triangles, and the Pythagorean Identity to find the sine, cosine, and tangent of an angle in any quadrant, and the values of their reciprocal functions.}{I can explain how I found a value using the words \emph{reference angle}, \emph{quadrant}, \emph{terminal point}, and \emph{reciprocal}. {\footnotesize (\emph{\'angulo de referencia}; \emph{funciones trigonom\'etricas rec\'iprocas})}}
+
+% R12 Opener: TE page 354B, Step 1 (Explore & Reason), verbatim: the stem and Parts A-D. The TE's figure
+% (theta and 180 - theta on the unit circle) is redrawn; the Desmos version is not reproduced.
+\wspart{Explore}{Explore \& Reason}
+The graph shows the terminal sides of an angle with measure $\theta$ and its supplement, $180^\circ-\theta$, on the unit circle.\par\vspace{1pt}
+{\footnotesize\itshape supplement: an angle that adds to another angle to make $180^\circ$ (\emph{suplemento})}\par\vspace{4pt}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.7cm, y=1.7cm]
+\ucbase
+\uray{35}\uray{145}
+\node[ut, anchor=west, fill=white, inner sep=0.5pt] at (35:1.06) {$(x,y)$};
+\node[ut, anchor=east, fill=white, inner sep=0.5pt] at (145:1.06) {$(?,?)$};
+\uarc{0}{35}{0.3}\ulab{17}{0.47}{$\theta$}
+\uarc{0}{145}{0.62}\ulab{100}{0.78}{$180^\circ-\theta$}
+\uO
 \end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.57\textwidth}\vspace{0pt}
+\textbf{A.} Where the terminal side of angle $\theta$ meets the unit circle, how are the point's coordinates related to $\sin\theta$ and $\cos\theta$?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{B.} What do you notice about $\theta$ and the measure of the acute angle formed by the terminal side of $180^\circ-\theta$ and the $x$-axis?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+\end{minipage}\par\vspace{8pt}
+\textbf{C.} Draw the terminal sides of angles in Quadrants III and IV that form the same acute angle with the $x$-axis as the angles in Quadrants I and II. How are these angles related to $\theta$?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\textbf{D.} \textit{Communicate Precisely} How are all four terminal sides related geometrically on the coordinate plane?\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
 
-{\scriptsize $30^\circ$-$60^\circ$-$90^\circ$: short leg = half the hypotenuse; long leg = short leg $\times\sqrt3$.}
-\end{minipage}
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par\vfill
 
-\vspace{1pt}
-\begin{minipage}[t]{0.32\textwidth}
-\raggedright\textbf{A.} What are the sine, cosine, and tangent of $\frac{5\pi}{4}$?\par
-\begin{tikzpicture}
-\begin{axis}[ucircle, x=1.15cm, y=1.15cm]
-\ucirc
-\addplot[very thick, red] coordinates {(0,0) (-0.7071,-0.7071)};
-\addplot[thick, dashed, blue] coordinates {(-0.7071,-0.7071) (-0.7071,0)};
-\addplot[very thick, blue] coordinates {(0,0) (-0.7071,0)};
-\addplot[red, ->, domain=0:225, samples=40] ({0.2*cos(x)},{0.2*sin(x)});
-\addplot[blue, domain=180:225, samples=20] ({0.42*cos(x)},{0.42*sin(x)});
-\node[closed, red] at (axis cs:-0.7071,-0.7071) {};
-\node[font=\scriptsize, inner sep=1pt, anchor=north east] at (axis cs:-0.72,-0.74) {$\left(-\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\right)$};
-\node[font=\scriptsize, blue, inner sep=0.5pt] at (axis cs:-0.58,-0.19) {$\frac\pi4$};
-\node[font=\scriptsize, red, inner sep=0.5pt] at (axis cs:0.36,0.32) {$\frac{5\pi}{4}$};
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: the two points are mirror images across the $y$-axis; both angles make the same acute angle with the $x$-axis; the $y$-coordinates look equal and the $x$-coordinates look like opposites; one point is still unknown. Wonder: what are the coordinates of the $(?,?)$ point? What happens in Quadrants III and IV? Do the four points make a rectangle?
+\textbf{TE answers.} A: the $x$-coordinates are equal to the cosine of the angle, and the $y$-coordinates are equal to the sine of the angle. B: the acute angles have the same measure. C: $(180^\circ+\theta)$ and $(360-\theta)$, quoted as the TE prints it (the degree sign is missing on 360). D: they are reflections over the coordinate axes.
+\textbf{TE questions.} Before: What do you notice about the terminal sides of $\theta$ and $180-\theta$? (They are symmetric about the $y$-axis.) During: What do $x$ and $y$ represent when you find the sine and cosine of $\theta$? (The side lengths of the right triangle formed by the $x$-axis, the radius to $(x,y)$ and the vertical line from $(x,y)$ to the $x$-axis.) How are the coordinates of the two points related? (The $x$-coordinates are the same number with opposite signs; the $y$-coordinates are identical.) Early finishers: if $\theta=30^\circ$, what are the four points? (QI $(\frac{\sqrt3}{2},\frac12)$, QII $(-\frac{\sqrt3}{2},\frac12)$, QIII $(-\frac{\sqrt3}{2},-\frac12)$, QIV $(\frac{\sqrt3}{2},-\frac12)$.) After: How does the unit circle help to find the sine and cosine of any angle? (The hypotenuse is always 1, so the sine and cosine are the lengths of the other two sides of the reference triangle.) Habits of Mind: the four points form a rectangle; it is a square when $\theta=\frac\pi4$, $45^\circ$.
+\textbf{Added, not in the TE:} the one-line gloss of \emph{supplement} under the stem, and the degree sign in $180^\circ-\theta$ (the TE prints $180-\theta$). The static figure is redrawn from the TE's (the TE's Desmos version is not reproduced). \textbf{Bridge.} Parts C and D are Example 4's four quadrants: one reference angle, four sign patterns.}
+
+\studentbreak
+
+% Example 1: TE page 354 (Understand & Apply). Definition and the three panels; the reference arcs carry no
+% label in the student copy (the student finds the measure).
+\wspart{Example 1}{Find Reference Angles}
+What is a reference angle?\par\vspace{2pt}
+A \textbf{reference angle} is the \ans{1.6cm}{acute} angle formed between the terminal side of an angle and the \ans{1.8cm}{$x$-axis}.\par\vspace{2pt}
+Knowing an angle's reference angle and quadrant helps you find its trigonometric values, especially for special angles.\par\vspace{6pt}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.55cm, y=1.55cm]
+\ucbase
+\uray{130}\uarc{0}{130}{0.3}\ulab{65}{0.48}{$130^\circ$}
+\uref{130}{180}
+\teacheronly{\ulab{155}{0.76}{\textcolor{blue}{$50^\circ$}}}
 \uO[anchor=north west]
-\end{axis}
 \end{tikzpicture}
-
-\small
-Quadrant III. Reference angle $\frac{5\pi}{4}-\pi=\frac\pi4$, or $45^\circ$.\\[2pt]
-$\sin\frac{5\pi}{4}=-\frac{\sqrt2}{2}$, \ $\cos\frac{5\pi}{4}=-\frac{\sqrt2}{2}$\\[3pt]
-$\tan\frac{5\pi}{4}=\dfrac{-\sqrt2/2}{-\sqrt2/2}=1$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\raggedright\textbf{B.} What are the sine, cosine, and tangent of $330^\circ$?\par
-\begin{tikzpicture}
-\begin{axis}[ucircle, x=1.15cm, y=1.15cm]
-\ucirc
-\addplot[very thick, red] coordinates {(0,0) (0.8660,-0.5)};
-\addplot[thick, dashed, blue] coordinates {(0.8660,-0.5) (0.8660,0)};
-\addplot[very thick, blue] coordinates {(0,0) (0.8660,0)};
-\addplot[red, ->, domain=0:330, samples=60] ({0.4*cos(x)},{0.4*sin(x)});
-\addplot[blue, domain=330:360, samples=20] ({0.36*cos(x)},{0.36*sin(x)});
-\node[closed, red] at (axis cs:0.8660,-0.5) {};
-\node[font=\scriptsize, inner sep=1pt, anchor=north west] at (axis cs:0.9,-0.52) {$\left(\frac{\sqrt3}{2},-\frac12\right)$};
-\node[font=\scriptsize, blue, inner sep=0.5pt] at (axis cs:0.67,-0.12) {$30^\circ$};
-\node[font=\scriptsize, red, inner sep=0.5pt] at (axis cs:-0.45,0.5) {$330^\circ$};
-\uO
-\end{axis}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.55cm, y=1.55cm]
+\ucbase
+\uray{210}\uarc{0}{210}{0.3}\ulab{105}{0.48}{$\frac{7\pi}{6}$}
+\uref{210}{180}
+\teacheronly{\ulab{193}{0.76}{\textcolor{blue}{$\frac\pi6$}}}
+\uO[anchor=south west]
 \end{tikzpicture}
-
-\small
-Quadrant IV. Reference angle $360^\circ-330^\circ=30^\circ$, or $\frac\pi6$.\\[2pt]
-$\sin330^\circ=-\frac12$, \ $\cos330^\circ=\frac{\sqrt3}{2}$\\[3pt]
-$\tan330^\circ=\dfrac{-1/2}{\sqrt3/2}=-\frac{1}{\sqrt3}=-\frac{\sqrt3}{3}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\raggedright\textbf{C.} What are the sine, cosine, and tangent of $\frac{2\pi}{3}$?\par
-\begin{tikzpicture}
-\begin{axis}[ucircle, x=1.15cm, y=1.15cm]
-\ucirc
-\addplot[very thick, red] coordinates {(0,0) (-0.5,0.8660)};
-\addplot[thick, dashed, blue] coordinates {(-0.5,0.8660) (-0.5,0)};
-\addplot[very thick, blue] coordinates {(0,0) (-0.5,0)};
-\addplot[red, ->, domain=0:120, samples=30] ({0.2*cos(x)},{0.2*sin(x)});
-\addplot[blue, domain=120:180, samples=20] ({0.32*cos(x)},{0.32*sin(x)});
-\node[closed, red] at (axis cs:-0.5,0.8660) {};
-\node[font=\scriptsize, inner sep=1pt, anchor=south east] at (axis cs:-0.55,0.9) {$\left(-\frac12,\frac{\sqrt3}{2}\right)$};
-\node[font=\scriptsize, blue, inner sep=0.5pt] at (axis cs:-0.7,0.2) {$\frac\pi3$};
-\node[font=\scriptsize, red, inner sep=0.5pt] at (axis cs:0.36,0.32) {$\frac{2\pi}{3}$};
-\uO
-\end{axis}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.55cm, y=1.55cm]
+\ucbase
+\uray{315}\uarc{0}{315}{0.3}\ulab{157}{0.48}{$\frac{7\pi}{4}$}
+\uref{315}{360}
+\teacheronly{\ulab{338}{0.78}{\textcolor{blue}{$\frac\pi4$}}}
+\uO[anchor=south east]
 \end{tikzpicture}
-
-\small
-Quadrant II. Reference angle $\pi-\frac{2\pi}{3}=\frac\pi3$, or $60^\circ$.\\[2pt]
-$\sin\frac{2\pi}{3}=\frac{\sqrt3}{2}$, \ $\cos\frac{2\pi}{3}=-\frac12$\\[3pt]
-$\tan\frac{2\pi}{3}=\dfrac{\sqrt3/2}{-1/2}=-\sqrt3$
+\end{minipage}\par\vspace{4pt}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+Quadrant \ans{1.2cm}{II}\par\vspace{6pt}
+Reference angle:\par\vspace{2pt}
+\ans{2.2cm}{$180^\circ-130^\circ$} $=$ \ans{1.2cm}{$50^\circ$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+Quadrant \ans{1.2cm}{III}\par\vspace{6pt}
+Reference angle:\par\vspace{2pt}
+\ans{2.2cm}{$\frac{7\pi}{6}-\pi$} $=$ \ans{1.2cm}{$\frac\pi6$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+Quadrant \ans{1.2cm}{IV}\par\vspace{6pt}
+Reference angle:\par\vspace{2pt}
+\ans{2.2cm}{$2\pi-\frac{7\pi}{4}$} $=$ \ans{1.2cm}{$\frac\pi4$}
 \end{minipage}
 
-\vspace{-6pt}
-\textbf{Say it:} The terminal side of $330^\circ$ is in Quadrant \blank[1.2cm], so the reference angle is \blank[1.5cm]. The terminal point is \blank[2.8cm], and $\sin330^\circ$ is negative because \lines[1]
+\tnote{TE answer: the reference angle for $130^\circ$ is $180^\circ-130^\circ=50^\circ$; for $\frac{7\pi}{6}$ it is $\frac{7\pi}{6}-\pi=\frac\pi6$; for $\frac{7\pi}{4}$ it is $2\pi-\frac{7\pi}{4}=\frac\pi4$. TE definition: a reference angle is the acute angle formed between the terminal side of an angle and the $x$-axis. The blue reference arcs carry no label in the student copy; the blanks (definition words, quadrant, subtraction) are added frames. TE questions: How can the diagram help you sketch the angle? (It shows the quadrant of the terminal side.) Is the terminal side always in a quadrant? (No; on an axis when the angle is a multiple of $90^\circ$.) Can two different angles have the same reference angle? (Yes; $110^\circ$ and $250^\circ$ both have $70^\circ$.) Do angles in Quadrant I have reference angles? (Yes; the angle itself.) Continued (TE): if $-90<x<90$, what do you notice about the reference angles in Quadrants I and IV? (In QI the reference angle equals the angle; in QIV it is the absolute value of the negative angle.) Habits of Mind: why subtract from multiples of $180^\circ$ or $\pi$? (Terminal sides on the $x$-axis have those measures.) Overlap flagged: $\frac{7\pi}{6}$ is quiz item 3D's angle (there as $\sec\frac{7\pi}{6}$); Example 1 stays as the TE prints it. Why kept: target 4 needs the reference angle of $\frac{4\pi}{3}$, found as $\frac{4\pi}{3}-\pi$; this is the only Example that shows the subtraction.}
 
-\newpage
-\wspart{Try It 4}{Find the sine, cosine, and tangent of angles $\frac{4\pi}{3}$ and $-210^\circ$.}
-Hint: Sketch each angle and its reference triangle on the unit circle, then fill in the steps. A negative angle turns clockwise.
-
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{a.} $\theta=\frac{4\pi}{3}$\par
-\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
-\begin{tikzpicture}
-\begin{axis}[ucircle, x=1.5cm, y=1.5cm]
-\ucirc
-\uO
-\end{axis}
-\end{tikzpicture}
+\wspart{Try It 1}{Find the reference angles}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}
+\textbf{a.} $350^\circ$\rule[-0.4cm]{0pt}{0.95cm}\par\vspace{2pt}
+\workbox{\linewidth}{3.8in}\par\vspace{6pt}
+Reference angle: \ans{1.4cm}{$10^\circ$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.44\linewidth}\vspace{8pt}\small
-Quadrant: \blank[1.2cm]\\[10pt]
-Reference angle:\\[2pt] \blank[1.8cm]\\[10pt]
-Terminal point:\\[2pt] $\big(\blank[1.1cm],\ \blank[1.1cm]\big)$
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}
+\textbf{b.} $\dfrac{3\pi}{4}$\rule[-0.4cm]{0pt}{0.95cm}\par\vspace{2pt}
+\workbox{\linewidth}{3.8in}\par\vspace{6pt}
+Reference angle: \ans{1.4cm}{$\frac\pi4$}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}
+\textbf{c.} $\dfrac{6\pi}{5}$\rule[-0.4cm]{0pt}{0.95cm}\par\vspace{2pt}
+\workbox{\linewidth}{3.8in}\par\vspace{6pt}
+Reference angle: \ans{1.4cm}{$\frac\pi5$}
 \end{minipage}
 
-\vspace{6pt}
-$\sin\frac{4\pi}{3}=\blank[1.6cm]$\qquad $\cos\frac{4\pi}{3}=\blank[1.6cm]$
+\tnote{TE answers (the TE's version is $350^\circ$, $\frac{2\pi}{3}$, $\frac{5\pi}{4}$): a. $10^\circ$ b. $\frac\pi3$ c. $\frac\pi4$. Adapted for the protected numbers: b was $\frac{2\pi}{3}$, quiz item 1's angle (answer $\frac\pi3$); it is now $\frac{3\pi}{4}$ (answer $\frac\pi4$, $180^\circ-135^\circ$). c was $\frac{5\pi}{4}$, which is $225^\circ$, quiz item 4's angle (answer $\frac\pi4$); it is now $\frac{6\pi}{5}$ (answer $\frac\pi5$, $\frac{6\pi}{5}-\pi$). Part a is as the TE prints it. The Quadrant lines are added frames.}
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: the 'Quadrant' lines).} Name the quadrant first, then measure to the nearest part of the $x$-axis (Example 1): a. IV, $360-350=10^\circ$; b. II, $\pi-\frac{3\pi}{4}=\frac\pi4$; c. III, $\frac{6\pi}{5}-\pi=\frac\pi5$.}
+
+\pagequote{A reference angle is the acute angle between the terminal side and the $x$-axis.}
+\studentbreak
+
+% Example 3: TE page 356. The leg lengths and terminal points are blanks; the Study Tip is the TE's, from Example 4B.
+\wspart{Example 3}{Use Special Right Triangles in the Unit Circle to Evaluate Trigonometric Functions}
+\textbf{Special right triangles with hypotenuse 1.}\par\vspace{3pt}
+In a $45^\circ$-$45^\circ$-$90^\circ$ triangle with hypotenuse 1, each leg is \ans{1.4cm}{$\frac{\sqrt2}{2}$}.\par\vspace{5pt}
+In a $30^\circ$-$60^\circ$-$90^\circ$ triangle, if the shorter leg has length $x$, the hypotenuse has length \ans{1cm}{$2x$} and the longer leg has length \ans{1.2cm}{$x\sqrt3$}. With hypotenuse 1, the shorter leg is \ans{0.9cm}{$\frac12$} and the longer leg is \ans{1.4cm}{$\frac{\sqrt3}{2}$}.\par\vspace{8pt}
+\textbf{A.} Find the sine and the cosine of $\dfrac\pi4$.\qquad \textbf{B.} Find the sine and the cosine of $\dfrac\pi6$ and $\dfrac\pi3$.\par\vspace{6pt}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\centering
+\textbf{A.} $\theta=\dfrac\pi4$\par\vspace{2pt}
+\begin{tikzpicture}[x=1.55cm, y=1.55cm]
+\ucbase
+\uray{45}\draw[thick, dashed] (45:1) -- ({cos(45)},0);
+\draw (0.637,0) -- (0.637,0.07) -- (0.707,0.07);
+\uarc{0}{45}{0.3}\ulab{22}{0.5}{$\frac\pi4$}
+\node[ut, anchor=south east, fill=white, inner sep=0.5pt] at (0.33,0.4) {$1$};
+\teacheronly{\node[ut, red, anchor=north] at (0.35,-0.02) {$\frac{\sqrt2}{2}$};\node[ut, red, anchor=west] at (0.72,0.35) {$\frac{\sqrt2}{2}$};}
+\uO[anchor=north east]
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\centering
+\textbf{B.} $\theta=\dfrac\pi6$\par\vspace{2pt}
+\begin{tikzpicture}[x=1.55cm, y=1.55cm]
+\ucbase
+\uray{30}\draw[thick, dashed] (30:1) -- ({cos(30)},0);
+\draw (0.796,0) -- (0.796,0.07) -- (0.866,0.07);
+\uarc{0}{30}{0.3}\ulab{13}{0.55}{$\frac\pi6$}
+\node[ut, anchor=south east, fill=white, inner sep=0.5pt] at (0.4,0.3) {$1$};
+\teacheronly{\node[ut, red, anchor=north] at (0.43,-0.02) {$\frac{\sqrt3}{2}$};\node[ut, red, anchor=west] at (0.89,0.25) {$\frac12$};}
+\uO[anchor=north east]
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\centering
+\textbf{B.} $\theta=\dfrac\pi3$\par\vspace{2pt}
+\begin{tikzpicture}[x=1.55cm, y=1.55cm]
+\ucbase
+\uray{60}\draw[thick, dashed] (60:1) -- ({cos(60)},0);
+\draw (0.43,0) -- (0.43,0.07) -- (0.5,0.07);
+\uarc{0}{60}{0.3}\ulab{30}{0.5}{$\frac\pi3$}
+\node[ut, anchor=south east, fill=white, inner sep=0.5pt] at (0.22,0.5) {$1$};
+\teacheronly{\node[ut, red, anchor=north] at (0.25,-0.02) {$\frac12$};\node[ut, red, anchor=west] at (0.53,0.43) {$\frac{\sqrt3}{2}$};}
+\uO[anchor=north east]
+\end{tikzpicture}
+\end{minipage}\par\vspace{4pt}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+Terminal point:\par\vspace{2pt}
+$\big(\ans{1.2cm}{$\frac{\sqrt2}{2}$},\ \ans{1.2cm}{$\frac{\sqrt2}{2}$}\big)$\par\vspace{8pt}
+$\sin\frac\pi4=\ans{1.4cm}{$\frac{\sqrt2}{2}$}$\par\vspace{8pt}
+$\cos\frac\pi4=\ans{1.4cm}{$\frac{\sqrt2}{2}$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+Terminal point:\par\vspace{2pt}
+$\big(\ans{1.2cm}{$\frac{\sqrt3}{2}$},\ \ans{1.2cm}{$\frac12$}\big)$\par\vspace{8pt}
+$\sin\frac\pi6=\ans{1.4cm}{$\frac12$}$\par\vspace{8pt}
+$\cos\frac\pi6=\ans{1.4cm}{$\frac{\sqrt3}{2}$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+Terminal point:\par\vspace{2pt}
+$\big(\ans{1.2cm}{$\frac12$},\ \ans{1.2cm}{$\frac{\sqrt3}{2}$}\big)$\par\vspace{8pt}
+$\sin\frac\pi3=\ans{1.4cm}{$\frac{\sqrt3}{2}$}$\par\vspace{8pt}
+$\cos\frac\pi3=\ans{1.4cm}{$\frac12$}$
+\end{minipage}
+
+\tnote{TE answer: $\sin\frac\pi4=\cos\frac\pi4=\frac{\sqrt2}{2}$ (terminal point $(\frac{\sqrt2}{2},\frac{\sqrt2}{2})$); $\sin\frac\pi6=\frac12$, $\cos\frac\pi6=\frac{\sqrt3}{2}$ (point $(\frac{\sqrt3}{2},\frac12)$); $\sin\frac\pi3=\frac{\sqrt3}{2}$, $\cos\frac\pi3=\frac12$ (point $(\frac12,\frac{\sqrt3}{2})$). TE callout: LOOK FOR RELATIONSHIPS: what are the leg lengths of a $45^\circ$-$45^\circ$-$90^\circ$ triangle with hypotenuse 1? (Printed here as the first blank.) The $30^\circ$-$60^\circ$-$90^\circ$ line is the TE's Study Tip from Example 4B (shorter leg $x$, hypotenuse $2x$, longer leg $x\sqrt3$), moved up here and printed as blanks; it is why $\sin\frac\pi6=\frac12$ but $\sin\frac\pi3=\frac{\sqrt3}{2}$, the move target 4 turns on (which leg is the short one). TE questions: Part A: How can the coordinates of the terminal point give the tangent? ($\tan\theta=\frac{\sin\theta}{\cos\theta}=\frac yx$.) Part B (the TE's printed question, ``Why is a reference triangle not helpful in this case? The terminal point lies on the $x$-axis'', does not fit Part B, which uses $\frac\pi6$ and $\frac\pi3$; it is marked as misplaced in the transcription and not used). Elicit evidence: Why do you need the quadrant to evaluate the tangent? (It sets the signs of the sine and cosine.) TE note (Increasing Coherence): Examples 3 and 4 are not necessarily expected on high-stakes assessments; target 4 needs both. The triangles' leg labels are teacher-only in the figures; the terminal points are blanks.}
+
+\wspart{Try It 3}{Find the tangents of $\frac\pi6$, $\frac\pi4$, and $\frac\pi3$}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+$\tan\dfrac\pi6=\ans{1.6cm}{$\frac{\sqrt3}{3}$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+$\tan\dfrac\pi4=\ans{1.6cm}{$1$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+$\tan\dfrac\pi3=\ans{1.6cm}{$\sqrt3$}$
+\end{minipage}\par\vspace{8pt}
+\workbox{\textwidth}{2.3in}
+
+\tnote{TE answers: $\tan\frac\pi6=\frac{\sqrt3}{3}$, $\tan\frac\pi4=1$, $\tan\frac\pi3=\sqrt3$ (printed as the TE has it; the fraction frames are added). $\frac{\sqrt3}{3}$ is $\frac{1}{\sqrt3}$ rationalized. No overlap with a protected item.}
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: the $\frac{\sin}{\cos}$ fraction skeletons).} $\tan\theta=\frac{\sin\theta}{\cos\theta}$ with the terminal points from Example 3: $\frac{1/2}{\sqrt3/2}=\frac{\sqrt3}{3}$; $\frac{\sqrt2/2}{\sqrt2/2}=1$; $\frac{\sqrt3/2}{1/2}=\sqrt3$.}
+
+\studentbreak
+
+% Example 4: TE pages 356-357. Three rows; every value is a blank; the figures show the angle and an unlabeled
+% reference arc (labels and terminal points are teacher-only).
+\wspart{Example 4}{Evaluate Trigonometric Functions with Special Angles\newline as Reference Angles}
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.6cm, y=1.6cm]
+\ucbase
+\uray{225}\uarc{0}{225}{0.3}\ulab{112}{0.5}{$\frac{5\pi}{4}$}
+\uref{225}{180}
+\teacheronly{\ulab{203}{0.76}{\textcolor{blue}{$\frac\pi4$}}\node[ut, red, anchor=north] at (225:1.02) {$\left(-\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\right)$};}
+\uO[anchor=south west]
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}\vspace{2pt}
+\textbf{A.} What are the sine, cosine, and tangent of $\dfrac{5\pi}{4}$?\par\vspace{8pt}
+The terminal side is in Quadrant \ans{1.3cm}{III}. The reference angle is \ans{1.2cm}{$\frac\pi4$}, or \ans{1.2cm}{$45^\circ$}.\par\vspace{12pt}
+$\sin\dfrac{5\pi}{4}=\ans{1.9cm}{$-\frac{\sqrt2}{2}$}$\qquad $\cos\dfrac{5\pi}{4}=\ans{1.9cm}{$-\frac{\sqrt2}{2}$}$\par\vspace{12pt}
+$\tan\dfrac{5\pi}{4}=\dfrac{\nans{1.9cm}{$-\frac{\sqrt2}{2}$}}{\ans{1.9cm}{$-\frac{\sqrt2}{2}$}}=\ans{1cm}{$1$}$
+\end{minipage}
+
+\vspace{4pt}
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.6cm, y=1.6cm]
+\ucbase
+\uray{330}\uarc{0}{330}{0.3}\ulab{150}{0.55}{$330^\circ$}
+\uref{330}{360}
+\teacheronly{\ulab{345}{0.78}{\textcolor{blue}{$30^\circ$}}\node[ut, red, anchor=north west] at (330:1.02) {$\left(\frac{\sqrt3}{2},-\frac12\right)$};}
+\uO[anchor=south east]
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}\vspace{2pt}
+\textbf{B.} What are the sine, cosine, and tangent of $330^\circ$?\par\vspace{8pt}
+$\sin330^\circ=\ans{1.9cm}{$-\frac12$}$\qquad $\cos330^\circ=\ans{1.9cm}{$\frac{\sqrt3}{2}$}$\par\vspace{12pt}
+$\tan330^\circ=\ans{1.6cm}{$-\frac{1}{\sqrt3}$}=\ans{1.5cm}{$-\frac{\sqrt3}{3}$}$
+\end{minipage}
+
+\vspace{4pt}
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.6cm, y=1.6cm]
+\ucbase
+\uray{120}\uarc{0}{120}{0.3}\ulab{60}{0.5}{$\frac{2\pi}{3}$}
+\uref{120}{180}
+\teacheronly{\ulab{150}{0.76}{\textcolor{blue}{$\frac\pi3$}}\node[ut, red, anchor=south east] at (120:1.02) {$\left(-\frac12,\frac{\sqrt3}{2}\right)$};}
+\uO[anchor=north west]
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}\vspace{2pt}
+\textbf{C.} What are the sine, cosine, and tangent of $\dfrac{2\pi}{3}$?\par\vspace{8pt}
+$\sin\dfrac{2\pi}{3}=\ans{1.9cm}{$\frac{\sqrt3}{2}$}$\qquad $\cos\dfrac{2\pi}{3}=\ans{1.9cm}{$-\frac12$}$\par\vspace{12pt}
+$\tan\dfrac{2\pi}{3}=\ans{1.4cm}{$-\sqrt3$}$
+\end{minipage}
 
 \vspace{8pt}
-$\tan\frac{4\pi}{3}=\blank[1.6cm]$
-\end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{b.} $\theta=-210^\circ$\par
-\begin{minipage}[t]{0.54\linewidth}\vspace{0pt}
-\begin{tikzpicture}
-\begin{axis}[ucircle, x=1.5cm, y=1.5cm]
-\ucirc
-\uO
-\end{axis}
+\textit{Use Structure} In which quadrants is $\tan\theta$ negative? Explain using the coordinates of the terminal point.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answers: A. Quadrant III, reference angle $\frac\pi4$ or $45^\circ$: $\sin\frac{5\pi}{4}=-\frac{\sqrt2}{2}$, $\cos\frac{5\pi}{4}=-\frac{\sqrt2}{2}$, $\tan\frac{5\pi}{4}=1$. B. Quadrant IV, reference angle $30^\circ$ or $\frac\pi6$: $\sin330^\circ=-\frac12$, $\cos330^\circ=\frac{\sqrt3}{2}$, $\tan330^\circ=-\frac{1}{\sqrt3}=-\frac{\sqrt3}{3}$. C. Quadrant II, reference angle $\frac\pi3$ or $60^\circ$: $\sin\frac{2\pi}{3}=\frac{\sqrt3}{2}$, $\cos\frac{2\pi}{3}=-\frac12$, $\tan\frac{2\pi}{3}=-\sqrt3$. The blank frames are added; the figures leave the reference arc and the terminal point to the student (red and blue labels print in the teacher copy only). TE questions: Would you draw the reference triangle the same way for $\theta>180^\circ$? (Draw it for the reference angle below the $x$-axis.) Are the signs of the sine and cosine of the reference angle always the same as those of $\theta$? (No; the reference angle's are positive, $\theta$'s depend on the quadrant of its terminal side; the TE prints ``quadrant that the reference angle is in'', likely meant ``the quadrant of $\theta$''.) Why is the sine negative in Quadrant IV? (Quadrant IV is below the $x$-axis.) Can more than one angle have the same reference angle? (Yes.) Habits of Mind (the closing question, printed for students from the TE's teacher margin): QII and IV, where the $x$- and $y$-coordinates have opposite signs. Overlaps flagged: 4C ($\frac{2\pi}{3}$) is exactly quiz item 1's angle, so quiz item 1 is a recall check of 4C (sine $\frac{\sqrt3}{2}$, cosine $-\frac12$); 4A ($\frac{5\pi}{4}=225^\circ$) is quiz item 4's angle. Example 4 stays as the TE prints it. Target 4 ($\frac{4\pi}{3}$) is the same reference angle as 4C ($\frac\pi3$) in Quadrant III: sine $-\frac{\sqrt3}{2}$, cosine $-\frac12$.}
+\tnote{\textbf{Example 4B and 4C, steps to walk aloud (removed from the student copy: the repeated 'The terminal side is in Quadrant \underline{\ \ }. The reference angle is \underline{\ \ }' sentence and the $\frac{\sin}{\cos}$ skeleton).} Point back to Part A. B: Quadrant IV, reference angle $30^\circ$, $\tan=\frac{-1/2}{\sqrt3/2}$. C: Quadrant II, reference angle $\frac\pi3$, $\tan=\frac{\sqrt3/2}{-1/2}$.}
+
+\pagequote{The reference angle gives the size of the value; the quadrant gives its sign.}
+\studentbreak
+
+\wspart{Try It 4}{Find the sine, cosine, and tangent of each angle}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} $\theta=\dfrac{7\pi}{4}$\rule[-0.4cm]{0pt}{0.95cm}\par\vspace{2pt}
+\begin{minipage}[t]{0.57\linewidth}\vspace{0pt}
+\begin{tikzpicture}[x=1.5cm, y=1.5cm]
+\ucbase
+\uO[anchor=north east]
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.44\linewidth}\vspace{8pt}\small
-Quadrant: \blank[1.2cm]\\[10pt]
-Reference angle:\\[2pt] \blank[1.8cm]\\[10pt]
-Terminal point:\\[2pt] $\big(\blank[1.1cm],\ \blank[1.1cm]\big)$
+\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}
+\workbox{\linewidth}{3.2in}
+\end{minipage}\par\vspace{8pt}
+$\sin\frac{7\pi}{4}=\ans{1.9cm}{$-\frac{\sqrt2}{2}$}$\par\vspace{8pt}
+$\cos\frac{7\pi}{4}=\ans{1.9cm}{$\frac{\sqrt2}{2}$}$\par\vspace{8pt}
+$\tan\frac{7\pi}{4}=\ans{1.9cm}{$-1$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} $\theta=-210^\circ$\rule[-0.4cm]{0pt}{0.95cm}\par\vspace{2pt}
+\begin{minipage}[t]{0.57\linewidth}\vspace{0pt}
+\begin{tikzpicture}[x=1.5cm, y=1.5cm]
+\ucbase
+\uO[anchor=north east]
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.40\linewidth}\vspace{0pt}
+\workbox{\linewidth}{3.2in}
+\end{minipage}\par\vspace{8pt}
+$\sin(-210^\circ)=\ans{1.9cm}{$\frac12$}$\par\vspace{8pt}
+$\cos(-210^\circ)=\ans{1.9cm}{$-\frac{\sqrt3}{2}$}$\par\vspace{8pt}
+$\tan(-210^\circ)=\ans{1.9cm}{$-\frac{\sqrt3}{3}$}$
 \end{minipage}
 
-\vspace{6pt}
-$\sin(-210^\circ)=\blank[1.5cm]$\ \ $\cos(-210^\circ)=\blank[1.5cm]$
+\tnote{TE answers (the TE's version is $\frac{4\pi}{3}$ and $-210^\circ$): $\sin\frac{4\pi}{3}=-\frac{\sqrt3}{2}$, $\cos\frac{4\pi}{3}=-\frac12$, $\tan\frac{4\pi}{3}=\frac{\sqrt3}{3}$ as printed (a printed error: $\tan\frac{4\pi}{3}=\frac{-\sqrt3/2}{-1/2}=\sqrt3$); $\sin(-210^\circ)=\frac12$, $\cos(-210^\circ)=-\frac{\sqrt3}{2}$, $\tan(-210^\circ)=-\frac{\sqrt3}{3}$. Adapted: part a was $\frac{4\pi}{3}$, which is target question 4 itself; it is now $\frac{7\pi}{4}$ (Quadrant IV, reference $\frac\pi4$; $\sin=-\frac{\sqrt2}{2}$, $\cos=\frac{\sqrt2}{2}$, $\tan=-1$). Part b is as the TE prints it ($-210^\circ$ turns clockwise 210 degrees and ends at $150^\circ$, Quadrant II; it is protected topic-wide: $-210^\circ$ is Lesson 7-1 quiz item 1's keyed choice B and the unkeyed choice B of target question 9, Topic 7 Form A item 9; both are select-all items that ask which measures name a drawn angle. Here the task is the sine, cosine and tangent, with a different answer, and the 7-1 quiz is given before this lesson: flagged, not adapted, as Ruling 16 directs). The student sketches the angle on the blank circle; the quadrant, reference-angle and terminal-point frames are added. Quiz item 3 (bonus) uses negative angles: part b is its practice.}
+\tnote{\textbf{Try It 4, steps to walk aloud (removed from the student copy: the Quadrant, Reference angle, and Terminal point frames).} Same moves as Example 4. a. Quadrant IV, reference angle $\frac\pi4$, point $(\frac{\sqrt2}{2},-\frac{\sqrt2}{2})$. b. $-210^\circ$ is coterminal with $150^\circ$: Quadrant II, reference angle $30^\circ$, point $(-\frac{\sqrt3}{2},\frac12)$.}
 
-\vspace{8pt}
-$\tan(-210^\circ)=\blank[1.6cm]$
+\vspace{4pt}
+% Example 5: TE page 358. The definitions are blanks; the values of sine, cosine and tangent are given (inputs).
+\wspart{Example 5}{Use Reciprocal Trigonometric Identities}
+What are the six basic trigonometric functions for angle $\theta$? In addition to sine, cosine, and tangent, there are three more ratios, defined as \textbf{reciprocal trigonometric functions}.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{@{}l@{\hspace{0.8cm}}l@{\hspace{0.8cm}}l@{}}
+Cosecant: $\csc\theta=\dfrac{1}{\ans{1.5cm}{$\sin\theta$}}$ & Secant: $\sec\theta=\dfrac{1}{\ans{1.5cm}{$\cos\theta$}}$ & Cotangent: $\cot\theta=\dfrac{1}{\ans{1.5cm}{$\tan\theta$}}$ \\
+ & & also \ $\cot\theta=\dfrac{\nans{1.5cm}{$\cos\theta$}}{\ans{1.5cm}{$\sin\theta$}}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.36\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.5cm, y=1.5cm]
+\ucbase
+\uray{30}\uarc{0}{30}{0.3}\ulab{14}{0.52}{$\theta$}
+\uO[anchor=north east]
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.62\textwidth}\vspace{0pt}
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{@{}l@{\hspace{1.2cm}}l@{}}
+$\sin\theta=\dfrac12$ & $\csc\theta=\dfrac{1}{\frac12}=\ans{0.9cm}{$2$}$ \\
+$\cos\theta=\dfrac{\sqrt3}{2}$ & $\sec\theta=\dfrac{1}{\frac{\sqrt3}{2}}=\ans{1.2cm}{$\frac{2}{\sqrt3}$}=\ans{1.4cm}{$\frac{2\sqrt3}{3}$}$ \\
+$\tan\theta=\dfrac{\sqrt3}{3}$ & $\cot\theta=\dfrac{1}{\frac{\sqrt3}{3}}=\ans{1.2cm}{$\frac{3}{\sqrt3}$}=\ans{1.1cm}{$\sqrt3$}$ \\
+\end{tabular}
+\end{minipage}\par\vspace{8pt}
+If $(x,y)$ is the terminal point of $\theta$: \quad $\csc\theta=\dfrac{1}{\ans{0.7cm}{$y$}}$ \qquad $\sec\theta=\dfrac{1}{\ans{0.7cm}{$x$}}$ \qquad $\cot\theta=\dfrac{\nans{0.7cm}{$x$}}{\ans{0.7cm}{$y$}}$
+
+\tnote{TE answer: $\csc\theta=\frac{1}{\sin\theta}$, $\sec\theta=\frac{1}{\cos\theta}$, $\cot\theta=\frac{1}{\tan\theta}$ (also $\frac{\cos\theta}{\sin\theta}$); for the point shown, $\sin\theta=\frac12$, $\cos\theta=\frac{\sqrt3}{2}$, $\tan\theta=\frac{\sqrt3}{3}$ and $\csc\theta=2$, $\sec\theta=\frac{2}{\sqrt3}\cdot\frac{\sqrt3}{\sqrt3}=\frac{2\sqrt3}{3}$, $\cot\theta=\frac{3}{\sqrt3}=\sqrt3$. The sine, cosine and tangent values are given (they are the TE's table); the TE's figure marks no coordinates, so none is drawn. The last line, with the terminal point $(x,y)$, is the Concept Summary's table ($\csc\theta=\frac1y$, $\sec\theta=\frac1x$, $\cot\theta=\frac xy$), moved here and printed as blanks (added; it answers the TE question ``How do you determine the denominator for the secant and cosecant functions?'': the $x$-coordinate for secant and the $y$-coordinate for cosecant). Why kept: target question 1 ends with $\sec\theta=\frac{1}{\cos\theta}$ and quiz items 3 and 4 use $\csc$, $\sec$ and $\cot$; no other Example defines the reciprocals.}
+
+\pagequote{The reciprocal functions are $\csc\theta=\frac{1}{\sin\theta}$, $\sec\theta=\frac{1}{\cos\theta}$, and $\cot\theta=\frac{1}{\tan\theta}$.}
+\studentbreak
+
+\wspart{Try It 5}{Write the six trigonometric functions for the given angle $\theta$}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\centering
+\textbf{a.}\par\vspace{2pt}
+\begin{tikzpicture}[x=1.5cm, y=1.5cm]
+\ucbase
+\uray{280.39}\uarc{0}{280.39}{0.3}\ulab{140}{0.5}{$\theta$}
+\node[ut, anchor=west, fill=white, inner sep=0.5pt] at (0.4,-1.3) {$\left(\frac{11}{61},-\frac{60}{61}\right)$};
+\uO[anchor=south east]
+\end{tikzpicture}\par\vspace{6pt}
+\renewcommand{\arraystretch}{1.9}\raggedright
+\begin{tabular}{@{}l@{\hspace{0.4cm}}l@{}}
+$\sin\theta=\ans{1.5cm}{$-\frac{60}{61}$}$ & $\csc\theta=\ans{1.5cm}{$-\frac{61}{60}$}$ \\
+$\cos\theta=\ans{1.5cm}{$\frac{11}{61}$}$ & $\sec\theta=\ans{1.5cm}{$\frac{61}{11}$}$ \\
+$\tan\theta=\ans{1.5cm}{$-\frac{60}{11}$}$ & $\cot\theta=\ans{1.5cm}{$-\frac{11}{60}$}$ \\
+\end{tabular}\par\vspace{4pt}
+\workbox{\linewidth}{2.2in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\centering
+\textbf{b.}\par\vspace{2pt}
+\begin{tikzpicture}[x=1.5cm, y=1.5cm]
+\ucbase
+\uray{198.92}\uarc{0}{198.92}{0.3}\ulab{100}{0.5}{$\theta$}
+\node[ut, anchor=east, fill=white, inner sep=0.5pt] at (-1.03,-0.55) {$\left(-\frac{35}{37},-\frac{12}{37}\right)$};
+\uO[anchor=south west]
+\end{tikzpicture}\par\vspace{6pt}
+\renewcommand{\arraystretch}{1.9}\raggedright
+\begin{tabular}{@{}l@{\hspace{0.4cm}}l@{}}
+$\sin\theta=\ans{1.5cm}{$-\frac{12}{37}$}$ & $\csc\theta=\ans{1.5cm}{$-\frac{37}{12}$}$ \\
+$\cos\theta=\ans{1.5cm}{$-\frac{35}{37}$}$ & $\sec\theta=\ans{1.5cm}{$-\frac{37}{35}$}$ \\
+$\tan\theta=\ans{1.5cm}{$\frac{12}{35}$}$ & $\cot\theta=\ans{1.5cm}{$\frac{35}{12}$}$ \\
+\end{tabular}\par\vspace{4pt}
+\workbox{\linewidth}{2.2in}
 \end{minipage}
 
+\tnote{TE answers (the TE's part a is the point $(\frac{5}{13},-\frac{12}{13})$): a. $\sin\theta=-\frac{12}{13}$, $\cos\theta=\frac{5}{13}$, $\tan\theta=-\frac{12}{5}$, $\csc\theta=-\frac{13}{12}$, $\sec\theta=\frac{13}{5}$, $\cot\theta=-\frac{5}{12}$; b. $\sin\theta=-\frac{12}{37}$, $\cos\theta=-\frac{35}{37}$, $\tan\theta=\frac{12}{35}$, $\csc\theta=-\frac{37}{12}$, $\sec\theta=-\frac{37}{35}$, $\cot\theta=\frac{35}{12}$. Adapted: part a was $(\frac5{13},-\frac{12}{13})$, which is target question 1's triangle ($\sec\theta=\frac{13}{5}$, the target's answer) and quiz item 2's; it is now the Quadrant IV point $(\frac{11}{61},-\frac{60}{61})$ ($\sin=-\frac{60}{61}$, $\cos=\frac{11}{61}$, $\tan=-\frac{60}{11}$, $\csc=-\frac{61}{60}$, $\sec=\frac{61}{11}$, $\cot=-\frac{11}{60}$). Part b is as the TE prints it. The coordinates are printed beside the figures, as the TE labels them. TE Common Error (Try It 5): some students use the $x$-coordinate as the denominator of the cosecant; have them use $\csc\theta=\frac{1}{\text{opp}/\text{hyp}}=\frac1y$. TE question: how do you use the terminal point to find the cotangent? ($x$ divided by $y$.) Quiz item 4 is this skill at a special angle.}
+
+\vspace{4pt}
+% Example 6: TE pages 358-359. A: the proof, as blanks. B: the quadrant-III worked solution, as blanks.
 \wspart{Example 6}{Use the Pythagorean Identity $\sin^2\theta+\cos^2\theta=1$}
-\begin{minipage}[t]{0.49\textwidth}
-\vspace{0pt}
-\raggedright\textbf{A.} Prove the Pythagorean Identity $\sin^2\theta+\cos^2\theta=1$.\par
-\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
-\begin{tikzpicture}
-\begin{axis}[ucircle, x=1.15cm, y=1.15cm]
-% the TE labels the four intercepts with coordinates, so this figure draws the circle without the tick labels of \ucirc
-\addplot[thick, domain=0:360, samples=120] ({cos(x)},{sin(x)});
-\node[font=\tiny, inner sep=0.8pt, anchor=south west] at (axis cs:0,1) {$(0,1)$};
-\node[font=\tiny, inner sep=0.8pt, anchor=north west] at (axis cs:1,0) {$(1,0)$};
-\node[font=\tiny, inner sep=0.8pt, anchor=north west] at (axis cs:0,-1) {$(0,-1)$};
-\node[font=\tiny, inner sep=0.8pt, anchor=south east] at (axis cs:-1,0) {$(-1,0)$};
-\addplot[very thick, red] coordinates {(0,0) (-0.7660,-0.6428)};
-\addplot[thick, red] coordinates {(-0.7660,-0.6428) (-0.7660,0)};
-\addplot[thick, red] coordinates {(0,0) (-0.7660,0)};
-\addplot[red] coordinates {(-0.7660,-0.09) (-0.676,-0.09) (-0.676,0)};
-\addplot[red, ->, domain=0:220, samples=50] ({0.2*cos(x)},{0.2*sin(x)});
-\node[closed, red] at (axis cs:-0.7660,-0.6428) {};
-\node[closed, red, inner sep=1.2pt] at (axis cs:1,0) {};
-\node[closed, red, inner sep=1.2pt] at (axis cs:0,1) {};
-\node[closed, red, inner sep=1.2pt] at (axis cs:-1,0) {};
-\node[closed, red, inner sep=1.2pt] at (axis cs:0,-1) {};
-\node[font=\scriptsize, red, inner sep=0.5pt] at (axis cs:0.3,0.24) {$\theta$};
-\node[font=\tiny, inner sep=0.5pt, anchor=south] at (axis cs:-0.42,0.03) {$|\cos\theta|$};
-\node[font=\tiny, inner sep=0.8pt, rotate=90, anchor=north, xshift=1.5pt] at (axis cs:-0.766,-0.36) {$|\sin\theta|$};
-\node[font=\scriptsize, inner sep=0.5pt, anchor=north west] at (axis cs:-0.36,-0.33) {$1$};
-\node[font=\tiny, inner sep=1pt, anchor=north east] at (axis cs:-0.62,-0.72) {$(\cos\theta,\sin\theta)$};
-\uO[anchor=north west, xshift=1pt]
-\end{axis}
+\textbf{A.} Prove the Pythagorean Identity $\sin^2\theta+\cos^2\theta=1$.\par\vspace{4pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.9cm, y=1.9cm]
+\useasboundingbox (-1.6,-1.55) rectangle (1.75,1.7);
+\draw[gray!40, very thin] (-1.5,-1.5) grid[step=0.5] (1.5,1.5);
+\draw[thick, <->] (-1.5,0) -- (1.5,0);
+\draw[thick, <->] (0,-1.5) -- (0,1.5);
+\node[ut, anchor=west] at (1.5,0) {$x$};
+\node[ut, anchor=south] at (0,1.5) {$y$};
+\draw[thick] (0,0) circle (1);
+\node[font=\tiny, inner sep=0.8pt, anchor=south west, fill=white] at (0,1) {$(0,1)$};
+\node[font=\tiny, inner sep=0.8pt, anchor=north west, fill=white] at (1,0) {$(1,0)$};
+\node[font=\tiny, inner sep=0.8pt, anchor=north west, fill=white] at (0,-1) {$(0,-1)$};
+\node[font=\tiny, inner sep=0.8pt, anchor=south east, fill=white] at (-1,0) {$(-1,0)$};
+\draw[very thick, red] (0,0) -- (-0.766,-0.6428);
+\draw[thick, red] (-0.766,-0.6428) -- (-0.766,0);
+\draw[red] (-0.766,-0.09) -- (-0.676,-0.09) -- (-0.676,0);
+\uarc{0}{220}{0.25}
+\fill[red] (-0.766,-0.6428) circle (1.6pt);
+\foreach \p in {(1,0),(0,1),(-1,0),(0,-1)}{\fill[red] \p circle (1.2pt);}
+\node[ut, red, fill=white, inner sep=0.5pt] at (0.32,0.27) {$\theta$};
+\node[font=\tiny, inner sep=0.5pt, anchor=south, fill=white] at (-0.4,0.03) {$|\cos\theta|$};
+\node[font=\tiny, inner sep=0.8pt, rotate=90, anchor=south, fill=white] at (-0.80,-0.32) {$|\sin\theta|$};
+\node[ut, anchor=north west, fill=white, inner sep=0.5pt] at (-0.38,-0.33) {$1$};
+\node[font=\tiny, inner sep=1pt, anchor=east, fill=white] at (-0.83,-0.68) {$(\cos\theta,\sin\theta)$};
+\uO[anchor=south west]
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}\vspace{4pt}\small
-% R10 correction: the TE says "for any angle theta you can construct a right triangle with legs x and y".
-% Legs are lengths, so they are |x| and |y| (x, y < 0 in Quadrant III), and on an axis there is no triangle.
-% Reworded to the reference triangle with legs |x|, |y|; the four axis points satisfy x^2 + y^2 = 1 directly.
-Off the axes, the reference triangle has legs $|x|$, $|y|$ and hypotenuse 1. Pythagorean Theorem:\\[2pt]
-$|y|^2+|x|^2=1$, so $y^2+x^2=1$\\[2pt]
-$(\sin\theta)^2+(\cos\theta)^2=1$\\[2pt]
-$\sin^2\theta+\cos^2\theta=1$\\[2pt]
-{\scriptsize Substitute $y=\sin\theta$ and $x=\cos\theta$. On an axis, $x^2+y^2=1$ directly.}
+\begin{minipage}[t]{0.56\textwidth}\vspace{2pt}
+In the unit circle, for any angle $\theta$ you can construct a right triangle with legs $x$ and $y$. By the Pythagorean Theorem,\par\vspace{10pt}
+$\ans{1cm}{$y^2$}+\ans{1cm}{$x^2$}=\ans{0.8cm}{$1$}$\par\vspace{10pt}
+Substitute $y=\ans{1.3cm}{$\sin\theta$}$ and $x=\ans{1.3cm}{$\cos\theta$}$:\par\vspace{10pt}
+$\big(\ans{1.3cm}{$\sin\theta$}\big)^2+\big(\ans{1.3cm}{$\cos\theta$}\big)^2=1$\par\vspace{10pt}
+$\ans{1.5cm}{$\sin^2\theta$}+\ans{1.5cm}{$\cos^2\theta$}=1$\par\vspace{10pt}
+{\footnotesize The notation $\sin^2\theta$ means \ans{2.4cm}{$(\sin\theta)(\sin\theta)$}, not $\sin(\theta^2)$.}
 \end{minipage}
 
-\vspace{2pt}
-{\scriptsize $\sin^2\theta$ means $(\sin\theta)(\sin\theta)$, not $\sin(\theta^2)$.}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.49\textwidth}
-\vspace{0pt}
-\raggedright\textbf{B.} What are $\sin\theta$ and $\tan\theta$ if $\cos\theta=-\frac35$ and the terminal side of $\theta$ is in Quadrant III?\par
-\begin{minipage}[t]{0.5\linewidth}\vspace{0pt}
-\begin{tikzpicture}
-\begin{axis}[ucircle, x=1.15cm, y=1.15cm]
-\ucirc
-\addplot[very thick, red] coordinates {(0,0) (-0.6,-0.8)};
-\addplot[red, ->, domain=0:233.13, samples=50] ({0.2*cos(x)},{0.2*sin(x)});
-\node[closed, red] at (axis cs:-0.6,-0.8) {};
-\node[font=\scriptsize, red, inner sep=0.5pt] at (axis cs:0.3,0.24) {$\theta$};
-\node[font=\tiny, inner sep=1pt, anchor=north east] at (axis cs:-0.6,-0.86) {$\left(-\frac35,\sin\theta\right)$};
-\uO[anchor=north west, xshift=1pt]
-\end{axis}
+\tnote{TE answer: $y^2+x^2=1$, so $(\sin\theta)^2+(\cos\theta)^2=1$, or $\sin^2\theta+\cos^2\theta=1$ (substitute $y=\sin\theta$, $x=\cos\theta$). The TE says to construct ``a right triangle with legs $x$ and $y$''; in Quadrant III (the TE's own figure) the legs are the lengths $|x|=|\cos\theta|$ and $|y|=|\sin\theta|$, and squaring removes the signs; the student copy keeps the TE wording and figure (labels $|\sin\theta|$, $|\cos\theta|$, the four axis points). On an axis there is no triangle, but $x^2+y^2=1$ still holds at the four labeled points. TE Common Error: do not read $\sin^2\theta$ as $\sin(\theta^2)$ or $\sin(\theta\cdot\theta)$; it means $(\sin\theta)(\sin\theta)$. TE questions: How does the unit circle simplify the Pythagorean Theorem? (The hypotenuse is 1, so its square is 1.) How do you decide whether the positive or negative root is correct? (The sine is the $y$-coordinate: positive in QI and II, negative in QIII and IV; the cosine is the $x$-coordinate: positive in QI and IV, negative in QII and III.) The blank frames are added.}
+
+\pagequote{The terminal point is $(\cos\theta,\ \sin\theta)$, so $\sin^2\theta+\cos^2\theta=1$.}
+\studentbreak
+
+\textbf{B.} What are $\sin\theta$ and $\tan\theta$ if $\cos\theta=-\dfrac35$ and the terminal side of $\theta$ is in Quadrant III?\par\vspace{4pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=1.9cm, y=1.9cm]
+\ucbase
+\uray{233.13}\uarc{0}{233.13}{0.3}\ulab{115}{0.5}{$\theta$}
+\node[ut, anchor=east, fill=white, inner sep=0.5pt] at (-0.68,-0.8) {$\left(-\frac35,\sin\theta\right)$};
+\uO[anchor=south west]
 \end{tikzpicture}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\linewidth}\vspace{2pt}\small
-$\sin^2\theta+\cos^2\theta=1$\\[2pt]
-$\sin^2\theta+\left(-\frac35\right)^2=1$\\[2pt]
-$\sin^2\theta+\frac9{25}=1$\\[2pt]
-$\sin^2\theta=\frac{16}{25}$\\[2pt]
-$\sin\theta=\pm\frac45$
+\begin{minipage}[t]{0.56\textwidth}\vspace{2pt}
+Using the Pythagorean Identity,\par\vspace{10pt}
+$\sin^2\theta+\big(\ans{1cm}{$-\frac35$}\big)^2=1$\par\vspace{8pt}
+$\sin^2\theta+\ans{0.9cm}{$\frac{9}{25}$}=1$\par\vspace{8pt}
+$\sin^2\theta=\ans{1cm}{$\frac{16}{25}$}$\par\vspace{8pt}
+$\sin\theta=\pm\ans{0.9cm}{$\frac45$}$\par\vspace{8pt}
+Since the angle is in Quadrant III, the $y$-coordinate $\sin\theta$ must be \ans{1.7cm}{negative}. Therefore $\sin\theta=\ans{1.1cm}{$-\frac45$}$.\par\vspace{8pt}
+$\tan\theta=\dfrac{\sin\theta}{\cos\theta}=\dfrac{\nans{1cm}{$-\frac45$}}{\ans{1cm}{$-\frac35$}}=\ans{0.9cm}{$\frac43$}$
 \end{minipage}
 
-\vspace{2pt}\small
-Quadrant III: the $y$-coordinate is negative, so $\sin\theta=-\frac45$.\\[3pt]
-$\tan\theta=\dfrac{\sin\theta}{\cos\theta}=\dfrac{-\frac45}{-\frac35}=\dfrac43$
-\end{minipage}
+\tnote{TE answer: $\sin\theta=-\frac45$ and $\tan\theta=\frac43$ ($\sin^2\theta=\frac{16}{25}$, $\sin\theta=\pm\frac45$, Quadrant III makes it negative). TE questions: How can you find the cosine when the sine is known? (Substitute into the identity and solve; the quadrant gives the sign.) Additional Example 6 in the TE (not used): $\cos\theta=-0.8$ in Quadrant III gives $\sin\theta=-0.6$; its question, how would your answer change if you did not know the quadrant? (With a negative cosine the angle is in II or III, and the sign of the sine differs.) Habits of Mind (Examples 5 and 6, TE): if $\sin\theta=\frac5{13}$ and $\tan\theta<0$, find $\sec\theta$ ($-\frac{13}{12}$: $\sin>0$ and $\tan<0$ put $\theta$ in QII, so $\cos\theta=-\frac{12}{13}$ and $\sec\theta$ is its reciprocal); it is the shape of target question 1 and uses its numbers, so it is a teacher prompt only. Overlap flagged: this Example uses the 3-4-5 shape in Quadrant III, which is target question 16's triangle ($\sin\theta=-\frac8{10}$ in QIII, key A, $-\frac6{10}$) with the sine and cosine swapped; Example 6B stays as the TE prints it. The blank frames are added.}
 
-\vspace{6pt}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\small\textbf{Reciprocals} (from Example 5, which this packet skips):\quad
-$\csc\theta=\dfrac1{\sin\theta}=\dfrac1y$\qquad $\sec\theta=\dfrac1{\cos\theta}=\dfrac1x$\qquad $\cot\theta=\dfrac1{\tan\theta}=\dfrac xy$.\quad A \textbf{reciprocal} has the same sign as its function.}}
-
-\vspace{4pt}
-\textbf{Say it:} The terminal side of $\theta$ is in Quadrant III, so the \blank[1.2cm]-coordinate of the \textbf{terminal point} is negative and $\sin\theta=$ \blank[1.4cm]. The secant is the \blank[2cm] of the cosine, so $\sec\theta=$ \blank[1.4cm] because \lines[1]
-
-\newpage
-\wspart{Try It 6}{Use the Pythagorean Identity}
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{a.} For $\theta$ in Quadrant IV, find $\tan\theta$ if $\sin\theta=-\frac8{17}$.
-\lines[4]
-\vspace{6pt}
-$\cos\theta=\blank[1.8cm]$\qquad $\tan\theta=\blank[1.8cm]$
+\wspart{Try It 6}{Find the value in the given quadrant}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} For $\theta$ in Quadrant IV, find $\tan\theta$ if $\sin\theta=-\dfrac{8}{17}$.\par\vspace{6pt}
+\workbox{\linewidth}{3.9in}\par\vspace{8pt}
+$\tan\theta=\ans{1.8cm}{$-\frac{8}{15}$}$
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{b.} For $\theta$ in Quadrant II, find $\cos\theta$ if $\tan\theta=-\frac{12}{5}$.
-\lines[4]
-\vspace{6pt}
-$\cos\theta=\blank[1.8cm]$
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} For $\theta$ in Quadrant II, find $\cos\theta$ if $\tan\theta=-\dfrac{40}{9}$.\par\vspace{6pt}
+\workbox{\linewidth}{3.9in}\par\vspace{8pt}
+$\cos\theta=\ans{1.8cm}{$-\frac{9}{41}$}$
+\end{minipage}\par\vspace{6pt}
+In part a, how do you know whether $\cos\theta$ is positive or negative? Use the words \emph{quadrant} and \emph{terminal point}.\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}\par\vspace{16pt}
+\rule{\linewidth}{0.4pt}
+
+\tnote{TE answers (the TE's part b is $\tan\theta=-\frac{12}{5}$ in Quadrant II): a. $\tan\theta=-\frac8{15}$ ($\cos\theta=\frac{15}{17}$, positive in Quadrant IV); b. $\cos\theta=-\frac{5}{13}$. Adapted: part b is now $\tan\theta=-\frac{40}{9}$ (answer $\cos\theta=-\frac{9}{41}$, $\sin\theta=\frac{40}{41}$: $\sin=-\frac{40}{9}\cos$, so $\frac{1600}{81}\cos^2\theta+\cos^2\theta=1$, $\cos^2\theta=\frac{81}{1681}$, and Quadrant II makes $\cos<0$), because the TE's version is the 5-12-13 triangle: it is target question 1's triangle and its answer, $-\frac5{13}$, is quiz item 2's keyed value. Part a is as the TE prints it: its 8 is shared with target question 16's $\frac8{10}$, in a different problem with a different answer (Quadrant IV, $\tan\theta$), so it is flagged, not changed. The hint line for b and the sentence prompt after it are added (not in the TE); the hint states a method that holds for any given tangent. TE Elicit Evidence: how can you find the cosine when the sine is known? (Substitute into the identity and let the quadrant choose the sign.) Sample answer for the prompt: $\theta$ is in Quadrant IV, where the terminal point has a positive $x$-coordinate, and the cosine is the $x$-coordinate.}
+\tnote{\textbf{Try It 6, steps to walk aloud (removed from the student copy: the 'cos theta = \underline{\ \ }' line in a and the hint for b).} a. $\cos^2\theta=1-\frac{64}{289}$, $\cos\theta=\frac{15}{17}$ (Quadrant IV, positive), $\tan\theta=-\frac{8}{15}$. b. $\sin\theta=-\frac{40}{9}\cos\theta$; substitute into $\sin^2\theta+\cos^2\theta=1$: $\frac{1681}{81}\cos^2\theta=1$, $\cos\theta=-\frac{9}{41}$ (Quadrant II).}
+
+\studentbreak
+
+% Practice: parallels of target 1 (P1), target 4 and quiz item 1 (P2), target 16 and quiz item 2 (P3), quiz item 4
+% (P4), the bonus, quiz item 3 (P5), and Form A item 3 (P6, added by Ruling 18 after the added box), all with new
+% numbers. Each is built so the usual slip gives a printed distractor or a different value.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1.} $\theta$ is an acute angle. Given $\sin\theta=\dfrac{15}{17}$, what is $\sec\theta$?\par\vspace{2pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\vspace{4pt}Answer: \ans{0.8cm}{$\frac{17}{8}$} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.5in}
 \end{minipage}
 
-\vspace{4pt}
-Hint: Put the value you know into $\sin^2\theta+\cos^2\theta=1$, then let the quadrant choose the sign. In b, $\tan\theta=\frac{\sin\theta}{\cos\theta}$, so $\sin\theta=-\frac{12}{5}\cos\theta$.
+\tnote{Not a TE item (it parallels target question 1, $\sin\theta=\frac{12}{13}$, find $\sec\theta$: $\frac{13}{5}$; Form B asks $\cos\theta$ from $\sin\theta=\frac{24}{25}$). Answer \textbf{$\sec\theta=\frac{17}{8}$}: $\cos^2\theta=1-\frac{225}{289}=\frac{64}{289}$; acute, so $\cos\theta=+\frac{8}{17}$; $\sec\theta=\frac{1}{\cos\theta}=\frac{17}{8}$. The target names no quadrant and its printed key takes the acute angle ($\cos=+\frac{5}{13}$); this item says ``acute'' so the key is the only answer, and the line under it (added, not in the TE) names the same assumption for students (a ROBERT line in the report). Usual slips land on other values: $\frac{17}{15}$ ($\csc\theta$, the reciprocal of the given sine), $\frac{8}{17}$ (stopped at $\cos\theta$), $\frac{15}{8}$ ($\tan\theta$). The check line catches all three when $\cos\theta=\frac8{17}$ was found correctly. Numbers checked: none of the target's $\frac{12}{13}$, Form B's $\frac{24}{25}$, quiz item 2's $\frac{12}{13}$. The 8-15-17 triangle also appears in Try It 6a as the TE prints it (there $\sin\theta=-\frac8{17}$, in Quadrant IV, asking $\tan\theta$); the shared triangle is not a protected item.}
+\tnote{\textbf{Practice 1, steps to walk aloud (removed from the student copy: the 'assume acute' note, the $\cos^2\theta$ / $\cos\theta$ / $\sec\theta$ frames and the check).} $\cos^2\theta=1-\frac{225}{289}=\frac{64}{289}$, $\cos\theta=\frac{8}{17}$, $\sec\theta=\frac{17}{8}$; check $\cos\theta\cdot\sec\theta=1$.}
 
-\vspace{4pt}
-In part a, why is $\cos\theta$ positive? Use the words \emph{quadrant} and \emph{terminal point}.\lines[2]
+\vfill
+\textbf{2.} What are the sine and cosine of $\dfrac{5\pi}{6}$?\par\vspace{4pt}
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\centering\textbf{Tiles:}\quad $\dfrac{\sqrt3}{2}$\quad $-\dfrac{\sqrt3}{2}$\quad $\dfrac12$\quad $-\dfrac12$\quad $-\dfrac{\sqrt3}{3}$\quad $2$}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+$\sin\dfrac{5\pi}{6}=\ans{1.6cm}{$\frac12$}$\qquad $\cos\dfrac{5\pi}{6}=\ans{1.6cm}{$-\frac{\sqrt3}{2}$}$\par\vspace{8pt}
+Why: \hrulefill\par
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{2.3in}
+\end{minipage}
 
-% R5: rehearses Savvas Lesson Quiz item 4, the +5 bonus (csc, cot and sec of 225 degrees: a special angle
-% outside Quadrant I, then reciprocals). Neither Try It does both steps. Parts a and b are TE Practice &
-% Problem Solving 14 (Error Analysis, SEE EXAMPLE 5) plus Concept Summary "Do You Know How" 11 (135 degrees),
-% not the quiz item. Key: sec 135 = -sqrt2 (the TE prints +sqrt2 for item 14; -sqrt2 is correct),
-% csc 135 = sqrt2, cot 135 = -1.
-% Part c is the TE's Habits of Mind item "Use with EXAMPLES 5 and 6" (Make Sense and Persevere), the
-% structural parallel of Topic 7 test items 1 and 3 (one ratio, the identity, then a reciprocal); not a
-% topic item. Key: cos = -12/13 (sin > 0 and tan < 0 put theta in Quadrant II), sec = -13/12.
-\wspart{Practice}{Reciprocals outside Quadrant I}
-\textbf{a.} Describe and correct the error a student made in evaluating the secant of a $135^\circ$ angle.
+\tnote{Not a TE item (it parallels target question 4, the sine and cosine of $\frac{4\pi}{3}$: tiles, $-\frac{\sqrt3}{2}$ and $-\frac12$; and quiz item 1, $\frac{2\pi}{3}$: tiles, $\frac{\sqrt3}{2}$ and $-\frac12$). Answer \textbf{$\sin\frac{5\pi}{6}=\frac12$, $\cos\frac{5\pi}{6}=-\frac{\sqrt3}{2}$}: Quadrant II, reference angle $\pi-\frac{5\pi}{6}=\frac\pi6$, the $30^\circ$-$60^\circ$-$90^\circ$ point $(\frac{\sqrt3}{2},\frac12)$ reflected across the $y$-axis to $(-\frac{\sqrt3}{2},\frac12)$. Slips: legs swapped ($\sin=\frac{\sqrt3}{2}$, $\cos=-\frac12$, the values of $\frac{2\pi}{3}$, which is a $\frac\pi3$ reference angle, not $\frac\pi6$); the Quadrant II sign forgotten ($\cos=\frac{\sqrt3}{2}$); a tangent tile ($-\frac{\sqrt3}{3}=\tan\frac{5\pi}{6}$). The check line catches a wrong-size pair only (the swapped pair also satisfies it); the Quadrant II reasoning catches the swap. No $\frac\pi3$-family angle outside Quadrant I is available (all are protected: $\frac{2\pi}{3}$, $\frac{4\pi}{3}$, $\frac{5\pi}{3}$), so this parallel is a $\frac\pi6$ angle; Example 4C carries the $\frac\pi3$ case. $\frac{5\pi}{6}$ is also the terminal side of Try It 4b ($-210^\circ$).}
+\tnote{\textbf{Practice 2, steps to walk aloud (removed from the student copy: the check '$\sin^2+\cos^2=1$ for your tiles').} Quadrant II, reference angle $\frac\pi6$: $\sin=\frac12$, $\cos=-\frac{\sqrt3}{2}$.}
 
-\begin{center}
-\fbox{\parbox{0.8\textwidth}{\small The coordinates of the terminal point on the unit circle are $\left(-\frac{\sqrt2}{2},\frac{\sqrt2}{2}\right)$.\\[4pt]
-\hspace*{3cm}$\sec135^\circ=\dfrac{-\frac{\sqrt2}{2}}{1}=-\dfrac{\sqrt2}{2}$ \quad {\color{red}\large$\times$}}}
-\end{center}
-\lines[2]
+\vfill
+\textbf{3.} What is $\cos\theta$ if $\sin\theta=-\dfrac{20}{29}$ and $\theta$ is in Quadrant III?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $\cos\theta=\dfrac{21}{29}$ & \textbf{B.} $\cos\theta=-\dfrac{21}{20}$ & \textbf{C.} $\cos\theta=-\dfrac{21}{29}$ & \textbf{D.} $\cos\theta=\dfrac{21}{20}$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\vspace{4pt}Answer: \ans{0.8cm}{C} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.5in}
+\end{minipage}
 
-\textbf{b.} Find the secant, cosecant, and cotangent of a $135^\circ$ angle.
+\tnote{Not a TE item (it parallels target question 16, $\sin\theta=-\frac{8}{10}$ in Quadrant III: A, $-\frac{6}{10}$; and quiz item 2, $\cos\theta=\frac{12}{13}$ in Quadrant IV: B). Answer \textbf{C}: $\cos^2\theta=1-\frac{400}{841}=\frac{441}{841}$, $\cos\theta=\pm\frac{21}{29}$; Quadrant III has $x<0$, so $-\frac{21}{29}$. Slips: A takes the positive root and ignores the quadrant (the Quadrant IV answer, the Form B slip); B divides by the given leg 20 instead of the hypotenuse 29 (target 16's trap, $-\frac{6}{8}$); D makes both slips. A check with $\sin^2\theta+\cos^2\theta=1$ does not catch a sign slip, so the frame asks for the quadrant's sign instead. The answer is C; target 16 is keyed A and quiz item 2 is B, and no choice repeats a target or quiz choice under its letter. Numbers checked: none of $-\frac{8}{10}$, $\frac{12}{13}$, $\frac{24}{25}$.}
+\tnote{\textbf{Practice 3, steps to walk aloud (removed from the student copy: the $\cos^2\theta$ / $\pm$ / sign frames).} $\cos^2\theta=1-\frac{400}{841}=\frac{441}{841}$, $\cos\theta=\pm\frac{21}{29}$; Quadrant III means $x<0$: C.}
 
-{\small Hint: Quadrant? Reference angle? Terminal point? Then take reciprocals.}
+\studentbreak
 
-$\sec135^\circ=\blank[2cm]$\qquad $\csc135^\circ=\blank[2cm]$\qquad $\cot135^\circ=\blank[2cm]$
+\wspart{Practice}{More for the quiz and the test}
+\textbf{4.} Which of the following are true? Select all that apply.\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.34\textwidth}p{0.34\textwidth}p{0.30\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $\csc330^\circ=\dfrac{2\sqrt3}{3}$ & \textbf{B.} $\sec330^\circ=\dfrac{2\sqrt3}{3}$ & \textbf{C.} $\cot330^\circ=-\dfrac{\sqrt3}{3}$ \\[8pt]
+\textbf{D.} $\csc330^\circ=-2$ & \textbf{E.} $\sec330^\circ=-\dfrac{2\sqrt3}{3}$ & \textbf{F.} $\cot330^\circ=-\sqrt3$ \\
+\end{tabular}}\par\vspace{8pt}
+I select: \ans{4cm}{B, D, F} \quad Why: \hrulefill\par\vspace{8pt}
+\workbox{\textwidth}{2.9in}
 
-\textbf{c.} If $\sin\theta=\frac5{13}$ and $\tan\theta<0$, what is the value of $\sec\theta$? Explain.
+\tnote{Not a TE item (it parallels quiz item 4, $\csc225^\circ$, $\cot225^\circ$, $\sec225^\circ$: A, C, E; it also rehearses the reciprocal step of target question 1). Answer \textbf{B, D, F}: $330^\circ$ is in Quadrant IV with reference angle $30^\circ$, terminal point $(\frac{\sqrt3}{2},-\frac12)$ (Example 4B); $\sec=\frac1x=\frac{2}{\sqrt3}=\frac{2\sqrt3}{3}$, $\csc=\frac1y=-2$, $\cot=\frac xy=-\sqrt3$. Slips: A uses the $x$-coordinate for the cosecant (the TE's Common Error for Try It 5) and loses the sign; C writes $\frac yx$ for the cotangent (it is the tangent, $-\frac{\sqrt3}{3}$); E is the sign slip (cosine is positive in Quadrant IV). Each function has one true and one false statement, as in quiz item 4. The angle is $330^\circ$ (Example 4B) rather than $300^\circ$ because $300^\circ=\frac{5\pi}{3}$ is Form B item 4's angle (protected); the key, B, D, F, is disjoint from quiz item 4's A, C, E, and no choice repeats a quiz choice under its letter.}
 
-{\small Hint: Which quadrant has $\sin\theta>0$ and $\tan\theta<0$? Find $\cos\theta$ with the identity, then take its reciprocal.}
-\lines[2]
-$\cos\theta=\blank[2cm]$\qquad $\sec\theta=\blank[2cm]$
+\vfill
+\textbf{5.} Select all the correct statements.\par\vspace{4pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.34\textwidth}p{0.34\textwidth}p{0.30\textwidth}@{}}
+\rule{0pt}{20pt}\textbf{A.} $\cos\!\left(-\dfrac\pi6\right)=-\dfrac{\sqrt3}{2}$ & \textbf{B.} $\sin\!\left(-\dfrac{5\pi}{4}\right)=\dfrac{\sqrt2}{2}$ & \textbf{C.} $\sec\dfrac{7\pi}{3}=2$ \\[10pt]
+\textbf{D.} $\csc\dfrac{29\pi}{6}=-2$ & \textbf{E.} $\sec\dfrac{11\pi}{4}=\sqrt2$ & \\
+\end{tabular}}\par\vspace{6pt}
+I select: \ans{4cm}{B, C} \quad Why: \hrulefill\par\vspace{8pt}
+\workbox{\textwidth}{2.9in}
 
-\newpage
+\tnote{Not a TE item (it parallels the 5-point bonus, quiz item 3: tan, cos, cot, sec, sin at negative angles and angles past $2\pi$; key A, D, E). Answer \textbf{B, C}: $-\frac\pi6$ is Quadrant IV, so $\cos=+\frac{\sqrt3}{2}$ (A false); $-\frac{5\pi}{4}+2\pi=\frac{3\pi}{4}$, $\sin=\frac{\sqrt2}{2}$ (B true); $\frac{7\pi}{3}-2\pi=\frac\pi3$, $\cos=\frac12$, $\sec=2$ (C true); $\frac{29\pi}{6}-4\pi=\frac{5\pi}{6}$, $\sin=\frac12$, $\csc=2$ (D false: sign); $\frac{11\pi}{4}-2\pi=\frac{3\pi}{4}$, $\cos=-\frac{\sqrt2}{2}$, $\sec=-\sqrt2$ (E false: sign). Slips: A is ``a negative angle means a negative cosine'' (TE Do You Understand 4: $\cos30^\circ=\cos(-30^\circ)$); D and E forget the Quadrant II sign after the coterminal step. The hint states a method that holds for every angle in this item and in quiz item 3. The key, B, C, is disjoint from quiz item 3's A, D, E. Overlap flagged: $\sin(-\frac{5\pi}{4})$ shares the number $\frac{5\pi}{4}$ with quiz item 4's $225^\circ$, but the terminal side ($\frac{3\pi}{4}$) and the value differ, so it is not a reuse. Choice D was $\csc\frac{17\pi}{6}$ until the Topic 7 cross-check (Ruling 16): $\frac{17\pi}{6}$ is $510^\circ$, coterminal with $150^\circ$, Lesson 7-1 quiz item 1's keyed choice E, and $-\frac{17\pi}{6}$ is target question 9's keyed choice A. Now $\frac{29\pi}{6}$ ($870^\circ$) makes the same Quadrant II step with two turns; neither $\frac{29\pi}{6}$ nor $-\frac{29\pi}{6}$ is printed in any Topic 7 protected item (Form B item 14's $\frac{29\pi}{36}$ is $145^\circ$, another number). Its terminal side, $\frac{5\pi}{6}$, is shared with Practice 2 and with 7-1 quiz item 1's choice C: flagged, as for Practice 2.}
+\tnote{\textbf{Practice 5, steps to walk aloud (removed from the student copy: the hint 'add or subtract multiples of $2\pi$ first').} Reduce each angle: $\frac{7\pi}{3}\to\frac\pi3$, $\frac{29\pi}{6}\to\frac{5\pi}{6}$, $\frac{11\pi}{4}\to\frac{3\pi}{4}$; $-\frac{5\pi}{4}\to\frac{3\pi}{4}$.}
+
+\studentbreak
+
+% Added box (Ruling 18 point 2, Nov 19; not in the TE): teaches Topic 7 Form A item 3 (a cotangent is given,
+% another ratio is asked; no TE Example starts from tan or cot). Numbers of its own: cot = 4 in Quadrant III.
+% Value check against every Topic 7 protected item: overnight_T5-12/reports/7-2/audit_61.md.
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{From a cotangent or tangent to the other ratios}\par\vspace{3pt}
+$\cot\theta=4$ and the terminal side of $\theta$ is in Quadrant III. What is $\sin\theta$, to the nearest hundredth?\par\vspace{4pt}
+\begin{minipage}[t]{0.33\linewidth}\vspace{0pt}\centering
+\begin{tikzpicture}[x=0.62cm, y=0.62cm]
+\draw[thick, <->] (-4.7,0) -- (1,0);
+\draw[thick, <->] (0,-1.7) -- (0,1.2);
+\node[ut, anchor=west] at (1,0) {$x$};
+\node[ut, anchor=south] at (0,1.2) {$y$};
+\draw[very thick, red] (0,0) -- (-4,-1);
+\fill[red] (-4,-1) circle (1.6pt);
+\draw[thick, dashed] (-4,-1) -- (-4,0);
+\draw (-4,-0.25) -- (-3.75,-0.25) -- (-3.75,0);
+\draw[red, ->] (0.45,0) arc[start angle=0, end angle=194.04, radius=0.45];
+\node[ut, red] at (0.5,0.6) {$\theta$};
+\node[ut, anchor=north west] at (0,0) {$O$};
+\teacheronly{\node[ut, red, anchor=south] at (-2,0) {$4$};\node[ut, red, anchor=east] at (-4.05,-0.5) {$1$};\node[ut, red, anchor=north] at (-2,-0.55) {$\sqrt{17}$};}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.65\linewidth}\vspace{0pt}\raggedright
+\textbf{Step 1. Draw the triangle from the given ratio.} $\cot\theta=\dfrac{\text{adjacent}}{\text{opposite}}$, so adjacent $=\ans{0.9cm}{$4$}$ and opposite $=\ans{0.9cm}{$1$}$.\par\vspace{6pt}
+\textbf{Step 2. Find the third side.} hypotenuse $=\sqrt{\ans{0.9cm}{$4^2$}+\ans{0.9cm}{$1^2$}}=\ans{1.2cm}{$\sqrt{17}$}$\par\vspace{6pt}
+\textbf{Step 3. Find the ratio asked for (using lengths).} $\dfrac{\text{opposite}}{\text{hypotenuse}}=\dfrac{\nans{0.9cm}{$1$}}{\ans{1.2cm}{$\sqrt{17}$}}\approx\ans{1.1cm}{$0.24$}$\par\vspace{6pt}
+\textbf{Step 4. Check the quadrant for the sign.} In Quadrant III the $y$-coordinate is \ans{1.6cm}{negative}, so $\sin\theta\approx\ans{1.3cm}{$-0.24$}$.
+\end{minipage}}}\par
+
+\tnote{Added, not in the TE (Ruling 18 point 2, Robert's decision of Nov 19). It teaches Topic 7 Form A item 3 ($\cot\theta=3$, find $\sin\theta$ to the nearest hundredth: 0.32; Form B: $\tan\theta=2$, find $\cos\theta$: 0.45), which no TE Example teaches: every kept Example and Try It starts from a sine, a cosine or a point. Answer: $\cot\theta=4=\frac41$, so adjacent 4 and opposite 1 (lengths); hypotenuse $\sqrt{4^2+1^2}=\sqrt{17}$; $\frac{1}{\sqrt{17}}\approx0.24$; Quadrant III makes the $y$-coordinate negative, so $\sin\theta=-\frac{1}{\sqrt{17}}\approx-0.24$ (and $\cos\theta=-\frac{4}{\sqrt{17}}\approx-0.97$). Slips: legs swapped (opposite 4 gives $\frac{4}{\sqrt{17}}\approx0.97$, the cosine's size); the quadrant's sign dropped (0.24); $\tan\theta=\frac14$ taken as the answer (0.25). The same value by the identity: $1+\cot^2\theta=\csc^2\theta$, so $\csc^2\theta=17$. When no quadrant is named, as in Form A item 3, the angle is taken as acute and the value stays positive (the line above Practice 1). Numbers of its own, checked on values (Ruling 17 same-role test) against every Topic 7 protected item: none of the givens ($\cot\theta=4$, Quadrant III), working values (16, 17, $\sqrt{17}$) or the answer ($-0.24$) is a given, working value or answer of Form A or B item 3, of targets 1 and 16 or their twins, or of any Lesson Quiz item; the small numbers shared in other roles (4 is Form B item 3's $\tan^2\theta$; 16 is in 7-5 quiz item 4's $\frac{\pi}{16}$) are not reuses. The leg lengths in the figure print in the teacher copy only. Practice 6 is its parallel.}
+
+\vfill
+\textbf{6.} $\theta$ is an acute angle. If $\cot\theta=\dfrac25$, what is $\sin\theta$? Round to the nearest hundredth.\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+Answer: \ans{1.1cm}{$0.93$} \quad Why: \hrulefill\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.5in}
+\end{minipage}
+
+\tnote{Not a TE item (added by Ruling 18 point 2; it parallels Topic 7 Form A item 3, $\cot\theta=3$, find $\sin\theta$ to the nearest hundredth: 0.32, and Form B item 3, $\tan\theta=2$, find $\cos\theta$: 0.45; item 3 is not a target and no Lesson Quiz item uses the skill). Answer \textbf{$\sin\theta\approx0.93$}: $\cot\theta=\frac25=\frac{\text{adjacent}}{\text{opposite}}$, so adjacent 2, opposite 5, hypotenuse $\sqrt{2^2+5^2}=\sqrt{29}$; $\sin\theta=\frac{5}{\sqrt{29}}\approx0.928$, so 0.93 (acute, positive). Slips give other values: legs swapped, $\frac{2}{\sqrt{29}}\approx0.37$ (that is $\cos\theta$); $\tan\theta=\frac52=2.5$; the given $\frac25=0.4$ copied; $\csc\theta=\frac{\sqrt{29}}{5}\approx1.08$; the hypotenuse left as 29, $\frac{5}{29}\approx0.17$. The check line catches the swap: $0.37\div0.93\approx0.40$, close to $\frac25$, but $0.93\div0.37\approx2.51$. Values checked (Ruling 17) against every Topic 7 protected item: the givens ($\frac25$, acute), working values (4, 25, 29, $\sqrt{29}$) and answer (0.93) are not item 3's (3, 10, $\sqrt{10}$, 0.32; distractors 0.95, 0.33, 3.16) or Form B's (2, 5, $\sqrt5$, 0.45; 0.89, 0.50) in the same role: Form B's 2 is its given tangent and 5 its squared hypotenuse, here 2 and 5 are the legs; 25 is Form B item 1's hypotenuse, here $5^2$. Flagged, not reuses. The asking sentence is item 3's with other numbers (allowed). The added box above teaches the method.}
+\tnote{\textbf{Practice 6, steps to walk aloud (removed from the student copy: the adjacent / opposite / hypotenuse frame, the $\sin\theta$ skeleton and the check).} Same steps as the cotangent box: adjacent 2, opposite 5, hypotenuse $\sqrt{29}$; $\sin\theta=\frac{5}{\sqrt{29}}\approx0.93$.}
+
+\vfill
+\noindent\textbf{Problem 16: Three Reads.} This lesson's Three Reads problem is on its own sheet. It asks: Can a reference angle have a negative measure?
+
 \wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{6H8} & $\bigstar$ & Evaluate trigonometric ratios using reference angles: sin, cos, tan & \texttt{BRP} & & Reference angles \\
+\texttt{PAE} & $\bigstar$ & Evaluate trigonometric ratios using reference angles: sec, csc, cot & \texttt{NUF} & & Special right triangles \\
+\texttt{XJJ} & $\bigstar$ & Find trigonometric ratios using a Pythagorean or reciprocal identity & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{6H8 $\bigstar$}{Evaluate trigonometric ratios using reference angles: sin, cos, tan}{see the IXL teacher note}
+\ixlrow{BRP}{Reference angles}{see the IXL teacher note}
+\ixlrow{PAE $\bigstar$}{Evaluate trigonometric ratios using reference angles: sec, csc, cot}{see the IXL teacher note}
+\ixlrow{NUF}{Special right triangles}{see the IXL teacher note}
+\ixlrow{XJJ $\bigstar$}{Find trigonometric ratios using a Pythagorean or reciprocal identity}{see the IXL teacher note}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
 
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{6H8 $\bigstar$}{Evaluate trigonometric ratios using reference angles: sin, cos, tan}{Quiz 1 (Example 4); Topic test 4}
-\ixlrow{XJJ $\bigstar$}{Find trigonometric ratios using a Pythagorean or reciprocal identity}{Quiz 2 (Example 6); Topic test 1, 3, 16}
-\ixlrow{PAE $\bigstar$}{Evaluate trigonometric ratios using reference angles: sec, csc, cot}{Quiz 4 bonus (Example 4A and the reciprocal box)}
-\ixlrow{NUF}{Special right triangles}{Warm-up: the $45^\circ$ and $30^\circ$-$60^\circ$ legs}
-\ixlrow{BRP}{Reference angles}{Warm-up: step 2 of Example 4}
-\bottomrule
-\end{tabularx}
+\tnote{Feeds: 6H8 target question 4, quiz item 1 and the item 3 bonus (Examples 3 and 4, Try It 4, Practice 2 and 5); PAE the reciprocals of quiz item 4, the item 3 bonus and target question 1's last step (Example 5, Try It 5, Practice 4 and 5); XJJ target questions 1 and 16, quiz item 2 and Form A item 3 (Example 6, Try It 6, Practice 1, 3 and 6, the added box); BRP (unstarred) Example 1 and Try It 1, the first move of target question 4; NUF (unstarred) Example 3, the legs of the special triangles. The three stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (JJ.2, JJ.3, MM.3, II.6, HH.2).}
 
-% R3 no-DOK-3 rule: the TE item analysis prints no DOK 3 for 7-2 (DOK 1 and 2 only), so the Exit block carries the hardest item tied to a kept Example.
-% Kept: TE Practice & Problem Solving 19 (Error Analysis, DOK 2, Example 4 in the item analysis).
-% Key: tan(theta) = sin/cos = (4/5)/(-3/5) = -4/3; the student wrote cos/sin, the reciprocal (cotangent).
-\wspart{Exit question}{Practice 19 (Error Analysis)}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\raggedright
-If the coordinates of the terminal point of an angle $\theta$ on the unit circle are $\left(-\frac35,\frac45\right)$, describe and correct the error a student made in finding $\tan\theta$.
-
-\begin{center}
-\fbox{\small $\tan\theta=\dfrac{-\frac35}{\frac45}=-\dfrac34$ \quad {\color{red}\large$\times$}}
-\end{center}
-\lines[3]
-The terminal point is $(x,y)=\big(\blank[1.2cm],\ \blank[1.2cm]\big)$, in Quadrant \blank[1.2cm]. The student divided \blank[2cm] by \blank[2cm], which gives the \blank[2.6cm] of the tangent (the cotangent). The correct value is $\tan\theta=\dfrac yx=$ \blank[2cm].
-}}
-
-\vspace{6pt}
-\textbf{Before the quiz, finish these sentences.}
-
-The terminal point of $\theta$ on the unit circle is $\big(\blank[1.6cm],\ \blank[1.6cm]\big)$.
-
-The reference angle is the acute angle between the terminal side and the \blank[2.5cm].
-
-The \blank[2.5cm] of the terminal side tells me the signs of $\sin\theta$ and $\cos\theta$.
-
-$\sin^2\theta+\cos^2\theta=$ \blank[1.2cm] because the hypotenuse of the reference triangle is \blank[1.2cm].
-
-$\csc\theta$, $\sec\theta$ and $\cot\theta$ are the \blank[2.5cm] of $\sin\theta$, $\cos\theta$ and $\tan\theta$.
-
-{\small Spanish: \emph{\'angulo de referencia; secante, cosecante, cotangente; funciones trigonom\'etricas rec\'iprocas}.}
+% Teacher appendix: the quiz and Topic 7 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Lesson 7-2 short-form quiz (a2\_7-2\_quiz\_fast): graded items 2 (10 points), 1 (5) and 4 (5); item 3 is the 5-point bonus; item 5 is left off. Item 2, $\sin\theta$ if $\cos\theta=\frac{12}{13}$ in Quadrant IV: B, $-\frac5{13}$ (Example 6B, Try It 6a, Practice 3; feeds target questions 16 and 1). Item 1, the sine and cosine of $\frac{2\pi}{3}$: $\frac{\sqrt3}{2}$ and $-\frac12$ (Example 4C is this angle; Examples 1 and 3, Try It 4, Practice 2; feeds target question 4). Item 4, true statements for $225^\circ$: A $\csc225^\circ=-\sqrt2$, C $\cot225^\circ=1$, E $\sec225^\circ=-\sqrt2$ (Example 4A, Example 5, Try It 5, Practice 4; feeds target question 1's reciprocal step and target 4). Bonus item 3, select all: A $\tan(-\frac{4\pi}{3})=-\sqrt3$, D $\sec\frac{7\pi}{6}=-\frac{2\sqrt3}{3}$, E $\sin\frac{13\pi}{6}=\frac12$ (B and C are false: $\cos(-\frac{7\pi}{4})=+\frac{\sqrt2}{2}$, $\cot(-\frac{11\pi}{3})=+\frac{\sqrt3}{3}$) (Examples 1, 4, 5, Try It 4b, Practice 5). Left off: item 5, Melissa and Oscar, radius 8, $30^\circ$ west of south: $(-4,-4\sqrt3)$ (Example 7, cut). IXL replacement: 6H8, PAE and XJJ.}
+\topictarget{7}{Target question 1 (Form A item 1): $\sin\theta=\frac{12}{13}$, find $\sec\theta$: $\frac{13}{5}$ (no quadrant named; the key takes the acute angle) (Example 6B for the identity, Example 5 for $\sec\theta=\frac1{\cos\theta}$, Practice 1, IXL XJJ and PAE). Target question 4 (Form A item 4): the sine and cosine of $\frac{4\pi}{3}$: $-\frac{\sqrt3}{2}$ and $-\frac12$ (Example 1 for the reference angle $\frac{4\pi}{3}-\pi=\frac\pi3$, Example 3 for which leg is $\frac12$, Example 4 for the signs, Practice 2, IXL 6H8; Form B's key for $\frac{5\pi}{3}$ is wrong: the correct values are $-\frac{\sqrt3}{2}$ and $\frac12$). Target question 16 (Form A item 16): $\cos\theta$ if $\sin\theta=-\frac{8}{10}$ in Quadrant III: A, $-\frac{6}{10}$ (Example 6B, Try It 6a, Practice 3, IXL XJJ). Form A item 3 ($\cot\theta=3$, find $\sin\theta$ to the nearest hundredth: 0.32; Form B: $\tan\theta=2$, $\cos\theta$: 0.45) is mapped to this lesson and is not a target; since Ruling 18 (Nov 19) it is taught by the added box before Practice 6 (draw the triangle from the ratio, find the third side, read the asked ratio, mind the quadrant; $\cot\theta=4$ in Quadrant III), by Practice 6 ($\cot\theta=\frac25$, acute: 0.93), with Example 5 ($\cot\theta=\frac xy$) and the line above Practice 1 (no quadrant named: acute).}
 
 \end{document}

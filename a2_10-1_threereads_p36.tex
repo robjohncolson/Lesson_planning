@@ -1,0 +1,147 @@
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 1's P + [ ] = [ ] frames and Step 2's P + n[ ] frame repeat packet Examples 2 and 3A (scalar
+% multiple, entry-by-entry sum) and are cut; the result-matrix answer spaces stay. The test's given
+% expression is the problem's new motion and stays.
+% The cut lines are in the key ("Moved from the student sheet"). The three reads, the sentence starters
+% and the debate layout are unchanged. Pre-fade backup: school/backups/10-1_prefade_2026-12-04/.
+% Algebra 2 Lesson 10-1: Assessment Practice item 36 (the animator's avatar, Performance Task, Parts A-C) as a
+% Three Reads task.
+% Source: enVision A2 2024 TE (a2_10-1_TE.tex, lines 744-750), Practice 36, DOK 3 in the item analysis (the lesson's
+% only DOK 3 item), filed under Example 5 (translate and dilate), which the 10-1 packet cuts. The sheet needs only
+% Example 2 (scalar multiplication) and Example 3 (matrix addition), both in the packet, plus the stem's own
+% definition of the two rows. Chain: Topic 10 Form A items 2 (scalar multiple) and 6 (what an entry means) ->
+% Examples 2 and 1 of the packet; this sheet extends that work. It is not a target question.
+% Nov 17 rule: a Three Reads works on ONE question and ends in a claim. P36 has three parts; Part C is one
+% question ("How could the animator use scalar multiplication and matrix addition to show the position of the
+% avatar at any given time?"), kept verbatim on page 1 with the TE stem. Parts A and B live on page 2 as steps.
+% Nov 18 rule (Robert; model a2_2-2_threereads_p11.tex): the steps collect evidence and never answer the claim;
+% the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made rule in (c); "Test
+% your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): what counts as "on the screen"? Part C's motion is right 50 and up 100 pixels a
+% second. Mia: it lasts 7 seconds, because at 7 seconds the feet are still on the screen. Leo: it lasts 6 seconds,
+% because at 7 seconds the hood is off the top. Both facts are true (n = 7: [[450,500,550],[750,850,750]]: the hood
+% is at height 850 > 800, both feet at height 750). The debate turns on whether ANY locator point showing counts
+% or EVERY one must show. The TE's own answer ("n = 1 to 6") matches Leo's rule; the TE gives no reason.
+% No step settles it: Steps 1 and 2 are Parts A, B and C (matrix sums, the expression), Step 3 evaluates the
+% expression at n = 3, 6 and 7 and prints no verdict; the n = 7 matrix supports both students' facts.
+% Test (added; same arithmetic as Step 3): the motion changes to right 70 and up 50, at n = 11, 12 and 13.
+% n = 11: all three on screen; n = 12: [[940,990,1040],[650,750,650]], the right foot is off the right edge, the
+% other two on; n = 13: all off. Whole avatar: through n = 11; any part: through n = 12 (the two rules still
+% differ by 1). The edge that decides flips: top (hood) in the first motion, right (right foot) in the test, so
+% a rule that checks only the height gives 6 then 13 and fails.
+% Picture (page 1, setup only): the 1,000 by 800 screen to scale, the three locator points and their
+% coordinates; no motion arrows, no later positions, no matrix on page 2's blanks.
+% Layout (brief, from Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question + "Make a
+% claim and support it with math." bold; Steps and the test have fill-in slots.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+% a 2 x 3 matrix of blanks (math mode); \mbl[width of each blank]
+\newcommand{\mbl}[1][0.85cm]{\left[\begin{array}{@{}c@{\hspace{3pt}}c@{\hspace{3pt}}c@{}}%
+  \rule{0pt}{10pt}\blank[#1]&\blank[#1]&\blank[#1]\\[1pt]\rule{0pt}{10pt}\blank[#1]&\blank[#1]&\blank[#1]\end{array}\right]}
+\newcommand{\Pmat}{\begin{bmatrix}100&150&200\\50&150&50\end{bmatrix}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.34\colsum}
+\setlength{\wM}{0.41\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.4in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 10-1, Problem 36: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 2 and 3: multiplying a matrix by a scalar and adding matrices. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain when an avatar is on the screen using the words \emph{matrix}, \emph{column}, \emph{scalar}, \emph{coordinate} and \emph{locator point}.}\par}
+% The picture: the screen to scale and the three locator points; the two students' claims beside it.
+\noindent\begin{minipage}[c]{0.45\textwidth}
+\begin{tikzpicture}[x=0.0055cm, y=0.0055cm, font=\scriptsize]
+  \draw[thick, fill=gray!7] (0,0) rectangle (1000,800);
+  \foreach \v in {500,1000} {\draw (\v,0) -- (\v,-18); \node[below, inner sep=2pt] at (\v,-18) {\v};}
+  \foreach \v in {400,800} {\draw (0,\v) -- (-18,\v); \node[left, inner sep=2pt] at (-18,\v) {\v};}
+  \node[below, inner sep=2pt] at (500,-120) {width: 1,000 pixels};
+  \node[above, rotate=90, inner sep=2pt] at (-185,400) {height: 800 pixels};
+  \node[below left, inner sep=1pt] at (0,-12) {$(0,0)$};
+  \fill (100,50) circle (2.4pt); \fill (150,150) circle (2.4pt); \fill (200,50) circle (2.4pt);
+  \draw (200,50) -- (330,50) node[right, inner sep=2pt, fill=gray!7] {right foot $(200,50)$};
+  \draw (150,150) -- (330,260) node[right, inner sep=2pt, fill=gray!7] {hood $(150,150)$};
+  \draw (100,50) -- (-60,50) node[left, inner sep=2pt, fill=white] {left foot $(100,50)$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.53\textwidth}\footnotesize\raggedright
+\fcolorbox{black}{gray!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{The animator moves the avatar right 50 pixels and up 100 pixels every second. Mia and Leo disagree about how many whole seconds the position matrix still shows the avatar on the screen.}}\par\vspace{4pt}
+\fcolorbox{black}{blue!5}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{Mia says: ``It lasts 7 seconds. At 7 seconds the avatar's feet are still on the screen.''}}\par\vspace{4pt}
+\fcolorbox{black}{orange!8}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{Leo says: ``It lasts 6 seconds. At 7 seconds the avatar's hood is off the top of the screen.''}}
+\end{minipage}\par\vspace{4pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\footnotesize
+\textit{Performance Task}\par\vspace{2pt}
+A computer animator uses a screen that is 1,000 pixels wide and 800 pixels tall. The animator uses matrix columns to represent three locator points on an avatar. The top row represents the horizontal coordinate of each point, and the bottom row represents the vertical coordinate. Let
+\[P=\begin{bmatrix}100&150&200\\50&150&50\end{bmatrix}\]\par\vspace{-8pt}
+represent the initial position of the avatar.\par\vspace{5pt}
+\textit{(Part C of Problem 36)} How could the animator use scalar multiplication and matrix addition to show the position of the avatar at any given time?\par\vspace{7pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\mdseries\scriptsize\textit{Words:} animator = animador; pixel = p\'ixel (one dot on a screen); locator point = punto de referencia; scalar = escalar (a number that multiplies every entry of a matrix).}\par\vspace{4pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in, top=0.32in, bottom=0.3in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{0pt}}
+{\Large\bfseries Problem 36: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+
+\partbox{\small\textbf{Collect your evidence. Step 1} (Parts A and B), with $P=\left[\begin{smallmatrix}100&150&200\\50&150&50\end{smallmatrix}\right]$. Write each change as a matrix.}{\small
+\textit{Part A} The animator wants the avatar to move up at a rate of 100 pixels per second. Use addition of matrices to show the position of the avatar after 2 seconds and after 5 seconds.\par\vspace{2pt}
+\noindent{\footnotesize\itshape Work:}\hfill 2 s: $\mbl[1.0cm]$\hfill 5 s: $\mbl[1.0cm]$\hfill\null\par\vspace{4pt}
+\textit{Part B} The animator wants the avatar to move right at a rate of 50 pixels per second. Use addition of matrices to show the position of the avatar after 3 seconds and after 8 seconds.\par\vspace{2pt}
+\noindent{\footnotesize\itshape Work:}\hfill 3 s: $\mbl[1.0cm]$\hfill 8 s: $\mbl[1.0cm]$\hfill\null\par}
+
+\partbox{\small\textbf{Step 2} (Part C). The avatar moves right 50 and up 100 every second. Write its position after $n$ seconds.}{\small\vspace{2pt}
+\noindent\hfill Position after $n$ seconds $=$ \blank[5cm]\hfill\null\par\vspace{6pt}
+\textbf{Step 3.} Use your expression to find the position matrix after 3, 6 and 7 seconds.\par\vspace{2pt}
+\noindent\hfill $n=3$: $\mbl[1.0cm]$\hfill $n=6$: $\mbl[1.0cm]$\hfill $n=7$: $\mbl[1.0cm]$\hfill\null\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Mia or Leo? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Mia (use your matrices from Step 3): \hrulefill\par\vspace{5pt}
+b) Evidence for Leo: \hrulefill\par\vspace{5pt}
+c) \textbf{My rule:} The matrix shows the avatar on the screen when \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{6pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule check every entry of both rows, or only one row? What does it say when some points are on the screen and others are off?}): \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} New motion: right 70 pixels and up 50 pixels every second, so position $=P+n\left[\begin{smallmatrix}70&70&70\\50&50&50\end{smallmatrix}\right]$. Find each matrix.}{%
+\small\vspace{2pt}
+\noindent\hfill $n=11$: $\mbl[1.25cm]$\hfill $n=12$: $\mbl[1.25cm]$\hfill $n=13$: $\mbl[1.25cm]$\hfill\null\par\vspace{3pt}
+By my rule, the avatar is on the screen through $n=$ \blank[1cm]. \ By the other person's rule, through $n=$ \blank[1cm].\par\vspace{3pt}
+First point to leave the screen: before, the \blank[2cm] crossed the \blank[1.2cm] edge; now the \blank[2cm] crosses the \blank[1.2cm] edge.\par\vspace{3pt}
+Did the result change? \blank[1.4cm] \quad Does your rule still work? \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{3pt}\textbf{Claim:} \hrulefill\par\vspace{3pt}\textbf{Evidence:} \hrulefill\par\vspace{3pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{-2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can add matrices and multiply a matrix by a scalar to find a new position. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when the avatar is on the screen, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

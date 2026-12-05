@@ -1,0 +1,519 @@
+% Algebra 2 Lesson 12-4 packet: Probability Distributions
+% (enVision A2 2024 TE, a2_12-4_TE.tex, printed pages 608A-615B)
+% 2026-11-18 overnight build (Topics 5-12). Plan: overnight_T5-12/plans/12-4.md. Rulings 9 and 10 apply.
+% CHAIN: target question -> Savvas Lesson Quiz items that feed it -> TE Examples -> this packet.
+% TARGET QUESTION (Topic 12 Assessment, Form A; the only Form A item mapped to 12-4):
+%   Target question 10 (Form A item 10): Margo's bag, 12 yellow stars and 8 blue stars. Part A: she randomly selects 6
+%      stars; how many ways can her selection contain 4 yellow stars? Part B: she replaces each star after recording
+%      what she draws; P(4 yellow and 2 blue in 6 draws), three decimal places. Both parts fill-in (no slot).
+%      KEY (ruling 9): Part A 15, read as 6C4, the number of ORDERS in which 4 yellow can come up in 6 draws (the
+%      coefficient Part B needs); Part B 0.311 = 6C4 (0.6)^4 (0.4)^2 = 15(0.1296)(0.16) = 0.31104. As worded, a count
+%      of SELECTIONS is 12C4 x 8C2 = 495 x 28 = 13,860; accept it with that reasoning. Form B twin (protected):
+%      Jonathon, 14 red and 8 green circles, 7 circles, 3 green; Part A 35 (= 7C3; selections 56,056), Part B 0.276.
+% FEEDING SAVVAS LESSON QUIZ ITEMS (a2_12-4_quiz_fast): item 1 (machine part defective 0.1; no more than 2 of 12:
+%   C, 0.89) 5 points, Example 4 + Try It 4 (add several P(r)); item 2 (newborn male 50%; 7 or 8 of 10, nearest
+%   hundredth: 0.16) 5 points, Example 4; item 3 (select all the conditions for a binomial experiment: A, B, D, E)
+%   5 points, the Binomial Experiments box + Example 3 + Try It 3; item 5 (50 trials, 5 occurred 17 times, 6 eight
+%   times, 7 thirteen times, 8 twelve times: 0.34, 0.16, 0.26, 0.24, 0.5) 5 points, Example 2, which is also the
+%   relative-frequency step that Topic 12 target 8 (Lesson 12-5) needs (ruling 9). All four feed target 10 Part B
+%   (items 1, 2 and 3) or the 12-5 target (item 5). LEFT OFF: item 4 (7 blue, 3 green, 6 yellow tiles, two draws with
+%   replacement; printed key 0.32, 0.49, 0.19 fits p = 7/16, the blue tiles, not the stated yellow 6/16, which gives
+%   0.39, 0.47, 0.14; the stem also says "yellow marbles" for tiles). Its Example is Example 1. No bonus item.
+% EXAMPLES KEPT: all four. Example 4 (target 10 Part B; quiz 1 and 2); Example 3 (target 10 Part B's "replaces each
+%   star" is the independence condition; quiz 3); Example 1 (Part B's tree is where two orders of one outcome, TH and
+%   HT, are added: the idea behind Part A's 15; it also defines probability distribution and uniform; teaches the
+%   left-off quiz 4); Example 2 (quiz 5 and target 8 of 12-5). CUT: none of the four. Additional Examples 3 and 4
+%   (TE extras) are not printed.
+% ADDED (not in the TE): the "Counting orders" box after the Binomial Probability Formula box (part 1 is TE Practice
+%   15a; the sentence and the nCr how-to are added; ruling 9: say how students compute nCr); the legend under the
+%   Example 1 tree; the check lines and answer frames named in each teacher note; Practice 1 to 5 (all new).
+%   Examples are not worked in the student copy: every step is an \ans blank.
+% PROTECTED NUMBERS (no Try It or Practice reuses them): Lesson Quiz items 1-5 (0.1 and 12 parts; 50% and 10 babies;
+%   7 blue, 3 green, 6 yellow; 50 trials 17, 8, 13, 12); Form A item 10 (12 yellow, 8 blue; 6 draws; 15; 0.311) and
+%   Form B item 10 (14 red, 8 green; 7 draws; 35; 0.276). The TE Try Its 1 to 4 collide with none (Try It 1 shares
+%   only the count "3 green" with quiz 4, and Try It 3a shares the counts 7, 4 and 3 with Form B item 10: different
+%   questions, different answers; both flagged in their notes).
+% MC slots: target 10 is fill-in (no slot); quiz item 1 is C; quiz item 3 is select-all A, B, D, E. Practice 1a is
+%   keyed B, Practice 2 is keyed D, Practice 4 is keyed C. No Practice choice repeats a quiz choice under the same
+%   letter.
+% IXL: ZGX and RH6 starred (the quiz's IXL replacement); 5KH and UAB unstarred.
+% DOK 3: Practice 28 (headache medication) is on its own sheet, a2_12-4_threereads_p28.pdf.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4). Anchors: Example 1
+% (theoretical distribution), Example 2 (experimental), Example 3A (binomial checklist) and Example 4
+% Step 2 (binomial formula). Example 4 Step 1 repeats the checklist and keeps only its verdict. Try It 4
+% loses its frames; Practice frames and checks move to walk-aloud notes.
+% Language-goal words: probability distribution, uniform, binomial experiment, trial, success.
+% Key sentences (teacher addition, not TE):
+%   1. A probability distribution gives each outcome a probability, and the probabilities add to 1.
+%   2. An experimental probability is a frequency divided by the total.
+%   3. A binomial experiment has a fixed number of independent trials with the same probability of success.
+%   4. $P(r)={}_nC_r\,p^r(1-p)^{n-r}$ is the probability of exactly $r$ successes in $n$ trials.
+% Pre-fade backup: school/backups/12-4_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% a fraction frame: numerator blank over denominator blank
+\newcommand{\fr}[2]{\dfrac{\rule{0pt}{9pt}\nans{0.9cm}{$#1$}}{\rule{0pt}{12pt}\ans{0.9cm}{$#2$}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``A probability distribution gives each outcome a probability, and the probabilities add to 1.''
+``An experimental probability is a frequency divided by the total.''
+``A binomial experiment has a fixed number of independent trials with the same probability of success.''
+``$P(r)={}_nC_r\,p^r(1-p)^{n-r}$ is the probability of exactly $r$ successes in $n$ trials.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+
+\packethead{Lesson 12-4}{Probability Distributions}
+
+% Essential question: verbatim from the TE (lesson overview). Goals: no target, quiz or Form B number appears here.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} What does a probability distribution tell you about an experiment?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can define a probability distribution from theory or from data, decide whether an experiment is a binomial experiment, and use the binomial probability formula to find the probability of exactly $r$ successes in $n$ trials.}{I can explain with the words \emph{probability distribution}, \emph{sample space}, \emph{uniform}, \emph{relative frequency}, \emph{binomial experiment}, \emph{trial}, \emph{success}, \emph{independent} and \emph{orders}. \emph{Frames:} ``This \underline{\hspace{0.9cm}} a binomial experiment because \underline{\hspace{2.6cm}}.'' \ ``There are \underline{\hspace{0.9cm}} orders in which \underline{\hspace{0.9cm}} successes can happen in \underline{\hspace{0.9cm}} trials.'' \ {\footnotesize (\emph{distribuci\'on de probabilidades}, \emph{experimento binomial}, \emph{frecuencia relativa})}}
+
+% R12 Opener: TE page 608B, Step 1 (Model \& Discuss), verbatim: the stem, the two trees and Parts A-C.
+\wspart{Explore}{Model \& Discuss}
+Mr. and Mrs. Mason have three children. Assume that the probability of having a baby girl is 0.5 and the probability of having a baby boy is also 0.5.\par\vspace{1pt}
+{\footnotesize\itshape assume = suppose it is true (\emph{asumir}); baby girl, baby boy = \emph{ni\~na, ni\~no reci\'en nacido}.}\par\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.84cm,font=\scriptsize]
+% Model A
+\node[font=\small\bfseries] at (2.0,2.35) {Model A};
+\foreach \y/\t in {1.8/3 girls,0.6/2 girls,-0.6/1 girl,-1.8/0 girls}{%
+ \draw (0,0) -- node[midway,above,sloped,font=\tiny]{0.25} (3.4,\y);
+ \node[anchor=west] at (3.4,\y) {\t};}
+% Model B
+\begin{scope}[xshift=6.6cm]
+\node[font=\small\bfseries] at (3.0,2.35) {Model B};
+\foreach \ya/\yb in {0/1.1, 0/-1.1}{\draw (0,\ya) -- (2.0,\yb);}
+\foreach \ya/\yb in {1.1/1.65, 1.1/0.55, -1.1/-0.55, -1.1/-1.65}{\draw (2.0,\ya) -- (4.0,\yb);}
+\foreach \ya/\yb in {1.65/1.925, 1.65/1.375, 0.55/0.825, 0.55/0.275, -0.55/-0.275, -0.55/-0.825, -1.65/-1.375, -1.65/-1.925}{\draw (4.0,\ya) -- (6.0,\yb);}
+\foreach \xa/\ya/\xb/\yb in {0/0/2/1.1, 2/1.1/4/1.65, 2/-1.1/4/-0.55, 4/1.65/6/1.925, 4/0.55/6/0.825, 4/-0.55/6/-0.275, 4/-1.65/6/-1.375}{%
+ \node[font=\tiny,fill=white,inner sep=0.5pt] at (\xa/2+\xb/2,\ya/2+\yb/2+0.14) {0.5};}
+\foreach \xa/\ya/\xb/\yb in {0/0/2/-1.1, 2/1.1/4/0.55, 2/-1.1/4/-1.65, 4/1.65/6/1.375, 4/0.55/6/0.275, 4/-0.55/6/-0.825, 4/-1.65/6/-1.925}{%
+ \node[font=\tiny,fill=white,inner sep=0.5pt] at (\xa/2+\xb/2,\ya/2+\yb/2-0.14) {0.5};}
+\foreach \x/\y/\l in {2/1.1/G, 2/-1.1/B, 4/1.65/G, 4/0.55/B, 4/-0.55/G, 4/-1.65/B, 6/1.925/G, 6/1.375/B, 6/0.825/G, 6/0.275/B, 6/-0.275/G, 6/-0.825/B, 6/-1.375/G, 6/-1.925/B}{%
+ \node[circle,draw,fill=white,inner sep=0.8pt,font=\tiny] at (\x,\y) {\l};}
+\foreach \y/\t in {1.925/GGG: 3 girls, 1.375/GGB: 2 girls, 0.825/GBG: 2 girls, 0.275/GBB: 1 girl, -0.275/BGG: 2 girls, -0.825/BGB: 1 girl, -1.375/BBG: 1 girl, -1.925/BBB: 0 girls}{%
+ \node[anchor=west] at (6.15,\y) {\t};}
+\end{scope}
+\end{tikzpicture}
+\end{center}\par\vspace{-4pt}
+\textbf{A.} \textit{Reason} Which model represents the situation correctly, Model A or Model B? Explain.\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{B.} What is the probability that Mr. and Mrs. Mason have 3 girls? \ \blank[4.5cm]\par\vspace{6pt}
+\textbf{C.} Compare the probability of having a boy first and then two girls with the probability of having two girls first and then a boy. Does the order affect the probabilities? Explain.\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{13pt}
+\rule{\linewidth}{0.4pt}\par\vspace{8pt}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{13pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{13pt}
+\hrulefill
+\end{minipage}\par
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: Model A has four branches and Model B has eight; every edge in Model B is 0.5; the outcomes with 2 girls appear three times in Model B (GGB, GBG, BGG); Model A gives every number of girls the same 0.25. Wonder: why does Model A not work? Is having 2 girls more likely than having 3? Would the tree change if a girl were more likely than a boy?
+\textbf{TE answers.} A: Model B; it shows that the number of girls comes from 3 independent events (each baby) with probability 0.5 of a girl each time; Model A wrongly says 2 girls and 3 girls are equally likely. B: $0.125$, or 12.5\%, or $\frac18$. C: the probabilities of BGG and GGB are both $0.125$; the order makes no difference because each time you multiply $(0.5)(0.5)(0.5)$.
+\textbf{TE questions.} Before: flip a nickel and a penny; is it more likely that both land heads up or that one is a head and one a tail? (One head and one tail: two ways, HT or TH, and one way for two heads.) During: what would Model B look like with only 2 children? (No third stage; outcomes 2 girls, 1 girl, 1 girl, 0 girls.) A different way to organize? (A table of all birth orders.) With 3 children, is it more likely that all 3 are girls or that 2 are girls and 1 is a boy? (2 girls and 1 boy: 1 way for all girls, 3 ways for one boy.) Early finishers: if a girl had probability 0.6: 3 girls $0.216$, a boy and 2 girls (BGG) $0.144$. After: what did you notice about how the probabilities were distributed? (Each baby has the same probability; the distribution is symmetric; 1 or 2 girls is more likely than 0 or 3.) Habits of Mind: which combinations are most common? Is one order of that combination more likely? (Two of one gender and one of the other; no, each order is equally likely.) The tree figures are redrawn from the TE page (the TE colors G red and B blue are not used).
+\textbf{Bridge.} The three orders of ``2 girls'' (GGB, GBG, BGG) are $_3C_2=3$: the idea of counting orders that the Counting orders box and the binomial formula use.}
+
+\studentbreak
+
+\wspart{Example 1}{Develop a Theoretical Probability Distribution}
+\pagequote{A probability distribution gives each outcome a probability, and the probabilities add to 1.}
+\textbf{A.} Teo and Henry are running for President of the Student Council. You will select a campaign button at random from the box containing 3 Teo buttons and 3 Henry buttons. You will record the number of Teo buttons that you get. What is the theoretical probability distribution for the sample space $\{0,1\}$?\par\vspace{1pt}
+{\footnotesize\itshape campaign button = a pin for a candidate (\emph{bot\'on}); Student Council = student government (\emph{consejo estudiantil}).}\par\vspace{4pt}
+A \textbf{probability distribution} for an experiment is a function that assigns a probability to each outcome of a sample space for the experiment.\par\vspace{8pt}
+Since you are selecting a button at random, you are \ans{2.2cm}{equally} likely to get 0 Teo buttons or 1 Teo button.\par\vspace{10pt}
+The theoretical probability distribution is the function $P$, defined on the set $\{0,1\}$, such that \ $P(0)=\fr{1}{2}$ \ and \ $P(1)=\fr{1}{2}$.\par\vspace{12pt}
+\textbf{B.} Now you plan to select a button at random, put it back in the box, and then select another button at random. You will record the total number of times that you get a Teo button during the experiment. Define the theoretical probability distribution for the sample space $\{0,1,2\}$. How does this probability distribution differ from the distribution in Part A?\par\vspace{4pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+Make a tree diagram for the experiment. \ {\footnotesize\itshape T = a Teo button, H = a Henry button.}\par\vspace{2pt}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \ya/\yb in {0/1.25, 0/-1.25}{\draw (0,\ya) -- (2.0,\yb);}
+\foreach \ya/\yb in {1.25/1.875, 1.25/0.625, -1.25/-0.625, -1.25/-1.875}{\draw (2.0,\ya) -- (4.0,\yb);}
+\foreach \xa/\ya/\xb/\yb in {0/0/2/1.25, 2/1.25/4/1.875, 2/-1.25/4/-0.625}{%
+ \node[font=\scriptsize,fill=white,inner sep=0.5pt] at (\xa/2+\xb/2,\ya/2+\yb/2+0.17) {$\frac12$};}
+\foreach \xa/\ya/\xb/\yb in {0/0/2/-1.25, 2/1.25/4/0.625, 2/-1.25/4/-1.875}{%
+ \node[font=\scriptsize,fill=white,inner sep=0.5pt] at (\xa/2+\xb/2,\ya/2+\yb/2-0.17) {$\frac12$};}
+\foreach \x/\y/\l in {2/1.25/T, 2/-1.25/H, 4/1.875/T, 4/0.625/H, 4/-0.625/T, 4/-1.875/H}{%
+ \node[circle,draw,fill=white,inner sep=1pt,font=\scriptsize] at (\x,\y) {\l};}
+\node[anchor=west] at (4.2,1.875) {$P(TT)=\fr{1}{4}$};
+\node[anchor=west] at (4.2,0.625) {$P(TH)=\fr{1}{4}$};
+\node[anchor=west] at (4.2,-0.625) {$P(HT)=\fr{1}{4}$};
+\node[anchor=west] at (4.2,-1.875) {$P(HH)=\fr{1}{4}$};
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.44\textwidth}\vspace{0pt}
+{\small\itshape Multiply probabilities along each path.}\par\vspace{14pt}
+Add the probabilities of TH and HT to find the probability of getting one Teo button.\par\vspace{10pt}
+$P(1)=\fr{1}{4}+\fr{1}{4}=\fr{1}{2}$\par\vspace{18pt}
+$P(0)=\fr{1}{4}$ \qquad $P(2)=\fr{1}{4}$
+\end{minipage}\par\vspace{10pt}
+Compare this probability distribution to the one in Part A. A \textbf{uniform probability distribution} assigns the same probability to each outcome.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.9}\begin{tabular}{|l|l|l|}\hline
+\multicolumn{2}{|l|}{\textbf{Comparing Probability Distributions}} & {\small\itshape uniform or not uniform?} \\ \hline
+\rule[-15pt]{0pt}{40pt}Select one button & $P(0)=\fr{1}{2}$, \ $P(1)=\fr{1}{2}$ & \ans{3.0cm}{uniform} \\ \hline
+\rule[-15pt]{0pt}{40pt}Select two buttons & $P(0)=\fr{1}{4}$, \ $P(1)=\fr{1}{2}$, \ $P(2)=\fr{1}{4}$ & \ans{3.0cm}{not uniform} \\ \hline
+\end{tabular}}\par\vspace{6pt}
+{\small\textit{STUDY TIP} \ One way to check your work is to check that the sum of the probabilities of all the outcomes is 1.}
+
+\tnote{TE answers: A. $P$ is defined on $\{0,1\}$ with $P(0)=\frac12$ and $P(1)=\frac12$. B. $P(TT)=P(TH)=P(HT)=P(HH)=\frac14$; $P(1)=\frac14+\frac14=\frac12$; $P(0)=\frac14$ and $P(2)=\frac14$; the Part A distribution is uniform and the Part B distribution is not. TE callouts: Multiply probabilities along each path (printed in plain type: it is a method, not an answer); the STUDY TIP is the TE's. Student-copy changes (rule 18): the TE sentence ``you are equally likely to get 0 buttons or 1 button for Teo'' is the answer to the P(0) and P(1) blanks, so ``equally'' is a blank (and the TE's ``0 buttons or 1 button for Teo'' is moved to read ``0 Teo buttons or 1 Teo button''); the TE's restatement of the distribution after the tree is dropped (the blanks already ask for it); the TE's comparison table prints the distributions, so its entries are blanks too; the table's third column has the added prompt ``uniform or not uniform?'', and each row has a strut so the fraction frames clear the rules. The added gloss names campaign button and Student Council. The tree legend (T = Teo, H = Henry) is added. TE questions: Part A with buttons for 5 students, what is the sample space? ($\{0,1\}$; you can still get only 0 or 1 Teo button.) What might change the probability? (Different numbers of Teo and Henry buttons.) Why does multiplying along each path give the probability that both events occur? (The events are independent.) Why is $P(1)=P(TH)+P(HT)$? (TH and HT are mutually exclusive, so add.) How is B like flipping a coin twice and finding the probability of 1 tail? (T and H stand for heads and tails; each has probability $\frac12$.) Only the second selection: is the distribution uniform? (Yes, two outcomes at $\frac12$.) Why this Example: target question 10 Part A counts the orders in which successes can come up, and TH and HT are the $n=2$ case of two orders of one outcome. It also defines probability distribution and uniform, which Example 2 and quiz item 5 use, and it teaches the left-off quiz item 4.}
+
+\studentbreak
+
+\wspart{Try It 1}{Define the distribution}
+You select two marbles at random from the bowl. For each situation, define the theoretical probability distribution for selecting a number of red marbles on the sample space $\{0,1,2\}$. Is it a uniform probability distribution?\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick] (-1.7,0.55) -- (-1.7,0.2) to[out=-90,in=180] (0,-0.8) to[out=0,in=-90] (1.7,0.2) -- (1.7,0.55);
+\foreach \x/\l in {-1.0/G,-0.5/G,0/G,0.5/R,1.0/R}{\draw (\x,-0.05) circle (0.23); \node at (\x,-0.05) {\l};}
+\end{tikzpicture}
+\end{center}\par\vspace{2pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} You select one marble and put it back in the bowl. Then you select a second marble.\par\vspace{8pt}
+$P(0)=\ans{1.3cm}{0.36}$ \quad $P(1)=\ans{1.3cm}{0.48}$ \quad $P(2)=\ans{1.3cm}{0.16}$\par\vspace{8pt}
+Uniform? \ans{3.0cm}{not uniform}\par\vspace{8pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} You select one marble and do not put it back in the bowl. Then you select a second marble.\par\vspace{8pt}
+$P(0)=\ans{1.3cm}{0.3}$ \quad $P(1)=\ans{1.3cm}{0.6}$ \quad $P(2)=\ans{1.3cm}{0.1}$\par\vspace{8pt}
+Uniform? \ans{3.0cm}{not uniform}\par\vspace{8pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}
+
+\tnote{TE answers: a. $P(0)=0.36$, $P(1)=0.48$, $P(2)=0.16$; not uniform. b. $P(0)=0.3$, $P(1)=0.6$, $P(2)=0.1$; not uniform. The bowl is redrawn from the TE figure (3 green, 2 red). The answer blanks are the TE's; the work boxes are added. TE Common Error (1b): students find $P(1)=0.3$ because they count only one way to get 1 red marble; remind them to add green-then-red and red-then-green: $P(1)=P(GR)+P(RG)=\frac35\cdot\frac24+\frac25\cdot\frac34=\frac3{10}+\frac3{10}=0.6$; check that the probabilities add to 1. Part b is the first look at ``without replacement changes the probability,'' which Example 3B and Try It 3a name. Overlap flagged (G6): the bowl shares only the count ``3 green'' with Lesson Quiz item 4 (7 blue, 3 green, 6 yellow tiles); a different bag, different question and different answers, so the TE Try It stays as printed.}
+
+\wspart{Example 2}{Develop an Experimental Probability Distribution}
+\pagequote{An experimental probability is a frequency divided by the total.}
+A cell phone company surveyed 500 households about the number of smartphones they have that are in use.\par\vspace{1pt}
+{\footnotesize\itshape household = the people who live in one home (\emph{hogar}); survey = ask many people the same question (\emph{encuesta}); smartphone = a phone that connects to the internet.}\par\vspace{6pt}
+Would you recommend that the company focus on selling data plans for individuals or plans for families with three or more smartphones? Explain.\par\vspace{6pt}
+\textbf{Step 1} Define an experimental probability distribution on the sample space $\{0,1,2,3,4,5,6\text{ or more}\}$. Divide each frequency by 500 to find each relative frequency. Round each relative frequency to the nearest whole percent.\par\vspace{4pt}
+\begin{center}
+\textbf{Number of Smartphones per Household}\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.7}\begin{tabular}{|l|c|c|c|c|c|c|c|}\hline
+Number & 0 & 1 & 2 & 3 & 4 & 5 & 6 or more \\ \hline
+Frequency & 10 & 66 & 120 & 144 & 79 & 37 & 44 \\ \hline
+Relative frequency & \ans{1.0cm}{2\%} & \ans{1.0cm}{13\%} & \ans{1.0cm}{24\%} & \ans{1.0cm}{29\%} & \ans{1.0cm}{16\%} & \ans{1.0cm}{7\%} & \ans{1.3cm}{9\%} \\ \hline
+\end{tabular}}
+\end{center}\par\vspace{4pt}
+Each relative frequency represents the experimental probability that a household selected at random from the 500 households has a given number of smartphones. An experimental probability distribution is the function $P$ such that if $n$ is an outcome of the sample space, then $P(n)$ is the probability of that outcome. For example, \ $P(0)=\ans{1.2cm}{2\%}$.\par\vspace{6pt}
+
+\tnote{TE answer: relative frequencies 2\%, 13\%, 24\%, 29\%, 16\%, 7\%, 9\% (10/500 = 0.02, 66/500 = 0.132, 120/500 = 0.24, 144/500 = 0.288, 79/500 = 0.158, 37/500 = 0.074, 44/500 = 0.088; the sum of the rounded entries is 100\%). The TE's sentence ``For example, $P(0)=2\%$'' is a blank here because it repeats the first cell of the row (rule 12). Slip to watch (ruling 9, the slip Topic 12 target 8 of Lesson 12-5 punishes): dividing by the number of categories (7) instead of the total (500), for example $144\div7\approx20.6$, which is not a probability. TE questions: Why is relative frequency used as the experimental probability? Is there a reason not to? (It assumes future use has about the same frequencies; not reasonable if the survey was not random or use is expected to change.) If the last three columns were combined into ``4 or more,'' what changes? (Frequency 160 and relative frequency 32\%, the tallest bar; the Step 3 result is the same.) TE callout: an experimental probability is based on real-world data and relative frequencies (a theoretical one is based on assumptions).}
+
+\studentbreak
+
+\textbf{Step 2} Graph the probability distribution.\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar, width=11.5cm, height=5.0cm, ymin=0, ymax=35, xmin=-0.6, xmax=6.6,
+ ytick={0,5,...,35}, yticklabel={\pgfmathprintnumber{\tick}\%}, ymajorgrids, grid style={gray!45},
+ xtick={0,1,2,3,4,5,6}, xticklabels={0,1,2,3,4,5,{6 or\\more}}, x tick label style={font=\footnotesize,align=center},
+ tick label style={font=\footnotesize}, bar width=16pt, xlabel={Number of smartphones}, ylabel={Probability},
+ axis line style={thick}, clip=true]
+\addplot[draw=none] coordinates {(0,0)};
+\teacheronly{\addplot[ybar, fill=red!40, draw=red!70!black] coordinates {(0,2) (1,13) (2,24) (3,29) (4,16) (5,7) (6,9)};}
+\end{axis}
+\end{tikzpicture}
+\end{center}\par\vspace{2pt}
+{\small\textit{COMMON ERROR} \ When graphing a probability distribution, the heights of the bars represent the probabilities of each outcome, not their frequencies.}\par\vspace{10pt}
+\textbf{Step 3} Interpret the results.\par\vspace{6pt}
+$P(\text{3 or more smartphones})=\ans{1.6cm}{61\%}$\par\vspace{8pt}
+So the company should concentrate on selling \ans{3.0cm}{family} plans \ {\footnotesize (individual or family)}.\par\vspace{6pt}
+
+\tnote{TE answer: the probability that a household has 3 or more smartphones is 61\%; the company should focus on family plans rather than individual plans. The 61\% is $29+16+7+9$ from the rounded row (exactly $\frac{304}{500}=60.8\%$, also about 61\%). The red bars show in the teacher copy only; the student copy prints a blank grid (bar heights 2, 13, 24, 29, 16, 7, 9). TE callout: COMMON ERROR (printed). The printed ``(individual or family)'' is added to name the two choices of the TE question.}
+
+\wspart{Try It 2}{Define and graph}
+Suppose that you selected a student at random from the Drama Club and recorded the student's age.\par\vspace{4pt}
+\begin{center}
+\textbf{Ages of Students in Drama Club}\par\vspace{2pt}
+{\renewcommand{\arraystretch}{1.7}\begin{tabular}{|l|c|c|c|c|c|}\hline
+Age & 14 & 15 & 16 & 17 & 18 \\ \hline
+Students & 4 & 7 & 10 & 7 & 9 \\ \hline
+Probability & \ans{1.1cm}{11\%} & \ans{1.1cm}{19\%} & \ans{1.1cm}{27\%} & \ans{1.1cm}{19\%} & \ans{1.1cm}{24\%} \\ \hline
+\end{tabular}}
+\end{center}\par\vspace{4pt}
+\textbf{a.} Define an experimental probability distribution on the sample space $\{14,15,16,17,18\}$. Write each probability as a percent rounded to the nearest whole percent. Total students: \ans{1.2cm}{37}\par\vspace{8pt}
+\textbf{b.} Graph the probability distribution you defined.\par\vspace{4pt}
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[ybar, width=9.5cm, height=4.6cm, ymin=0, ymax=30, xmin=13.4, xmax=18.6,
+ ytick={0,5,...,30}, yticklabel={\pgfmathprintnumber{\tick}\%}, ymajorgrids, grid style={gray!45},
+ xtick={14,15,16,17,18}, tick label style={font=\footnotesize}, bar width=16pt, xlabel={Age}, ylabel={Probability},
+ axis line style={thick}, clip=true]
+\addplot[draw=none] coordinates {(14,0)};
+\teacheronly{\addplot[ybar, fill=red!40, draw=red!70!black] coordinates {(14,11) (15,19) (16,27) (17,19) (18,24)};}
+\end{axis}
+\end{tikzpicture}
+\end{center}
+
+\tnote{TE answers: a. $P(14)=\frac4{37}\approx11\%$, $P(15)=\frac7{37}\approx19\%$, $P(16)=\frac{10}{37}\approx27\%$, $P(17)=\frac7{37}\approx19\%$, $P(18)=\frac9{37}\approx24\%$ (exact: 0.108, 0.189, 0.270, 0.189, 0.243). b. bars at those heights (red in this copy only). Added (not in the TE): the rounding instruction ``percent rounded to the nearest whole percent'' (the TE prints the answers with $\approx$), the ``Total students'' blank (the slip to watch is dividing by the 5 ages instead of the 37 students) and the table frame. TE question: if only 15- and 17-year-olds could be selected, what changes? (Two bars at 50\%; the distribution is uniform.) Habits of Mind (TE): compare the graph of a uniform distribution with a non-uniform one (all bars the same height versus different heights). No collision with a protected item.}
+
+\studentbreak
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{CONCEPT \ Binomial Experiments} \ \ A \textbf{binomial experiment} is an experiment that consists of a fixed number of trials, with the following features.\par\vspace{2pt}
+\hspace{1em}$\bullet$ Each trial has two possible outcomes, one of which is called ``success.''\par
+\hspace{1em}$\bullet$ The results of the trials are independent events.\par
+\hspace{1em}$\bullet$ The probability of ``success'' is the same for every trial.}}\par
+
+\tnote{Concept box: TE lines 320-326, printed in full as the TE prints it, with no blanks (it is the definition; every blank here would be answered by the sentence in front of it, pilot rule 18). Students produce the idea in Example 3, Try It 3, Practice 4 and Lesson Quiz item 3. TE Spanish: experimento binomial. ELL (TE): \emph{bi-} means two; other \emph{bi-} words (bicycle, bilingual); \emph{tri-} means 3 (a trinomial experiment has three outcomes).}
+
+\wspart{Example 3}{Binomial Experiments}
+\pagequote{A binomial experiment has a fixed number of independent trials with the same probability of success.}
+Is the experiment a binomial experiment?\par\vspace{4pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\textbf{A.} This spinner is spun 3 times. Assume that the spinner is equally likely to stop in any of the sections. Success is landing on a section marked ``Go Forward 2 Spaces.''\par\vspace{8pt}
+Compare the experiment to the requirements for a binomial experiment.\par\vspace{8pt}
+\hspace{0.8em}$\bullet$ There are two possible outcomes for each trial: landing on a section labeled ``Go Forward 2 Spaces'' (success) and \ans{4.2cm}{not landing on one of those}\par\vspace{8pt}
+\hspace{0.8em}$\bullet$ The outcome of one spin \ans{2.6cm}{does not affect} the probability of success on any other spin.\par\vspace{8pt}
+\hspace{0.8em}$\bullet$ The probability of success is \ans{1.4cm}{0.25} for every trial.\par\vspace{8pt}
+{\raggedright So the experiment \ans{1.4cm}{is} a binomial experiment. \ {\footnotesize\mbox{(is / is not)}}\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \i/\lab in {0/{Go Forward\\2 Spaces},1/{Lose\\a Turn},2/{Spin\\Again},3/{Go Backward\\3 Spaces},4/{Go Forward\\2 Spaces},5/{Lose\\a Turn},6/{Spin\\Again},7/{Go Backward\\3 Spaces}}{%
+ \pgfmathsetmacro{\aone}{90-45*\i}
+ \pgfmathsetmacro{\atwo}{90-45*(\i+1)}
+ \pgfmathsetmacro{\cen}{90-45*\i-22.5}
+ \pgfmathsetmacro{\rot}{ifthenelse(cos(\cen)<0,\cen+180,\cen)}
+ \draw (0,0) -- (\aone:2.5) arc (\aone:\atwo:2.5) -- cycle;
+ \node[rotate=\rot,align=center,text width=1.75cm,inner sep=0pt,font=\fontsize{6.2}{7}\selectfont] at (\cen:1.62) {\lab};}
+\fill (0,0) circle (0.06);
+\fill (0,2.65) -- (-0.13,2.85) -- (0.13,2.85) -- cycle;
+\end{tikzpicture}
+\end{center}
+\end{minipage}\par\vspace{12pt}
+\textbf{B.} In a class of 23 students, 7 students completed the term project. Two students selected at random must give presentations. Success is that the student has completed the project.\par\vspace{1pt}
+{\footnotesize\itshape completed = finished (\emph{completar}); term project = a big assignment for a whole grading period; presentation = a talk to the class (\emph{presentaci\'on}).}\par\vspace{6pt}
+The probability that the first student has completed the project is \ $\fr{7}{23}$.\par\vspace{8pt}
+If the first student completed the project, the probability that the second student did is \ $\fr{6}{22}$. \ If the first student did not, the probability is \ $\fr{7}{22}$.\par\vspace{8pt}
+Because the probabilities for each trial are \ans{2.6cm}{different}, the experiment \ans{1.8cm}{is not} a binomial experiment.\par\vspace{8pt}
+\workbox{\linewidth}{1.2in}
+
+\tnote{TE answers: A. the experiment is a binomial experiment (two outcomes, success and not success; one spin does not affect another; the probability of success is $\frac28=0.25$ on every trial). B. $\frac7{23}$, then $\frac6{22}$ or $\frac7{22}$; because the probabilities for each trial are different, it is not a binomial experiment. Student-copy changes (rule 18): the TE's bullets state the blanks, so each bullet is cut at its key words; the TE's closing sentences (``The experiment is a binomial experiment'' and ``Because the probabilities for each trial are different, ...'') are blanked. The spinner is redrawn from the TE (eight equal sections clockwise from the top: Go Forward 2 Spaces, Lose a Turn, Spin Again, Go Backward 3 Spaces, repeated); the TE's colors are not used. TE questions: if success were landing on ``Go Forward 2 Spaces'' or ``Go Backward 3 Spaces''? (The probability becomes 0.5; still binomial.) If ``Lose a Turn'' means you do not spin again? (Not binomial: the number of trials is not fixed.) ELL (TE): what is a success if you care about ``Go Backward 3 Spaces''? (Landing on it, the outcome you are interested in.) GENERALIZE (TE, not printed; the TE gives no answer): would it be a binomial experiment with 25 students in the class? Some other number? (Computed: no, for any class size $N$ the second probability is $\frac{6}{N-1}$ or $\frac{7}{N-1}$ and depends on the first selection.) TE misprint corrected (rule 4): the TE prints ``If the first student is not, the probability is''; the packet prints ``did not''. The Part B work box is added. TE misprint noted by the transcriber, not used: the ELL question ``In Part B, suppose one trial is selecting both students'' assumes independence without a reset.}
+
+\studentbreak
+
+\wspart{Try It 3}{Is it a binomial experiment?}
+Is the experiment a binomial experiment? If so, find the probability of success. Explain.\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{a.} You select one card at random from a set of 7 cards, 4 labeled A and 3 labeled B. Then you select another card at random from the cards that remain. For each selection, success is that the card is labeled A.\par\vspace{8pt}
+Binomial? \ans{1.6cm}{No}\par\vspace{8pt}
+Because \ans{5.6cm}{the first card is not returned, so the}\par\vspace{8pt}
+\ans{7.4cm}{probability of success changes (not independent)}\par\vspace{8pt}
+\workbox{\linewidth}{2.8in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} You roll a standard number cube 4 times. Assume that each time you roll the number cube, each number is equally likely to come up. For each roll, success is getting an even number.\par\vspace{8pt}
+Binomial? \ans{1.6cm}{Yes}\par\vspace{8pt}
+Because \ans{5.6cm}{4 trials, 2 outcomes, independent, same probability}\par\vspace{8pt}
+$P(\text{success})=\ans{1.6cm}{0.5}$\par\vspace{8pt}
+\workbox{\linewidth}{2.8in}
+\end{minipage}
+
+\tnote{TE answers: a. No; the results of the two selections are not independent: the first card is not returned to the set, so the probability of success changes because the number of cards to choose from changes. b. Yes; there are 4 trials, each with two outcomes (even or not even), the results are independent, and $P(\text{even})=0.5$, or 50\%. The ``Binomial? / Because'' answer frames are added; the TE gives no frame. Quiz item 3's conditions (fixed number of trials, two outcomes, independent, constant probability) are what these frames name. Overlap flagged (G6): Try It 3a's counts (7 cards, 4 labeled A, 3 labeled B) are the counts of Form B item 10 (7 circles, 3 green, 4 red); a different question (is it binomial, no probability asked) and a different answer, so the TE Try It stays as printed.}
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{CONCEPT \ Binomial Probability Formula} \ \ For a binomial experiment consisting of $n$ trials with the probability of success $p$ for each trial, the probability of exactly $r$ successes out of the $n$ trials is given by the following formula:\par\vspace{4pt}
+$P(r)=(\text{ways to get }r\text{ successes in }n\text{ trials})\cdot P(r\text{ successes})\cdot P(n-r\text{ failures})$\par\vspace{2pt}
+$P(r)={}_nC_r\cdot p^r(1-p)^{n-r}$}}\par\vspace{6pt}
+
+\tnote{Concept box: TE lines 381-386, printed in full with no blanks (it is the formula; Example 4 and the Practice items produce the work). TE Support Struggling Students (not printed): box and describe each factor: $_nC_r$ is the number of combinations of $n$ trials taken $r$ at a time; $p^r$ is the probability of $r$ successes; $(1-p)^{n-r}$ is the probability of $n-r$ failures; some students write $q=1-p$. TE Habits of Mind: explain why $_nC_r$ appears (it counts all the ways $r$ successes can occur in $n$ trials). TE Common Error (Do You Understand? 9): students confuse the number of balls with the number of trials; the probability of one success is based on the balls in the bag, while the number of ways is based on the trials.}
+
+% Added (not a TE Example): target question 10 Part A asks for the number of orders; no TE Example lists them (only TE Practice 15a does).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Counting orders.}\par\vspace{4pt}
+\textbf{1.} A marble is selected 4 times from a bowl of 3 green (G) and 2 yellow (Y) marbles, and is returned after each selection. Show that there are exactly $_4C_2$ ways to get exactly 2 green marbles by listing every order.\par\vspace{6pt}
+Orders: \ans{9.6cm}{GGYY, GYGY, GYYG, YGGY, YGYG, YYGG} \qquad $_4C_2=\dfrac{4!}{2!\,2!}=\ans{1.0cm}{6}$\par\vspace{8pt}
+\textbf{2.} In the binomial formula, $_nC_r$ counts the \emph{orders} in which $r$ successes can come up in $n$ trials, so $n$ is the number of trials, not the number of objects in the bag.\par\vspace{4pt}
+\textbf{3.} Two ways to find $_nC_r$: the formula $_nC_r=\dfrac{n!}{r!\,(n-r)!}$ (as in Example 4), or your calculator's nCr key (TI-84: type $n$, press MATH, arrow to PRB, choose 3:nCr, then type $r$). \ Try: \ $_7C_2=\ans{1.2cm}{21}$}}\par
+
+\tnote{Added, not a TE Example. Part 1 is TE Practice 15a, numbers unchanged (3 green and 2 yellow marbles, 4 selections, exactly 2 green): TE answer ``there are 6 ways to select 2 green marbles in 4 trials: GGRR, GRGR, GRRG, RGGR, RGRG, RRGG; that is $_4C_2=6$.'' TE misprint (rule 4): the TE writes R for the non-green marbles although they are yellow (Y); the packet prints Y and the teacher copy lists the six orders as GGYY, GYGY, GYYG, YGGY, YGYG, YYGG (any order of listing is fine). The orders go on one long line, not six blanks: six blanks would print the answer to $_4C_2=$ \underline{\ \ } (rule 6). Part 2 is added and is scoped to the binomial formula (in 12-3, and in the selection reading of target Part A, $_nC_r$ does count objects); it names what $_nC_r$ counts, the slip the TE Common Error for Exercise 9 describes (the number of objects in the bag versus the number of trials). Target question 10 Part A (Form A item 10) is this count: the printed key 15 is $_6C_4$, the number of orders in which 4 yellow stars can come up in 6 draws, which is the coefficient Part B needs. As worded (``how many ways can her selection contain 4 yellow stars?'') a student may count selections from the bag, $_{12}C_4\cdot{}_8C_2=495\cdot28=13{,}860$; accept it with that reasoning. Example 1B's TH and HT are the $n=2$ case. Part 3 is added (ruling 9): both ways to compute $_nC_r$ are shown. The warm-up's three orders of 2 girls ($_3C_2=3$) are the same idea. The try-it value $_7C_2=21$ is not a protected number.}
+
+\studentbreak
+
+\wspart{Example 4}{Probabilities in a Binomial Experiment}
+\pagequote{$P(r)={}_nC_r\,p^r(1-p)^{n-r}$ is the probability of exactly $r$ successes in $n$ trials.}
+A grocery store gives away scratch-off cards with a purchase of more than \$100. Terrell has 5 scratch-off cards. What is the probability that he has exactly 3 winning cards if each card has a 30\% chance of being a winner?\par\vspace{1pt}
+{\footnotesize\itshape scratch-off card = a card you scratch to see whether you won (\emph{tarjeta de rascar}); winner = a card that wins a prize (\emph{ganador}).}\par\vspace{6pt}
+\textbf{Step 1} Determine whether the situation is a binomial experiment.\par\vspace{4pt}
+Compare with the Concept box, as in Example 3. So this \ans{1.4cm}{is} a binomial experiment. \ {\footnotesize (is / is not)}\par\vspace{10pt}
+\textbf{Step 2} Find the probability of 3 successes. The formula $P(r)={}_nC_r\cdot p^r(1-p)^{n-r}$ gives the probability of $r$ successes out of $n$ trials. Use $n=\ans{0.8cm}{5}$, $r=\ans{0.8cm}{3}$, and $p=\ans{1.0cm}{0.3}$.\par\vspace{8pt}
+$_5C_3=\dfrac{5!}{3!\,(5-3)!}=\dfrac{\nans{1.2cm}{$5\cdot4$}}{\ans{1.2cm}{$2\cdot1$}}=\ans{1.0cm}{10}$\par\vspace{10pt}
+$P(3)={}_5C_3\cdot(0.3)^3(1-0.3)^{5-3}=\ans{0.9cm}{10}(0.3)^3(\ans{0.9cm}{0.7})^2=\ans{0.9cm}{10}(\ans{1.4cm}{0.027})(\ans{1.2cm}{0.49})=\ans{1.6cm}{0.1323}$\par\vspace{10pt}
+So the probability of exactly 3 winning cards is about \ans{1.0cm}{13}\%.\par\vspace{6pt}
+{\footnotesize\itshape REASON \ In the formula, what probability does $1-p$ represent?} \ \ans{8.6cm}{the probability that a card is not a winner}
+
+\tnote{\textbf{Example 4, Step 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): 5 cards = 5 trials; winner or not; one card does not affect another; $p=0.3$ every trial; so binomial.}
+\tnote{TE answer: the probability of having exactly 3 winning cards is about 13\% ($P(3)=0.1323$). TE callouts: this is a binomial experiment; use $n=5$, $r=3$, $p=0.3$; $_5C_3=\frac{5\cdot4}{2\cdot1}=10$. The TE's closing sentence of Step 1 (``So this is a binomial experiment'') and its statement of $n$, $r$ and $p$ in the sentence before the formula would give the blanks away, so they are blanks; Step 1's conclusion is the frame ``So this \underline{\ \ } a binomial experiment (is / is not)'' so that it does not presuppose the answer, and its second bullet prints as the TE prints it (its blank was answered by the stem and the next bullet, rule 18); the TE's 10 in ``$10(0.027)(0.49)$'' is a blank again (rule 12: it is the $_5C_3$ blank's answer); the REASON answer has a full line. TE questions: what does $r$, the exponent of $p$, represent, and what does $n-r$, the exponent of $1-p$, represent? (The number of successes; the number of non-successes.) Why must the exponents add to the number of trials? (Every trial is a success or a non-success.) REASON (TE, printed): $1-p$ is the probability of failure, a card that is not a winner. Extend (TE, not printed): the sum of the probabilities of 0, 1, 3, 4 and 5 winning cards, subtracted from 100\%, gives $P(2)$ (the TE prints ``excludes 2'' where it means 3 for ``exactly 2 non-winners''; noted); $P(\text{1 or more})=1-P(0)$ in one step. This Example is the model for target question 10 Part B and Lesson Quiz items 1 and 2.}
+
+\wspart{Try It 4}{More than 3 winning cards}
+To the nearest tenth of a percent, what is the probability that Terrell has more than 3 winning cards? Explain.\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+$P(\text{more than 3})=\ans{3.4cm}{$0.03078$}\approx\ans{1.4cm}{3.1}\%$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.1in}
+\end{minipage}
+
+\tnote{\textbf{Try It 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): add the numbers of winning cards 4 and 5: $P(4)=0.02835$, $P(5)=0.00243$.}
+\tnote{TE answer: 3.1\%; the ways to have more than 3 winning cards are 4 or 5, so the probability is $P(4)+P(5)$: $P(4)={}_5C_4(0.3)^4(0.7)^{5-4}=5(0.0081)(0.7)=0.02835$; $P(5)={}_5C_5(0.3)^5(0.7)^{5-5}=1(0.00243)(1)=0.00243$; the sum is $0.03078\approx3.1\%$. The ``Numbers of winning cards I add'' and ``Their probabilities'' frames are added (the TE prints the explanation as the answer); each is one blank, so the frame does not show how many outcomes to add (rule 6). This is Lesson Quiz item 1's move, adding several $P(r)$. No collision with a protected item.}
+
+\studentbreak
+
+% Practice (R5): Practice 1 parallels target question 10 (Part A orders, Part B probability); Practice 2 and 3 parallel quiz
+% items 1 and 2; Practice 4 parallels quiz item 3; Practice 5 parallels quiz item 5 and rehearses the 12-5 target's step.
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1.} Kofi's bag holds 11 red chips and 22 blue chips. He draws a chip, records its color, and puts it back. He does this 9 times.\par\vspace{1pt}
+{\footnotesize\itshape chip = a small flat disk (\emph{ficha}); records = writes down (\emph{anota}).}\par\vspace{4pt}
+\textbf{a.} In how many different orders can exactly 5 red chips and 4 blue chips come up in the 9 draws?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 462 & \textbf{B.} 126 & \textbf{C.} 15,120 & \textbf{D.} 512 \\
+\end{tabular}}\par\vspace{6pt}
+\textbf{b.} What is the probability that he draws exactly 5 red chips in the 9 draws? Round to three decimal places.\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+$P(5)=\ans{4.0cm}{$126(\frac13)^5(\frac23)^4$}\approx\ans{1.8cm}{0.102}$\par\vspace{8pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.9in}
+\end{minipage}
+
+\tnote{\textbf{Practice 1b, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $n=9$, $r=5$, $p=\frac{11}{33}$; use the number of orders from part a.}
+\tnote{Not a TE item (it parallels target question 10, Form A item 10: Part A 15, read as $_6C_4$, the number of orders; Part B 0.311; and quiz items 1 and 2; the Counting orders box and Example 4 are its models). The question is asked unambiguously (ruling 9). Answer a: \textbf{B}, $_9C_5=126$. Distractors: A is $_{11}C_5=462$ (uses the 11 red chips in the bag instead of the 9 draws: the TE Common Error for Exercise 9 and the ``selection'' reading of target Part A); C is $_9P_5=15{,}120$ (treats the 5 red draws as different from each other: a permutation, not a combination); D is $2^9=512$ (every red-blue sequence, not only those with exactly 5 red). Answer b: $p=\frac{11}{33}=\frac13$; $P(5)={}_9C_5(\frac13)^5(\frac23)^4=126\cdot\frac{16}{19683}=\frac{224}{2187}\approx0.1024$, so \textbf{$0.102$}. Slips: leaving out $_9C_5$ gives about 0.001; $p=\frac{11}{22}$ (red to blue) gives about 0.246; swapping the exponents gives about 0.205. The Check line is added; it holds for target question 10 Part B and every quiz item that uses the formula. Numbers checked: no choice is Form B item 9 Part A's count, $_{10}C_5=252$ (protected in Lesson 12-3; with 10 red and 20 blue chips choice A printed it, so the Topic 12 cross-check changed the bag to 11 and 22, Ruling 16 A; 462 is no Topic 12 key); none of Form A's (12, 8, 6, 4, 2), Form B's (14, 8, 7, 3, 4) or Lesson Quiz items' (0.1; 12; 50\%; 10). Slots: the target is fill-in; quiz item 1 is C; the answer B repeats none; no choice equals a quiz choice under its letter.}
+
+\vfill
+\textbf{2.} Each seed of a certain kind sprouts with probability 0.7. Sana plants 8 seeds. Assume the seeds sprout independently. What is the probability that at least 6 of the seeds sprout? Round to the nearest hundredth.\par\vspace{1pt}
+{\footnotesize\itshape seed = \emph{semilla}; sprout = begin to grow (\emph{brotar}).}\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} 0.30 & \textbf{B.} 0.26 & \textbf{C.} 0.74 & \textbf{D.} 0.55 \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Answer choice: \ans{0.8cm}{D}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.5in}
+\end{minipage}
+
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): add $P(6)+P(7)+P(8)$.}
+\tnote{Not a TE item (it parallels quiz item 1, ``no more than 2 of 12 parts defective'': C). Answer \textbf{D}: $P(6)+P(7)+P(8)\approx0.2965+0.1977+0.0576=0.5518\approx0.55$ ($n=8$, $p=0.7$). Distractors: A is $P(6)$ alone, 0.2965 (quiz item 1's A slip, ``exactly''); B is $P(7)+P(8)\approx0.2553$ (leaves out the 6: ``more than 6''); C is $1-(P(7)+P(8))\approx0.7447$ (the wrong side: ``at most 6''). The ``numbers I add'' frame is added. The answer D avoids quiz item 1's slot C; no choice repeats a quiz choice under its letter. Numbers checked against quiz item 1 (0.1, 12) and the other protected items: none reused.}
+
+\vfill
+\textbf{3.} Ines guesses on every question of an 11-question true-false quiz, so each answer is correct with probability 0.5. What is the probability that she gets 8 or 9 questions correct? Round to the nearest hundredth.\par\vspace{1pt}
+{\footnotesize\itshape guess = answer without knowing (\emph{adivinar}); true-false = each question has two answer choices.}\par\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Answer: \ans{2.0cm}{0.11}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.3in}
+\end{minipage}
+
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): the answer must be bigger than $P(8)$ alone and bigger than $P(9)$ alone.}
+\tnote{Not a TE item (it parallels quiz item 2, ``7 or 8 of 10 babies male, $p=50\%$'': 0.16). Answer \textbf{$0.11$}: $({}_{11}C_8+{}_{11}C_9)(0.5)^{11}=(165+55)/2048=\frac{55}{512}\approx0.1074$. When $p=0.5$ every order has probability $(0.5)^n$, so the answer is (number of orders)$/2^n$. Slips: $P(8)$ alone $\approx0.081$ (0.08); $P(9)$ alone $\approx0.027$ (0.03); multiplying the two probabilities $\approx0.002$. For a different event, ``8 or more'' gives $\approx0.113$ (also 0.11 when rounded; it is not the asked event). The Check line is added; it is true for quiz item 2 (0.16 is bigger than 0.12 and 0.04). No protected number reused (quiz item 2 is 50\%, 7 or 8 of 10).}
+
+\studentbreak
+
+\wspart{Practice}{More for the test}
+\textbf{4.} Which experiment is a binomial experiment?\par\vspace{1pt}
+{\footnotesize\itshape deck = a set of 52 playing cards (\emph{baraja}); heart = one of the four suits (\emph{corazones}); free throw = a basketball shot from the line with no one guarding (\emph{tiro libre}).}\par\vspace{2pt}
+{\small\raggedright
+\textbf{A.} You draw 3 cards from a standard deck without putting them back. Success is drawing a heart.\par\vspace{3pt}
+\textbf{B.} You roll a number cube until you get a 6. Success is rolling a 6.\par\vspace{3pt}
+\textbf{C.} You spin a spinner with 5 equal sections, one of them blue, 4 times. Success is landing on blue.\par\vspace{3pt}
+\textbf{D.} A player shoots two free throws. Success is making the shot. She makes the first with probability 0.7 and the second with probability 0.9.\par}\vspace{6pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+Answer choice: \ans{0.8cm}{C}\par\vspace{10pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.1in}
+\end{minipage}
+
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): test each choice against the Concept box. For C, $n=4$ and $p=\frac15=0.2$.}
+\tnote{Not a TE item (it parallels Lesson Quiz item 3, select all conditions for a binomial experiment: A, B, D, E). Answer \textbf{C}; $n=4$, $p=\frac15=0.2$. Each wrong choice breaks one feature: A is not independent (no replacement, Example 3B and Try It 3a); B has no fixed number of trials (quiz item 3's A); D has a different probability on each trial (quiz item 3's E). Answer slot C is not one of quiz item 3's keyed letters (A, B, D, E); quiz item 3's choice C (``The trials are dependent'') is not repeated. TE Practice 22 is a free-throw item with 0.86 and 0.92; D uses new numbers. The Check line is added; it names the fixed number of trials as well as the three features, because B passes all three bullets and fails only the fixed number of trials (rule 13). The gloss line is added. No IXL skill matches ``is this a binomial experiment?''.}
+
+\vfill
+\textbf{5.} A game spinner was spun 40 times. It landed on 1 point 14 times, 2 points 10 times, 3 points 6 times, and 4 points 10 times. Define an experimental probability distribution on $\{1,2,3,4\}$. Write each probability as a decimal.\par\vspace{1pt}
+{\footnotesize\itshape landed on = stopped on (\emph{cay\'o en}).}\par\vspace{6pt}
+\begin{center}
+{\renewcommand{\arraystretch}{1.7}\begin{tabular}{|c|c|c|c|c|}\hline
+$P(1)$ & $P(2)$ & $P(3)$ & $P(4)$ & $P(\text{3 or more})$ \\ \hline
+\ans{1.5cm}{0.35} & \ans{1.5cm}{0.25} & \ans{1.5cm}{0.15} & \ans{1.5cm}{0.25} & \ans{1.5cm}{0.40} \\ \hline
+\end{tabular}}
+\end{center}\par\vspace{4pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{1.0in}
+\end{minipage}
+
+\tnote{\textbf{Practice 5, steps to walk aloud} (removed from the student copy in the Dec 5 fade): do the four probabilities add to 1?}
+\tnote{Not a TE item (it parallels Lesson Quiz item 5, the experimental distribution from counts; it also rehearses the counts-to-relative-frequencies step that Topic 12 target question 8, Lesson 12-5, needs). Answers: $\frac{14}{40}=0.35$, $\frac{10}{40}=0.25$, $\frac6{40}=0.15$, $\frac{10}{40}=0.25$ (they add to 1); $P(\text{3 or more})=\frac{6+10}{40}=0.40$ (the other side from quiz item 5's ``6 or less''). Slip to name: dividing by the number of outcomes (4) instead of the total (40) gives 3.5, 2.5, 1.5, 2.5, the same slip target 8 of 12-5 punishes (6 categories instead of 25 days); the Check line catches it. The Check line is added and is true for every distribution. Protected numbers not reused (quiz item 5 is 50 trials: 17, 8, 13, 12).}
+
+\vfill\noindent\textbf{Problem 28: Three Reads.} This lesson's Three Reads problem, a medication study, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{ZGX} & $\bigstar$ & Find probabilities using the binomial distribution & \texttt{5KH} & & Graph a discrete probability distribution \\
+\texttt{RH6} & $\bigstar$ & Write a discrete probability distribution & \texttt{UAB} & & Combinations and permutations \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{ZGX $\bigstar$}{Find probabilities using the binomial distribution}{See the Feeds note below.}
+\ixlrow{5KH}{Graph a discrete probability distribution}{See the Feeds note below.}
+\ixlrow{RH6 $\bigstar$}{Write a discrete probability distribution}{See the Feeds note below.}
+\ixlrow{UAB}{Combinations and permutations}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: ZGX target question 10 Part B, quiz items 1 and 2 (Example 4, Try It 4, Practice 1b, 2 and 3, and the Problem 28 sheet); RH6 quiz item 5 and the left-off item 4 (Examples 1 and 2, Try Its 1 and 2, Practice 5); 5KH (unstarred) graphing a distribution (Example 2 Step 2, Try It 2b); UAB (unstarred) target question 10 Part A, nCr as a count of orders (the Counting orders box, Practice 1a). The two stars are the short-form quiz's IXL replacement. Codes and names copied from data/ixl-algebra2-skills.json (RR.1, QQ.3, QQ.4, PP.3); ZGX is listed there as Extension / data and is still the exact match for this lesson. No IXL skill matches ``is this a binomial experiment?'' (Example 3, Try It 3, quiz item 3, Practice 4).}
+
+% Teacher appendix: the quiz and Topic 12 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 12-4 short-form quiz (a2\_12-4\_quiz\_fast) grades Savvas items 1, 2, 3 and 5, 5 points each (20 points), with no bonus: item 1, a machine part is defective with probability 0.1, $P(\text{no more than 2 of 12 defective})$: C, 0.89 (A 0.23 is $P(2)$ alone, B 0.66 is $P(0)+P(1)$, D 0.61 is $P(1)+P(2)$) (Example 4, Try It 4, Practice 2, IXL ZGX); item 2, a newborn is male with probability 50\%, $P(\text{7 or 8 of 10 male})$ to the nearest hundredth: 0.16 ($\frac{165}{1024}\approx0.1611$; 0.12 is $P(7)$ alone, 0.04 is $P(8)$ alone) (Example 4, Practice 1 and 3); item 3, select all the conditions for a binomial experiment: A, B, D, E (the Binomial Experiments box, Example 3, Try It 3, Practice 4); item 5, 50 trials with the counts 17, 8, 13 and 12 for the numbers 5, 6, 7 and 8: 0.34, 0.16, 0.26, 0.24 and $P(\text{6 or less})$ 0.5 (Example 2, Try It 2, Practice 5, IXL RH6; also the relative-frequency step for Topic 12 target 8, Lesson 12-5). Left off the form: item 4, 7 blue, 3 green and 6 yellow tiles, two tiles with replacement, the distribution for the number of ``yellow marbles'' (the stem says marbles for tiles): printed key 0.32, 0.49, 0.19, which is the distribution for the blue tiles ($\frac7{16}$); for yellow ($\frac6{16}=0.375$) it is 0.39, 0.47, 0.14, so the printed key cannot be defended (Example 1, Try It 1; for a retake key it 0.39, 0.47, 0.14 or change the stem's color to blue). IXL replacement on the quiz: ZGX and RH6.}
+\topictarget{12}{Target question 10 (Form A item 10): Margo's bag of 12 yellow stars and 8 blue stars. Part A, she randomly selects 6 stars, ``how many ways can her selection contain 4 yellow stars?'': key 15 (= $_6C_4$, the number of orders in which 4 yellow stars can come up in 6 draws; as worded, a count of selections would be $_{12}C_4\cdot{}_8C_2=13{,}860$; accept it with that reasoning) (the Counting orders box, Example 1B's TH and HT, Practice 1a, IXL UAB). Part B, she replaces each star, $P(\text{4 yellow and 2 blue in 6 draws})$ to three decimal places: 0.311 ($p=\frac{12}{20}=0.6$; $_6C_4(0.6)^4(0.4)^2=15(0.1296)(0.16)=0.31104$) (Example 3, the ``replaces each star'' independence condition; Example 4; Try It 4; Practice 1b; IXL ZGX). Slips: no $_6C_4$ gives 0.021; $p=0.4$ for yellow gives 0.138; $_{12}C_4$ for $_6C_4$ gives a number greater than 1. Form B twin: Jonathon, 14 red and 8 green circles, 7 circles, 3 green and 4 red: Part A 35 ($_7C_3$; selections 56,056), Part B 0.276 (printed ``choses'' in Part B).}
+
+\end{document}

@@ -1,195 +1,302 @@
-% Algebra 2 Lesson 2-3 fast-track packet: Factored Form of a Quadratic Function
-% (enVision A2 2024 TE, Example 4 and Example 5 only; re-cut 2026-10-31 toward the Topic 2 test:
-%  Topic Assessment items 4 and 7 are Example 4, item 14 is Example 5. No Practice block (R5: quiz
-%  items 3 and 4 are rehearsed by Try Its 4 and 5). DOK 3 = Practice & Problem Solving 41 (Example 4),
-%  the self-paced extension. Exit question = the TE's Additional Example 4, the parallel of topic item 4.)
+% Algebra 2 Lesson 2-3 packet: Factored Form of a Quadratic Function
+% (enVision A2 2024 TE, a2_2-3_TE.tex)
+% 2026-11-17 rebuild (teacher request, after the 2-2 rebuild of Nov 16). There is no teacher-made quiz
+% for 2-3, so the packet works back from the district Topic 2 form (Lesson_planning/
+% a2_topic2_assessment_SY26-27.pdf): Q3 (the painting's width from its area; Savvas Topic item 4) and
+% Q5 (when the stadium ball hits the ground; Savvas Topic item 7) are both Example 4. The Savvas Lesson
+% Quiz items that feed them are item 2 (solve x^2 + 7x = 30 by factoring: Q3's get-0-factor-solve) and
+% item 3 (when the projectile lands: Q5's task). The packet covers those two: Example 3A and Try It 3a
+% (item 2), Example 4 and Try It 4 (item 3), and the TE's Additional Example 4 plus Practice 40 (the
+% rectangle, Q3's parallel). Example 5 (intervals; quiz item 4) feeds no district item and is out;
+% Examples 1, 2 and 6 are out (item 1, factoring with a not 1, and item 5, the long jumper, feed none).
+% Teacher rules (Nov 16): examples are NOT worked in the student copy (\ans prints a blank there and the
+% worked step in red in the teacher PDF); essential question in the goals box; room to write; 4 pages.
+% The DOK 3 is Practice 39 (the snorkeler; zeros plus a point, then the vertex) on its own sheet
+% (a2_2-3_threereads_p39.pdf; it replaced Practice 41 on Nov 17: one question, a claim); the packet points to it.
+% Not used on purpose: Do You Know How 9 (the t-shirt cannon, h = -16x^2 + 64x + 80) is district Q5's
+% exact function. Try It 4's numbers were changed Nov 17 (teacher) to 96 ft, h = -16x^2 + 16x + 96, 3 s,
+% because the TE's Try It 4 is the Savvas quiz item 3's exact function.
+% Nov 17 Grok audit (Lesson_planning/a2_2-3_packet-audit.md) applied: graph labels readable, factor-pair
+% sign line and a Try It 3 table, '+' between Example 4 Step 2 blanks, the ball path ends on the ground,
+% 'One More Example' title (was 'Additional Example 4'), side labels on the rectangle, a clearer Practice
+% 40 hint, two lines for every 'why'.
+% Dec 4 progressive-fade rebuild (teacher): a scaffold used in an earlier Example is never repeated, and no Try It
+% shows a scaffold. Example 3 is the anchor (full scaffold + 'Say it:' sentences, a teacher addition, not TE).
+% Try It 3 / Try It 4 / Practice 40 = TE prompt + open work box + answer line (+ 'Which zero makes sense? Why?').
+% Example 4 scaffolds only its new moves (h=0, factor out -16, '-16 is never 0', which zero makes sense);
+% One More Example scaffolds only the set-up from words. Every removed step skeleton or cue is listed in a
+% \tnote{} (teacher PDF only) as steps to walk aloud. The Nov 17 Try It 3 pairs table is removed on purpose.
+% Pre-fade backup: school/backups/2-3_prefade_2026-12-04/. Pre-say-it backup: school/backups/2-3_presayit_2026-12-04/.
+% Dec 4 quoted sentences (teacher addition, not TE; Robert, 11:14 PM): pages 1--3 end with that
+% page's sentence(s) in quotes, no label, pinned at the bottom; page 4 ends with one 'Say it:' and
+% all four sentences in quotes, no writing lines. Try Its are untouched. Wording:
+%   1. The zeros are the x-intercepts.  (page 1, Explore)
+%   2--3. First I get zero, then I factor. The Zero Product Property makes each factor zero.  (page 2)
+%   4. In real life, I keep the zero that makes sense.  (page 3, Example 4 / Try It 4)
+% Pre-quotes backup: school/backups/2-3_prequotes_2026-12-04/.
 \input{fast-packet-template}
-\newcommand{\twolines}[1][1]{\par\vspace{2pt}\foreach \i in {1,...,#1}{\rule{0pt}{22pt}\rule{0.48\textwidth}{0.4pt}\hfill\rule{0.48\textwidth}{0.4pt}\par}}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% 0.6 in all around still overflows page 1 by the quoted line; top/bottom 0.5 in keeps the work boxes and pins the quote on the same page
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\pgfplotsset{bigticks/.style={ticklabel style={font=\small, fill=white, inner sep=1pt}}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% Page-bottom sentences (teacher addition, not TE). \pagequote pins an italic quoted line at the
+% bottom of a student page (\vfill); the teacher PDF prints the same line without vfill, because
+% its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``The zeros are the $x$-intercepts.''
+``First I get zero, then I factor.''
+``The Zero Product Property makes each factor zero.''
+``In real life, I keep the zero that makes sense.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 2-3}{Factored Form of a Quadratic Function}
-\goals{I can find the zeros of a quadratic function by factoring, use them to answer a real-world question, and use them to find where the function is positive or negative.}{I can explain what the zeros of a function tell me using the words \emph{factor}, \emph{zero}, \emph{Zero Product Property}, \emph{x-intercept}, and \emph{interval}.}
 
-\quiztarget{You will (1) factor $3x^2-11x-4$ (full Savvas quiz only); (2) solve $x^2+7x=30$ by factoring, the steps of Examples 4 and 5; (3) find when a launched object lands (Example 4, Try It 4; bonus); (4) find where a quadratic function is positive (Example 5, Try It 5); (5) write a long-jumper's parabola (full Savvas quiz only).}
-\topictarget{2}{Question 4 asks for a rectangle's width from its area (Example 4; the Exit question is the same kind). Question 7 asks when a ball thrown from a stadium hits the ground (Example 4). Question 14 asks when a launched ball is higher than 12\,m, an inequality (Example 5; you also need the Quadratic Formula from Lesson 2-6).}
+% Essential question: verbatim from the TE (content/a2/lesson-objectives.json, 2-3). Goals rewritten
+% Nov 17 for the new cut (no positive / negative intervals). Dec 4: the two goals use \goals so the
+% packet lint can find them. The template \goals has no essential-question slot, so this packet
+% redefines \goals locally to keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How is the factored form helpful in solving quadratic equations?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can solve a quadratic equation by factoring and the Zero Product Property, and use the zeros to answer a real-world question, such as when a ball lands or how wide a rectangle is.}{I can explain what the zeros of a function tell me, and which zero makes sense, using the words \emph{factor}, \emph{zero}, \emph{Zero Product Property} and \emph{$x$-intercept}.}
 
-\textbf{Zero Product Property:} if $ab=0$, then $a=0$ or $b=0$ (or both). To use it, rewrite the equation so one side is $0$, factor, then set each \textbf{factor} equal to $0$. \hfill {\small Spanish: \emph{Propiedad del cero del producto}; zero of a function = \emph{cero de una función}.}
+% R12 Opener: TE page 76B, Step 1 Explore (Critique & Explain), verbatim: the stem, the graph and
+% Parts A, B, C. Graph redrawn from the TE description (red upward parabola y = x^2+6x-16, window
+% x [-12,8], y [-50,50], grid 2 by 10, x ticks -8, -4, 4 and y ticks -40, 20, 40 labeled).
+\wspart{Explore}{Critique \& Explain}
+Martell wrote an equation in factored form, $y=(x+8)(x-2)$, to represent a quadratic function. Kimberly wrote the equation $y=x^2+6x-16$, and Takeisha wrote the equation $y=(x+3)^2-25$.
+
+\vspace{4pt}
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[sheetgrid, bigticks, axis on top, xmin=-12, xmax=8, ymin=-50, ymax=50,
+  xtick={-8,-4,2,4}, ytick={-40,20,40},
+  minor xtick={-12,-10,...,8}, minor ytick={-50,-40,...,50},
+  x=0.33cm, y=0.06cm]
+\addplot[thick, red, domain=-11.6:5.6, samples=80, <->] {x^2+6*x-16};
+\node[font=\small, fill=white, inner sep=1pt, anchor=north east] at (axis cs:-0.1,-0.5) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.60\textwidth}
+\vspace{0pt}
+\textbf{A.} \textit{Reason} Do all three equations represent the same function? If not, whose is different? Explain algebraically.\par\vspace{4pt}
+\workbox{\linewidth}{1.5in}\par\vspace{4pt}
+Answer: \hrulefill\par\vspace{10pt}
+\hrulefill
+\end{minipage}
+
+\vspace{8pt}
+\textbf{B.} How else could you check whether all three equations represent the same function?
+\lines[2]
+
+\vspace{2pt}
+\textbf{C.} What information can Martell's form help you find that is more difficult to find using Kimberly's or Takeisha's form?
+\lines[2]
+
+\vspace{4pt}
+\textbf{Notice:} \hrulefill\par\vspace{10pt}
+\hrulefill\par\vspace{8pt}
+\textbf{Wonder:} \hrulefill\par\vspace{10pt}
+\hrulefill\par
+\tnote{\textbf{Quoted sentences (teacher addition, not TE; Robert, Dec 4, 11:14 PM).} Four sentences, printed in quotes at the bottom of the student page where each is introduced, with no label on pages 1--3. Page 1: ``The zeros are the $x$-intercepts.'' Page 2 (after Try It 3): ``First I get zero, then I factor. The Zero Product Property makes each factor zero.'' Page 3 (after Try It 4): ``In real life, I keep the zero that makes sense.'' Page 4 ends with one \textbf{Say it:} and all four sentences in quotes, no writing lines. Try Its themselves carry none. This is an ancillary choral or echo routine.}
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: one parabola, three equations; $x$-intercepts $-8$ and $2$ (Martell's); $y$-intercept $-16$ (Kimberly's); vertex $(-3,-25)$ (Takeisha's). Wonder: are all three the same? Why does $x+8$ go with $-8$?
+\textbf{TE questions.} Before: What key features from the graph relate to the students' equations? (The $x$-intercepts of $-8$ and $2$ can be easily identified from Martell's equation. The $y$-intercept, $-16$, can be easily identified from Kimberly's equation. The vertex of $(-3,-25)$ can be easily identified from Takeisha's equation.) During, small group: What strategy could you use to compare all three equations? (Write all equations in the same form. Change Martell's and Takeisha's equations to standard form by multiplying the binomial expressions.) What method can you use to verify that the graphs of the students' equations are the same? (graphing calculator, table) Early finishers: Write three different forms of a quadratic equation with $x$-intercepts of $-6$ and $4$. ($y=(x+6)(x-4)$; $y=x^2+2x-24$; $y=(x+1)^2-25$) After: Why is it useful to write quadratic equations in different forms? (Each form can be used to identify certain key features of the graph of a function.) Habits of Mind: Whose form is most useful for finding the vertex? The $y$-intercept? The $x$-intercepts? (Takeisha's; Kimberly's; Martell's)
+\textbf{Answers.} A: The three equations represent the same function. Both $y=(x+8)(x-2)$ and $y=(x+3)^2-25$ simplify to $y=x^2+6x-16$. (Work: $(x+8)(x-2)=x^2-2x+8x-16$; $(x+3)^2-25=x^2+6x+9-25$.) B: You could graph the 3 equations on the same plane. C: Martell's form helps you see where the graph of the function will cross the $x$-axis.
+\textbf{Bridge.} Put $x=-8$ into Martell's form: the first factor is 0, so $y=0$. That is the Zero Product Property, the tool for the rest of the packet. Part A is also the multiply-and-simplify (FOIL) practice; IXL 8GN is the same skill.}
+
+\pagequote{The zeros are the $x$-intercepts.}
+\studentbreak
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Zero Product Property:} if $ab=0$, then $a=0$ or $b=0$, or both.\\[2pt]
+To use it: \textbf{1.} get $0$ on one side, \ \textbf{2.} factor, \ \textbf{3.} set each \emph{factor} equal to $0$ and solve.}}
+
+\wspart{Example 3}{Solve a Quadratic Equation by Factoring}
+Solve the equation $x^2+x=42$.
+
+\begin{minipage}[t]{0.58\textwidth}
+\vspace{0pt}
+\textbf{Step 1} Get 0 on one side: \ $x^2+x-\ans{1cm}{$42$}=0$\par\vspace{10pt}
+\vspace{6pt}\textbf{Step 2} Find two numbers:\\[6pt]
+product $=\ans{1.2cm}{$-42$}$, \ sum $=\ans{1.2cm}{$1$}$\quad $\rightarrow$\quad \ans{1cm}{$7$} and \ans{1cm}{$-6$}\par\vspace{10pt}
+\textbf{Step 3} Factor: \ $(x+\ans{1cm}{$7$})(x-\ans{1cm}{$6$})=0$\par\vspace{10pt}
+\vspace{6pt}\textbf{Step 4} Zero Product Property:\\[6pt]
+$x+\ans{0.8cm}{$7$}=0$ \ or \ $x-\ans{0.8cm}{$6$}=0$\\[12pt]
+$x=\ans{1.2cm}{$-7$}$ \ or \ $x=\ans{1.2cm}{$6$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}
+\vspace{0pt}
+{\small\itshape The product is negative, so one number is negative. List pairs that multiply to 42, then pick signs to make the sum 1.}\par\vspace{3pt}
+{\renewcommand{\arraystretch}{1.5}\begin{tabular}{|c|c|}
+\hline
+\textbf{Pair} & \textbf{Sum} \\ \hline
+\hspace{1.6cm} & \hspace{1.2cm} \\ \hline
+& \\ \hline
+& \\ \hline
+& \\ \hline
+\end{tabular}}
+\end{minipage}
+
+\vspace{18pt}
+\textbf{Step 5} Check by multiplying your factors back out (FOIL):\\[10pt]
+$(x+\ans{0.8cm}{$7$})(x-\ans{0.8cm}{$6$})=\ans{11cm}{$x^2-6x+7x-42=x^2+x-42$ \checkmark}$
+
+\tnote{TE answer: $x=-7$ or $x=6$. TE question: Why is it important to write the equation in factored form to solve? (The Zero Product Property states that if $ab=0$, then $a=0$ or $b=0$. By writing the equation in factored form, you can find the value of the variable that makes each factor equal zero.) Habits of Mind (Examples 1--3): Anna solved $x^2+8x-20=0$ by writing $(x-10)(x+2)=0$ and expected $x$-intercepts $-10$ and $2$. Was she right? (No; the factored form is $(x+10)(x-2)=0$. The intercepts are right, but she misapplied the Zero Product Property.) Step 1 is quiz item 2's move and district Q3's: $w(w+1)=12$ becomes $w^2+w-12=0$.}
+
+\wspart{Try It 3}{Solve by factoring}
+Solve the equation by factoring: \ $x^2+8x=20$.
+
+\workbox{\textwidth}{3.0in}\par\vspace{10pt}
+$x=\blank[2.2cm]$ \ or \ $x=\blank[2.2cm]$
+
+\tnote{TE answer: $x=-10$, $x=2$. Worked: $x^2+8x-20=0$; product $-20$, sum $8$: $10$ and $-2$; $(x+10)(x-2)=0$. Check: $(-10)^2+8(-10)=100-80=20$ or $4+16=20$. This is the Habits of Mind equation (Anna's), so the TE question above fits here too.}
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: Get 0, product and sum, factor, solve lines and the Pair / Sum table; no look-back cue is printed).} 1. Get 0 on one side: $x^2+8x-20=0$. 2. The product is $-20$ and the sum is $8$; list pairs of 20 ($1\cdot20$, $2\cdot10$, $4\cdot5$), pick signs: $10$ and $-2$. 3. Factor: $(x+10)(x-2)=0$. 4. Zero Product Property: $x+10=0$ or $x-2=0$, so $x=-10$ or $x=2$. 5. Check one answer in $x^2+8x=20$. Prompt students to look back at Example 3 if they stall.}
+
+\pagequote{First I get zero, then I factor. The Zero Product Property makes each factor zero.}
+\studentbreak
 
 \wspart{Example 4}{Find the Zeros of a Quadratic Function}
 A multilevel driving range has three levels. Marco hits golf balls from the second level, which is 32\,ft high. The height of a ball at $x$ seconds after Marco hits it is modeled by the function $h(x)=-16x^2+16x+32$. When does the ball hit the ground?
 
-\begin{minipage}[t]{0.53\textwidth}
+\vspace{6pt}
+\begin{minipage}[t]{0.56\textwidth}
 \vspace{0pt}
-\begin{enumerate}[label=\textbf{\arabic*.}, itemsep=2pt]
-\item The ball hits the ground when the height, $h(x)$, is $0$:\\ $0=-16x^2+16x+32$
-\item Factor out the GCF, $-16$:\\ $0=-16(x^2-x-2)$
-\item Factor. Be careful of the signs: two numbers with product $-2$ and sum $-1$ are $1$ and $-2$.\\ $0=-16(x+1)(x-2)$
-\item Zero Product Property ($-16$ is never $0$):\\ $x+1=0$ \ or \ $x-2=0$, so $x=-1$ \ or \ $x=2$
-\end{enumerate}
-\end{minipage}\hfill
-\begin{minipage}[t]{0.43\textwidth}
-\vspace{0pt}\raggedright
-The \textbf{zeros} of the function are at $x=-1$ and $x=2$. They are the solutions of $0=-16x^2+16x+32$ and the \textbf{x-intercepts} of the graph of $h$.
-
-\textbf{Which zero makes sense?} Time has to be positive, so $x=2$ is the only solution that makes sense. After \textbf{2 seconds}, the golf ball hits the ground.
-
-\textbf{Check:} $h(2)=-16(4)+16(2)+32$\\ \phantom{\textbf{Check:} }${}=-64+32+32=0$ \checkmark
-\end{minipage}
-
-\vspace{2pt}
-\textbf{Say it:} After I \emph{factor}, the \emph{zeros} of $h$ are \blank[1.2cm] and \blank[1.2cm], by the \emph{Zero Product Property}. They are the \emph{x-intercepts} of the graph. The ball hits the ground after \blank[1.2cm] seconds, not \blank[1.2cm] seconds, because \dots
-\lines[2]
-
-\newpage
-\wspart{Try It 4}{When does the ball reach the ground?}
-A baseball is thrown from the upper deck of a stadium, 128\,ft above the ground. The function $h(x)=-16x^2+32x+128$ gives the height of the ball $x$ seconds after it is thrown. How long will it take the ball to reach the ground?
-
-\begin{minipage}[t]{0.55\textwidth}
-\vspace{0pt}\raggedright
-Set the height equal to $0$: \quad $0=\blank[3.6cm]$\par\vspace{8pt}
-Factor out the GCF: \quad $0=-16\,(\blank[2.8cm])$\par\vspace{8pt}
-Factor: \quad $0=-16\,(\blank[1.6cm])(\blank[1.6cm])$\par\vspace{8pt}
-Zeros: \quad $x=\blank[1.2cm]$ \ or \ $x=\blank[1.2cm]$
+\textbf{Step 1} The ball hits the ground when $h(x)=\ans{0.8cm}{$0$}$:\\[6pt]
+$\ans{0.8cm}{$0$}=-16x^2+16x+32$\par\vspace{10pt}
+\textbf{Step 2} Factor out the GCF, $-16$:\\[6pt]
+$0=-16\,(x^2+\ans{1.1cm}{$(-1)$}\,x+\ans{1.1cm}{$(-2)$})$\par\vspace{4pt}
+{\footnotesize\itshape Careful: dividing each term by $-16$ changes every sign.}\par\vspace{8pt}
+\textbf{Step 3} Factor the trinomial \ (\emph{Factor as in Example 3}):\par\vspace{20pt}
+\teacheronly{\textcolor{red!70!black}{$0=-16(x+1)(x-2)$}\par}
+\textbf{Step 4} Zero Product Property ($-16$ is never 0, so only the factors in parentheses can be 0):\par\vspace{14pt}
+\teacheronly{\textcolor{red!70!black}{$x=-1$ or $x=2$}\par}
 \end{minipage}\hfill
 \begin{minipage}[t]{0.41\textwidth}
-\vspace{0pt}\raggedright
-Which zero makes sense? Why?
-\lines[3]
-The ball reaches the ground after \blank[1.4cm] seconds.
-\end{minipage}
-
-% R3: the lesson's DOK 3 is Practice & Problem Solving 41 (Use Structure, the drone), filed under
-% Example 4 in the TE item analysis; 39, 45 and 10 are Example 6 (cut). Self-paced extension.
-\wspart{Extension (DOK 3)}{Drone flight (Practice \& Problem Solving 41)}
-\textbf{Use Structure} A drone leaves its launch pad, flies down over the edge of a cliff, and then it flies back up again. The ordered pairs are the drone's flight time and height:\quad $(0\text{ s},\,5\text{ m})$,\quad $(5\text{ s},\,0\text{ m})$,\quad $(10\text{ s},\,0\text{ m})$,\quad $(15\text{ s},\,5\text{ m})$.
-
-\textbf{a.} What does each point represent for the drone and its height?
-\lines[2]
-
-\textbf{b.} Write a function that represents the drone's height with respect to time. Factor your function if it is factorable.
-
-Hint: the \emph{zeros} are $5$ and $10$, so $h(x)=a(x-5)(x-10)$. Substitute the point $(0,5)$ to find $a$.
-\twolines[2]
-$h(x)=\blank[4.5cm]$
-
-\textbf{c.} How far below the platform does the drone fly? \qquad \textbf{d.} How could you validate this model?
-\twolines[3]
-
-\newpage
-\wspart{Example 5}{Determine Positive or Negative Intervals}
-Identify the interval(s) on which the function $y=x^2-2x-3$ is positive.
-
-\begin{minipage}[t]{0.57\textwidth}
-\vspace{0pt}\raggedright
-The $y$-values of a quadratic function can only turn from positive to negative or from negative to positive when the graph crosses the $x$-axis. Find the \textbf{zeros} to find these points.
-
-$0=x^2-2x-3$\\
-$0=(x-3)(x+1)$\\
-$x-3=0$ \ or \ $x+1=0$\\
-$x=3$ \ or \ $x=-1$
-
-Two zeros create three \textbf{intervals}. Choose an $x$-value to test in each interval.
-\end{minipage}\hfill
-\begin{minipage}[t]{0.4\textwidth}
 \vspace{0pt}\centering
-\begin{tikzpicture}
-\begin{axis}[unitgrid, x=0.5cm, y=0.5cm,
-  xtick={-4,-2,2,4}, ytick={-4,2,4},
-  minor xtick={-5,...,5}, minor ytick={-5,...,5},
-  every axis x label/.style={at={(current axis.right of origin)}, anchor=north west}]
-\addplot[thick, red, domain=-2:4, samples=80, <->] {x^2-2*x-3};
-\node[closed, red] at (axis cs:-1,0) {};
-\node[closed, red] at (axis cs:3,0) {};
-\node[closed, red] at (axis cs:0,-3) {};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south east] at (axis cs:-1.35,0.25) {$(-1,0)$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south west] at (axis cs:3.35,0.25) {$(3,0)$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=west] at (axis cs:0.15,-3) {$-3$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt, anchor=south east] at (axis cs:5.3,-5.3) {$y=x^2-2x-3$};
-\end{axis}
-\end{tikzpicture}
+% Redrawn from the TE illustration: a three-level driving range, Marco on the second level (32 ft),
+% the ball in the air; the path ends on the ground (Grok audit), with no time marked.
+\begin{tikzpicture}[x=1cm,y=1cm, scale=1.05, transform shape, font=\footnotesize]
+\fill[green!35!black!25] (-0.3,0) rectangle (4.9,-0.15);
+\foreach \lv in {0,1,2} {\fill[gray!15] (0,0.65*\lv) rectangle (1.3,0.65*\lv+0.6); \draw (0,0.65*\lv) rectangle (1.3,0.65*\lv+0.6);}
+\draw[thick] (-0.1,1.95) -- (1.4,1.95);
+\fill[red!70] (0.95,0.65+0.12) rectangle (1.08,0.65+0.38); \fill[brown!40!orange!60] (1.015,0.65+0.47) circle (0.08);
+\draw[<->] (-0.25,0) -- node[left] {32 ft} (-0.25,0.65);
+\foreach \lv/\nm in {0/1, 1/2, 2/3} \node[font=\scriptsize, anchor=west, inner sep=1pt] at (0.02,0.65*\lv+0.3) {level \nm};
+\draw[dashed, thick, orange!80!black] (1.1,0.95) .. controls (2.0,3.3) and (3.6,3.1) .. (4.4,0.02);
+\fill[yellow!80!orange] (2.4,2.42) circle (0.07); \draw (2.4,2.42) circle (0.07);
+\fill[black] (4.4,0.02) circle (0.05); \node[anchor=south west, font=\scriptsize, inner sep=1pt] at (4.42,0.05) {ground};
+\end{tikzpicture}\par\vspace{6pt}
+\workbox{\linewidth}{0.85in}
 \end{minipage}
 
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{Y Y Y}
-\toprule
-$x<-1$ & $-1<x<3$ & $x>3$ \\
-Choose $x=-3$. & Choose $x=1$. & Choose $x=6$. \\
-$y=(-3)^2-2(-3)-3$ & $y=(1)^2-2(1)-3$ & $y=(6)^2-2(6)-3$ \\
-${}=9+6-3=12$ & ${}=1-2-3=-4$ & ${}=36-12-3=21$ \\
-\textbf{Positive} & \textbf{Negative} & \textbf{Positive} \\
-\bottomrule
-\end{tabularx}
+\vspace{6pt}
+Only $x=\ans{1cm}{$2$}$ makes sense, so the ball hits the ground after \ans{1.2cm}{$2$} seconds.
 
-The function is positive when the graph is above the $x$-axis, on the intervals $(-\infty,-1)$ and $(3,\infty)$.
+\tnote{TE answer: 2 seconds. TE questions: Why is it helpful to factor out the GCF as a step in finding the zeros? (Factoring out the GCF first will simplify the factoring process.) Why is one of the zeros not a valid solution in the context of the situation? (The $x$-axis stands for time, and time cannot be negative.) TE callout: be careful of the signs. Communicate Precisely: zeros of $h(x)$ are solutions of $0=-16x^2+16x+32$.}
+\tnote{\textbf{Example 4, steps to walk aloud (removed from the student copy: Step 3's product / sum blanks and factored blanks, Step 4's x blanks, and the check).} Step 3: inside the parentheses $x^2-x-2$ has product $-2$ and sum $-1$, so $1$ and $-2$ (same move as Example 3): $0=-16(x+1)(x-2)$. Step 4: set each factor to 0: $x+1=0$ or $x-2=0$, so $x=-1$ or $x=2$ ($-16$ is never 0). Check (removed): $h(2)=-64+32+32=0$. The quoted sentence at the bottom of the student page is a teacher addition, not TE.}
 
-\textbf{Say it:} I \emph{factor} to find the \emph{zeros} \blank[1.2cm] and \blank[1.2cm]. They are the \emph{x-intercepts}, and they cut the $x$-axis into three \emph{intervals}. The function is positive on \blank[3cm] because \dots
-\lines[2]
+\wspart{Try It 4}{When does the ball reach the ground?}
+A baseball is thrown from the upper deck of a stadium, 96\,ft above the ground. The function $h(x)=-16x^2+16x+96$ gives the height of the ball $x$ seconds after it is thrown. How long will it take the ball to reach the ground?
 
-\wspart{Try It 5}{Where is the function negative?}
-Identify the interval(s) on which the function $y=x^2-4x-21$ is negative.
+\workbox{\textwidth}{1.95in}\par\vspace{6pt}
+Which zero makes sense? Why?\lines[2]
+\vspace{4pt}The ball reaches the ground after \blank[1.4cm] seconds.
 
-Factor: \quad $0=(\blank[1.6cm])(\blank[1.6cm])$ \qquad Zeros: \quad $x=\blank[1.2cm]$ \ and \ $x=\blank[1.2cm]$
+\tnote{Numbers changed Nov 17 (teacher): the TE's Try It 4 ($128$ ft, $h(x)=-16x^2+32x+128$, 4 seconds) is Savvas Lesson Quiz item 3's exact function, so the packet uses 96 ft instead. Answer: 3 seconds. Worked: $0=-16(x^2-x-6)=-16(x-3)(x+2)$; $x=3$ or $x=-2$; time cannot be negative. TE question (still fits): What information is given in the first sentence, and why is it important? (The $y$-intercept is the height of the deck, which implies that one of the zeros is negative; time cannot be negative, so that zero is not a possible solution.) District Q5 is the same task with $-16t^2+64t+80$ (5 s).}
+\tnote{\textbf{Try It 4, steps to walk aloud (removed from the student copy: the four skeleton lines).} 1. Set $h(x)=0$: $0=-16x^2+16x+96$. 2. Factor out the GCF $-16$ (careful: every sign changes): $0=-16(x^2-x-6)$. 3. Factor the trinomial: product $-6$, sum $-1$, so $-3$ and $2$: $0=-16(x-3)(x+2)$. 4. Zero Product Property: $x=3$ or $x=-2$. 5. Which zero makes sense? Time cannot be negative, so $x=3$: the ball reaches the ground after 3 seconds.}
 
-\renewcommand{\arraystretch}{1.6}
-\begin{tabularx}{\textwidth}{l Y Y Y}
-\toprule
-Interval & \blank[2.4cm] & \blank[2.4cm] & \blank[2.4cm] \\
-Test $x$ & & & \\
-$y$ & & & \\
-Sign & & & \\
-\bottomrule
-\end{tabularx}
-\renewcommand{\arraystretch}{1.35}
+\pagequote{In real life, I keep the zero that makes sense.}
+\studentbreak
 
-The function is negative on the interval \blank[4cm].
+\wspart{One More Example}{Find the Sides of a Rectangle from Its Area}
+The length of a rectangle is 5\,in.\ longer than its width, and the rectangle has an area of $50\text{ in.}^2$. What are the dimensions of the rectangle?
 
-\newpage
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
-
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{TRU}{Solve a quadratic equation using the zero product property}{Warm-up for Example 4 (optional): the factors are already given}
-\ixlrow{NMZ $\bigstar$}{Factor out a monomial}{Quiz 3 (bonus): the $-16$ step of Example 4 and Try It 4}
-\ixlrow{CJC $\bigstar$}{Solve a quadratic equation by factoring}{Quiz 2 and Quiz 3: Example 4 and Try It 4}
-\ixlrow{DP9 $\bigstar$}{Graph solutions to quadratic inequalities}{Quiz 4: Example 5 and Try It 5}
-\ixlrow{UB5}{Factor quadratics}{Quiz 1 (full Savvas quiz only): factor $ax^2+bx+c$}
-\midrule
-\multicolumn{3}{@{}l@{}}{\parbox{\textwidth}{\small\raggedright Optional, not on the short form: \texttt{G2Q} Write a quadratic function from its zeros and \texttt{HPB} Write a quadratic function in factored form from its x-intercepts and another point (Quiz 5, full Savvas quiz only; also the drone extension).\strut}} \\
-\bottomrule
-\end{tabularx}
-
-\textbf{Before the quiz, finish these sentences.}
-
-To find when a launched object hits the ground, I set $h(x)$ equal to \blank[1.5cm], \emph{factor}, and use the \emph{Zero Product Property}. If $0=-16(x+2)(x-5)$, then $x=\blank[1.2cm]$ or $x=\blank[1.2cm]$; in a time problem I keep only \blank[1.2cm].
-
-Each \emph{zero} of a quadratic function is an \emph{x-intercept} of its graph because
-\lines[1]
-
-Two zeros cut the $x$-axis into \blank[1.2cm] \emph{intervals}. To tell whether the function is positive on an interval, I
-\lines[1]
-
-% Exit: the TE's Additional Example 4 (for Example 4), the parallel of Topic 2 test item 4 (rectangle, area, length longer than width).
-% The TE's printed second line w^2 - 5w = 50 is a slip for w^2 + 5w = 50 (not shown to students). Key: w(w+5) = 50,
-% w^2 + 5w - 50 = 0, (w+10)(w-5) = 0, w = 5 (w = -10 rejected): 5 in. by 10 in.
-\vspace{2pt}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-\begin{minipage}[t]{0.6\linewidth}\vspace{0pt}\raggedright
-\textbf{Exit question.} The length of a rectangle is 5\,in. longer than its width and the rectangle has an area of $50\text{ in.}^2$. What are the dimensions of the rectangle? Without graphing, how do you know which \emph{zero} is a possible solution?
+\begin{minipage}[t]{0.37\textwidth}
+\vspace{0pt}\centering
+{\small\itshape Label the width and the length.}\par\vspace{2pt}
+\begin{tikzpicture}
+\draw[thick, fill=gray!8] (0,0) rectangle (3.4,1.7);
+\node at (1.7,0.85) {$A=50\text{ in.}^2$};
+\node[left, align=center, font=\small] at (0,0.85) {\rule{1cm}{0.5pt}\\[-1pt]{\scriptsize width}};
+\node[below, align=center, font=\small] at (1.7,-0.05) {\rule{1.6cm}{0.5pt}\\[-1pt]{\scriptsize length}};
+\end{tikzpicture}\par\vspace{4pt}
+{\small The rectangle is \ans{0.7cm}{$5$}\,in.\ by \ans{0.7cm}{$10$}\,in.}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.36\linewidth}\vspace{0pt}\centering
-\begin{tikzpicture}
-\draw[thick] (0,0) rectangle (3.8,1.8);
-\node[left] at (0,0.9) {$w$};
-\node[below] at (1.9,0) {$w+5$};
-\node at (1.9,0.9) {$A=50\text{ in.}^2$};
-\end{tikzpicture}
+\begin{minipage}[t]{0.60\textwidth}
+\vspace{0pt}
+Let $w$ = the width. Then the length is \ans{1.6cm}{$w+5$}.\par\vspace{6pt}
+Area = width $\times$ length: \ $\ans{3.2cm}{$w(w+5)$}=50$\par\vspace{6pt}
+{\small\itshape Now find the dimensions of the rectangle.}\par\vspace{2pt}
+\workbox{\linewidth}{1.3in}
 \end{minipage}
-\lines[3]\vspace{4pt}}}
+
+\tnote{This is the TE's Additional Example 4 (for Example 4), printed for students here; the TE's second line $w^2-5w=50$ is a slip for $w^2+5w=50$. TE answer: 5 in. and 10 in. TE question: Without graphing this quadratic function, how do you know which zero is a possible solution? (The width cannot be a negative value, so you can disregard a negative zero.) District Q3 is this task (length 1 ft longer, area 12, width 3 ft); students label the sides themselves because Q3 prints no picture.}
+
+\tnote{\textbf{One More Example, steps to walk aloud (removed from the student copy: multiply out, get 0, factor, solve and reject-a-zero lines).} 1. Multiply out and get 0 on one side: $w^2+5w-50=0$ (as in Example 3, Step 1). 2. Factor: $(w+10)(w-5)=0$ (product $-50$, sum $5$). 3. Zero Product Property: $w=-10$ or $w=5$. 4. A width cannot be negative, so $w=5$ (as in Example 4, Step 5). 5. The rectangle is 5 in. by 10 in. Check: $5\times10=50$.}
+\vspace{-8pt}\wspart{Practice}{Apartments (Practice 40)}
+Rectangular apartments are 12\,ft longer than they are wide. Each apartment has 1,053\,ft$^2$ of floor space. What are the dimensions of an apartment? Explain.
+
+\workbox{\textwidth}{1.85in}\par\vspace{3pt}
+The apartment is \blank[1.2cm]\,ft by \blank[1.2cm]\,ft. \quad Explain why you threw out one zero:\par\rule{0pt}{16pt}\rule{\linewidth}{0.4pt}\par\rule{0pt}{16pt}\rule{\linewidth}{0.4pt}\par
+
+\tnote{TE answer: 39 ft by 27 ft; $x(x+12)=1053$; $x^2+12x-1053=0$; $(x+39)(x-27)=0$; $x=-39$ or $x=27$; a dimension cannot be negative, so the width is 27 ft and the length 39 ft. (TE item analysis files Practice 40 under Example 3, DOK 2.) The hint is not in the TE; it names the sides (27 and 39), not the factoring numbers ($39$ and $-27$, sum 12), and its one worked try ($26\times38=988$) is too small, so students keep going to $27\times39$.}
+\tnote{\textbf{Practice 40, steps to walk aloud (removed from the student copy: Width / length, Equation, Get 0 and Factor skeleton lines).} 1. Width $=x$, so the length is $x+12$. 2. Area: $x(x+12)=1{,}053$. 3. Get 0: $x^2+12x-1053=0$. 4. Factor: product $-1053$, sum $12$: $39$ and $-27$, so $(x+39)(x-27)=0$. 5. $x=-39$ or $x=27$; a width cannot be negative, so 27 ft by 39 ft. Look back at One More Example if students stall. \textbf{Hint (moved from the student copy; offer if students stall):} The two \emph{sides} are 12 apart and multiply to 1,053. Try pairs of numbers that are 12 apart: $26\times38=988$ is too small, so try larger numbers.}
+
+\noindent\textbf{Problem 39: Three Reads.} This lesson's Three Reads problem, the snorkeler, is on its own sheet.
+
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{CJC} & $\bigstar$ & Solve a quadratic equation by factoring & \texttt{UB5} & & Factor quadratics \\
+\texttt{NMZ} & $\bigstar$ & Factor out a monomial & \texttt{8GN} & & Multiply polynomials \\
+ & & & \texttt{DP9} & & Graph solutions to quadratic inequalities \\
+\end{tabularx}}
+% Lint rows (spec R6): same five codes, stars and skill names as the table above. Hidden so the
+% student PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{CJC $\bigstar$}{Solve a quadratic equation by factoring}{Quiz items 2 and 3 (Examples 3 and 4, One More Example, Practice 40; district Q3 and Q5)}
+\ixlrow{NMZ $\bigstar$}{Factor out a monomial}{The $-16$ step of quiz item 3 (Example 4, Try It 4, district Q5)}
+\ixlrow{UB5}{Factor quadratics}{The factoring step (Example 3's table)}
+\ixlrow{8GN}{Multiply polynomials}{The multiply-back check and Explore Part A}
+\ixlrow{DP9}{Graph solutions to quadratic inequalities}{Unstarred: intervals, Savvas quiz item 4 / Example 5, which the packet no longer teaches}
+\fi
+% R7 closer (Dec 4, 11:14 PM): one 'Say it:' and all four sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: CJC quiz items 2 and 3 (Examples 3 and 4, One More Example, Practice 40; district Q3 and Q5); NMZ the $-16$ step of quiz item 3 (Example 4, Try It 4, district Q5); UB5 the factoring step (Example 3's table); 8GN the multiply-back check and Explore Part A. Changed from the Nov 9 packet: DP9 (intervals, Savvas quiz item 4, Example 5) is back on the teacher's say-so (Nov 17) but unstarred, since the packet no longer teaches Example 5; TRU dropped for space.}
+
+% Teacher appendix: the quiz and Topic 2 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{No teacher quiz for 2-3, so the packet works back from the district form. The Savvas Lesson Quiz items that feed it: item 2, solve $x^2+7x=30$: C ($x=-10$ and $x=3$) (Example 3, Try It 3); item 3, the projectile $h(t)=-16t^2+32t+128$: lands after 4 s (Example 4 and Try It 4; Try It 4's numbers were changed to 96 ft so it is not the quiz's function). Not fed by the packet: item 1 (factor $3x^2-11x-4=(3x+1)(x-4)$, Example 1), item 4 (positive on $(-\infty,-9)$ and $(-3,\infty)$, Example 5), item 5 (the long jumper, A, Example 6). None of those three feeds a district question.}
+\topictarget{2}{Question 3 on the district test (Savvas 4) asks for a painting's width when its length is 1\,ft longer and its area is 12\,ft$^2$ (One More Example and Practice 40: $w^2+w-12=0$, $(w+4)(w-3)=0$, 3 ft, choice D). Question 5 (Savvas 7) asks when a ball thrown from the top row of a stadium, $h(t)=-16t^2+64t+80$, hits the ground (Example 4 and Try It 4: $-16(t-5)(t+1)$, 5 s).}
 
 \end{document}

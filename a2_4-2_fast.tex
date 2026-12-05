@@ -1,248 +1,619 @@
-% Algebra 2 Lesson 4-2 fast-track packet: Graphing Rational Functions (enVision A2, Example 2 and Example 3 only)
-% Re-cut 2026-10-31 toward the Topic 4 test (a2_T4_assessment_TE.tex): keep Examples 2, 3 (was 3, 4).
-% Keep/cut is a proposal; the PLC has not met on this lesson.
+% Algebra 2 Lesson 4-2 packet: Graphing Rational Functions
+% (enVision A2 2024 TE, a2_4-2_TE.tex, printed pages 189A-197B)
+% 2026-11-18 rebuild in the 2-2 to 2-7 / 3-1 to 3-7 format; the Oct 31 packet (Examples 2 and 3, worked, with
+% a mixture Practice and the Juanita exit question) is in _backup_pre_topic34_rebuild\a2_4-2_fast.tex.
+% The teacher quiz is Robert's Oct 31 short form (a2_4-2_quiz_fast.tex): it grades Savvas items 3 (both
+% asymptotes of f(x) = (3 - 2x)/(4 - 3x): A, x = 4/3 and y = 2/3) and 5 (which equation has a horizontal
+% asymptote at y = -3: C, y = (1 - 3x)/(2 + x)), 10 points each; item 2 (vertical asymptotes of
+% y = (x + 1)^2/(x^2 - 3x - 4): D, x = 4; x + 1 cancels, a hole at x = -1) is a 5-point bonus; items 1 (match
+% the graph: C, p(x) = 2 - 1/(2x + 4); Example 4 / Example 1) and 4 (water into 10 L of a 12% salt mixture:
+% 110 L; Example 5) are left off. Its key says items 2 and 3 are taught by Examples 2 and 3 and item 5 by
+% Example 3; it notes that the TE calls item 4's fraction a "percent" (no Savvas key is changed). Its IXL
+% replacement is 7JJ, 79Q and UB5. Its key also calls "the packet's Practice block" item 4's parallel: that
+% was the Oct 31 mixture Practice, which this rebuild drops (ROBERT line in the report).
+% The packet works back from the district Topic 4 form (C:\Users\rober\Downloads\topic4Assess.pdf;
+% a2_topics3-4_district_map.md); 4-2 owns six Qs:
+%   Q2 (Ex 2): domain of (x^2 - x - 2)/(x^2 - 5x + 6): B, all reals except 2 and 3 (x - 2 cancels, but 2 is
+%      still out of the domain; A "except 3" is the cancel-first slip).
+%   Q3 (Ex 2-3): asymptotes of (x^2 - 3x - 4)/(1 - 3x - 4x^2): B, y = -1/4 and x = 1/4. x + 1 cancels (a hole
+%      at x = -1, so D's x = -1 is the trap); the denominator is written low to high (leading coefficient -4).
+%   Q8 (Ex 1): remainder of (5x^3 - 11x^2 + 5x + 2) / (5x - 4): B, 38/25 (= P(4/5)).
+%   Q12 (Ex 2-3): asymptotes of (x + 3)/(x^4 - 81): A, y = 0; x = 3 (x + 3 cancels; B keeps x = -3).
+%   Q16 (Ex 4): asymptotes of (5x + 1)/(2x - 5): A, y = 2.5; x = 2.5.
+%   Q18 (Ex 3): HA at y = 7, select all: B (7x^2 + 1)/(x^2 + 7) and C 7 + 1/x.
+% The Savvas Lesson Quiz items that feed them: item 2 (the hole) feeds Q3 and Q12; item 3 (both asymptotes of
+% a linear-over-linear function written low to high) feeds Q16 and Q3; item 5 (pick the HA) feeds Q18.
+% Kept: Example 2 (vertical asymptotes by factoring the denominator: Q2, Q3, Q12, quiz items 2 and 3) and
+% Example 3 (the three horizontal-asymptote cases: Q3, Q12, Q16, Q18, quiz items 3 and 5). These two own the
+% most Qs; they are the item map's recommendedKept (data/a2-topic-assessments.json, topics["4"].lessons["4-2"],
+% which still lists currentKept 3 and 4). Added to Example 2 (not in the TE example): the numerator check and
+% a hole-or-asymptote box, from the Concept Summary rule (x = a is a vertical asymptote if Q(a) = 0 and
+% P(a) != 0) and the TE's Example 2 purposeful questions; Q3, Q12 and quiz item 2 all turn on it.
+% Expanded Nov 18 (Robert: "expand lesson 4-2 to cover the material needed for the district questions";
+% one packet per lesson, not sectioned into days, no second warm-up): Example 1 (long division to the a/(x - h) + k form, with an
+% added "Same move, bigger dividend" box dividing a cubic: Q8) and Example 4 (graph (ax + b)/(cx + d) by
+% asymptotes and test points: Q16, quiz item 3, and quiz item 1, left off) are now taught too, with
+% Practice 4-6. TE Example 4's f has the same asymptotes as graded quiz item 3 (TE's own example, kept).
+% Cut: Example 5 (Young's Rule: quiz item 4, left off; no Practice parallel now) and
+% Example 6 (crossing a horizontal asymptote: no quiz or district item). The TE itself says "Examples 2, 3,
+% 4, and 6 are not necessarily expected to be addressed on high stakes assessments"; the district form asks
+% for them anyway. The TE also says students "are not expected to graph rational functions with removable
+% discontinuities"; the hole is taught here only as "not an asymptote, still out of the domain".
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals
+% box; room to write; 4 pages; IXL last; quiz and test boxes in a teacher appendix; no Practice item reuses
+% a quiz, district or Form B item's numbers (checked: Q2, Q3, Q8, Q12, Q16, Q18 and their Form B twins,
+% quiz items 1-5; x^2 - 3x - 4 appears nowhere). MC slots: every letter A-D is some 4-2 key (Q3 B, Q12 A,
+% Q16 A, Q8 B, Q18 B+C, quiz 2 D, quiz 3 A, quiz 5 C), so the rule is applied per paralleled item:
+% Practice 1 (Q8, B) is keyed C; Practice 2 (Q3 B, Q12 A, quiz 2 D, quiz 3 A) is keyed C; Practice 3 (Q18
+% B and C, quiz 5 C) is keyed A, D and E. No Practice choice repeats a quiz or district choice word for word
+% under the same letter.
+% The DOK 3 is Practice 10 (Juanita's error, DOK 3 under Example 3) on its own sheet
+% (a2_4-2_threereads_p10.pdf), with an added Theo / Dani debate on what counts as an asymptote (the graph
+% of Juanita's f crosses y = 1 at x = -2); see that file's header.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and Topic 2; Robert's Dec 5 long-packet rule:
+% fade but keep the original 7 student pages, cut nothing else, checker run with --max-pages 7).
+% A scaffold used in an earlier Example is never repeated, and no Try It shows a scaffold. Anchor: Example 1 (divide / multiply / subtract, then the asymptotes), Example 2 (factor the denominator, check the numerator), Example 3 (the three degree cases) and Example 4, Step 3 (table and graph).
+% Try It 1 loses the divide/multiply and remainder frames (work box; f(x) = _ and VA/HA answers kept).
+% Try It 2 loses 'Denominator factored / is 0 at / Numerator at those x-values' (work box; VA and b's domain
+% answers kept). Try It 3 loses the 'Degree on top / bottom' frames (HA answers kept). Example 4's Steps 1-2
+% (Examples 2-3's moves) become cue lines with red work. Try It 4 loses the VA/HA frames and b's table (the
+% calculator-window instruction and the grid stay). Practice 1 and 4 lose the 'x = _ when ... = 0' / 'Check
+% by long division or the shortcut' cues; Practice 2 loses the numerator/denominator factor frames (b and c
+% kept); Practice 3b and 5b lose the VA/HA frames, the 'Plot the points' cue and the tables (grids kept).
+% Practice 6 is unchanged (its b frame is the item's answer).
+% Every removed step or cue is in a \tnote{} (teacher PDF only) as steps to walk aloud.
+% Quoted sentences (teacher addition, not TE): only the pages that introduce a sentence end with it in quotes
+% (no label); the last page (page 7) ends with one 'Say it:' and all of them. Wording (TeX math stripped):
+%   1. Dividing by an expression with x in it can break the graph at an asymptote.  (page 1, Explore)
+%   2. Long division writes the function as a/(x - h)+k, so the asymptotes are x=h and y=k.  (page 2, Example 1)
+%   3. A vertical asymptote is where the denominator is 0 and the numerator is not.  (page 3, Example 2)
+%   4. I compare the degrees of the numerator and the denominator to find the horizontal asymptote.  (page 4, Example 3)
+%   5. When the degrees are equal, the horizontal asymptote is the ratio of the leading coefficients.  (page 5, Example 4)
+% Pre-fade backup: school/backups/4-2_prefade_2026-12-04/.
 \input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+% graphs: tick labels on a white fill, printed over the curves
+\pgfplotsset{tgrid/.style={sheetgrid, grid=both, major grid style={gray!40}, minor grid style={gray!22},
+  ticklabel style={font=\scriptsize, fill=white, inner sep=0.5pt}, axis on top, clip mode=individual}}
+\tikzset{pl/.style={font=\scriptsize, fill=white, inner sep=0.8pt}}
+\newcommand{\tred}{red!70!black}
+\newcommand{\tv}[2]{\makebox[#1]{\teacheronly{\textcolor{\tred}{#2}}}}
+% Page-bottom sentences (teacher addition, not TE; Dec 4 fade, same macros as 2-3). \pagequote pins
+% an italic quoted line at the bottom of a student page (\vfill); the teacher PDF prints the same line
+% without vfill, because its pages do not line up with the student copy. \sayitclose is the page-4 closer.
+\newcommand{\pagequote}[1]{%
+\ifdefined\teachernotes
+\par\vspace{6pt}{\itshape ``#1''}\par
+\else
+\par\vfill\noindent{\itshape ``#1''}\par
+\fi}
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``Dividing by an expression with $x$ in it can break the graph at an asymptote.''
+``Long division writes the function as $\frac{a}{x-h}+k$, so the asymptotes are $x=h$ and $y=k$.''
+``A vertical asymptote is where the denominator is 0 and the numerator is not.''
+``I compare the degrees of the numerator and the denominator to find the horizontal asymptote.''
+``When the degrees are equal, the horizontal asymptote is the ratio of the leading coefficients.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
 \begin{document}
+\fontsize{11}{14}\selectfont
 
 \packethead{Lesson 4-2}{Graphing Rational Functions}
-\goals{I can find the domain and the vertical and horizontal asymptotes of a rational function from its equation.}{I can explain how I found each asymptote using the words numerator, denominator, degree, asymptote, and leading coefficient.}
 
-\quiztarget{(1) Match a graph to its equation (full Savvas quiz only). (2) Bonus, +5: find the vertical asymptotes when a factor of the denominator cancels with the numerator (Example 2). (3) Graded, 10 points: find both asymptotes of a linear-over-linear function (Examples 2 and 3). (4) Water added to a mixture (full Savvas quiz only); the Practice block is optional preparation for it. (5) Graded, 10 points: pick the function with a given horizontal asymptote by comparing degrees and leading coefficients (Example 3).}
-\topictarget{4}{Question 2 asks for a domain (Example 2). Questions 3 and 12 ask for both asymptotes when a factor cancels (Examples 2, 3). Question 18 asks which functions have horizontal asymptote $y=7$ (Example 3). Questions 8 (a remainder) and 16 (asymptotes of $\frac{ax+b}{cx+d}$) come from Examples 1 and 4, which this packet skips.}
+% Essential question: verbatim from the TE (lesson overview; Do You Understand? 1). Goals as on the Desk
+% (content/a2/lesson-objectives.json).
+% Dec 4: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you graph a rational function?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can find the domain and the vertical and horizontal asymptotes of a rational function from its equation.}{I can explain how I found each asymptote using the words \emph{numerator}, \emph{denominator}, \emph{degree}, \emph{asymptote}, and \emph{leading coefficient}.}
+
+% R12 Opener: TE page 189B, Step 1 (Explore & Reason), verbatim: the stem, the three functions and Parts A-D.
+% The TE's tablet photo is replaced by a blank grid to graph on; the A table columns are the TE's sample work.
+\wspart{Explore}{Explore \& Reason}
+Look at the three functions shown.\qquad $f(x)=x-1$ \qquad $g(x)=\dfrac{x-1}{2}$ \qquad $h(x)=\dfrac{x-1}{x-2}$\par\vspace{4pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, xmin=-4.5, xmax=6.5, ymin=-5.5, ymax=5.5, x=0.6cm, y=0.6cm,
+  xtick={-4,...,6}, xticklabels={$-4$,,$-2$,,,,$2$,,$4$,,$6$}, ytick={-5,...,5}, yticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}]
+\node[pl, anchor=north east] at (axis cs:-0.1,-0.1) {$O$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\textbf{A.} \textit{Look for Relationships} Graph each function. Determine which of the functions are linear. Find the $y$-intercept of each function and the slope, if appropriate.\par\vspace{6pt}
+{\renewcommand{\arraystretch}{1.9}%
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{Linear?} & \textbf{Slope} & \textbf{$y$-intercept} \\ \hline
+$f(x)$ & \makebox[1.5cm]{\teacheronly{\textcolor{\tred}{yes}}} & \makebox[1.5cm]{\teacheronly{\textcolor{\tred}{$1$}}} & \makebox[1.8cm]{\teacheronly{\textcolor{\tred}{$-1$}}} \\ \hline
+$g(x)$ & \teacheronly{\textcolor{\tred}{yes}} & \teacheronly{\textcolor{\tred}{$\frac12$}} & \teacheronly{\textcolor{\tred}{$-\frac12$}} \\ \hline
+$h(x)$ & \teacheronly{\textcolor{\tred}{no}} & \teacheronly{\textcolor{\tred}{none}} & \teacheronly{\textcolor{\tred}{$\frac12$}} \\ \hline
+\end{tabular}}
+\end{minipage}
+
+\vspace{6pt}
+\textbf{B.} How does dividing $x-1$ by 2 change the graph of $f$?\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{C.} What happens to the graph of $h$ as $x$ approaches 2?\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\textbf{D.} \textit{Communicate Precisely} How does dividing $x-1$ by $x-2$ change the graph of $f(x)$? (Hint: Compare this to your answer in part (B).)\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}\par\vspace{12pt}
+\rule{\linewidth}{0.4pt}
+
+\vfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{12pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{12pt}
+\hrulefill
+\end{minipage}\par\vfill
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: all three have $x-1$ on top; $f$ and $g$ are lines, $h$ is two curves; $h$ is never drawn at $x=2$; far from 2, $h$ is close to 1. Wonder: why does $h$ break at 2? Does $h$ ever equal 1? What other functions have a variable on the bottom?
+\textbf{TE answers.} A: $f$ yes, slope 1, $y$-intercept $-1$; $g$ yes, slope $\frac12$, $y$-intercept $-\frac12$; $h$ no, $y$-intercept $\frac12$ (the TE leaves $h$'s slope blank; ``none'' is added). B: each $y$-value is half the previous $y$-value. C: as $x$ approaches 2 from the left, $y$ approaches $-\infty$; from the right, $+\infty$ ($h(1.9)=-9$, $h(2.1)=11$). D: the graph is no longer linear.
+\textbf{TE questions.} Before: How are $f$, $g$ and $h$ similar? How are they different? (All contain $x-1$; $g$ and $h$ are fractions.) During: strategies for the slope (two points, or slope-intercept form) and the $y$-intercept (evaluate at 0). Early finishers: end behavior ($f$ and $g$ go to $\pm\infty$; $h$ approaches 1 at both ends and $\pm\infty$ near 2). After: What do you notice about graphs with a variable in the denominator? (Not linear; asymptotes; the domain and range miss some numbers. The TE's own note: not true of every such function.) Habits of Mind: $h$ and the reciprocal function both have a vertical and a horizontal asymptote.
+\textbf{Bridge.} $h$ breaks where its denominator is 0 (Example 2) and levels off at the ratio of the leading coefficients, $\frac11$ (Example 3).}
+
+\pagequote{Dividing by an expression with $x$ in it can break the graph at an asymptote.}
+\studentbreak
+
+\wspart{Example 1}{Rewrite a Rational Function to Identify Asymptotes}
+How is the quotient $g(x)=\dfrac{4x}{x-3}$ related to the reciprocal function, $f(x)=\dfrac1x$? Sketch the graph.\par\vspace{2pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+Use long division to write the rational expression in the form $\dfrac{a}{x-h}+k$.\par\vspace{6pt}
+Divide: \ $4x\div x=\ans{1cm}{$4$}$\par\vspace{4pt}
+Multiply: \ $\ans{0.8cm}{$4$}\,(x-3)=\ans{1.6cm}{$4x-12$}$\par\vspace{6pt}
+Subtract: \ $4x-(\ans{1.6cm}{$4x-12$})=\ans{1cm}{$12$}$ \ (the remainder)\par\vspace{4pt}
+Therefore, $g(x)=\ans{0.8cm}{$4$}+\dfrac{\ans{0.8cm}{$12$}}{x-3}$. \ {\footnotesize\itshape (Like $\frac{13}{4}=3+\frac14$.)}\par\vspace{4pt}
+In terms of $f(x)$, \ $g(x)=\ans{0.8cm}{$12$}\cdot f(x-\ans{0.6cm}{$3$})+\ans{0.6cm}{$4$}$.\par\vspace{6pt}
+VA: $x=\ans{0.8cm}{$3$}$ \quad HA: $y=\ans{0.8cm}{$4$}$\par\vspace{6pt}
+The graph of $f$ is stretched vertically by a factor of \ans{0.8cm}{$12$}, shifted \ans{1.4cm}{up 4} and \ans{1.6cm}{right 3}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-14, xmax=14, ymin=-14, ymax=22, x=0.21cm, y=0.155cm,
+  xtick={-14,-12,...,14}, xticklabels={,,$-10$,,,,,,,,,,$10$,,}, ytick={-14,-12,...,22},
+  yticklabels={,,$-10$,,,,,,,,,,$10$,,,,,$20$,}]
+\node[pl, anchor=north east] at (axis cs:-0.2,-0.3) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, blue!70!black] coordinates {(3,-14) (3,22)};
+\addplot[thick, dashed, green!50!black] coordinates {(-14,4) (14,4)};
+\addplot[very thick, red!80!black, <->, domain=-13.8:2.34, samples=200] {4*x/(x-3)};
+\addplot[very thick, red!80!black, <->, domain=3.67:13.8, samples=200] {4*x/(x-3)};
+\fi
+\end{axis}
+\end{tikzpicture}\par
+{\footnotesize\itshape Draw both asymptotes dashed, then sketch $g$.}
+\end{minipage}
+
+\tnote{TE answer: $g(x)=4+\frac{12}{x-3}=12\cdot f(x-3)+4$; the graph of the parent $f$ is stretched vertically by a factor of 12, shifted up 4 units and right 3 units; vertical asymptote $x=3$ (3 right of $f$'s), horizontal asymptote $y=4$ (4 up). TE Use Structure note: like an improper fraction as a mixed number (the $\frac{13}{4}$ line is an added example). TE question: why is $g$'s vertical asymptote 3 right of $f$'s and its horizontal asymptote up? ($g(x)=12f(x-3)+4$. The TE prints ``2 units up''; its own equation and graph say 4.) The Divide / Multiply / Subtract frame replaces the TE's long-division layout. \textbf{Connects to quiz item 1} (left off the short form: $p(x)=2-\frac{1}{2x+4}$ is this form).}
+
+\wspart{Try It 1}{Rewrite to find the asymptotes}
+Use long division to rewrite each rational function. Find the asymptotes of $f$.\par\vspace{2pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{a.} $f(x)=\dfrac{6x}{2x+1}$\par\vspace{6pt}
+\workbox{\linewidth}{0.75in}\par\vspace{6pt}
+$f(x)=\ans{0.8cm}{$3$}+\dfrac{\ans{0.8cm}{$-3$}}{2x+1}$\par\vspace{4pt}
+VA: $x=\ans{1cm}{$-\frac12$}$ \quad HA: $y=\ans{0.8cm}{$3$}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}\raggedright
+\textbf{b.} $f(x)=\dfrac{x}{x-6}$\par\vspace{6pt}
+\workbox{\linewidth}{0.75in}\par\vspace{6pt}
+$f(x)=\ans{0.8cm}{$1$}+\dfrac{\ans{0.8cm}{$6$}}{x-6}$\par\vspace{4pt}
+VA: $x=\ans{1cm}{$6$}$ \quad HA: $y=\ans{0.8cm}{$1$}$
+\end{minipage}
+
+\vspace{8pt}
+In both parts, the horizontal asymptote is the \ans{2cm}{quotient}. \ {\footnotesize\itshape (Example 3 shows a faster way to find it.)}
+
+\tnote{\textbf{Try It 1, steps to walk aloud (removed from the student copy: the `$6x\div2x=\underline{\ \ }$; $\underline{\ \ }(2x+1)=\underline{\ \ }$' and `Remainder' lines in a and b).} 1. Divide the first terms: a. $6x\div2x=3$; b. $x\div x=1$. 2. Multiply back and subtract: remainders $-3$ and 6. 3. a. $3+\frac{-3}{2x+1}$: VA $x=-\frac12$, HA $y=3$; b. $1+\frac{6}{x-6}$: VA $x=6$, HA $y=1$ (Example 1).}
+\tnote{TE answers: a. $f(x)=3-\frac{3}{2x+1}$; vertical asymptote $x=-\frac12$; horizontal asymptote $y=3$. b. $f(x)=1+\frac{6}{x-6}$; vertical asymptote $x=6$; horizontal asymptote $y=1$. The TE also asks for a sketch (its graphs: a crosses the origin, left branch above $y=3$; b crosses the origin, branches up-right and down-left of $(6,1)$); the sketch is left to Example 4's method. TE question: in Try It 1a, why is there a vertical asymptote at $x=-\frac12$? (There the denominator $2x+1$ is 0.) The frames and the last sentence are added; Example 3 Case 3 (the ratio of the leading coefficients) is the shortcut for the quotient.}
+
+\vspace{4pt}
+% Added (not a TE example): district Q8 divides a cubic by 5x - 4; Example 1 divides a linear. Same steps.
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Same steps, bigger dividend.} Divide $P(x)=2x^3+x^2-5x+5$ by $2x-1$. Repeat \emph{divide, multiply, subtract} until the degree of what is left is less than 1.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.75}%
+\begin{tabular}{|c|c|c|c|}
+\hline
+ & \textbf{Divide} (first term $\div\,2x$) & \textbf{Multiply} by $2x-1$ & \textbf{Subtract}: what is left \\ \hline
+1 & $2x^3\div2x=\tv{1.6cm}{$x^2$}$ & \tv{3.2cm}{$2x^3-x^2$} & \tv{3.4cm}{$2x^2-5x+5$} \\ \hline
+2 & \tv{2.6cm}{$2x^2\div2x=x$} & \tv{3.2cm}{$2x^2-x$} & \tv{3.4cm}{$-4x+5$} \\ \hline
+3 & \tv{2.6cm}{$-4x\div2x=-2$} & \tv{3.2cm}{$-4x+2$} & \tv{3.4cm}{$3$} \\ \hline
+\end{tabular}}\par\vspace{6pt}
+Quotient: \ans{2.6cm}{$x^2+x-2$} \qquad Remainder: \ans{1cm}{$3$}\par\vspace{8pt}
+\textbf{Shortcut check} (Remainder Theorem, Lesson 3-4): $2x-1=0$ when $x=\ans{0.8cm}{$\frac12$}$, and $P(\ans{0.6cm}{$\frac12$})=\ans{2.8cm}{$\frac14+\frac14-\frac52+5$}=\ans{0.8cm}{$3$}$.\par\vspace{4pt}
+{\footnotesize\itshape Dividing by $ax-b$? The remainder is $P\!\left(\frac ba\right)$. Not $P(b)$, and not $P\!\left(\frac ab\right)$.}}}\par
+
+\tnote{Added, not a TE example (district Q8, $(5x^3-11x^2+5x+2)\div(5x-4)$: B, $\frac{38}{25}=P(\frac45)$, divides a cubic; Example 1 divides a linear). $2x^3+x^2-5x+5=(2x-1)(x^2+x-2)+3$, checked. Why the shortcut works: $P(x)=Q(x)(2x-1)+r$, and at $x=\frac12$ the first term is 0. The italic line names the Q8 slips: $P(4)$ and $P(\frac54)$. IXL YN5 drills the long division. Form B Q8 ($4x^4-10x^2+2x+1$ by $4x-1$) is not used.}
+
+\pagequote{Long division writes the function as $\frac{a}{x-h}+k$, so the asymptotes are $x=h$ and $y=k$.}
+\studentbreak
+
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Rational Function.} A \textbf{rational function} is any function defined by a rational expression, such as $R(x)=\frac{P(x)}{Q(x)}$. The domain of $R(x)$ is all values of $x$ for which $Q(x)\neq0$.}}\par
 
 \wspart{Example 2}{Find Multiple Vertical Asymptotes of a Rational Function}
-What are the vertical asymptotes for the graph of $f(x)=\dfrac{3x-2}{x^2+7x+12}$?
-
-\begin{minipage}[t]{0.6\textwidth}
-\vspace{0pt}\raggedright
-Vertical \textbf{asymptotes} can occur at the $x$-values where the function is undefined. Determine where the \textbf{denominator} of the rational function is equal to 0.
-
-\textbf{Step 1} Set the denominator equal to zero and solve.\\[2pt]
-$x^2+7x+12=0$\\
-$(x+3)(x+4)=0$\\
-$x+3=0$ or $x+4=0$\\
-$x=-3$ or $x=-4$
-
-The possible vertical asymptotes are $x=-3$ and $x=-4$.
-
-\textbf{Step 2} Check the \textbf{numerator} there: $3(-3)-2=-11$ and $3(-4)-2=-14$. Neither is 0, so both are asymptotes. Graph the function to check: the graph is not defined at $x=-3$ or $x=-4$. \textbf{These lines are vertical asymptotes.}
-
-{\small Rule (Concept Summary): $x=a$ is a vertical asymptote of $\frac{P(x)}{Q(x)}$ if $Q(a)=0$ and $P(a)\neq0$.\\ Cancel all common factors first. If $x=a$ still makes the reduced denominator 0, it is a vertical asymptote; if not, the graph has a hole at $x=a$. Either way, $a$ is not in the domain.}
-
-\textbf{Domain} (the $x$-values where $Q(x)\neq0$): all real numbers except $-3$ and $-4$.
+What are the vertical asymptotes for the graph of $f(x)=\dfrac{3x-2}{x^2+7x+12}$?\par\vspace{2pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}\raggedright
+Vertical asymptotes can happen at $x$-values where the function is undefined. Find where the denominator equals 0.\par\vspace{6pt}
+$x^2+7x+12=0$\par\vspace{6pt}
+$(\ans{1.4cm}{$x+3$})(\ans{1.4cm}{$x+4$})=0$\par\vspace{6pt}
+$x=\ans{1cm}{$-3$}$ \ or \ $x=\ans{1cm}{$-4$}$\par\vspace{6pt}
+The possible vertical asymptotes are $x=\ans{1cm}{$-3$}$ and $x=\ans{1cm}{$-4$}$.\par\vspace{8pt}
+\textbf{Check the numerator} there: \ $3(-3)-2=\ans{1cm}{$-11$}$, \ $3(-4)-2=\ans{1cm}{$-14$}$.\par\vspace{4pt}
+Is the numerator 0 at either one? \ans{1.2cm}{no}\par\vspace{8pt}
+The graph is not defined at $x=\ans{1cm}{$-3$}$ or $x=\ans{1cm}{$-4$}$. These lines are \ans{3cm}{vertical asymptotes}.\par\vspace{8pt}
+Domain: all real numbers except \ans{2.6cm}{$-3$ and $-4$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.38\textwidth}
-\vspace{0pt}
-\begin{center}
+\begin{minipage}[t]{0.40\textwidth}\vspace{0pt}\centering
 \begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-7.5, xmax=1.5, ymin=-30.5, ymax=80.5,
-  xtick={-7,...,1}, xticklabels={,$-6$,,$-4$,,$-2$,,,}, ytick={-30,-20,...,80}, yticklabels={,,,,,,,,$50$,,,},
-  x=0.6cm, y=0.055cm]
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north west] at (axis cs:0,0) {$O$};
-\addplot[thick, dashed, blue, <->] coordinates {(-4,-30) (-4,80)};
-\addplot[thick, dashed, blue, <->] coordinates {(-3,-30) (-3,80)};
-\addplot[very thick, red, <->, domain=-7.4:-4.37, samples=200] {(3*x-2)/(x^2+7*x+12)};
-\addplot[very thick, red, <->, domain=-3.787:-3.176, samples=200] {(3*x-2)/(x^2+7*x+12)};
-\addplot[very thick, red, <->, domain=-2.73:1.4, samples=300] {(3*x-2)/(x^2+7*x+12)};
-\node[font=\scriptsize, blue, fill=white, inner sep=1pt, anchor=east] at (axis cs:-4.1,72) {$x=-4$};
-\node[font=\scriptsize, blue, fill=white, inner sep=1pt, anchor=west] at (axis cs:-2.9,72) {$x=-3$};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:-1.2,-20) {$f$};
+\begin{axis}[tgrid, axis on top=false, xmin=-7.5, xmax=1.5, ymin=-30, ymax=80, x=0.66cm, y=0.05cm,
+  xtick={-7,...,1}, xticklabels={,$-6$,,$-4$,,$-2$,,,}, ytick={-30,-20,...,80}, yticklabels={,,,,,,,,$50$,,,}]
+\addplot[thick, dashed, blue!70!black] coordinates {(-4,-30) (-4,80)};
+\addplot[thick, dashed, blue!70!black] coordinates {(-3,-30) (-3,80)};
+\addplot[very thick, red!80!black, <->, domain=-7.4:-4.37, samples=200] {(3*x-2)/(x^2+7*x+12)};
+\addplot[very thick, red!80!black, <->, domain=-3.787:-3.176, samples=200] {(3*x-2)/(x^2+7*x+12)};
+\addplot[very thick, red!80!black, <->, domain=-2.73:1.4, samples=300] {(3*x-2)/(x^2+7*x+12)};
+\node[pl, anchor=north west] at (axis cs:0.1,-0.5) {$O$};
+\node[pl, text=red!80!black] at (axis cs:-1.2,-18) {$f$};
+\node[pl, text=blue!70!black, anchor=east] at (axis cs:-4.1,72) {$x=\ans{0.7cm}{$-4$}$};
+\node[pl, text=blue!70!black, anchor=west] at (axis cs:-2.9,72) {$x=\ans{0.7cm}{$-3$}$};
 \end{axis}
-\end{tikzpicture}
-\end{center}
+\end{tikzpicture}\par
+{\footnotesize\itshape Graph the function to check.}
 \end{minipage}
 
-\textbf{Say it:} The vertical asymptotes are $x=\blank[1.2cm]$ and $x=\blank[1.2cm]$ because the \blank[2.5cm] is 0 there and the \blank[2.5cm] is not.
+\tnote{TE answer: the graph is not defined at $x=-3$ or $x=-4$; these lines are vertical asymptotes. TE question: How do you find the factors of $x^2+7x+12$? (4 and 3 multiply to 12 and add to 7.) TE note: use TRACE on a calculator; the cursor jumps from one piece to the next at $-3$ and $-4$. The ``Check the numerator'' and ``Domain'' lines are added (not in the TE example): they come from the Concept Summary (``$x=a$ is a vertical asymptote of $\frac{P(x)}{Q(x)}$ if $Q(a)=0$ and $P(a)\neq0$'') and the concept box above, and they set up the box below.}
 
-\newpage
+\vspace{2pt}
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Hole or asymptote?} \ $x=a$ is a vertical asymptote of $\dfrac{P(x)}{Q(x)}$ if $Q(a)=0$ and $P(a)\neq0$. If $P(a)=0$ too, cancel the common factor first. If $a$ no longer makes the denominator 0, the graph has a \textbf{hole} at $x=a$, not an asymptote. Either way, $a$ is \textbf{not in the domain}.\par\vspace{6pt}
+\textit{Same denominator, new numerator:} \ $p(x)=\dfrac{x+4}{x^2+7x+12}=\dfrac{x+4}{(x+3)(x+4)}=\dfrac{1}{\ans{1.3cm}{$x+3$}}$ \quad for $x\neq\ans{0.8cm}{$-4$}$\par\vspace{6pt}
+Hole at $x=\ans{1cm}{$-4$}$ \qquad Vertical asymptote: $x=\ans{1cm}{$-3$}$ \qquad Domain: all real numbers except \ans{2.4cm}{$-3$ and $-4$}}}\par
 
-\wspart{Try It 2}{Vertical asymptotes}
-Find the vertical asymptotes for each function. Graph the function to check your work.
+\tnote{The box is added (not a TE example). Its rule is the Concept Summary's; the TE's Example 2 purposeful questions ask it: Are there rational functions with no vertical asymptotes? (A denominator that is never 0, or factors of the denominator that are also in the numerator.) How would the graph look if a factor were in both? (A discontinuity, not an asymptote.) The TE says students are not expected to graph holes at this level, but district Q2, Q3 and Q12 and quiz item 2 all turn on them: Q2's domain keeps the cancelled 2 (B, not A); Q3 and Q12 drop the cancelled factor's asymptote (Q3 B, not D; Q12 A, not B); quiz item 2's $(x+1)^2$ cancels one $x+1$ (D, $x=4$).}
 
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{a.} $g(x)=\dfrac{5x}{x^2-x-6}$
-
-\vspace{4pt}
-denominator factored: \blank[3cm]\\[6pt]
-denominator is 0 at: \blank[3cm]\\[6pt]
-numerator at those $x$-values: \blank[2.2cm]\\[6pt]
-vertical asymptotes: \blank[3.5cm]
+\wspart{Try It 2}{Find the vertical asymptotes}
+Find the vertical asymptotes for each function. Graph the function to check your work.\par\vspace{2pt}
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\textbf{a.} $g(x)=\dfrac{5x}{x^2-x-6}$\par\vspace{6pt}
+\workbox{\linewidth}{1.25in}\par\vspace{8pt}
+Vertical asymptotes: \ans{3cm}{$x=-2$ and $x=3$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{b.} $h(x)=\dfrac{7-x}{(x-5)(x+1)(x+3)}$
-
-\vspace{4pt}
-denominator is 0 at: \blank[3cm]\\[6pt]
-numerator at those $x$-values: \blank[2.2cm]\\[6pt]
-vertical asymptotes: \blank[3.5cm]
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+\textbf{b.} $h(x)=\dfrac{7-x}{(x-5)(x+1)(x+3)}$\par\vspace{6pt}
+\workbox{\linewidth}{0.9in}\par\vspace{8pt}
+Vertical asymptotes: \ans{3.6cm}{$x=-3$, $x=-1$, $x=5$}\par\vspace{16pt}
+Domain: all real numbers except \ans{2.2cm}{$-3$, $-1$, $5$}
 \end{minipage}
+
+\tnote{TE answers: a. $x=-2$ and $x=3$. b. $x=-3$, $x=-1$ and $x=5$. The ``Denominator factored / is 0 at / Numerator there'' frames and b's domain line are added scaffolds. Neither Try It has a hole; the box above is where the hole lives.}
+
+\tnote{\textbf{Try It 2, steps to walk aloud (removed from the student copy: `Denominator factored', `Denominator is 0 at' and `Numerator at those $x$-values' lines).} 1. Factor the denominator: a. $(x-3)(x+2)$. 2. Set it equal to 0: a. $3,-2$; b. $5,-1,-3$. 3. Check the numerator is not 0 there (a. 15, $-10$; b. 2, 8, 10), as in Example 2.}
+
+\pagequote{A vertical asymptote is where the denominator is 0 and the numerator is not.}
+\studentbreak
 
 \wspart{Example 3}{Find Types of Horizontal Asymptotes}
-What are the horizontal asymptotes for the graph of $f(x)=\dfrac{3x-2}{x^2+7x+12}$?
-
-A horizontal asymptote describes \textbf{end behavior}: what $y$ does as $x\to\infty$ or $x\to-\infty$. Compare the \textbf{degree} (highest power) of the \textbf{numerator} with the degree of the \textbf{denominator}. There are three cases.
-
-\vspace{2pt}
-\begin{minipage}[t]{0.32\textwidth}
-\raggedright\textbf{Case 1:} degree of numerator $<$ degree of denominator. Horizontal asymptote $y=0$.
-
-$g(x)=\dfrac{x+4}{x^2+1}$ \quad (1 $<$ 2)
-
+What are the horizontal asymptotes for the graph of $f(x)=\dfrac{3x-2}{x^2+7x+12}$?\par\vspace{2pt}
+Horizontal asymptotes describe end behavior. Look at three cases to find them.\par\vspace{4pt}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+\textbf{Case 1:} When the degree of the numerator is less than the degree of the denominator, there is a horizontal asymptote at $y=\ans{0.8cm}{$0$}$.\par\vspace{4pt}
+Consider $g(x)=\dfrac{x+4}{x^2+1}$.\par\vspace{2pt}
+\centering
 \begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-60, xmax=60, ymin=-2, ymax=6,
-  xtick={-48,-24,24,48}, ytick={2,4}, minor xtick={-60,-48,...,60}, minor ytick={-2,...,6},
-  minor grid style={gray!45}, x=0.043cm, y=0.4cm]
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north west] at (axis cs:0,0) {$O$};
-\addplot[very thick, red, <->, domain=-57:57, samples=401] {(x+4)/(x^2+1)};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:30,3) {$g$};
+\begin{axis}[tgrid, xmin=-60, xmax=60, ymin=-2, ymax=6, x=0.045cm, y=0.38cm,
+  xtick={-60,-48,...,60}, xticklabels={,$-48$,,$-24$,,,,,$24$,,$48$}, ytick={-2,...,6}, yticklabels={,,,,$2$,,$4$,,}]
+\addplot[very thick, red!80!black, <->, domain=-57:57, samples=401] {(x+4)/(x^2+1)};
+\node[pl, text=red!80!black] at (axis cs:30,3) {$g$};
 \end{axis}
-\end{tikzpicture}
-
-The bottom grows faster, so $g(x)\to0$.
+\end{tikzpicture}\par\raggedright
+Degrees: top \ans{0.7cm}{$1$}, bottom \ans{0.7cm}{$2$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\raggedright\textbf{Case 2:} degree of numerator $>$ degree of denominator. \textbf{No} horizontal asymptote.
-
-$h(x)=\dfrac{x^2+1}{x+2}$ \quad (2 $>$ 1)
-
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+\textbf{Case 2:} When the degree of the numerator is greater than the degree of the denominator, there is \ans{2cm}{no} horizontal asymptote.\par\vspace{4pt}
+Consider $h(x)=\dfrac{x^2+1}{x+2}$.\par\vspace{2pt}
+\centering
 \begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-25, xmax=25, ymin=-20, ymax=15,
-  xtick={-20,-10,10,20}, ytick={-10,10}, yticklabels={}, minor xtick={-25,-20,...,25}, minor ytick={-20,-15,...,15},
-  minor grid style={gray!45}, x=0.1cm, y=0.1cm]
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=north west] at (axis cs:0,0) {$O$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=east] at (axis cs:25,10) {$10$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=east] at (axis cs:25,-10) {$-10$};
-\addplot[very thick, red, <->, domain=-17.4:-2.35, samples=150] {(x^2+1)/(x+2)};
-\addplot[very thick, red, <->, domain=-1.68:16, samples=200] {(x^2+1)/(x+2)};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:17,6) {$h$};
+\begin{axis}[tgrid, xmin=-25, xmax=25, ymin=-20, ymax=15, x=0.108cm, y=0.108cm,
+  xtick={-25,-20,...,25}, xticklabels={,$-20$,,$-10$,,,,$10$,,$20$,}, ytick={-20,-15,...,15}, yticklabels={,,$-10$,,,,$10$,}]
+\addplot[very thick, red!80!black, <->, domain=-17.4:-2.35, samples=150] {(x^2+1)/(x+2)};
+\addplot[very thick, red!80!black, <->, domain=-1.68:16, samples=200] {(x^2+1)/(x+2)};
+\node[pl, text=red!80!black] at (axis cs:19,8) {$h$};
 \end{axis}
-\end{tikzpicture}
-
-The top grows faster, so $y\to\pm\infty$.
+\end{tikzpicture}\par\raggedright
+Degrees: top \ans{0.7cm}{$2$}, bottom \ans{0.7cm}{$1$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\raggedright\textbf{Case 3:} degrees equal. Horizontal asymptote $y=$ the ratio of the \textbf{leading coefficients}.
-
-$k(x)=\dfrac{2x^2+x+1}{x^2-1}$ \quad (2 $=$ 2)
-
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+\textbf{Case 3:} When the degree of the numerator is equal to the degree of the denominator, there is a horizontal asymptote at $y=\frac{p}{q}$, where $\frac{p}{q}$ is the ratio of the \ans{2.6cm}{leading coefficients}.\par\vspace{4pt}
+Consider $k(x)=\dfrac{2x^2+x+1}{x^2-1}$.\par\vspace{2pt}
+\centering
 \begin{tikzpicture}
-\begin{axis}[sheetgrid, xmin=-20, xmax=20, ymin=-15, ymax=15,
-  xtick={-16,-8,8,16}, ytick={-12,-6,6,12}, yticklabels={}, minor xtick={-20,-16,...,20}, minor ytick={-15,-12,...,15},
-  minor grid style={gray!45}, x=0.12cm, y=0.12cm, xlabel={}]
-\node[anchor=north east, inner sep=1pt, yshift=-2pt] at (axis cs:20,0) {$x$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=south west] at (axis cs:0,0) {$O$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=east] at (axis cs:20,12) {$12$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=east] at (axis cs:20,6) {$6$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=east] at (axis cs:20,-6) {$-6$};
-\node[font=\scriptsize, fill=white, inner sep=1pt, anchor=east] at (axis cs:20,-12) {$-12$};
-\addplot[very thick, red, <->, domain=-19:-1.1005, samples=200] {(2*x^2+x+1)/(x^2-1)};
-\addplot[very thick, red, <->, domain=-0.9283:0.8617, samples=100] {(2*x^2+x+1)/(x^2-1)};
-\addplot[very thick, red, <->, domain=1.2116:19, samples=200] {(2*x^2+x+1)/(x^2-1)};
-\node[font=\scriptsize, red, fill=white, inner sep=1pt] at (axis cs:12,8) {$k$};
-\node[font=\scriptsize, red, fill=white, inner sep=0.5pt, anchor=south] at (axis cs:-11,2.6) {$y\to2$};
+\begin{axis}[tgrid, xmin=-20, xmax=20, ymin=-15, ymax=15, x=0.135cm, y=0.12cm,
+  xtick={-20,-16,...,20}, xticklabels={,$-16$,,$-8$,,,,$8$,,$16$,}, ytick={-15,-12,...,15}, yticklabels={,,,,,,,$6$,,$12$,}]
+\addplot[very thick, red!80!black, <->, domain=-17.5:-1.1005, samples=200] {(2*x^2+x+1)/(x^2-1)};
+\addplot[very thick, red!80!black, <->, domain=-0.9283:0.8617, samples=100] {(2*x^2+x+1)/(x^2-1)};
+\addplot[very thick, red!80!black, <->, domain=1.2116:17.5, samples=200] {(2*x^2+x+1)/(x^2-1)};
+\node[pl, anchor=east] at (axis cs:-1.5,-6) {$-6$};
+\node[pl, anchor=east] at (axis cs:-1.5,-12) {$-12$};
+\node[pl, text=red!80!black] at (axis cs:12,9) {$k$};
 \end{axis}
-\end{tikzpicture}
-
-Long division: $k(x)=2+\dfrac{x+3}{x^2-1}$,\\ so $y=\frac21=2$.
+\end{tikzpicture}\par\raggedright
+$k(x)=2+\dfrac{x+3}{x^2-1}$, so $y=\dfrac{\ans{0.6cm}{$2$}}{\ans{0.6cm}{$1$}}$
 \end{minipage}
 
-\vspace{4pt}
-\textbf{Back to $f$.} $f(x)=\dfrac{3x-2}{x^2+7x+12}$: the numerator has degree 1 and the denominator has degree 2. That is Case 1, so the horizontal asymptote is $\boldsymbol{y=0}$.
+\vspace{8pt}
+For the function $f(x)=\dfrac{3x-2}{x^2+7x+12}$, the degree of the numerator is \ans{0.8cm}{$1$} and the degree of the denominator is \ans{0.8cm}{$2$}. That is Case \ans{0.7cm}{$1$}, so $f$ has a horizontal asymptote at $y=\ans{0.8cm}{$0$}$.\par\vspace{8pt}
+\textit{Watch the order:} in $\dfrac{7-2x}{4+x}$ the leading coefficients are \ans{0.8cm}{$-2$} and \ans{0.8cm}{$1$}, so $y=\ans{0.8cm}{$-2$}$. \ {\footnotesize\itshape The leading term has the highest power, wherever it is written.}
 
-\textbf{Say it:} The degree of the numerator of $f$ is \blank[1cm] and the degree of the denominator is \blank[1cm], so the horizontal asymptote is \blank[2cm] because \dots\lines[1]
+\tnote{TE answer: $f$ has a horizontal asymptote at $y=0$ (the TE's last sentence calls the function $k(x)$; it means $f$). TE notes: Case 1, the denominator gets very large compared to the numerator, so the value goes to 0; Case 2, the numerator gets large, so $y\to\pm\infty$; Case 3, by long division $k(x)=2+\frac{x+3}{x^2-1}$, and the fraction goes to 0, so $y\to2$. TE question: What happens to a fraction as the denominator approaches infinity? (It approaches 0, when the numerator is fixed or grows more slowly.) Study Tip: vertical asymptotes from the denominator; horizontal from comparing degrees. The ``Degrees'' lines and the ``Watch the order'' line are added: district Q3 ($1-3x-4x^2$, leading coefficient $-4$) and quiz items 3 and 5 write the terms low to high. $\frac{7-2x}{4+x}$ is new ($y=-2$; VA $x=-4$).}
 
-\newpage
-
-\wspart{Try It 3}{Horizontal asymptotes}
-What are the horizontal asymptotes of the graph of each function?
-
-\begin{minipage}[t]{0.32\textwidth}
-\textbf{a.} $g(x)=\dfrac{2x^2+x-9}{2x-8}$
-
-\vspace{4pt}
-degree on top: \blank[1cm]\\[4pt]
-degree on bottom: \blank[1cm]\\[4pt]
-horizontal asymptote:\\[4pt] \blank[3.5cm]
+\wspart{Try It 3}{Find the horizontal asymptotes}
+What are the horizontal asymptotes of the graph of each function?\par\vspace{2pt}
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+\textbf{a.} $g(x)=\dfrac{2x^2+x-9}{2x-8}$\par\vspace{6pt}
+\vspace{40pt}
+Horizontal asymptote:\par\vspace{14pt}\ans{3.6cm}{none}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\textbf{b.} $h(x)=\dfrac{x^2+5x+4}{3x^2-12}$
-
-\vspace{4pt}
-degree on top: \blank[1cm]\\[4pt]
-degree on bottom: \blank[1cm]\\[4pt]
-horizontal asymptote:\\[4pt] \blank[3.5cm]
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+\textbf{b.} $h(x)=\dfrac{x^2+5x+4}{3x^2-12}$\par\vspace{6pt}
+\vspace{40pt}
+Horizontal asymptote:\par\vspace{14pt}\ans{3.6cm}{$y=\frac13$}
 \end{minipage}\hfill
-\begin{minipage}[t]{0.32\textwidth}
-\textbf{c.} $k(x)=\dfrac{x}{(2x-1)(x+6)}$
-
-\vspace{4pt}
-degree on top: \blank[1cm]\\[4pt]
-degree on bottom: \blank[1cm]\\[4pt]
-horizontal asymptote:\\[4pt] \blank[3.5cm]
+\begin{minipage}[t]{0.32\textwidth}\vspace{0pt}\raggedright
+\textbf{c.} $k(x)=\dfrac{x}{(2x-1)(x+6)}$\par\vspace{6pt}
+\vspace{40pt}
+Horizontal asymptote:\par\vspace{14pt}\ans{3.6cm}{$y=0$}
 \end{minipage}
 
-\textbf{Say it:} In part b the asymptote is not $y=0$ because the degrees are \blank[2cm], so I use the ratio of the \blank[3.5cm].
+\vspace{10pt}
+In part b the asymptote is not $y=0$ because \hrulefill\par\vspace{16pt}
+\rule{\textwidth}{0.4pt}
 
-% R5: structural parallel of 4-2 Lesson Quiz item 4 (water added to a 12% salt mixture, f(x)=1.2/(x+10));
-% no Try It rehearses that context. Same structure, different numbers and setting.
-\wspart{Practice}{Adding water to a mixture}
-A juice maker adds $x$ liters of water to a tank that holds 5 liters of a drink that is 20\% sugar. The fraction of the new mixture that is sugar is $f(x)=\dfrac{1}{x+5}$.
+\tnote{TE answers: a. no horizontal asymptote. b. $y=\frac13$. c. $y=0$ (multiply out: $2x^2+11x-6$, degree 2). TE Common Error (3b): students see the larger $x^2$ coefficient in the denominator and say $y=0$; have them graph $\frac{x^2}{3x^2}$ and compare its end behavior with $h$'s. TE question: what do the degrees tell you? (a: top greater, none; b: equal, ratio; c: bottom greater, $y=0$.) The degree / case frames and the part-b sentence are added. RtI (TE): evaluate $\frac{5x-1}{2x+3}$ and $\frac{17x-1}{3x+3}$ for large $x$; they approach $\frac52$ and $\frac{17}{3}$.}
 
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{a.} Why is the numerator 1?\lines[2]
+\tnote{\textbf{Try It 3, steps to walk aloud (removed from the student copy: the `Degree on top' and `Degree on bottom' lines).} 1. Find each degree (c: multiply out, $2x^2+11x-6$). 2. Pick the case from Example 3: a. top bigger, none; b. equal, $\frac13$; c. bottom bigger, $y=0$.}
 
-\textbf{b.} How many liters of water must be added to make a 4\% sugar mixture? (4\% $=0.04$. Solve $\frac{1}{x+5}=0.04$, or graph $y=f(x)$ and $y=0.04$ and find where they meet.)\lines[3]
+\pagequote{I compare the degrees of the numerator and the denominator to find the horizontal asymptote.}
+\studentbreak
+
+\wspart{Example 4}{Graph a Function of the Form $\frac{ax+b}{cx+d}$}
+What is the graph of the function $f(x)=\dfrac{2x+1}{3x-4}$?\par\vspace{2pt}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+\textbf{Step 1} Find any vertical asymptote (\emph{as in Example 2}).\par\vspace{24pt}
+\teacheronly{\vspace{-22pt}\textcolor{red!70!black}{$3x-4=0$, $x=\frac43$; numerator $\frac{11}{3}\neq0$: VA $x=\frac43$}\par\vspace{8pt}}
+\textbf{Step 2} Find any horizontal asymptote (\emph{as in Example 3}).\par\vspace{24pt}
+\teacheronly{\vspace{-22pt}\textcolor{red!70!black}{same degrees: $y=\frac23$}\par\vspace{8pt}}
+\textbf{Step 3} Graph the function.\par\vspace{2pt}
+Draw the asymptotes dashed. Choose $x$-values on either side of the vertical asymptote and evaluate.\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1.6}\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{|c|c|c|c|c|c|}
+\hline
+$x$ & $-2$ & $-0.5$ & $0$ & $2$ & $4$ \\ \hline
+$f(x)$ & \tv{0.9cm}{$0.3$} & \tv{0.9cm}{$0$} & \tv{0.9cm}{$-0.25$} & \tv{0.9cm}{$2.5$} & \tv{0.9cm}{$1.125$} \\ \hline
+\end{tabular}}\par\vspace{4pt}
+Plot the points and sketch the graph through the points.
 \end{minipage}\hfill
-\begin{minipage}[t]{0.48\textwidth}
-\textbf{c.} What is the horizontal asymptote of $f$? What does it mean for the drink when a lot of water is added?\lines[3]
-
-\textbf{d.} The vertical asymptote is $x=-5$. Why does it not matter here?\lines[2]
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-5, xmax=5, ymin=-5, ymax=5, x=0.56cm, y=0.56cm,
+  xtick={-5,...,5}, xticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}, ytick={-5,...,5}, yticklabels={,$-4$,,$-2$,,,,$2$,,$4$,}]
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.05) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, green!50!black] coordinates {(1.3333,-5) (1.3333,5)};
+\addplot[thick, dashed, blue!70!black] coordinates {(-5,0.6667) (5,0.6667)};
+\addplot[very thick, red!80!black, <->, domain=-4.9:1.0, samples=150] {(2*x+1)/(3*x-4)};
+\addplot[very thick, red!80!black, <->, domain=1.67:4.9, samples=150] {(2*x+1)/(3*x-4)};
+\addplot[only marks, mark=*, mark size=1.5pt, red!80!black] coordinates {(-2,0.3) (-0.5,0) (0,-0.25) (2,2.5) (4,1.125)};
+\fi
+\end{axis}
+\end{tikzpicture}
 \end{minipage}
 
-\newpage
+\tnote{TE answer: vertical asymptote $x=\frac43$, horizontal asymptote $y=\frac23$; points $f(2)=2.5$, $f(4)=1.125$, $f(0)=-0.25$, $f(-0.5)=0$, $f(-2)=0.3$; the left branch passes below $y=\frac23$ and the right branch is above it. TE question: how do you know which technique finds the horizontal asymptote? (Same degree: the ratio of the leading coefficients.) TE Reason note: time $=\frac{\text{distance}}{\text{rate}}$ at a fixed distance is a reciprocal function; going faster, the time approaches 0 but never reaches it (the asymptote). The numerator check in Step 1 is added (the hole box). \textbf{Heads-up:} the TE's $f$ has the same asymptotes as graded quiz item 3, $\frac{3-2x}{4-3x}$ (A, $x=\frac43$, $y=\frac23$); it is the TE's own example, so it is printed as is.}
 
-\wspart{IXL}{Practice for the quiz}
-Go to IXL, Algebra 2. Type the code in the search box. Do the starred skills first.
+\wspart{Try It 4}{Graph each function}
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}\raggedright
+\textbf{a.} $f(x)=\dfrac{4x-3}{x+8}$\par\vspace{4pt}
+{\footnotesize\itshape Use a larger viewing window on a calculator ($x$ from $-20$ to $20$, $y$ from $-40$ to $40$) to check your graph.}\par\vspace{8pt}
+\textbf{b.} $g(x)=\dfrac{3x+2}{x-1}$\par\vspace{4pt}
+\workbox{\linewidth}{1.0in}\par\vspace{6pt}
+Graph $g$ on the grid.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-4, xmax=5, ymin=-6, ymax=10, x=0.56cm, y=0.3cm,
+  xtick={-4,...,5}, xticklabels={,,$-2$,,,,$2$,,$4$,}, ytick={-6,-4,...,10}, yticklabels={,$-4$,,,,$4$,,$8$,}]
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, green!50!black] coordinates {(1,-6) (1,10)};
+\addplot[thick, dashed, blue!70!black] coordinates {(-4,3) (5,3)};
+\addplot[very thick, red!80!black, <->, domain=-3.9:0.44, samples=150] {(3*x+2)/(x-1)};
+\addplot[very thick, red!80!black, <->, domain=1.72:4.9, samples=150] {(3*x+2)/(x-1)};
+\addplot[only marks, mark=*, mark size=1.5pt, red!80!black] coordinates {(-2,1.3333) (0,-2) (2,8) (3,5.5)};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
 
-\vspace{2pt}
-\begin{tabularx}{\textwidth}{l Y Y}
-\toprule
-\textbf{Code} & \textbf{Skill} & \textbf{Feeds} \\
-\midrule
-\ixlrow{7JJ $\bigstar$}{Rational functions: asymptotes and excluded values}{Quiz 2, 3 and 5: both asymptotes from the equation (Examples 2 and 3)}
-\ixlrow{79Q $\bigstar$}{Domain of rational functions}{Quiz 2 and 3: the denominator is 0 at a vertical asymptote and the value is left out of the domain (Example 2)}
-\ixlrow{ULD}{Domain and range of reciprocal functions}{Warm-up from Lesson 4-1 (Quiz 1, full Savvas quiz only)}
-\ixlrow{UB5 $\bigstar$}{Factor quadratics}{Quiz 2 (bonus): factor a denominator to find where it is 0 (Example 2, Try It 2a, Exit question)}
-\bottomrule
-\end{tabularx}
+\tnote{TE answers: see the TE graphs. a: asymptotes $x=-8$ and $y=4$ (the TE's window, $x$ from $-20$ to $20$, $y$ from $-40$ to $40$); b: asymptotes $x=1$ and $y=3$, the curve crosses $y=-2$ at $x=0$ and the $x$-axis at $x=-\frac23$. TE question: what strategies did you use? (Denominator $=0$ for the vertical asymptote, the ratio of the leading coefficients for the horizontal, sketch the asymptotes, then test points.) The tables and a's window line are added; a is not graphed on paper because its window does not fit.}
 
-\vspace{4pt}
-\textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}
+% Practice (R5): parallels of district Q8 (Practice 1), Q2 + Q3 + Q12 with quiz items 2 and 3 (Practice 2),
+% and Q18 + Q16 with quiz item 5 (Practice 3), with new numbers. Each one is built so the usual slip gives a
+% printed distractor.
+\tnote{\textbf{Try It 4 and Example 4, steps to walk aloud (removed from the student copy: Example 4's Step 1 and Step 2 rows; Try It 4's VA / HA lines and b's $x$ / $g(x)$ table).} Example 4: VA $x=\frac43$ (numerator $\frac{11}{3}\neq0$); equal degrees, HA $y=\frac23$. Try It 4: 1. VA where the denominator is 0 (a. $x=-8$; b. $x=1$). 2. Equal degrees: HA a. $y=4$; b. $y=3$. 3. Pick $x$ on both sides of the VA and evaluate (b: $g(-2)=\frac43$, $g(0)=-2$, $g(2)=8$, $g(3)=5.5$), then sketch (Step 3).}
 
-% DOK 3: Practice & Problem Solving 10 (Error Analysis), tied to Example 3 in the TE item analysis.
-\wspart{Exit question}{Describe and correct the error}
-\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-Juanita is trying to determine the vertical and horizontal asymptotes for the graph of the function $f(x)=\dfrac{x^2+3x-4}{x^2-x-12}$. Here is her work:
+\pagequote{When the degrees are equal, the horizontal asymptote is the ratio of the leading coefficients.}
+\studentbreak
 
-\begin{center}
-\begin{tabular}{l}
-$f(x)=\dfrac{x^2+3x-4}{x^2-x-12}=\dfrac{(x+4)(x-1)}{(x+3)(x-4)}$\\[8pt]
-vertical asymptote: $x=-3$, $x=4$\\
-horizontal asymptote: $y=-4$, $y=1$ \quad\textcolor{red}{\Large$\times$}
-\end{tabular}
-\end{center}
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Remainder.} What is the remainder when $P(x)=3x^3-4x^2+2x-1$ is divided by $3x-2$?\par\vspace{2pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\textbf{A.} $11$ \quad\ \textbf{B.} $\dfrac{25}{8}$ \quad\ \textbf{C.} $-\dfrac{5}{9}$ \quad\ \textbf{D.} $-5$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.62in}
+\end{minipage}
 
-Describe and correct the error Juanita made in determining the vertical and horizontal asymptotes.
+\tnote{Not a TE item (it parallels district Q8, the remainder of $5x^3-11x^2+5x+2$ by $5x-4$: B, $\frac{38}{25}=P(\frac45)$; TE Example 1's long division is on page 2). Answer \textbf{C, $-\frac59$}: $P(\frac23)=\frac89-\frac{16}{9}+\frac{12}{9}-\frac99=-\frac59$. Why it works: $P(x)=Q(x)(3x-2)+r$, and $3x-2=0$ at $x=\frac23$, so $r=P(\frac23)$. Second route: long division (Example 1's tool) gives quotient $x^2-\frac23x+\frac29$ and remainder $-\frac59$; synthetic division by $x-\frac23$ gives the same remainder. Distractors: A (11) is $P(2)$, the constant of $3x-2$ without dividing by 3; B ($\frac{25}{8}$) is $P(\frac32)$, the fraction flipped; D ($-5$) is $P(-\frac23)$, the sign slip. The answer avoids Q8's slot B, and no choice repeats a Q8 choice.}
 
-\vspace{4pt}
-Juanita's vertical asymptotes are \blank[2.5cm] because the \blank[2.5cm] is 0 at $x=-3$ and $x=4$ and the numerator is not.
+\vfill
+\textbf{2. Hole or asymptote?} \ $f(x)=\dfrac{x^2+x-6}{6+x-2x^2}$ \quad \textbf{a.} What are the horizontal and vertical asymptotes of the graph of $f$?\par\vspace{2pt}
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.42\textwidth}p{0.55\textwidth}@{}}
+\rule{0pt}{22pt}\textbf{A.} $y=\dfrac16$ \ and \ $x=-\dfrac32$ & \textbf{B.} $y=-\dfrac12$; \ $x=2$ \ and \ $x=-\dfrac32$ \\[13pt]
+\textbf{C.} $y=-\dfrac12$ \ and \ $x=-\dfrac32$ & \textbf{D.} $y=-\dfrac12$ \ and \ $x=\dfrac32$ \\
+\end{tabular}}\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}\vspace{0pt}
+\textbf{b.} Domain: all real numbers except \ans{2.4cm}{$-\frac32$ and $2$}\par\vspace{8pt}
+\textbf{c.} The graph has a hole at $x=\ans{1cm}{$2$}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}
 
-\vspace{6pt}
-Her horizontal asymptotes are wrong because she used \blank[5cm].
+\tnote{Not a TE item (it parallels district Q3, $\frac{x^2-3x-4}{1-3x-4x^2}$: B; Q12, $\frac{x+3}{x^4-81}$: A; Q2's domain, B; quiz items 2 (D) and 3 (A)). Answer \textbf{a. C}: $f=\frac{(x+3)(x-2)}{-(2x+3)(x-2)}=-\frac{x+3}{2x+3}$ for $x\neq2$; vertical asymptote $x=-\frac32$ only; horizontal $y=\frac{1}{-2}=-\frac12$ (equal degrees; the leading coefficient of $6+x-2x^2$ is $-2$). \textbf{b.} all reals except $-\frac32$ and 2 (2 stays out of the domain even though $x-2$ cancels: Q2's point). \textbf{c.} hole at $x=2$ (at $y=-\frac57$). Distractors: A reads the first-written term, 6, as leading (the ascending slip, Q3's trap); B keeps the cancelled $x=2$ (Q3's D, Q12's B); D is the sign slip on $2x+3=0$. The answer avoids slots A, B and D (Q3, Q12, quiz items 2 and 3), and no choice repeats a quiz or district choice.}
 
-\vspace{6pt}
-The degree of the numerator is \blank[1.2cm] the degree of the denominator, so the horizontal asymptote is $y=\blank[1.2cm]$, the ratio of the \blank[4cm].
-\lines[2]
-}}
+\vfill
+\textbf{3. Select all.} Which functions have graphs with a horizontal asymptote at $y=-2$? Select all that apply.\par\vspace{3pt}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{1}\begin{tabular}{@{}l@{\qquad}l@{}}
+\rule{0pt}{20pt}$\square$ \textbf{A.} $y=\dfrac{-2x+5}{x-1}$ & $\square$ \textbf{B.} $y=\dfrac{-2}{x+3}$ \\[7pt]
+$\square$ \textbf{C.} $y=\dfrac{-2x^2+1}{x+4}$ & $\square$ \textbf{D.} $y=\dfrac{3}{x+2}-2$ \\[10pt]
+$\square$ \textbf{E.} $y=\dfrac{4x^2-1}{3-2x^2}$ & \\
+\end{tabular}}\par\vspace{6pt}
+\textbf{b.} Graph choice A.\par\vspace{3pt}
+\workbox{\linewidth}{0.8in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-4.5, xmax=5.5, ymin=-8.5, ymax=4.5, x=0.5cm, y=0.32cm,
+  xtick={-4,...,5}, xticklabels={$-4$,,$-2$,,,,$2$,,$4$,}, ytick={-8,...,4}, yticklabels={$-8$,,$-6$,,$-4$,,$-2$,,,,$2$,,$4$}]
+\node[pl, anchor=north west] at (axis cs:0.1,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, blue!70!black] coordinates {(1,-8.5) (1,4.5)};
+\addplot[thick, dashed, blue!70!black] coordinates {(-4.5,-2) (5.5,-2)};
+\addplot[thick, red!80!black, <->, domain=-4.4:0.6, samples=100] {(-2*x+5)/(x-1)};
+\addplot[thick, red!80!black, <->, domain=1.5:5.4, samples=100] {(-2*x+5)/(x-1)};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels district Q18, HA $y=7$, select all: B, C; quiz item 5, HA $y=-3$: C; and, in part b, district Q16, $\frac{5x+1}{2x-5}$: A, $y=2.5$, $x=2.5$, by TE Example 4's method, now in this packet). Answer \textbf{A, D and E}: A equal degrees, $\frac{-2}{1}$; D is the $\frac{a}{x-h}+k$ form of Example 1: it shifts $\frac{3}{x}$ down 2, like Q18's C ($7+\frac1x$); E equal degrees, $\frac{4}{-2}$ (the denominator is written low to high). Distractors: B is a constant over a linear (Case 1, $y=0$), like Q18's A; C has the higher degree on top (Case 2, none). The answers avoid Q18's B and C and quiz item 5's C. b: VA $x=1$, HA $y=-2$; points $(-1,-3.5)$, $(0,-5)$, $(2,1)$, $(3,-0.5)$; $x$-intercept $2.5$; left branch below $y=-2$, right branch above. By long division (Example 1), $\frac{-2x+5}{x-1}=-2+\frac{3}{x-1}$: the parent $\frac1x$ stretched by 3, right 1, down 2.}
+
+\tnote{\textbf{Practice 1--3, steps to walk aloud (removed from the student copy: 1: `$3x-2=0$ when $x=\underline{\ \ }$, so the remainder is $P(\underline{\ \ })$ (Remainder Theorem)'; 2: `Numerator factored' and `Denominator, highest power first' frames; 3b: the VA / HA blanks, `Plot the points, then sketch.' and the $x$ / $y$ table).} 1. $3x-2=0$ at $x=\frac23$; the remainder is $P(\frac23)$. 2. Factor: $(x+3)(x-2)$ over $-(2x+3)(x-2)$; the common $x-2$ is a hole, so VA $x=-\frac32$, HA $y=-\frac12$. 3b. VA $x=1$, HA $y=-2$; points $(-1,-3.5)$, $(0,-5)$, $(2,1)$, $(3,-0.5)$.}
+
+\studentbreak
+
+% Practice 4-6 (Nov 18 expansion): Q8 again (Practice 4), Q16 with quiz item 3 (Practice 5), quiz item 1's
+% form (Practice 6). MC slots: Practice 4 (Q8 B) keyed D; Practice 5 (Q16 A, quiz 3 A, quiz 5 C) keyed B; Practice 6
+% (quiz 1 C) keyed B.
+\wspart{Practice}{More for the test}
+\textbf{4. Remainder.} What is the remainder when $P(x)=2x^3+3x^2-x+4$ is divided by $2x+1$?\par\vspace{2pt}
+\begin{minipage}[t]{0.42\textwidth}\vspace{0pt}
+\textbf{A.} $2$ \qquad \textbf{B.} $\dfrac92$ \qquad \textbf{C.} $30$ \qquad \textbf{D.} $5$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.55\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.95in}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels district Q8: B, $\frac{38}{25}$). Answer \textbf{D, 5}: $P(-\frac12)=-\frac14+\frac34+\frac12+4=5$; long division gives quotient $x^2+x-1$, remainder 5. Distractors: A is $P(-2)$ (the constant of $2x+1$ flipped, not divided); B is $P(\frac12)$ (the sign slip); C is $P(2)$. The answer avoids Q8's slot B; no choice repeats a Q8 choice.}
+
+\vfill
+\textbf{5. Asymptotes.} What are the horizontal and vertical asymptotes of the graph of $f(x)=\dfrac{4x-1}{2x+6}$?\par\vspace{2pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{\qquad}l@{}}
+\textbf{A.} $y=2$; \ $x=3$ & \textbf{B.} $y=2$; \ $x=-3$ \\
+\textbf{C.} $y=-3$; \ $x=2$ & \textbf{D.} $y=-\frac16$; \ $x=-3$ \\
+\end{tabular}}\par\vspace{6pt}
+\textbf{b.} Graph $f$.\par\vspace{3pt}
+\workbox{\linewidth}{0.8in}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}\centering
+\begin{tikzpicture}
+\begin{axis}[tgrid, axis on top=false, xmin=-9, xmax=3, ymin=-6, ymax=10, x=0.5cm, y=0.24cm,
+  xtick={-9,...,3}, xticklabels={,$-8$,,$-6$,,$-4$,,$-2$,,,,$2$,}, ytick={-6,-4,...,10}, yticklabels={,$-4$,,,,$4$,,$8$,}]
+\node[pl, anchor=north east] at (axis cs:-0.05,-0.1) {$O$};
+\ifdefined\teachernotes
+\addplot[thick, dashed, green!50!black] coordinates {(-3,-6) (-3,10)};
+\addplot[thick, dashed, blue!70!black] coordinates {(-9,2) (3,2)};
+\addplot[very thick, red!80!black, <->, domain=-8.9:-3.82, samples=150] {(4*x-1)/(2*x+6)};
+\addplot[very thick, red!80!black, <->, domain=-2.19:2.9, samples=150] {(4*x-1)/(2*x+6)};
+\addplot[only marks, mark=*, mark size=1.5pt, red!80!black] coordinates {(-5,5.25) (-4,8.5) (-2,-4.5) (0,-0.1667)};
+\fi
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels district Q16, $\frac{5x+1}{2x-5}$: A, $y=2.5$; $x=2.5$; and quiz item 3: A). Answer \textbf{B}: $2x+6=0$ at $x=-3$ (numerator $-13\neq0$); equal degrees, $y=\frac42=2$. Distractors: A is the sign slip on $2x+6=0$ (Q16's B is that slip); C swaps the roles (the root of the denominator as $y$); D divides the constants ($-\frac16$ is the $y$-intercept). b: by division $f=2-\frac{13}{2x+6}$, so the left branch is above $y=2$ and the right branch below. The answer avoids slot A (Q16, quiz item 3); no choice repeats a Q16 choice. Form B Q16 ($\frac{-x+3}{x-8}$) is not used.}
+
+\vfill
+\textbf{6. Rewrite.} Which is $h(x)=\dfrac{3x-1}{x-2}$ written in the form $\dfrac{a}{x-h}+k$?\par\vspace{2pt}
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+{\renewcommand{\arraystretch}{1.3}\begin{tabular}{@{}l@{\qquad}l@{}}
+\rule{0pt}{18pt}\textbf{A.} $3-\dfrac{1}{x-2}$ & \textbf{B.} $3+\dfrac{5}{x-2}$ \\[8pt]
+\textbf{C.} $3+\dfrac{1}{x-2}$ & \textbf{D.} $\dfrac12+\dfrac{3}{x-2}$ \\
+\end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.45\textwidth}\vspace{0pt}
+\workbox{\linewidth}{0.7in}
+\end{minipage}\par\vspace{6pt}
+\textbf{b.} The graph of $y=\frac1x$ is stretched by \ans{0.8cm}{$5$}, moved \ans{1.6cm}{right 2} and \ans{1.6cm}{up 3}. \ VA: $x=\ans{0.8cm}{$2$}$ \ HA: $y=\ans{0.8cm}{$3$}$
+
+\tnote{Not a TE item (it parallels Example 1 and quiz item 1, left off the short form: C, $p(x)=2-\frac{1}{2x+4}$). Answer \textbf{B}: $3x\div x=3$; $3(x-2)=3x-6$; $3x-1-(3x-6)=5$. Distractors: A copies the $-1$ without dividing; C subtracts with the wrong sign; D divides the constants. The answer avoids quiz item 1's slot C, and no choice repeats a quiz choice.}
+
+\tnote{\textbf{Practice 4--5, steps to walk aloud (removed from the student copy: 4's `$2x+1=0$ when $x=\underline{\ \ }$' and `Check by long division or by the shortcut.'; 5b's VA / HA blanks and $x$ / $f(x)$ table).} 4. $x=-\frac12$; remainder $P(-\frac12)$. 5b. VA $x=-3$, HA $y=2$; points $(-5,5.25)$, $(-4,8.5)$, $(-2,-4.5)$, $(0,-\frac16)$.}
+
+\vfill\noindent\textbf{Problem 10: Three Reads.} This lesson's Three Reads problem, Juanita's asymptotes, is on its own sheet.
+
+\vspace{-10pt}\wspart{IXL}{Practice for the quiz}
+{\small Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}}\par\vspace{1pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{7JJ} & $\bigstar$ & Rational functions: asymptotes and excluded values & \texttt{ULD} & & Domain and range of reciprocal functions \\
+\texttt{79Q} & $\bigstar$ & Domain of rational functions & \texttt{YN5} & & Divide polynomials using long division \\
+\texttt{UB5} & $\bigstar$ & Factor quadratics & & & \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact two-column table; feeds also live in the \tnote below.
+\iffalse
+\ixlrow{7JJ $\bigstar$}{Rational functions: asymptotes and excluded values}{quiz items 3 and 5, the item 2 bonus, district Q3, Q12, Q16, Q18 (Examples 2 and 3, Practice 2 and 3)}
+\ixlrow{ULD}{Domain and range of reciprocal functions}{the $\frac{a}{x-h}+k$ form of Lesson 4-1 (Practice 3 choice D, quiz item 1)}
+\ixlrow{79Q $\bigstar$}{Domain of rational functions}{district Q2 and the domain lines (Example 2, the hole box, Practice 2b)}
+\ixlrow{YN5}{Divide polynomials using long division}{district Q8's division by $5x-4$ (Example 1, the long-division box, Practice 1 and 4)}
+\ixlrow{UB5 $\bigstar$}{Factor quadratics}{factoring every denominator (Example 2, Try It 2a, Practice 2; the quiz item 2 bonus)}
+\fi
+% R7 closer (Dec 4): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: 7JJ quiz items 3 and 5, the item 2 bonus, district Q3, Q12, Q16, Q18 (Examples 2 and 3, Practice 2 and 3); 79Q district Q2 and the domain lines (Example 2, the hole box, Practice 2b); UB5 factoring every denominator (Example 2, Try It 2a, Practice 2; the quiz item 2 bonus); ULD (unstarred) the $\frac{a}{x-h}+k$ form of Lesson 4-1 (Practice 3 choice D, quiz item 1); YN5 (unstarred) district Q8's division by $5x-4$ (Example 1, the long-division box, Practice 1 and 4). The three stars are the short-form quiz's IXL replacement.}
+
+% Teacher appendix: the quiz and Topic 4 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{Robert's 4-2 short-form quiz (a2\_4-2\_quiz\_fast, Oct 31) grades Savvas items 3 and 5, 10 points each: item 3, the vertical and horizontal asymptotes of $f(x)=\frac{3-2x}{4-3x}$: A, $x=\frac43$ and $y=\frac23$ (Example 2's denominator step, Example 3 Case 3, the ``Watch the order'' line, Example 4, Try It 4, Practice 2, 3 and 5); item 5, which equation has a horizontal asymptote at $y=-3$: C, $y=\frac{1-3x}{2+x}$ (Example 3, Try It 3, Practice 3). Bonus (5 points): item 2, the vertical asymptotes of $y=\frac{(x+1)^2}{x^2-3x-4}$: D, $x=4$ ($x+1$ cancels, a hole at $x=-1$) (the hole box, Practice 2). Left off the form: item 1, match the graph: C, $p(x)=2-\frac{1}{2x+4}$ (Examples 1 and 4, Practice 3b and 6); item 4, water into 10 L of a 12\% salt mixture, $f(x)=\frac{1.2}{x+10}$: 110 L (Example 5, cut; no mixture Practice in this packet). The quiz key's ``taught by'' lines match this packet (updated Nov 18; items 2 and 3 by Examples 2 and 3, item 5 by Example 3). IXL replacement on the quiz: 7JJ, 79Q and UB5.}
+\topictarget{4}{Question 2 on the district test (Savvas 2): the domain of $\frac{x^2-x-2}{x^2-5x+6}$: B, all reals except 2 and 3 ($x-2$ cancels but 2 stays out) (Example 2, the hole box, Practice 2b). Question 3 (Savvas 3): the asymptotes of $\frac{x^2-3x-4}{1-3x-4x^2}$: B, $y=-\frac14$ and $x=\frac14$ ($x+1$ cancels; the leading coefficient is $-4$) (the hole box, Example 3's ``Watch the order'', Practice 2a). Question 8 (Savvas 8): the remainder of $(5x^3-11x^2+5x+2)\div(5x-4)$: B, $\frac{38}{25}$ (Example 1 and the long-division box, Practice 1 and 4, IXL YN5). Question 12 (Savvas 12): the asymptotes of $\frac{x+3}{x^4-81}$: A, $y=0$; $x=3$ (the hole box, Example 3 Case 1, Practice 2a). Question 16 (Savvas 16): the asymptotes of $\frac{5x+1}{2x-5}$: A, $y=2.5$; $x=2.5$ (Example 4, Try It 4, Practice 5; Example 3 Case 3, Practice 3b). Question 18 (Savvas 18): horizontal asymptote $y=7$, select all: B and C (Example 3, Practice 3).}
 
 \end{document}

@@ -1,0 +1,408 @@
+% Algebra 2 Lesson 10-1 packet: Operations with Matrices
+% (enVision A2 2024 TE, a2_10-1_TE.tex, printed pages 483A-490B)
+% 2026-11-18 overnight build (Topics 5-12). No old packet or Oct 31 quiz exists for 10-1. Plan: overnight_T5-12/plans/10-1.md.
+% THE CHAIN: target questions -> Savvas Lesson Quiz items that feed them -> TE Examples -> this packet.
+% Topic 10 Assessment (Form A) targets owned by 10-1:
+%   Target 2 (Form A item 2, tag SAT; fill-in, six boxes): H = [[10, 12, 14], [13, 15, 16]] (rows: regular and
+%      monogrammed hats; columns: small, medium, large), sales tax 6%, list the tax for each hat in S by scalar
+%      multiplication. KEY (computed, orchestrator's ruling 7): S = 0.06H = [[0.60, 0.72, 0.84], [0.78, 0.90, 0.96]].
+%      PRINTED KEY ERROR: the Topic Assessment prints a = 0.06; 0.06 x 10 = 0.60 (boxes b-f agree). Form B twin
+%      (bouquets B = [[15, 30, 20], [25, 50, 35]] at 4%): computed [[0.60, 1.20, 0.80], [1.00, 2.00, 1.40]]; its
+%      printed key is shifted one box. Taught by Example 2, Try It 2, Practice 2.
+%   Target 6 (Form A item 6, tag Precalculus; MC, key C): V = [[22, 15], [10, 9]]; column 1 peas, column 2 corn,
+%      row 1 small cans, row 2 large cans; what does v12 represent? A 10 large cans of peas, B 15 small cans of
+%      peas, C 15 small cans of corn (key), D 10 large cans of corn. Form B twin: loaves, v22 (key A). Taught by
+%      Example 1 (Parts A and B), Try It 1, Practice 1.
+%   Also taught here for 10-2 (ruling 7: item 8 belongs to 10-2, but its Part A is this lesson's Example 3):
+%      target 8 Part A, X = [[3, 7], [-2, 6]], Y = [[-5, 1], [-4, 2]], X - Y = [[8, 6], [2, 4]] (Form B:
+%      Y - X = [[1, -7], [9, 7]]). Example 3 is kept for it. Taught by Example 3 (Part B), Try It 3, Practice 3.
+%   Form A item 11 (X plus the zero matrix; Form B X = [[-1, 1], [2, 4]]) is mapped to 10-1 but is NOT a target
+%      (printed key box b = -2 is wrong: X + 0 = X, b = -1); its numbers are protected. Adding corresponding
+%      entries teaches it (Example 3 Part A, Try It 3a, Practice 3); the term "zero matrix" (Example 4's, cut) is
+%      taught by the added box "The zero matrix" before Practice (Ruling 18 point 4, Nov 19). The "On the Topic 10
+%      test" box names it (Ruling 17 point 6).
+% The Savvas Lesson Quiz items that feed them (keys verified): item 1 (chess club C = [[5, 6], [4, 3]], what does
+%   c21 represent: B, 4 boys who are seniors) feeds target 6; item 2 (shirts A = [[25, 40, 50], [20, 35, 45]],
+%   5% tax, nearest hundredth: S = [[1.25, 2.00, 2.50], [1.00, 1.75, 2.25]]) feeds target 2; item 3 (X = [[2, -3],
+%   [-1, 4]], Y = [[-4, 1], [3, -2]]; X + Y = [[-2, -2], [2, 2]], X - Y = [[6, -4], [-4, 6]], Y - X = [[-6, 4],
+%   [4, -6]]) feeds target 8 Part A; item 4 (the matrix equation, D, x = 2, y = 9) feeds no target (bonus); item 5
+%   (additive inverses: A, C, E) feeds no target (left off).
+% Kept: Example 1 (Parts A, B, C: target 6; Part C: quiz item 4), Example 2 (target 2), Example 3 (target 8
+%   Part A, quiz item 3) with their Try Its.
+% Cut: Example 4 (dimensions, zero matrix, additive inverse, commutative addition: quiz item 5 left off, Form A item
+%   11 not a target; the "same dimensions" condition still shows in Example 3 and Try It 3; the term "zero matrix"
+%   is in the added box, Ruling 18). Example 5 (translate
+%   and dilate: no target or form item uses it; the DOK 3 item P36 needs only Examples 2 and 3).
+% Added (not in the TE): the glosses; Example 1 Part A's "row ___, column ___" frame; Example 1 Part B's subscript
+%   grid with blank cells (the TE prints the subscripts) and its added instruction; the "first month / second month"
+%   caption in Example 3 (read off the TE's store illustration); the work-first line under Try It 2; the box
+%   "The zero matrix" with its own matrix K = [[9, -4], [-7, 3]] (Ruling 18 point 4; Practice 1's work box went
+%   from 7.4 cm to 3.6 cm to make room); all four Practice items; the quiz and target boxes (teacher copy only).
+% Teacher rules (Nov 16-18): examples NOT worked in the student copy (\ans); essential question in the goals box;
+%   room to write; IXL last; quiz and target boxes in a teacher appendix. One packet, no day sections.
+% Printed TE errors, kept and noted in the teacher notes (never silently changed): the warm-up answer tables swap
+%   the red and blue counts shown on the screen; Example 2's TE question answer says each element "increases";
+%   the Habits of Mind answer names "Edwin"; Topic Assessment Form A item 2 box a (0.06 for 0.60).
+% Collisions (G6): protected = Lesson Quiz items 1-5, Topic 10 Form A and Form B items 2, 6, 11, and item 8 (a 10-2
+%   target whose Part A this lesson rehearses). TE Try It 1 and Try It 3 share nothing with them. TE Try It 2
+%   (6%, C = [[75, 40, 25], [100, 60, 30]]) has target 2's rate but a different matrix and different answers, so it is
+%   kept as printed (one shared coefficient, different answers); flagged in its teacher note. TE Examples stay as
+%   printed: Example 2's 5% is quiz item 2's rate; Example 3 B is target 8 Part A's operation. Practice 1-4 and the
+%   goals box use none of the protected numbers or rates.
+% MC slots: target 6 C, quiz item 1 B, quiz item 4 D. Practice 1 (target 6, quiz 1) is keyed D; Practice 4
+%   (quiz 4) is keyed B. No Practice choice repeats a quiz or target choice word for word under the same letter.
+% The DOK 3 is Practice 36 (the animator's avatar, the lesson's only DOK 3 item; the TE files it under the cut
+%   Example 5) on its own sheet (a2_10-1_threereads_p36.pdf), with an added Mia / Leo debate; see that file.
+% Dec 5 progressive-fade rebuild (teacher; same rules as 2-3 and 2-4): a scaffold used in an earlier
+% Example is never repeated, and no Try It shows a scaffold. Anchors: Example 1 (rows, columns, a_ij,
+% equal matrices), Example 2 (scalar product, entry by entry) and Example 3A (sum, entry by entry). Example
+% 3B keeps only the difference matrix (Part A modeled the entry-by-entry frame). Try It 2 loses its cue.
+% Practice frames and check cues move to the teacher copy as walk-aloud notes.
+% Language-goal words: matrix, element, row, column, dimensions, scalar, corresponding.
+% Key sentences (teacher addition, not TE):
+%   1. The dimensions of a matrix are rows by columns.
+%   2. Element $a_{ij}$ is in row $i$ and column $j$.
+%   3. Scalar multiplication multiplies every element by the same number.
+%   4. To add or subtract matrices, I combine corresponding elements.
+% Pre-fade backup: school/backups/10-1_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{left=0.6in,right=0.6in,top=0.5in,bottom=0.5in}% Dec 5: top/bottom 0.5 in (as in 2-3/2-4) so each page keeps its quoted line
+\usepackage{needspace}
+\ifdefined\teachernotes\newcommand{\studentbreak}{}\else\newcommand{\studentbreak}{\newpage}\fi
+\ifdefined\teachernotes
+\newcommand{\ans}[2]{\textcolor{red!70!black}{\mbox{#2}}}
+\newcommand{\teacheronly}[1]{#1}
+\else
+\newcommand{\ans}[2]{\blank[#1]}
+\newcommand{\teacheronly}[1]{}
+\fi
+\renewcommand{\packethead}[2]{%
+{\LARGE\bfseries #2}\par\vspace{4pt}
+Algebra 2 \quad #1 \hfill Name \blank[5.2cm]\quad Date \blank[2.2cm]\quad Period \blank[1.2cm]\par\vspace{2pt}}
+\renewcommand{\wspart}[2]{\ifdefined\teachernotes\needspace{8\baselineskip}\fi\vspace{6pt}{\large\bfseries #1: #2}\par\vspace{-6pt}\rule{\textwidth}{0.4pt}\par\vspace{2pt}}
+\newcommand{\workbox}[2]{\fbox{\parbox[t][#2][t]{\dimexpr#1-2\fboxsep-2\fboxrule}{\footnotesize\itshape Work:}}}
+\newcommand{\tred}{red!70!black}
+% a blank in a fraction's numerator, lifted off the fraction bar
+\newcommand{\nans}[2]{\raisebox{4pt}{\ans{#1}{#2}}}
+% matrix shorthand, a blank table for the warm-up, and the shirt drawing
+\newcommand{\mb}[1]{{\renewcommand{\arraystretch}{1.5}\begin{bmatrix}#1\end{bmatrix}}}
+% \mp (minus-plus) is not used in this packet; it is reused here for a tight printed-only matrix
+\renewcommand{\mp}[1]{{\renewcommand{\arraystretch}{1.15}\begin{bmatrix}#1\end{bmatrix}}}
+% \tc{x}: a table cell's answer, red in the teacher copy and empty in the student copy
+\newcommand{\tc}[1]{\teacheronly{\textcolor{\tred}{#1}}}
+\newcommand{\datagrid}[3]{{\renewcommand{\arraystretch}{1}\begin{tabular}{|*{5}{p{1.05cm}|}}\hline
+\rule{0pt}{0.66cm}#1\\\hline\rule{0pt}{0.66cm}#2\\\hline\rule{0pt}{0.66cm}#3\\\hline\end{tabular}}}
+\newcommand{\shirt}[2]{\draw[fill=#1,thick] (-0.55,2) -- (-1.1,1.6) -- (-0.85,1.2) -- (-0.6,1.35) -- (-0.6,0) -- (0.6,0) -- (0.6,1.35) -- (0.85,1.2) -- (1.1,1.6) -- (0.55,2) -- (0.25,2) .. controls (0.2,1.65) and (-0.2,1.65) .. (-0.25,2) -- cycle;
+\node[font=\footnotesize\bfseries,align=center] at (0,0.9) {#2};}
+% Page-bottom sentences (teacher addition, not TE; Dec 5 fade, same look as 2-3/2-4). In the student PDF
+% \pagequote drops an italic quoted line into the bottom of the page where it is called (a footnote-style
+% insert with no mark and no rule), so it lands on the page that introduces the sentence even when the page
+% ends by itself. The teacher PDF prints the line in place. \sayitclose is the last-page closer.
+\ifdefined\teachernotes
+\newcommand{\pagequote}[1]{\par\vspace{4pt}{\itshape ``#1''}\par}
+\else
+\renewcommand{\footnoterule}{}\setlength{\skip\footins}{5pt plus 2pt}
+\newcommand{\pagequote}[1]{\insert\footins{\floatingpenalty=20000 \hsize\columnwidth \normalsize\itshape\noindent\strut``#1''\strut\par}}
+\fi
+\newcommand{\sayitclose}{%
+\def\sayitbody{\textbf{Say it:} ``The dimensions of a matrix are rows by columns.''
+``Element $a_{ij}$ is in row $i$ and column $j$.''
+``Scalar multiplication multiplies every element by the same number.''
+``To add or subtract matrices, I combine corresponding elements.''}%
+\ifdefined\teachernotes
+\par\vspace{8pt}\noindent\sayitbody\par
+\else
+\par\vfill\noindent\sayitbody\par
+\fi}
+\begin{document}
+\fontsize{11}{14}\selectfont
+\abovedisplayskip=3pt\belowdisplayskip=3pt\abovedisplayshortskip=1pt\belowdisplayshortskip=1pt
+
+\packethead{Lesson 10-1}{Operations with Matrices}
+
+% Essential question: verbatim from the TE (lesson overview). The learning and language goals use no number or
+% sentence from a target or a quiz item.
+% Dec 5: the two goals use \goals so the packet lint can find them; \goals is redefined locally to
+% keep the essential question in the same box (same wording as before).
+\renewcommand{\goals}[2]{%
+\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Essential question:} How can you interpret matrices and operate with matrices?\\[2pt]
+\textbf{Learning goal:} #1\\[2pt]
+\textbf{Language goal:} #2}}\par}
+\goals{I can say what an element of a matrix means from its row and column, and add, subtract and multiply a matrix by a scalar (such as a sales tax rate).}{I can explain a matrix operation using the words \emph{matrix}, \emph{element}, \emph{row}, \emph{column}, \emph{dimensions}, \emph{scalar} and \emph{corresponding}, in a sentence like ``To add two matrices, I add the corresponding elements.''}
+
+% Step 1 warm-up: TE page 483B, MODEL & DISCUSS (stem, the screen, Parts A-C verbatim). The tablet screen is
+% redrawn as printed (blue 23, 53, 21, 32; red 11, 45, 25, 28; checked on the page image at 300 dpi).
+\wspart{Explore}{Model \& Discuss}
+This screen shows the number of Small, Medium, Large, and Extra Large limited-edition silkscreen shirts on sale at an online boutique.\par\vspace{2pt}
+{\footnotesize\itshape inventory = inventario (the items a store has in stock) \qquad boutique = boutique (a small shop)}\par\vspace{2pt}
+\centerline{%
+\begin{tikzpicture}[scale=0.88,transform shape]
+\draw[thick,fill=gray!6] (0,0) rectangle (10,3.9);
+\fill[orange!50] (0,3.0) rectangle (10,3.9);
+\node[font=\bfseries] at (5,3.65) {Online Shopping Club};
+\node[font=\small\bfseries] at (5,3.25) {Exclusive Edition T-Shirts on Sale!};
+\node[font=\bfseries,align=left] at (1.4,1.45) {S 23\\M 53\\L 21\\XL 32};
+\begin{scope}[shift={(3.4,0.3)}]\shirt{blue!35}{BLUE\\$\pi$}\end{scope}
+\node[font=\bfseries,align=left] at (6.1,1.45) {S 11\\M 45\\L 25\\XL 28};
+\begin{scope}[shift={(8.2,0.3)}]\shirt{red!35}{RED\\$\sqrt{x}$}\end{scope}
+\end{tikzpicture}}\par\vspace{-2pt}
+\begin{minipage}[t]{0.46\textwidth}\vspace{0pt}
+\textbf{A.} Construct a table to summarize the inventory that is on sale.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.52\textwidth}\vspace{0pt}
+\datagrid{&\tc{S}&\tc{M}&\tc{L}&\tc{XL}}{\tc{Red}&\tc{11}&\tc{45}&\tc{25}&\tc{28}}{\tc{Blue}&\tc{23}&\tc{53}&\tc{21}&\tc{32}}
+\end{minipage}\par\vspace{4pt}
+\textbf{B.} At the end of the day, the boutique has sold this many of each T-shirt from the sale items: red: 4 S, 6 M, 3 L, 5 XL; blue: 2 S, 8 M, 4 L, 0 XL. Make two new tables, one showing the merchandise sold and one showing the inventory that is left.\par\vspace{4pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+{\footnotesize\itshape Table 1: merchandise sold}\par\vspace{2pt}
+\datagrid{&\tc{S}&\tc{M}&\tc{L}&\tc{XL}}{\tc{Red}&\tc{4}&\tc{6}&\tc{3}&\tc{5}}{\tc{Blue}&\tc{2}&\tc{8}&\tc{4}&\tc{0}}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+{\footnotesize\itshape Table 2: inventory that is left}\par\vspace{2pt}
+\datagrid{&\tc{S}&\tc{M}&\tc{L}&\tc{XL}}{\tc{Red}&\tc{7}&\tc{39}&\tc{22}&\tc{23}}{\tc{Blue}&\tc{21}&\tc{45}&\tc{17}&\tc{32}}
+\end{minipage}\par\vspace{4pt}
+\textbf{C.} \textit{Look for Relationships} What relationships did you use to make the two tables in Part B?\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{14pt}
+\rule{\linewidth}{0.4pt}\par\vspace{6pt}
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Notice:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\textbf{Wonder:} \hrulefill\par\vspace{16pt}
+\hrulefill
+\end{minipage}\par
+
+\tnote{\footnotesize\textbf{Notice / Wonder, sample responses.} Notice: there are two colors and four sizes; every size has its own number; the two colors have different numbers; the numbers are lined up in rows and columns. Wonder: how many were sold? how much does each shirt cost? is there a faster way to write this than a table? how could we show the profit?
+\textbf{TE answers (read from the screen).} A: sizes S, M, L, XL; Blue 23, 53, 21, 32; Red 11, 45, 25, 28. B: Sold: Red 4, 6, 3, 5; Blue 2, 8, 4, 0. Left (inventory minus sold): Red 7, 39, 22, 23; Blue 21, 45, 17, 32. C: the purchases table uses the same row and column heads as Part A; subtract the corresponding numbers in the two tables to get the inventory that is left.
+\textbf{PRINTED TE ERROR (K3, kept and named).} The TE's answer tables put 23, 53, 21, 32 in the Red row and 11, 45, 25, 28 in the Blue row (its Left table: Red 19, 47, 18, 27; Blue 9, 37, 21, 28), but the screen (TE p. 483B, read at 300 dpi) shows the blue shirt with 23, 53, 21, 32 and the red shirt with 11, 45, 25, 28. The packet redraws the screen as printed; accept either labeling if a student is consistent (red 4, 6, 3, 5 sold and blue 2, 8, 4, 0 sold must come off the right row). The color names are printed on the shirts so the page reads in grayscale. The blank 3-by-5 tables are the TE's digital response table; the heads are left for students (Part C's answer is that the heads match); the teacher copy fills them in red, read from the screen, with the rows in the order Red then Blue.
+\textbf{TE questions.} Before: What do you notice about the information on the screen? (Two colors of shirt and how many of each size are in stock.) What else would you want to know? (Samples: how many are sold; the cost.) During: Why would you use a table? (It organizes the data and is easier to read.) Early finishers: How could you make a table of the profits? After: How do you find the number left? (Subtract the number sold from the number in the inventory.) What other ways could the data be shown? (A spreadsheet; an organized list.) Habits of Mind (TE): a student used 2 rows and 4 columns in Part A and 4 rows and 2 columns in Part B; was that helpful? (No: it is hard to pair up corresponding entries. The TE's answer names ``Edwin'', who is not in the prompt.) Added: the two glosses and the ``Table 1 / Table 2'' labels.}
+
+\studentbreak
+
+\wspart{Example 1}{Represent Data With a Matrix}
+\pagequote{The dimensions of a matrix are rows by columns. Element $a_{ij}$ is in row $i$ and column $j$.}
+\textbf{A.} What could the data values in the matrix represent?\par\vspace{2pt}
+\begin{minipage}[c]{0.20\textwidth}
+\[\mp{5&3&0\\2&1&4}\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.24\textwidth}
+{\renewcommand{\arraystretch}{1.2}\begin{tabular}{lrrr} & S & M & L \\ Shirts & 5 & 3 & 0 \\ Sweaters & 2 & 1 & 4 \end{tabular}}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+A \textbf{matrix}, plural \textbf{matrices}, is a rectangular array of values that may be used to help organize information.
+\end{minipage}\par\vspace{2pt}
+For example, if the columns of this matrix represent sizes (Small, Medium, Large) and the rows represent clothing items (Shirts, Sweaters), then ``4'' can represent \ans{4.4cm}{4 large sweaters}.\par\vspace{2pt}
+{\footnotesize\itshape The ``4'' is in row \ans{0.8cm}{2} and column \ans{0.8cm}{3}. A row tells which \ans{2.6cm}{clothing item}; a column tells which \ans{1.6cm}{size}.}\par\vspace{4pt}
+\textbf{B.} How can you refer to an entire matrix or to the elements of the matrix?\par\vspace{2pt}
+\begin{minipage}[t]{0.63\textwidth}\vspace{0pt}
+\[A=\mp{7&5\\-2&0\\4&8}\]\vspace{2pt}%
+A capital letter names the entire matrix. This matrix is Matrix \ans{0.8cm}{$A$}.\par\vspace{4pt}
+The \textbf{dimensions} of a matrix are given in the form row $\times$ column. Matrix $A$ has dimensions \ans{0.8cm}{3} $\times$ \ans{0.8cm}{2}.\par\vspace{4pt}
+A specific element is named with subscripts for its row and its column. In general, $a_{ij}$ is the element in row \ans{0.8cm}{$i$} and column \ans{0.8cm}{$j$}.\par\vspace{4pt}
+In matrix $A$, $a_{32}$ is the element in row \ans{0.8cm}{3}, column \ans{0.8cm}{2}, which is the number \ans{0.9cm}{8}.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.33\textwidth}\vspace{0pt}
+{\footnotesize\itshape Name each element in its cell.}\par\vspace{4pt}
+{\renewcommand{\arraystretch}{1}\begin{tabular}{c|c|c|}
+\multicolumn{1}{c}{} & \multicolumn{1}{c}{$j$} & \multicolumn{1}{c}{$k$} \\\cline{2-3}
+$g$ & \rule{0pt}{0.8cm}\ans{1.3cm}{$a_{gj}$} & \ans{1.3cm}{$a_{gk}$} \\\cline{2-3}
+$h$ & \rule{0pt}{0.8cm}\ans{1.3cm}{$a_{hj}$} & \ans{1.3cm}{$a_{hk}$} \\\cline{2-3}
+$i$ & \rule{0pt}{0.8cm}\ans{1.3cm}{$a_{ij}$} & \ans{1.3cm}{$a_{ik}$} \\\cline{2-3}
+\end{tabular}}
+\end{minipage}\par\vspace{4pt}
+\textbf{C.} What are the values of the variables in the matrix equation?\par\vspace{2pt}
+\[\mp{12&0\\2x&10}=\mp{12&y\\14&10}\]
+\textbf{Equal matrices} have the same dimensions, and corresponding elements are equal. Compare each pair of corresponding elements.\par\vspace{4pt}
+$a_{11}$: $12=12$ \qquad $a_{22}$: $10=10$\par\vspace{6pt}
+$a_{12}$: \ans{0.8cm}{$0$} $=$ \ans{0.8cm}{$y$}, \ so $y=$ \ans{1cm}{$0$} \qquad\qquad $a_{21}$: \ans{1.1cm}{$2x$} $=$ \ans{0.9cm}{$14$}, \ so $x=$ \ans{1cm}{$7$}
+
+\tnote{TE answers: A: ``4'' can represent 4 large sweaters (rows are the clothing items, columns the sizes; find the row of the item, then the column of the size). B: Matrix $A$ (or just $A$); dimensions $3\times2$; $a_{ij}$ is the element in row $i$ and column $j$; $a_{32}$ is in row 3, column 2, which is 8. C: $y=0$ and $x=7$ ($a_{12}$: $0=y$; $a_{21}$: $2x=14$). TE questions: How can you interpret each number in the matrix? (The row names the item, the column names the size; the number in that position tells how many.) Why refer to the row before the column? (The subscript lists the row first, then the column; reversing them names the wrong element.) What does it mean for two matrices to be equal? (Same dimensions, corresponding elements equal.) How do you find the variables? (Set corresponding elements equal and solve.) Growth Mindset (TE): in what ways do you give your best effort and persist? Optional RtI (TE): write the 3-by-3 matrix with $a_{32}=16$, $a_{13}=24$, $a_{22}=-8$, $a_{31}=-2$, $a_{11}=4$, $a_{12}=0$, $a_{23}=1$, $a_{21}=-12$, $a_{33}=40$ (rows 4, 0, 24; $-12$, $-8$, 1; $-2$, 16, 40). Added, not in the TE: the italic ``row ... column ...'' frame in Part A (it models the move target 6 needs: row first, then column, then the labels); the grid in Part B has blank cells (the TE prints the subscripts $a_{gj}$, $a_{gk}$, $a_{hj}$, $a_{hk}$, $a_{ij}$, $a_{ik}$) and the italic instruction above it; in Part C, the sentence ``Compare each pair of corresponding elements'' (it states the TE's Part C question: set corresponding elements equal). The TE's Part C equation is not quiz item 4's (that one is the bonus: $\mb{9&3x\\18&16}=\mb{9&6\\2y&16}$, D, $x=2$, $y=9$); this Example is what teaches it.}
+
+\wspart{Try It 1}{Read a matrix}
+\begin{minipage}[t]{0.67\textwidth}\vspace{0pt}\raggedright
+In matrix $C$, the entries are the numbers of students on a committee. Column 1 lists girls, column 2 lists boys, row 1 lists sophomores, and row 2 lists juniors. Find $a_{12}$, $a_{21}$, and $a_{22}$, and tell what each number represents.
+\[C=\mp{7&5\\8&10}\]
+$a_{12}=$ \ans{1cm}{5} \ represents \ans{4.4cm}{sophomore boys}\par\vspace{5pt}
+$a_{21}=$ \ans{1cm}{8} \ represents \ans{4.4cm}{junior girls}\par\vspace{5pt}
+$a_{22}=$ \ans{1cm}{10} \ represents \ans{4.4cm}{junior boys}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.30\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.9cm}
+\end{minipage}
+
+\tnote{TE answers: $a_{12}=5$ sophomore boys; $a_{21}=8$ junior girls; $a_{22}=10$ junior boys. TE Elicit Evidence: What do the subscripts in $a_{12}$, $a_{21}$, $a_{22}$ mean? (The first number is the row, the second the column.) How would you write the number 7? ($a_{11}$.) Kept as printed (no protected item shares its data). The three answer frames are added scaffolds.}
+
+\studentbreak
+
+\wspart{Example 2}{Apply Scalar Multiplication}
+\pagequote{Scalar multiplication multiplies every element by the same number.}
+Cool Threads, a clothing store, uses a matrix $C$ to represent the prices of women's clothes.
+\[C=\mp{320&210&160\\240&110&65}\]
+The columns represent the brands Vintage, Casual, and Distressed, and the rows represent jeans and jackets. If the sales tax rate is 5\%, how can you use a matrix operation to find the amount of sales tax on each item?\par\vspace{2pt}
+{\footnotesize\itshape sales tax = impuesto sobre las ventas \qquad brand = marca \qquad distressed = desgastado (worn look)}\par\vspace{8pt}
+\textbf{Formulate.} If the sales tax rate is 5\%, you can multiply each element in the matrix by \ans{1.3cm}{$0.05$} to get $S$, the matrix of sales tax amounts.\par\vspace{6pt}
+\textbf{Scalar multiplication} is the multiplication of each element in a matrix by a single real number, called a \textbf{scalar}. \ {\footnotesize (\emph{multiplicaci\'on escalar})}\par\vspace{8pt}
+\textbf{Compute.}\par\vspace{4pt}
+\[S=\ans{1.3cm}{$0.05$}\cdot C=\ans{1.3cm}{$0.05$}\cdot\mp{320&210&160\\240&110&65}\]
+\[=\mb{\ans{2.2cm}{$(320)(0.05)$}&\ans{2.2cm}{$(210)(0.05)$}&\ans{2.2cm}{$(160)(0.05)$}\\\ans{2.2cm}{$(240)(0.05)$}&\ans{2.2cm}{$(110)(0.05)$}&\ans{2.2cm}{$(65)(0.05)$}}=\mb{\ans{1.4cm}{$16$}&\ans{1.4cm}{$10.50$}&\ans{1.4cm}{$8$}\\\ans{1.4cm}{$12$}&\ans{1.4cm}{$5.50$}&\ans{1.4cm}{$3.25$}}\]
+\vspace{4pt}{\footnotesize\itshape Scalar multiplication does not change the dimensions or the headings of the rows and columns of the original matrix.}\par\vspace{8pt}
+\textbf{Interpret.} This scalar product represents \ans{7.6cm}{the sales tax amounts for each item of clothing}.
+
+\tnote{TE answer: $S=\mb{16&10.50&8\\12&5.50&3.25}$ (0.05 times each element). TE callout: scalar multiplication does not change the dimensions or the headings of the rows and columns of the original matrix. TE question: How does scalar multiplication affect the matrix? Explain. The TE's printed answer says each element ``increases by a factor equal to the scalar'': that is wrong for a scalar such as 0.05, which makes every positive element smaller. Say ``each element is multiplied by the scalar and the dimensions stay the same''. Habits of Mind (Examples 1 and 2): if $Z$ is $3\times4$, what are the dimensions of the product after scalar multiplication? ($3\times4$.) TE Example 2 stays as printed: its 5\% is quiz item 2's rate, with a different matrix and different answers. The expanded products are blanks so students show the multiplication of every element (the TE Common Error below); the Spanish cognate and the gloss are added.}
+
+\wspart{Try It 2}{Find the sales tax}
+\begin{minipage}[t]{0.50\textwidth}\vspace{0pt}
+In this matrix $C$, the rows represent prices for shirts and khakis. The columns have the same meaning as in Example 2. If the sales tax rate is 6\%, use scalar multiplication to find the sales tax for each item.
+\[C=\mp{75&40&25\\100&60&30}\]
+{\footnotesize\itshape khakis = pantalones caqui (cotton pants)}\par\vspace{4pt}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\textwidth}\vspace{0pt}
+\workbox{\linewidth}{6.6cm}
+\end{minipage}\par\vspace{8pt}
+$S=\mb{\ans{1.5cm}{$4.50$}&\ans{1.5cm}{$2.40$}&\ans{1.5cm}{$1.50$}\\\ans{1.5cm}{$6.00$}&\ans{1.5cm}{$3.60$}&\ans{1.5cm}{$1.80$}}$
+
+\tnote{TE answer: $\mb{4.50&2.40&1.50\\6.00&3.60&1.80}$. TE Elicit Evidence: What is scalar multiplication? (Multiplying each element of a matrix by a single real number.) What is a scalar? (A real number multiplying a matrix.) TE Common Error: some students forget to multiply every element; have them write the multiplication of each element before the final matrix (the work-first line is that tip, added to the student page; the khakis gloss is added too). COLLISION FLAG (G6): this TE Try It uses 6\%, the rate of target 2 (Topic 10 Form A item 2, $H$ at 6\%), and shares single prices (40 and 25 with quiz item 2; 25 and 30 with Form B item 2) but it is a different matrix with different answers, so it is kept as printed; the Topic 10 judge ruled it not a reuse (Ruling 17 point 7). Do not swap in another rate: a 3\% version was checked and three of its answers are protected Topic 10 values (1.20 is Form B item 2's box b, 0.90 is Form A item 2's box e, 2.25 is quiz item 2's last entry).}
+\tnote{\textbf{Try It 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): multiply every element by 0.06, as in Example 2: $(75)(0.06)=4.50$, and so on; scalar multiplication keeps the dimensions and the headings.}
+
+\studentbreak
+
+\wspart{Example 3}{Add and Subtract Matrices}
+\pagequote{To add or subtract matrices, I combine corresponding elements.}
+Cool Threads uses matrices to track sales over two months in a row. Matrix $A$ shows the first month, and matrix $B$ shows the second month. Row 1 shows jeans, Row 2 shows jackets, and the columns show Vintage, Casual, and Distressed brands (in that order).
+\[A=\mp{14&11&28\\10&15&35},\qquad B=\mp{18&17&25\\16&9&45}\]
+\textbf{A.} What is the sales total for the two months?\par\vspace{2pt}
+The sum $A+B$ represents the totals sold during the two months. Add corresponding elements of the two matrices.
+\[A+B=\mp{14&11&28\\10&15&35}+\mp{18&17&25\\16&9&45}\]
+\[=\mb{\ans{1.9cm}{$14+18$}&\ans{1.9cm}{$11+17$}&\ans{1.9cm}{$28+25$}\\\ans{1.9cm}{$10+16$}&\ans{1.9cm}{$15+9$}&\ans{1.9cm}{$35+45$}}=\mb{\ans{1.3cm}{$32$}&\ans{1.3cm}{$28$}&\ans{1.3cm}{$53$}\\\ans{1.3cm}{$26$}&\ans{1.3cm}{$24$}&\ans{1.3cm}{$80$}}\]\vspace{4pt}%
+The entry ``25'' in $B$ means that 25 pairs of distressed jeans were sold in the second month. \ The entry \ans{0.9cm}{26} in $A+B$ means that in these two months, \ans{0.9cm}{26} Vintage jackets were sold.\par\vspace{2pt}
+{\footnotesize\itshape Study tip: adding matrices is similar to adding complex numbers. When finding $(a+bi)+(c+di)$, you combine $a+c$ and $bi+di$, just like you add the corresponding parts of the matrices.}\par\vspace{8pt}
+\textbf{B.} What is the difference in the number of items sold each month?\par\vspace{2pt}
+The difference $A-B$ represents the differences in the monthly sales. Subtract corresponding elements of the two matrices.
+\[A-B=\mp{14&11&28\\10&15&35}-\mp{18&17&25\\16&9&45}\]
+\[=\mb{\ans{1.3cm}{$-4$}&\ans{1.3cm}{$-6$}&\ans{1.3cm}{$3$}\\\ans{1.3cm}{$-6$}&\ans{1.3cm}{$6$}&\ans{1.3cm}{$-10$}}\]\vspace{4pt}%
+In $A-B$, a positive number means more items of that type were sold in the first month. A negative number means more were sold in the second month.
+
+\tnote{TE answers: A: $A+B=\mb{32&28&53\\26&24&80}$. B: $A-B=\mb{-4&-6&3\\-6&6&-10}$. TE callouts: the entry ``25'' means 25 pairs of distressed jeans were sold in the second month; the entry ``26'' means that in these two months, 26 Vintage jackets were sold (so that sentence is a blank on the student page). In $A-B$ a positive number means more were sold in the first month and a negative number that more were sold in the second month. TE questions: How is adding matrices like adding real numbers? How is it different? (Several pairs of real numbers are added, one pair for each pair of corresponding elements, with the same rules.) Is there another way to find $A-B$? (Yes: $A-B=A+(-1)B$, subtracting $B$ is the same as adding $B$ times the scalar $-1$.) Habits of Mind (Examples 3 and 4): what must be true about two matrices for their sum or difference to exist? (They must have the same dimensions; both $A$ and $B$ here are $2\times3$.) This Example is kept for 10-2's target 8, Part A (Topic 10 Form A item 8, $X-Y$ with $X=\mb{3&7\\-2&6}$, $Y=\mb{-5&1\\-4&2}$: $\mb{8&6\\2&4}$) and for quiz item 3; its Part B is the move. The TE's illustration (March and April signs on the shelves) is not redrawn; the italic ``first month / second month'' sentence is added, read off that illustration. The study tip is the TE's.}
+\tnote{\textbf{Example 3B, steps to walk aloud} (removed from the student copy in the Dec 5 fade): write each difference of corresponding elements first, as in Part A: $\mb{14-18&11-17&28-25\\10-16&15-9&35-45}$.}
+
+\wspart{Try It 3}{Add and subtract}
+Consider matrices $M$ and $N$. \qquad $M=\mp{-3&5\\2&0}$, \quad $N=\mp{6&5\\-8&0.2}$\par\vspace{6pt}
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{a.} What are matrices $M+N$ and $N+M$?\par\vspace{4pt}
+$M+N=\mb{\ans{0.9cm}{$3$}&\ans{0.9cm}{$10$}\\\ans{0.9cm}{$-6$}&\ans{0.9cm}{$0.2$}}$\hfill $N+M=\mb{\ans{0.9cm}{$3$}&\ans{0.9cm}{$10$}\\\ans{0.9cm}{$-6$}&\ans{0.9cm}{$0.2$}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}\vspace{0pt}
+\textbf{b.} What are matrices $M-N$ and $N-M$?\par\vspace{4pt}
+$M-N=\mb{\ans{0.9cm}{$-9$}&\ans{0.9cm}{$0$}\\\ans{0.9cm}{$10$}&\ans{0.9cm}{$-0.2$}}$\hfill $N-M=\mb{\ans{0.9cm}{$9$}&\ans{0.9cm}{$0$}\\\ans{0.9cm}{$-10$}&\ans{0.9cm}{$0.2$}}$
+\end{minipage}\par\vspace{6pt}
+\workbox{\textwidth}{2.3cm}
+
+\tnote{TE answers: a. $M+N=N+M=\mb{3&10\\-6&0.2}$. b. $M-N=\mb{-9&0\\10&-0.2}$ and $N-M=\mb{9&0\\-10&0.2}$. TE Elicit Evidence: Does the Commutative Property apply to adding and subtracting matrices? (It applies to adding, since adding matrices is several additions of corresponding elements; it does not apply to subtracting.) Kept as printed (no protected item shares its data). TE RtI Extend (optional, early finishers): a museum trip with 4 member and 6 nonmember adults and 22 member and 28 nonmember children, members pay \$10 and nonmembers \$14: $10\mb{4\\22}+14\mb{6\\28}=\mb{40\\220}+\mb{84\\392}=\mb{124\\612}$, adults \$124 and children \$612. The answer frames are added scaffolds.}
+
+\studentbreak
+
+% Added (not in the TE): the term zero matrix, which Topic 10 Form A item 11 uses. Example 4 (where the TE teaches it) stays cut. Our own matrix K, checked against every protected
+% row of Topic 10 (audit_61, check_61.py).
+\fcolorbox{blue!50!black}{blue!4}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{The zero matrix}\par\vspace{3pt}
+A \textbf{zero matrix} is a matrix in which every element is 0. \ {\footnotesize\itshape zero matrix = matriz cero \qquad opposite = opuesto}\par\vspace{3pt}
+The \textbf{opposite} of a matrix has the opposite of each element. A matrix plus its opposite gives the zero matrix with the same dimensions.\par\vspace{4pt}
+Write the opposite of $K$ in the blanks: \qquad $K+(-K)=\mp{9&-4\\-7&3}+\mb{\ans{1cm}{$-9$}&\ans{1cm}{$4$}\\\ans{1cm}{$7$}&\ans{1cm}{$-3$}}=\mp{0&0\\0&0}$}}\par
+
+\tnote{Added box, not a TE item (Ruling 18 point 4, Robert's answer of Nov 19). It teaches the term \emph{zero matrix} that Topic 10 Form A item 11 uses ($X$ with rows $-6, -1$ and $3, 2$, plus the $2\times2$ zero matrix; key $a=-6$, $b=-1$, $c=3$, $d=2$; the printed key's $b=-2$ is wrong). Example 3 Part A teaches the arithmetic; Example 4, where the TE names the zero matrix (Part B), stays cut. Answer: $-K$ has rows $-9, 4$ and $7, -3$; $K+(-K)$ is the $2\times2$ zero matrix. Ask: what is $K$ plus the zero matrix? ($K$ itself: adding 0 changes no element, item 11's move.) Spanish: the TE's Vocabulary Builder (zero matrix, matriz cero); ``opuesto'' is added. The box says ``opposite'', not ``additive inverse'' (Example 4's term, quiz item 5's choice A), so quiz item 5 stays left off (Ruling 18: the quiz does not change). Value check (Ruling 17 points 1 and 7): no protected Topic 10 matrix (53 rows, 98 matrices) equals $K$ or $-K$, or shares two entries with them in the same places; Form A and Form B item 11's matrices and box values do not appear.}
+
+\wspart{Practice}{Get ready for the quiz}
+\textbf{1. Reading a matrix.} In matrix $T$, the entries are the numbers of tickets sold for a school play. Column 1 lists adult tickets, column 2 lists student tickets, row 1 lists Friday, and row 2 lists Saturday. What does the number in position $t_{12}$ represent?\par\vspace{2pt}
+\[T=\mp{38&64\\47&85}\]
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.5\textwidth}p{0.5\textwidth}@{}}
+\textbf{A.} 47 adult tickets on Saturday & \textbf{B.} 64 adult tickets on Friday \\[4pt]
+\textbf{C.} 47 student tickets on Saturday & \textbf{D.} 64 student tickets on Friday \\
+\end{tabular}}\par\vspace{8pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+
+My answer: \ans{0.8cm}{D}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\workbox{\linewidth}{3.2cm}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 6, Topic 10 Form A item 6, $v_{12}$ of $V=\mb{22&15\\10&9}$: C, 15 small cans of corn; and quiz item 1, $c_{21}$ of the chess club: B). Answer \textbf{D}: $t_{12}$ is row 1 (Friday), column 2 (student): 64 student tickets on Friday. Slips: A reads the position column first ($t_{21}=47$, Saturday adult), target 6's choice A slip; B finds 64 but gives it column 1's label; C gives $t_{21}$'s number 47 with column 2's label (mixes the two readings). The answer avoids slot C (target 6) and slot B (quiz item 1); no choice repeats a target 6 or quiz 1 choice. Numbers differ from $V=\mb{22&15\\10&9}$, Form B's loaves, and quiz 1's $C=\mb{5&6\\4&3}$. The ``row ... column ...'' lines are an added check.}
+\tnote{\textbf{Practice 1, steps to walk aloud} (removed from the student copy in the Dec 5 fade): $t_{12}$ is row 1, so Friday, and column 2, so student tickets.}
+
+\vfill
+\textbf{2. Sales tax.} The rows in matrix $P$ represent the prices in dollars of basic and deluxe backpacks. The columns represent the styles day pack, school pack, and hiking pack. If the sales tax rate is 8\%, use scalar multiplication to list the sales tax for each backpack in matrix $S$.\par\vspace{2pt}
+{\footnotesize\itshape backpack = mochila \qquad hiking = de excursi\'on}\par\vspace{2pt}
+\begin{minipage}[t]{0.58\textwidth}\vspace{0pt}
+\textbf{a.} Complete matrix $S$.
+\[P=\mp{18&24&60\\22&28&70},\qquad S=\mb{\ans{1.4cm}{$1.44$}&\ans{1.4cm}{$1.92$}&\ans{1.4cm}{$4.80$}\\\ans{1.4cm}{$1.76$}&\ans{1.4cm}{$2.24$}&\ans{1.4cm}{$5.60$}}\]
+\textbf{b.} Which element of $S$ is the sales tax on a deluxe school pack? \ \ans{1.4cm}{$s_{22}$} $=$ \ans{1.3cm}{$2.24$} \ {\footnotesize\itshape (write $s$ with its row and column)}\par\vspace{8pt}
+
+\end{minipage}\hfill
+\begin{minipage}[t]{0.39\textwidth}\vspace{0pt}
+\workbox{\linewidth}{7.2cm}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels target question 2, Topic 10 Form A item 2: $H=\mb{10&12&14\\13&15&16}$ at 6\%, keyed $S=\mb{0.60&0.72&0.84\\0.78&0.90&0.96}$, the printed key's box a reads 0.06; and quiz item 2: 5\% of $\mb{25&40&50\\20&35&45}$). Answer: $S=0.08P=\mb{1.44&1.92&4.80\\1.76&2.24&5.60}$ (part a is the matrix); part b: $s_{22}=2.24$. Slips: writing 0.8 for 8\% (14.40, 19.20, 48.00, 17.60, 22.40, 56.00); dropping the zero in 0.08 times 60 and 70 (0.48 and 0.56 instead of 4.80 and 5.60, the place-value slip the printed key of target 2 itself shows for 0.06 times 10); reading $s_{23}$ (5.60) for $s_{22}$ (column first). The check ($10\%$ of \$60 is \$6, so 8\% is a little less: \$4.80) catches both decimal slips. Part b ties target 6's notation to target 2's context (both 10-1 targets in one item). The 8\% rate and the matrix are new; none of the protected matrices or rates appear.}
+\tnote{\textbf{Practice 2, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check one entry: 10\% of \$60 is \$6, so 8\% of \$60 should be a little less.}
+
+\studentbreak
+\textbf{3. Add and subtract.} Given matrices $X$ and $Y$, complete the matrix for each sum or difference.
+\[X=\mp{5&-2\\-3&7},\qquad Y=\mp{-1&4\\6&-5}\]
+\begin{minipage}[t]{0.66\textwidth}\vspace{0pt}
+$X+Y=\mb{\ans{1.1cm}{$4$}&\ans{1.1cm}{$2$}\\\ans{1.1cm}{$3$}&\ans{1.1cm}{$2$}}$\hfill $X-Y=\mb{\ans{1.1cm}{$6$}&\ans{1.1cm}{$-6$}\\\ans{1.1cm}{$-9$}&\ans{1.1cm}{$12$}}$\par\vspace{8pt}
+$Y-X=\mb{\ans{1.1cm}{$-6$}&\ans{1.1cm}{$6$}\\\ans{1.1cm}{$9$}&\ans{1.1cm}{$-12$}}$
+\end{minipage}\hfill
+\begin{minipage}[t]{0.31\textwidth}\vspace{0pt}
+\workbox{\linewidth}{6.4cm}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 3, $X=\mb{2&-3\\-1&4}$ and $Y=\mb{-4&1\\3&-2}$; and target question 8 Part A, Topic 10 Form A item 8, $X-Y=\mb{8&6\\2&4}$, a 10-2 target). Answer: $X+Y=\mb{4&2\\3&2}$, $X-Y=\mb{6&-6\\-9&12}$, $Y-X=\mb{-6&6\\9&-12}$. Sign slips: $5-(-1)$ written as 4 and $7-(-5)$ as 2 (the negative sign ignored), $-3-6$ as 3 (adding instead of subtracting), or adding in the subtraction matrix. The check is the TE's own idea ($A-B=A+(-1)B$, Example 3's Part B question): $Y-X=-(X-Y)$, so every entry of one is the opposite of the other. Numbers differ from quiz item 3's, item 8's and Form B's matrices. One answer entry is shared, not a reuse (Ruling 17 point 7): $Y-X$ row 2, column 1 is 9 here and in Form B item 8's $Y-X=\mb{1&-7\\9&7}$; the other three entries and all givens differ.}
+\tnote{\textbf{Practice 3, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: each entry of $Y-X$ is the opposite of the same entry of $X-Y$.}
+
+\vfill
+\textbf{4. Equal matrices.} What are the values of the variables in the matrix equation?\par\vspace{2pt}
+\[\mp{7&5x\\3y&11}=\mp{7&20\\-12&11}\]
+{\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1}\begin{tabular}{@{}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.25\textwidth}@{}}
+\textbf{A.} $x=15$, $y=-15$ & \textbf{B.} $x=4$, $y=-4$ & \textbf{C.} $x=-4$, $y=4$ & \textbf{D.} $x=100$, $y=-36$ \\
+\end{tabular}}\par\vspace{8pt}
+\begin{minipage}[t]{0.56\textwidth}\vspace{0pt}
+
+My answer: \ans{0.8cm}{B}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.41\textwidth}\vspace{0pt}
+\workbox{\linewidth}{5.4cm}
+\end{minipage}
+
+\tnote{Not a TE item (it parallels quiz item 4, the bonus: $\mb{9&3x\\18&16}=\mb{9&6\\2y&16}$: D, $x=2$, $y=9$; taught by Example 1 Part C). Answer \textbf{B}: set corresponding elements equal: $5x=20$ gives $x=4$; $3y=-12$ gives $y=-4$. Slips: A subtracts instead of dividing ($20-5=15$, $-12-3=-15$); C puts each value on the wrong variable (signs swapped); D multiplies ($20\cdot5=100$, $-12\cdot3=-36$). The answer avoids quiz item 4's slot D; no choice repeats a quiz 4 choice. Numbers differ from quiz item 4's. The check line (put $x$ and $y$ back into the left matrix) is added; it does not pair the entries for the student, because pairing them is what quiz item 4's choice B gets wrong.}
+\tnote{\textbf{Practice 4, steps to walk aloud} (removed from the student copy in the Dec 5 fade): check: put $x$ and $y$ into the left matrix; every entry must equal the entry in the same position on the right.}
+
+\vfill\noindent\textbf{Problem 36: Three Reads.} This lesson's Three Reads problem, the animator's avatar on a screen, is on its own sheet.
+
+\wspart{IXL}{Practice for the quiz}
+Go to IXL, Algebra 2, and type the code in the search box. \textbf{SmartScore 70 or above on each starred ($\bigstar$) skill replaces your quiz score.}\par\vspace{2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.15}\begin{tabularx}{\textwidth}{@{}l c X l c X@{}}
+\texttt{ST5} & $\bigstar$ & Matrix vocabulary & \texttt{QFX} & $\bigstar$ & Add and subtract matrices \\
+\texttt{72T} & $\bigstar$ & Multiply a matrix by a scalar & \texttt{XFV} & & Add and subtract scalar multiples of matrices \\
+\end{tabularx}}\par
+% Lint rows (spec R6): same codes, stars and skill names as the table above. Hidden so the student
+% PDF keeps the compact table; feeds live in the \tnote below.
+\iffalse
+\ixlrow{ST5 $\bigstar$}{Matrix vocabulary}{See the Feeds note below.}
+\ixlrow{QFX $\bigstar$}{Add and subtract matrices}{See the Feeds note below.}
+\ixlrow{72T $\bigstar$}{Multiply a matrix by a scalar}{See the Feeds note below.}
+\ixlrow{XFV}{Add and subtract scalar multiples of matrices}{See the Feeds note below.}
+\fi
+% R7 closer (Dec 5): one 'Say it:' and all the sentences in quotes, no writing lines.
+\sayitclose
+
+\tnote{Feeds: ST5 target 6 and quiz items 1 and 4 (Example 1, Try It 1, Practice 1 and 4); 72T target 2 and quiz item 2 (Example 2, Try It 2, Practice 2); QFX quiz item 3 and 10-2's target 8 Part A (Example 3, Try It 3, Practice 3); XFV (unstarred) the DOK 3 sheet's Part C, $P+nM$ (scalar multiple plus matrix addition). The three stars are the short-form quiz's IXL replacement. Codes and names checked in data/ixl-algebra2-skills.json (UU.1, UU.4, UU.3, UU.5).}
+
+% Teacher appendix: the quiz and Topic 10 boxes print only in the teacher build.
+\ifdefined\teachernotes\needspace{6\baselineskip}\fi
+\quiztarget{The 10-1 short-form quiz (a2\_10-1\_quiz\_fast) grades Savvas items 1 and 2, 5 points each, and item 3, 10 points: item 1, the chess club $C=\mb{5&6\\4&3}$, what does $c_{21}$ represent: B, 4 boys who are seniors (Example 1, Try It 1, Practice 1, IXL ST5; feeds target 6); item 2, shirts $A=\mb{25&40&50\\20&35&45}$ at 5\% by scalar multiplication to the nearest hundredth: $S=\mb{1.25&2.00&2.50\\1.00&1.75&2.25}$ (Example 2, Try It 2, Practice 2, IXL 72T; feeds target 2); item 3, $X=\mb{2&-3\\-1&4}$, $Y=\mb{-4&1\\3&-2}$: $X+Y=\mb{-2&-2\\2&2}$, $X-Y=\mb{6&-4\\-4&6}$, $Y-X=\mb{-6&4\\4&-6}$ (Example 3, Try It 3, Practice 3, IXL QFX; feeds 10-2's target 8 Part A). Bonus (5 points): item 4, $\mb{9&3x\\18&16}=\mb{9&6\\2y&16}$: D, $x=2$, $y=9$ (Example 1 Part C, Practice 4). Left off the form: item 5, additive inverses and combining matrices, select all: A, C, E (Example 4, cut). IXL replacement on the quiz: ST5, 72T and QFX.}
+\topictarget{10}{Target question 6 (Topic 10 Form A item 6): $v_{12}$ in $V=\mb{22&15\\10&9}$ (column 1 peas, column 2 corn, row 1 small, row 2 large): C, 15 small cans of corn (Example 1 Parts A and B, Try It 1, Practice 1, IXL ST5). Target question 2 (Topic 10 Form A item 2): $H=\mb{10&12&14\\13&15&16}$ at 6\%, $S=\mb{0.60&0.72&0.84\\0.78&0.90&0.96}$; the printed key's box a reads 0.06, but $0.06\times10=0.60$ (Example 2, Try It 2, Practice 2, IXL 72T). Also taught here for 10-2: target question 8 Part A (Topic 10 Form A item 8): $X-Y=\mb{8&6\\2&4}$ for $X=\mb{3&7\\-2&6}$, $Y=\mb{-5&1\\-4&2}$ (Example 3 Part B, Try It 3, Practice 3, IXL QFX). Not a target, taught here: Form A item 11, $X=\mb{-6&-1\\3&2}$ plus the $2\times2$ zero matrix, by adding corresponding entries: Example 3 Part A, Try It 3a, Practice 3; the term \emph{zero matrix} is taught by the added box ``The zero matrix'' before Practice (Ruling 18; Example 4, where the TE names it, stays cut). Item 11's right key: $X+Y=X$, so $a=-6$, $b=-1$, $c=3$, $d=2$; the printed key's box b, $-2$, is wrong: grade box b as $-1$. No other Form A item is mapped to 10-1.}
+
+\end{document}

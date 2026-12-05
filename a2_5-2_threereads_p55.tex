@@ -1,0 +1,153 @@
+% Algebra 2 Lesson 5-2: Practice & Problem Solving item 55 (Performance Task: the sphere and the snowman) as a
+% Three Reads task.
+% Source: enVision A2 2024 TE (a2_5-2_TE.tex), Practice 55, DOK 3, the only DOK 3 item in the 5-2 Item Analysis
+% (the table files it under Example 6, which the packet now teaches (Ruling 18); its Part A move, rationalizing a monomial cube-root denominator, is
+% Example 3C's, which the 5-2 packet keeps). Chain: Target 2 / Target 8 -> quiz items -> Examples -> packet;
+% this sheet adds a DOK 3 on the rationalizing idea of Example 3C (it feeds no target and no quiz item).
+% Nov 18 2026 rules (Robert; models a2_2-2_threereads_p11 and a2_4-5_threereads_p13): the steps collect evidence
+% and never answer the claim; the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a
+% student-made rule in (c); "Test your rule" uses the same arithmetic as the steps and gives a mixed result;
+% then Draft 2.
+% Debate (added, not in the TE): what does "rationalized" mean when pi is in the denominator? Priya: no radical
+% is left in the denominator (the TE's definition in Example 3C: "no radicals in any denominator and no
+% denominators in any radical"). Jonah: the denominator is still not a rational number (the TE's ELL note on
+% "rationalize": getting rid of the irrational numbers in the denominator makes the denominator rational).
+% Each is partly defensible; the debate turns on what counts. No step settles it: Step 3 states two facts both
+% students accept, Steps 4-5 show the two forms of r are equal.
+% Test (added): 10/sqrt5, 10/sqrt(5 pi), 10/pi. Same arithmetic as Step 2 (multiply by a form of 1). Case 1: both
+% rules say rationalized. Case 2: the rules split (no radical, but pi remains). Case 3: no radical to begin with,
+% and no form of 1 makes the denominator rational: Priya's rule calls it rationalized before any work, Jonah's
+% rule can never be satisfied. Mixed across the cases.
+% Protected numbers (5-2 quiz items 1-5, Form A/B items 2, 8, 13) appear nowhere on the student pages: the test
+% uses sqrt5 and 10, not the protected sqrt2 / sqrt x / 98 / 7 / 3 expressions.
+% Layout (Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question + "Make a claim and support
+% it with math." bold; Steps and the test have fill-in slots. No answer appears anywhere on the student pages.
+% Dec 5 fade (teacher; packet rule carried to the Three Reads): Step 2's method cue (Quotient Property, then a
+% form of 1 that makes the denominator's radicand a perfect cube such as 8 pi^3) and its '(denominator's
+% radicand) x _ = 8 pi^3, so the form of 1 is _' frame (packet Example 3C, Steps 1-2) are cut; Step 2
+% keeps the r = cbrt(_)/_ answer. Steps 1, 3-5, the three reads, the Decide box, the test and the
+% self-check are unchanged.
+% Pre-fade backup: school/backups/5-2_prefade_2026-12-04/.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+% fraction frame: numerator blank sits above the bar
+% (empty boxes, so a blank inside a radical or over a bar does not run into the line above it)
+\newcommand{\bx}[1]{{\setlength{\fboxsep}{1.2pt}\fbox{\rule{0pt}{9pt}\hspace{#1}}}}
+\newcommand{\ffr}[2]{\dfrac{\raisebox{2pt}{\bx{#1}}}{\raisebox{-1pt}{\bx{#2}}}}
+% fraction of two cube roots, each radicand a box
+\newcommand{\cfr}[2]{\dfrac{\sqrt[3]{\bx{#1}}}{\sqrt[3]{\bx{#2}}}}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.37\colsum}
+\setlength{\wM}{0.40\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.4in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 5-2, Problem 55: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Example 3C: rationalize a denominator. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain what it means to rationalize a denominator, using the words \emph{radical}, \emph{rational number}, \emph{irrational number} and \emph{a form of 1}.}\par}
+% The picture: setup only. Three stacked snowballs with the volumes the problem gives. No radii, no diameters.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  % bottom, middle, top snowballs (drawn tangent, not to scale)
+  \pgfmathsetmacro{\Rbot}{0.78}\pgfmathsetmacro{\Rmid}{0.70}\pgfmathsetmacro{\Rtop}{0.62}
+  \pgfmathsetmacro{\yb}{\Rbot}
+  \pgfmathsetmacro{\ym}{2*\Rbot+\Rmid}
+  \pgfmathsetmacro{\yt}{2*\Rbot+2*\Rmid+\Rtop}
+  \draw[fill=blue!6, thick] (0,\yb) circle (\Rbot);
+  \draw[fill=blue!6, thick] (0,\ym) circle (\Rmid);
+  \draw[fill=blue!6, thick] (0,\yt) circle (\Rtop);
+  % face and scarf (decoration only)
+  \fill (-0.2,\yt+0.15) circle (1.6pt);  \fill (0.2,\yt+0.15) circle (1.6pt);
+  \fill[orange] (0,\yt-0.02) -- (0.4,\yt-0.1) -- (0,\yt-0.17) -- cycle;
+  \draw[yellow!70!orange, line width=3pt] (-0.42,\yt-0.46) -- (0.42,\yt-0.46);
+  \fill (0,\ym+0.2) circle (1.6pt); \fill (0,\ym-0.1) circle (1.6pt);
+  % volume callouts
+  \node[draw, rounded corners, fill=white, inner sep=3pt] (a) at (3.3,\yt+0.1) {top ball: $V=500$ in.$^3$};
+  \node[draw, rounded corners, fill=white, inner sep=3pt] (b) at (-3.4,\ym) {middle ball: $V=750$ in.$^3$};
+  \node[draw, rounded corners, fill=white, inner sep=3pt] (c) at (3.3,\yb) {bottom ball: $V=1{,}000$ in.$^3$};
+  \draw[->] (a.west) -- (0.62,\yt+0.05);
+  \draw[->] (b.east) -- (-0.7,\ym);
+  \draw[->] (c.west) -- (0.78,\yb);
+  \node[font=\scriptsize\itshape] at (0,-0.3) {(not to scale)};
+\end{tikzpicture}
+\end{center}
+\vspace{-8pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+\textit{Performance Task} The volume of a sphere of radius $r$ is $V=\dfrac43\pi r^3$.\par\vspace{3pt}
+\textit{Part A} Use the formula to find $r$ in terms of $V$. Rationalize the denominator.\par\vspace{3pt}
+A snowman is made using three spherical snowballs.\par\vspace{7pt}
+Priya says: ``I did Part A. My answer has no radical in the denominator, so I rationalized it.''\par\vspace{5pt}
+Jonah says: ``The denominator of your answer still has $\pi$ in it, and $\pi$ is not a rational number. I don't think you finished.''\par\vspace{6pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{6pt}
+{\mdseries\footnotesize\textit{Words:} sphere (esfera); radius (radio); diameter (di\'ametro) = the distance across a circle through its center; volume (volumen); radical = a root, like a square root or a cube root; rational number (n\'umero racional) = a number that can be written as a fraction of two integers (bottom not 0); irrational number = a number that cannot; snowman = mu\~neco de nieve.}\par\vspace{5pt}
+{\mdseries\itshape Collect your evidence on the work page.}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in, top=0.3in, bottom=0.25in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 55: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{3pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1} (Part A: solve for $r$). Solve $V=\dfrac43\pi r^3$ for $r$. \quad $r=\sqrt[3]{\ffr{2.4cm}{1.6cm}}$}{\vspace{3pt}\small
+\textbf{Step 2} (Part A: rationalize). Rationalize the denominator of your $r$. \ Then \ $r=\dfrac{\sqrt[3]{\bx{2cm}}}{\bx{1.3cm}}$\par\vspace{4pt}
+\textbf{Step 3.} Look at your new denominator. Is there a radical in it? \blank[1.3cm] \quad Is it a rational number? \blank[1.3cm]\par}
+
+\partbox{\small\textbf{Step 4} (Part B). What is the diameter of the top snowball? The top snowball has $V=500$ in.$^3$. Use a calculator; round $r$ to the nearest hundredth, the diameter to the nearest tenth.}{\vspace{3pt}\small
+$r$ from the form in Step 1: \blank[1.4cm] in. \ \ $r$ from the form in Step 2: \blank[1.4cm] in. \ \ Diameter: \blank[1.5cm] in.\par\vspace{4pt}
+\textbf{Step 5} (Part C). How tall is the snowman? \textit{Assume the snowballs just touch, one on top of the other.} \ Middle diameter ($V=750$): \blank[1.3cm] in. \ \ Bottom diameter ($V=1{,}000$): \blank[1.3cm] in. \ \ Height: \blank[1.5cm] in.\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Priya or Jonah? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Priya (use your numbers from Steps 1--5): \hrulefill\par\vspace{4pt}
+b) Evidence for Jonah: \hrulefill\par\vspace{4pt}
+c) \textbf{My rule:} A denominator counts as rationalized when \hrulefill\par\vspace{5pt}\rule{\linewidth}{0.4pt}\par\vspace{3pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{is your rule about what is written in the denominator, or about what kind of number it is? Would it still work for other denominators?}): \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} Multiply by a form of 1 where you can (as in Step 2). Then test each result using your rule from (c).}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\footnotesize\begin{tabular}{|c|c|>{\centering\arraybackslash}p{2.9cm}|>{\centering\arraybackslash}p{3.1cm}|>{\centering\arraybackslash}p{3.0cm}|}
+\hline
+Fraction & After multiplying by a form of 1 & Radical left? (Y/N) & Denominator a rational number? (Y/N) & Rationalized by my rule? (Y/N) \\ \hline
+\rule[-6pt]{0pt}{23pt}(1) $\dfrac{10}{\sqrt5}$ & \hspace{4pt}$=\ffr{2.4cm}{1.6cm}$\hspace{4pt} & & & \\ \hline
+\rule[-6pt]{0pt}{23pt}(2) $\dfrac{10}{\sqrt{5\pi}}$ & \hspace{4pt}$=\ffr{2.4cm}{1.6cm}$\hspace{4pt} & & & \\ \hline
+\rule[-6pt]{0pt}{23pt}(3) $\dfrac{10}{\pi}$ & \hspace{4pt}$=\ffr{2.4cm}{1.6cm}$\hspace{4pt} & & & \\ \hline
+\end{tabular}}\par\vspace{4pt}
+Did your rule's answer change from case to case, or from your answer in (d)? \hrulefill\par\vspace{6pt}
+Does your rule from (c) still work? \hrulefill\par\vspace{5pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{4pt}\textbf{Claim:} \hrulefill\par\vspace{4pt}\textbf{Evidence:} \hrulefill\par\vspace{4pt}\textbf{Reasoning:} \hrulefill\par}
+
+{\footnotesize\renewcommand{\arraystretch}{1.05}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can rationalize a cube-root denominator with a form of 1. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for what ``rationalized'' means, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}

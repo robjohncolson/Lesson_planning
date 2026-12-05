@@ -1,0 +1,167 @@
+% Algebra 2 Lesson 6-7: Assessment Practice item 43 (Performance Task: the collector's signed basketball)
+% as a Three Reads task.
+% Source: enVision A2 2024 TE (a2_6-7_TE.tex, lines 775-784), Practice 43 "Performance Task", DOK 3 in the item
+% analysis, filed under Example 6 (loan payments), which the 6-7 packet does not teach. Its math is Example 2's
+% explicit definition (Part A: 580 = a_1(r)^5) and Example 4's sum of a finite geometric series (Part B), both
+% kept in the packet. The Item Analysis and Assignment Guide also cite an item 44; the printed Practice ends at 43,
+% so there is no item 44 and none is invented. The other DOK 3 items of the lesson are Lesson Quiz items 1, 3A and 3B
+% (quiz items, not Practice). Chain: Topic 6 Form A item 15 (sum of a finite geometric series) -> Lesson Quiz 3A, 3B,
+% 4 -> Examples 2, 4, 5A -> packet; this sheet extends the Example 2 / Example 4 work and is not a target question.
+% Nov 17 rule: a Three Reads works on ONE question and ends in a claim. P43 is a two-part task (A and B), not a
+% claim, so a debate is added (as 4-5 P13, 6-5 P13 and 7-3 P23 did). Parts A and B live on page 2 as steps; the
+% TE stem is on page 1 in plain type, verbatim.
+% Nov 18 rule (Robert; model a2_2-2_threereads_p11.tex): the steps collect evidence and never answer the claim;
+% the claim is a two-person debate on page 1; the Decide box is (a)-(e) with a student-made rule in (c);
+% "Test your rule" gives a mixed result; then Draft 2.
+% Debate (added, not in the TE): what counts as a "good" way to find a price? Priya: average the first and last
+% deposit and multiply by the number of years; the deposits grow by only 4% a year, so that is the price, close
+% enough. Mateo: averaging is for deposits that go up by the same amount; these go up by the same percent, so
+% averaging does not give the price. Each is partly defensible: for six years the shortcut is only about 0.26%
+% high (Priya, close enough), but it is not the price to the nearest dollar, which the task asks for, and the
+% deposits are not evenly spaced (Mateo). The debate turns on what counts (exact versus close enough) and on
+% enough cases versus all cases. No step settles it: Step 1 (the first deposit, neutral), Step 2 (the gaps between
+% deposits are close to equal, for Priya, and grow every year, for Mateo), Step 3 (the price, neutral), Step 4
+% (the shortcut is $8 high: wrong to the nearest dollar for Mateo, within 1% for Priya).
+% Test (added; same arithmetic as Steps 1, 3 and 4): the last deposit stays $580 and each deposit is still 4% more
+% than the one before; the collector saves for 2 years and for 25 years. 2 years: shortcut and formula agree
+% exactly. 25 years: the shortcut is $655 (about 7%) too high. Mixed: the same 4% rate, one case exact, one far off;
+% it flips both "averaging never works for a geometric series" and "a small growth rate makes averaging close
+% enough".
+% Wrong method that changes the answer: averaging gives about $3,170 and not $3,162; the percent-reversal slip
+% (580 times 0.96^5) gives a first deposit of $472.92; treating Year 6 as the first term gives $3,847.
+% Picture: the safe with six deposit slots (Year 6 = $580, the others "?") and the signed basketball with the TE's
+% own callout "Price = Year 5 savings + $580.00"; setup only: no total, no first deposit, no ratio.
+% Protected numbers (G6, rule 1): no Lesson Quiz or Topic 6 Form A / Form B item number appears on the student
+% pages (580, 4%, 2 years and 25 years are this item's or new numbers).
+% Layout (brief, from Grok's 2-2 audit): page-1 stem plain and verbatim, only the debate question + "Make a
+% claim and support it with math." bold; Steps and the test have fill-in slots.
+%% Dec 5 fade (teacher request, same rules as 2-3 / 2-4): the work-page skeletons and hints that repeat this
+%% lesson's packet examples are cut from the student sheet and listed in the key ('Moved from the student sheet').
+%% House layout, the three reads, the sentence starters and the set-up frames no example models are unchanged.
+\input{fast-packet-template}
+\geometry{margin=0.5in}
+\usepackage{colortbl}
+\definecolor{headfill}{HTML}{C1E4F5}
+
+\newlength{\writeH}
+\newcommand{\readprompt}[2]{\parbox[t]{\linewidth}{\raggedright\itshape #1\par\upshape
+  \begin{itemize}[leftmargin=1.1em, label=\textbullet, topsep=1pt]\item #2\end{itemize}\par\vspace*{\writeH}}}
+\newlength{\colsum}\newlength{\wL}\newlength{\wM}\newlength{\wR}
+
+\begin{document}
+\setlength{\colsum}{\dimexpr\textwidth-6\tabcolsep-4\arrayrulewidth\relax}
+\setlength{\wL}{0.33\colsum}
+\setlength{\wM}{0.42\colsum}
+\setlength{\wR}{\dimexpr\colsum-\wL-\wM\relax}
+\setlength{\writeH}{1.62in}
+
+% ======================================================== page 1: the three reads
+{\setlength{\parskip}{3pt}%
+{\Large\bfseries Lesson 6-7, Problem 43: Three Reads}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+{\footnotesize\itshape Goes with Examples 2 and 4: the explicit definition and the sum of a finite geometric series. Read three times; work and claim on the back.}\par
+{\footnotesize\textbf{Language goal:} I can explain why a shortcut for adding up a list of numbers works for some lists and not for others, using the words \emph{common ratio}, \emph{geometric series}, \emph{sum}, \emph{average} and \emph{estimate}.}\par}
+% The picture: the safe with six deposit slots and the signed basketball. No totals, no first deposit, no ratio.
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize]
+  \draw[thick, rounded corners=5pt, fill=gray!12] (0,0) rectangle (10.4,2.5);
+  \node[anchor=north west, font=\footnotesize\bfseries] at (0.1,2.45) {Safe at home};
+  \foreach \i in {1,...,6} {
+    \pgfmathsetmacro{\x}{0.2+(\i-1)*1.67}
+    \draw[fill=white] (\x,0.25) rectangle (\x+1.5,1.35);
+    \node[font=\scriptsize] at (\x+0.75,1.6) {Year \i};
+  }
+  \foreach \i in {1,...,5} {
+    \pgfmathsetmacro{\x}{0.2+(\i-1)*1.67}
+    \node at (\x+0.75,0.8) {\Large ?};
+  }
+  \node at (0.2+5*1.67+0.75,0.8) {\large\bfseries \$580};
+  \draw[->, thick] (0.5,0.1) -- (10.0,0.1);
+  \node[anchor=north, font=\scriptsize\itshape] at (5.2,0.05) {each year he puts away 4\% more than the year before};
+  % the signed basketball in its display cube, with the TE's own callout text
+  \draw[thick, fill=blue!6] (12.0,0.1) rectangle (14.6,2.5);
+  \begin{scope}[shift={(13.3,1.3)}]
+    \draw[fill=orange!70!brown!55, thick] (0,0) circle (0.85);
+    \draw (-0.85,0) -- (0.85,0);
+    \draw (0,-0.85) -- (0,0.85);
+    \draw (-0.6,-0.6) to[bend right=45] (-0.6,0.6);
+    \draw (0.6,-0.6) to[bend left=45] (0.6,0.6);
+  \end{scope}
+  \node[anchor=west, draw, rounded corners, fill=orange!8, inner sep=4pt, text width=3.3cm, align=center] at (14.9,1.3)
+    {Price = Year 5 savings + \$580.00};
+\end{tikzpicture}
+\end{center}
+\vspace{-6pt}
+
+{\setlength{\parskip}{0pt}\footnotesize\renewcommand{\arraystretch}{1.1}%
+\noindent\begin{tabular}{|p{\wL}|>{\raggedright\arraybackslash}p{\wM}|p{\wR}|}
+\hline
+\raisebox{0pt}[0pt][0pt]{\parbox[t]{\wL}{\raggedright\small
+An avid collector wants to purchase a signed basketball from a playoff game. Each year, he puts 4\% more money than the year before into a safe at home. In the sixth year, he puts \$580 in the safe and has exactly enough money to purchase the basketball.\par\vspace{5pt}
+Priya says: ``I don't need a series formula to find the price. The deposits grow by only 4\% a year, so they are almost evenly spaced. Average the first and last deposits and multiply by the number of years. That is the price, close enough.''\par\vspace{3pt}
+Mateo says: ``Averaging is for deposits that go up by the same amount each year. These go up by the same percent, so they are a geometric series, and averaging does not give the price.''\par\vspace{4pt}
+{\bfseries Who do you agree with, and when would the other person be right? Make a claim and support it with math.}\par\vspace{4pt}
+{\mdseries\footnotesize\textit{Words:} avid = very eager (\'avido); collector = a person who collects things (coleccionista); safe = a locked metal box (caja fuerte); playoff = a game at the end of a season; purchase = buy; average of two numbers = their sum divided by 2 (promedio).}}}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wM}|}{\bfseries Student Responses (in complete sentences)}
+ & \multicolumn{1}{>{\columncolor{headfill}\centering\arraybackslash}p{\wR}|}{\bfseries Additional Responses\newline{\mdseries\itshape\scriptsize After talking with your partner, add anything you missed.}} \\ \cline{2-3}
+ & \bfseries First Read: Understanding Context & \\ \cline{2-2}
+ & \readprompt{What is this problem about?}{I think the problem is about \dots} & \\ \cline{2-3}
+ & \bfseries Second Read: Interpreting the Question & \\ \cline{2-2}
+ & \readprompt{What are you trying to find out?}{The problem is asking \dots} & \\ \cline{2-3}
+ & \bfseries Third Read: Important Information & \\ \cline{2-2}
+ & \readprompt{What numbers, quantities, and relationships are important?}{The important information is\dots} & \\ \hline
+\end{tabular}\par}
+
+\newgeometry{margin=0.4in, top=0.3in, bottom=0.25in}
+% ======================================================== page 2: evidence, the debate, the test
+\newcommand{\partbox}[2]{%
+  \noindent\fbox{\parbox[t]{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{#1\par\vspace{2pt}#2}}\par\vspace{3pt}}
+{\Large\bfseries Problem 43: Work Page}\hfill Name \blank[3.2cm]\quad Period \blank[1cm]\par
+\vspace{1pt}
+
+\partbox{\small\textbf{Collect your evidence. Step 1} (Part A: the first deposit). Each deposit is 4\% more than the year before. The common ratio is $r=$ \blank[1.2cm]. The sixth deposit is $a_6=a_1r^5$.}{\vspace{3pt}\small
+$a_1=\$$\blank[2.0cm] \ (nearest cent).\par}
+
+\partbox{\small\textbf{Step 2.} Fill in all six deposits (nearest cent), then the gap between each deposit and the one before it.}{\vspace{3pt}\small
+\renewcommand{\arraystretch}{1.2}\setlength{\tabcolsep}{3pt}%
+\noindent\begin{tabular}{|l|*{6}{>{\centering\arraybackslash}p{2.0cm}|}}
+\hline
+Year & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline
+\rule{0pt}{15pt}Deposit (\$) & & & & & & \\ \hline
+\rule{0pt}{15pt}Gap from the year before (\$) & \multicolumn{1}{c|}{\textit{none}} & & & & & \\ \hline
+\end{tabular}\par\vspace{4pt}
+I notice \hrulefill\par}
+
+\partbox{\small\textbf{Step 3} (Part B: the price). Use the sum formula with $n=6$ and the unrounded $a_1$ stored in your calculator.}{\vspace{3pt}\small
+Price $=\$$\blank[1.8cm] \ (nearest cent) \quad Nearest dollar: $\$$\blank[1.5cm] \hfill Check, Step 2's deposits added: $\$$\blank[1.8cm]\par\vspace{5pt}
+\textbf{Step 4.} Priya's shortcut: \ (number of years) $\times$ (first deposit + last deposit) $\div\,2=\$$\blank[2.0cm]\par\vspace{4pt}
+How far is that from the price in Step 3? \ $\$$\blank[1.6cm], \ or \blank[1.4cm]\% of the price (nearest 0.01\%).\par}
+
+\partbox{\small\textbf{Decide} (Stronger and Clearer Each Time): \ Priya or Mateo? \quad \textbf{Draft 1} (alone):}{%
+\small
+a) Evidence for Priya (use your numbers from Steps 1--4): \hrulefill\par\vspace{5pt}
+b) Evidence for Mateo: \hrulefill\par\vspace{5pt}
+c) \textbf{My rule:} Averaging the first and last deposit gives a close estimate of the price when \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+d) Using my rule, \blank[2cm] is right, because \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+e) The other person would be right if \hrulefill\par\vspace{4pt}
+\textbf{Partner feedback} (test your partner's rule in (c): \emph{Does your rule say how many years and how big a growth rate? Try one case your rule allows and one it does not.}): \hrulefill\par\vspace{6pt}\rule{\linewidth}{0.4pt}\par}
+
+\partbox{\small\textbf{Test your rule.} The last deposit is still \$580 and each deposit is still 4\% more than the year before. The collector saves 2 years, then 25 years. Write what your rule from (c) predicts, then work each row as in Steps 1, 3, 4.}{%
+\small\vspace{2pt}
+{\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{3pt}\begin{tabular}{|l|*{5}{>{\raggedright\arraybackslash}p{1.95cm}|}>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}p{1.9cm}|}
+\hline
+Years saved & First deposit (\$) & Price: formula (\$) & Shortcut (\$) & Off by (\$) & Off by (\%) & My rule says: close estimate? & Rule right? \\ \hline
+\rule{0pt}{17pt}2 & & & & & & & \\ \hline
+\rule{0pt}{17pt}25 & & & & & & & \\ \hline
+\end{tabular}}\par\vspace{4pt}
+Did your rule's answer change between the two rows? \blank[2.4cm] \quad Does your rule still work? \hrulefill\par\vspace{7pt}\rule{\linewidth}{0.4pt}\par\vspace{4pt}
+\textbf{Draft 2} (revise your rule if you need to): \textbf{Rule:} \hrulefill\par\vspace{4pt}\textbf{Claim:} \hrulefill\par\vspace{4pt}\textbf{Evidence:} \hrulefill\par\vspace{4pt}\textbf{Reasoning:} \hrulefill\par}
+
+\vspace{-2pt}
+{\footnotesize\renewcommand{\arraystretch}{1.0}\noindent\begin{tabular}{|l|c|}
+\hline
+\textbf{Self-check} (circle one): \ 1 = not yet,\ 2 = with help,\ 3 = on my own & \\ \hline
+I can find a term and the sum of a geometric series from a growth rate and one known term. & 1 \quad 2 \quad 3 \\ \hline
+I wrote my own rule for when the shortcut gives a close estimate, and tested it. & 1 \quad 2 \quad 3 \\ \hline
+\end{tabular}\par}
+
+\end{document}
