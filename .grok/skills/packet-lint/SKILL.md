@@ -84,6 +84,10 @@ Everything below still needs eyes on the rendered pages:
 - **Coverage:** whether each district question still has an Example or Practice that rehearses it after cuts.
 - **Teacher calls** (lines starting `ROBERT:`): never decide them.
 
+## DOK 3 format from Dec 10, 2026: Group Frames
+
+DOK 3 sheets are now **Group Frames** (README and files in `dok3_group_frames/`), not Three Reads. This lint does not read them, and its F-checks about the Three Reads pointer and the Draft 1 / partner feedback / Test your rule / My rule / Draft 2 layout describe the **old** format only (the old files stay as the archive). For a Group Frames sheet, check by hand: two questions (Decide, Test your rule), a Persons 1-2 bank and a Persons 3-4 bank of 3-5 frames each, no frame containing a number, sign, rule or the winning side, a written group claim, roles only on the separate Board page, a language goal without "orally", and the key separate from the student pages. Whether a packet's DOK 3 pointer switches to the new sheet is Robert's call per lesson (ROBERT:).
+
 ## Rules that still apply
 
 - The lint never changes a file. Do not edit packets, quizzes or keys to silence it without reading the
